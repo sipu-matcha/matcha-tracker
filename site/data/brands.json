@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T03:30:41+00:00",
+ "updated": "2026-12-02T03:37:25+00:00",
  "brands": [
   {
    "id": "marukyu",
@@ -13,16 +13,16 @@
    "notes_url": "https://www.marukyu-koyamaen.co.jp/english/shop/faq",
    "schedule": null,
    "next_dates": [],
-   "stock_visible": false,
+   "stock_visible": true,
    "total": 137,
-   "in_stock": 0,
-   "sold_out": 0,
-   "unknown": 137,
+   "in_stock": 5,
+   "sold_out": 115,
+   "unknown": 17,
    "on_sale": 0,
-   "last_check": "2026-12-02T03:30:41+00:00",
-   "last_ok": "2026-12-02T03:30:41+00:00",
+   "last_check": "2026-12-02T03:37:25+00:00",
+   "last_ok": "2026-12-02T03:37:25+00:00",
    "error": null,
-   "access": "guest"
+   "access": "member"
   },
   {
    "id": "ippodo",
@@ -43,8 +43,8 @@
    "sold_out": 3,
    "unknown": 0,
    "on_sale": 0,
-   "last_check": "2026-12-02T03:30:41+00:00",
-   "last_ok": "2026-12-02T03:30:41+00:00",
+   "last_check": "2026-12-02T03:37:25+00:00",
+   "last_ok": "2026-12-02T03:37:25+00:00",
    "error": null,
    "access": null
   },
@@ -66,8 +66,8 @@
    "sold_out": 92,
    "unknown": 0,
    "on_sale": 0,
-   "last_check": "2026-12-02T03:30:41+00:00",
-   "last_ok": "2026-12-02T03:30:41+00:00",
+   "last_check": "2026-12-02T03:37:25+00:00",
+   "last_ok": "2026-12-02T03:37:25+00:00",
    "error": null,
    "access": null
   },
@@ -89,8 +89,8 @@
    "sold_out": 12,
    "unknown": 0,
    "on_sale": 0,
-   "last_check": "2026-12-02T03:30:41+00:00",
-   "last_ok": "2026-12-02T03:30:41+00:00",
+   "last_check": "2026-12-02T03:37:25+00:00",
+   "last_ok": "2026-12-02T03:37:25+00:00",
    "error": null,
    "access": null
   },
@@ -113,8 +113,8 @@
    "sold_out": 21,
    "unknown": 0,
    "on_sale": 0,
-   "last_check": "2026-12-02T03:30:41+00:00",
-   "last_ok": "2026-12-02T03:30:41+00:00",
+   "last_check": "2026-12-02T03:37:25+00:00",
+   "last_ok": "2026-12-02T03:37:25+00:00",
    "error": null,
    "access": null
   },
@@ -137,8 +137,8 @@
    "sold_out": 0,
    "unknown": 0,
    "on_sale": 0,
-   "last_check": "2026-12-02T03:30:41+00:00",
-   "last_ok": "2026-12-02T03:30:41+00:00",
+   "last_check": "2026-12-02T03:37:25+00:00",
+   "last_ok": "2026-12-02T03:37:25+00:00",
    "error": null,
    "access": null
   },
@@ -160,8 +160,8 @@
    "sold_out": 4,
    "unknown": 0,
    "on_sale": 0,
-   "last_check": "2026-12-02T03:30:41+00:00",
-   "last_ok": "2026-12-02T03:30:41+00:00",
+   "last_check": "2026-12-02T03:37:25+00:00",
+   "last_ok": "2026-12-02T03:37:25+00:00",
    "error": null,
    "access": null
   },
@@ -184,8 +184,8 @@
    "sold_out": 22,
    "unknown": 0,
    "on_sale": 0,
-   "last_check": "2026-12-02T03:30:41+00:00",
-   "last_ok": "2026-12-02T03:30:41+00:00",
+   "last_check": "2026-12-02T03:37:25+00:00",
+   "last_ok": "2026-12-02T03:37:25+00:00",
    "error": null,
    "access": null
   },
@@ -208,8 +208,8 @@
    "sold_out": 0,
    "unknown": 0,
    "on_sale": 0,
-   "last_check": "2026-12-02T03:30:41+00:00",
-   "last_ok": "2026-12-02T03:30:41+00:00",
+   "last_check": "2026-12-02T03:37:25+00:00",
+   "last_ok": "2026-12-02T03:37:25+00:00",
    "error": null,
    "access": null
   },
@@ -240,8 +240,8 @@
    "sold_out": 0,
    "unknown": 37,
    "on_sale": 34,
-   "last_check": "2026-12-02T03:30:41+00:00",
-   "last_ok": "2026-12-02T03:30:41+00:00",
+   "last_check": "2026-12-02T03:37:25+00:00",
+   "last_ok": "2026-12-02T03:37:25+00:00",
    "error": null,
    "access": null
   },
@@ -265,8 +265,8 @@
    "sold_out": 4,
    "unknown": 0,
    "on_sale": 0,
-   "last_check": "2026-12-02T03:30:41+00:00",
-   "last_ok": "2026-12-02T03:30:41+00:00",
+   "last_check": "2026-12-02T03:37:25+00:00",
+   "last_ok": "2026-12-02T03:37:25+00:00",
    "error": null,
    "access": null
   },
@@ -288,8 +288,8 @@
    "sold_out": 3,
    "unknown": 0,
    "on_sale": 0,
-   "last_check": "2026-12-02T03:30:41+00:00",
-   "last_ok": "2026-12-02T03:30:41+00:00",
+   "last_check": "2026-12-02T03:37:25+00:00",
+   "last_ok": "2026-12-02T03:37:25+00:00",
    "error": null,
    "access": null
   }
