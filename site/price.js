@@ -20,7 +20,7 @@
       size_unknown: "size not stated", out: "sold out", ref: "Reference size: {s}",
       summary: "<b>{n}</b> classic matcha · official prices up <b class=\"bad\">{r}</b> on average since the oldest record · resale averages <b class=\"bad\">{p}</b> above official",
       summary_nores: "<b>{n}</b> classic matcha · official prices up <b class=\"bad\">{r}</b> on average since the oldest record",
-      updated: "Resale checked {d}", hist_pts: "{n} price points", show_sources: "show dates & sources",
+      updated: "Resale checked {d}", hist_pts: "{n} price points", show_sources: "show dates & sources", resale_all: "Show all {n} resale records", resale_latest: "Resale market · latest records",
       src_official: "Official shop page (archived)", src_sazen: "Sazen Tea retailer (archived)", src_own: "Official shop (this site's check)",
       sold_on: "sold {d}", seen_on: "listed, seen {d}",
     },
@@ -36,7 +36,7 @@
       size_unknown: "未註明規格", out: "售罄", ref: "參考規格：{s}",
       summary: "<b>{n}</b> 款經典抹茶・官方價格自最早記錄平均上升 <b class=\"bad\">{r}</b>・轉售價格平均高於官方 <b class=\"bad\">{p}</b>",
       summary_nores: "<b>{n}</b> 款經典抹茶・官方價格自最早記錄平均上升 <b class=\"bad\">{r}</b>",
-      updated: "轉售價格更新於 {d}", hist_pts: "{n} 個價格記錄", show_sources: "顯示日期及來源",
+      updated: "轉售價格更新於 {d}", hist_pts: "{n} 個價格記錄", show_sources: "顯示日期及來源", resale_all: "顯示全部 {n} 個轉售記錄", resale_latest: "轉售市場・最新價格記錄",
       src_official: "官網商品頁（網頁封存）", src_sazen: "Sazen Tea 茶葉零售商（網頁封存）", src_own: "官網（本站檢查）",
       sold_on: "{d} 售出", seen_on: "出售中，{d} 所見",
     },
@@ -123,12 +123,17 @@
     const sub = state.lang === "zh" ? c.en : c.ja;
     const img = it && it.image ? `<img loading="lazy" src="${esc(it.image)}" alt="" referrerpolicy="no-referrer">` : "";
     const riseTxt = rise != null ? `<span class="rise ${rise > 0 ? "up" : "down"}">${pct(rise)}</span> <span class="muted">${T("since", { d: esc(series[0][0].slice(0, 7)) })} (${esc(T("src_" + r.firstSrc))})</span>` : `<span class="muted">${T("no_hist")}</span>`;
-    const res = resale.length ? `<table class="rs"><tbody>${resale.map((x) => `<tr class="${x.available ? "" : "rs-out"}">
+    const rowR = (x) => `<tr class="${x.available ? "" : "rs-out"}">
         <td><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)}</a><div class="muted">${esc(x.region)} · ${x.kind === "sold" && x.date ? esc(T("sold_on", { d: x.date })) : esc(T("seen_on", { d: (D.resaleUpdated || "").slice(0, 10) }))}</div></td>
         <td class="num">${fmt(x.price, x.currency)}${x.currency !== "JPY" && x.price_jpy ? `<div class="muted">¥${x.price_jpy.toLocaleString()}</div>` : ""}</td>
         <td class="num">${x.grams ? x.grams + "g" : `<span class="muted">${T("size_unknown")}</span>`}${x.perg ? `<div class="muted">¥${Math.round(x.perg)}${T("per_g")}</div>` : ""}</td>
-        <td class="num">${x.prem != null ? `<b class="${x.prem > 0 ? "bad" : "ok"}">${pct(x.prem)}</b>` : ""}${x.available ? "" : `<div class="muted">${T("out")}</div>`}</td></tr>`).join("")}</tbody></table>`
-      : `<p class="muted">${T("no_resale")}</p>`;
+        <td class="num">${x.prem != null ? `<b class="${x.prem > 0 ? "bad" : "ok"}">${pct(x.prem)}</b>` : ""}${x.available ? "" : `<div class="muted">${T("out")}</div>`}</td></tr>`;
+    // newest first: sold date for completed sales, the check date for current listings
+    const dated = resale.map((x) => ({ x, d: x.kind === "sold" && x.date ? x.date : (D.resaleUpdated || "").slice(0, 10) }))
+      .sort((a, b) => b.d.localeCompare(a.d) || (a.x.kind === "sold") - (b.x.kind === "sold")).map((o) => o.x);
+    const res = dated.length ? `<table class="rs"><tbody>${dated.slice(0, 3).map(rowR).join("")}</tbody></table>` +
+      (dated.length > 3 ? `<details class="pts"><summary>${T("resale_all", { n: dated.length })}</summary><table class="rs"><tbody>${dated.slice(3).map(rowR).join("")}</tbody></table></details>` : "")
+      : "";   // no resale listings -> no resale section at all
     return `<article class="pr-card">
       <div class="pr-head">${img}<div><div class="br">${esc(state.lang === "zh" ? brand.name_ja || brand.name : brand.name)}</div>
         <h3 class="nm">${it ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(name)}</a>` : esc(name)}</h3>
@@ -137,10 +142,15 @@
         <div class="big">${now ? "¥" + now.toLocaleString() : "—"}<span class="muted">${conv(now)}</span></div>
         <div class="muted">${perg ? "¥" + Math.round(perg) + T("per_g") : ""}</div><div>${riseTxt}</div></div>
         <div>${chart(series)}</div></div>
-      ${series.length ? `<details class="pts"><summary>${T("hist_pts", { n: series.length })} · ${T("show_sources")}</summary><table class="rs"><tbody>${series.slice().reverse().map(([d, p, src, link]) => `<tr>
-        <td>${esc(d)}</td><td class="num">¥${p.toLocaleString()}</td>
-        <td><span class="srcdot src-${src}"></span>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(T("src_" + src))}</a>` : esc(T("src_" + src))}</td></tr>`).join("")}</tbody></table></details>` : ""}
-      <div class="pr-resale"><div class="muted">${T("resale")}</div>${res}</div></article>`;
+      ${(() => {   // latest 3 price records shown; the rest behind "show all"
+        if (!series.length) return "";
+        const row = ([d, p, src, link]) => `<tr><td>${esc(d)}</td><td class="num">¥${p.toLocaleString()}</td>
+          <td><span class="srcdot src-${src}"></span>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(T("src_" + src))}</a>` : esc(T("src_" + src))}</td></tr>`;
+        const latest = series.slice().reverse();
+        const top = latest.slice(0, 3), rest = latest.slice(3);
+        return `<details class="pts"><summary>${T("hist_pts", { n: series.length })} · ${T("show_sources")}</summary><table class="rs"><tbody>${latest.map(row).join("")}</tbody></table></details>`;
+      })()}
+      ${res ? `<div class="pr-resale"><div class="muted">${T("resale_latest")}</div>${res}</div>` : ""}</article>`;
   }
 
   function render() {
