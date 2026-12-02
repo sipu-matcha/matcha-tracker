@@ -16,7 +16,7 @@
       get_alerts: "Get alerts", tab_activity: "Activity", tab_stock: "Stock", tab_watch: "My watchlist",
       chip_restock: "Restocks", chip_new: "New releases", chip_sale: "Discounts", chip_soldout: "Sell-outs",
       se_all: "All series", se_classic: "Classic series", se_special: "Special series",
-      so_default: "Sort: classics first", so_price_asc: "Price: low → high", so_price_desc: "Price: high → low", so_new: "Newest first", so_old: "Oldest first",
+      so_default: "Sort: classics first", so_stock: "In stock first", so_price_asc: "Price: low → high", so_price_desc: "Price: high → low", so_new: "Newest first", so_old: "Oldest first",
       special: "Special", t_flavour: "Flavour", t_bitter: "Bitterness", t_use: "Best for", t_reviews: "Reviews say", t_official: "from the shop's description", t_from_reviews: "(reviews)", t_from_official: "(official)",
       bitter_low: "low", bitter: "noticeable",
       tags: { umami: "umami", sweet: "sweet", mellow: "smooth & mellow", rich: "rich / full-bodied", light: "light", fresh: "fresh & bright",
@@ -60,7 +60,7 @@
       get_alerts: "接收通知", tab_activity: "最新動態", tab_stock: "庫存", tab_watch: "我的關注",
       chip_restock: "補貨", chip_new: "新品", chip_sale: "優惠", chip_soldout: "售罄",
       se_all: "所有系列", se_classic: "經典系列", se_special: "特別系列",
-      so_default: "排序：經典優先", so_price_asc: "價格：低至高", so_price_desc: "價格：高至低", so_new: "最新上架", so_old: "最早上架",
+      so_default: "排序：經典優先", so_stock: "有貨優先", so_price_asc: "價格：低至高", so_price_desc: "價格：高至低", so_new: "最新上架", so_old: "最早上架",
       special: "特別", t_flavour: "風味", t_bitter: "苦澀味", t_use: "適合", t_reviews: "網上評價", t_official: "根據官方商品介紹", t_from_reviews: "（評價）", t_from_official: "（官方）",
       bitter_low: "低", bitter: "明顯",
       tags: { umami: "旨味", sweet: "甘甜", mellow: "圓潤順滑", rich: "濃郁醇厚", light: "清淡", fresh: "清新明亮",
@@ -469,6 +469,12 @@
     const priceCmp = (a, b, dir) => (P(a) === Infinity) - (P(b) === Infinity) || dir * (P(a) - P(b)) || byName(a, b);
     if (sort === "price_asc") groups.sort((a, b) => priceCmp(a, b, 1));
     else if (sort === "price_desc") groups.sort((a, b) => priceCmp(a, b, -1));
+    else if (sort === "stock") {
+      // in stock -> stock unknown -> sold out; then the usual brand / classics order
+      const st = (g) => (g.anyIn ? 0 : g.sizes.some((x) => x.available == null) ? 1 : 2);
+      groups.sort((a, b) => st(a) - st(b) || brandById(a.brand).priority - brandById(b.brand).priority ||
+        tierOf(a) - tierOf(b) || (tierOf(a) === 0 ? lineupIndex(a) - lineupIndex(b) : 0) || byName(a, b));
+    }
     else if (sort === "new" || sort === "old") {
       const dir = sort === "new" ? -1 : 1;
       // keep brands together (brand order), then listing order inside each brand
