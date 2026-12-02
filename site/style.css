@@ -301,3 +301,8 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
 /* price labels on the chart appear on hover (tap on phones) */
 .pchart .lbl { font-size: 10.5px; font-weight: 700; fill: var(--text); opacity: 0; transition: opacity .15s; pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
 .pchart:hover .lbl, .pchart:focus .lbl, .pchart.show-labels .lbl { opacity: 1; }
+.pchart .hit { fill: transparent; cursor: pointer; }
+.pchart .hit:hover + circle, .pchart circle:hover { r: 4.5; }
+.ptip { position: absolute; z-index: 20; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.15); padding: 6px 9px; font-size: 12.5px; line-height: 1.35; pointer-events: none; max-width: 220px; }
+.ptip b { font-size: 14px; }

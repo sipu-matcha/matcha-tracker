@@ -111,17 +111,14 @@
       const x = X(Date.parse(d)), y = Y(p);
       path += k === 0 ? `M${x},${y}` : `H${x}V${y}`;
     });
-    const dots = series.map(([d, p, src], k) => {
+    // one dot per price point; a larger invisible circle makes it easy to point at / tap. Details show in a pop-up.
+    const dots = series.map(([d, p, src]) => {
       const x = X(Date.parse(d)), y = Y(p);
-      const anchor = k === 0 ? "start" : k === series.length - 1 ? "end" : "middle";
-      const ly = k % 2 ? y + 13 : y - 6;          // alternate above / below so neighbouring labels don't collide
-      return `<circle class="src-${src}" cx="${x}" cy="${y}" r="3"><title>${esc(d)} ¥${p.toLocaleString()} · ${esc(T("src_" + src))}</title></circle>` +
-        // label where the price changes (plus first and last), so identical neighbouring prices don't stack up
-        (k === 0 || k === series.length - 1 || p !== series[k - 1][1]
-          ? `<text class="lbl" x="${x}" y="${Math.max(9, Math.min(H - 18, ly))}" text-anchor="${anchor}">¥${p.toLocaleString()}</text>` : "");
+      const data = `data-d="${esc(d)}" data-p="¥${p.toLocaleString()}" data-s="${esc(T("src_" + src))}"`;
+      return `<circle class="src-${src}" cx="${x}" cy="${y}" r="3"/><circle class="hit" cx="${x}" cy="${y}" r="9" ${data}/>`;
     }).join("");
     const yr = (d) => d.slice(0, 7);
-    return `<svg class="pchart" tabindex="0" viewBox="0 0 ${W} ${H}" role="img" aria-label="price history">
+    return `<svg class="pchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="price history">
       <path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2"/>${dots}
       <text x="${P}" y="${H - 3}" class="ax">${esc(yr(series[0][0]))}</text>
       <text x="${W - P}" y="${H - 3}" class="ax" text-anchor="end">${esc(yr(series[series.length - 1][0]))}</text></svg>`;
@@ -192,6 +189,24 @@
     else rows.sort((a, b) => a.prio - b.prio);
     $("#classics").innerHTML = rows.map(card).join("");
   }
+
+  // price pop-up for chart dots (hover on desktop, tap on phones)
+  const tip = document.createElement("div");
+  tip.className = "ptip"; tip.hidden = true; document.body.appendChild(tip);
+  function showTip(dot) {
+    tip.innerHTML = `<b>${esc(dot.dataset.p)}</b><div>${esc(dot.dataset.d)}</div><div class="muted">${esc(dot.dataset.s)}</div>`;
+    tip.hidden = false;
+    const r = dot.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+    let left = r.left + r.width / 2 - tw / 2 + window.scrollX;
+    left = Math.max(8 + window.scrollX, Math.min(left, window.scrollX + document.documentElement.clientWidth - tw - 8));
+    let top = r.top + window.scrollY - th - 8;
+    if (top < window.scrollY + 4) top = r.bottom + window.scrollY + 8;
+    tip.style.left = left + "px"; tip.style.top = top + "px";
+  }
+  document.addEventListener("mouseover", (e) => { const dot = e.target.closest && e.target.closest(".pchart .hit"); if (dot) showTip(dot); });
+  document.addEventListener("mouseout", (e) => { if (e.target.closest && e.target.closest(".pchart .hit")) tip.hidden = true; });
+  document.addEventListener("click", (e) => { const dot = e.target.closest && e.target.closest(".pchart .hit"); if (dot) showTip(dot); else tip.hidden = true; });
+  window.addEventListener("scroll", () => { tip.hidden = true; }, { passive: true });
 
   $("#btn-lang").addEventListener("click", () => { state.lang = state.lang === "zh" ? "en" : "zh"; store.set("mw.lang", state.lang); render(); });
   $("#btn-theme").addEventListener("click", () => {
