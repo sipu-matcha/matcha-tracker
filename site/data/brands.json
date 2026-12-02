@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T02:53:38+00:00",
+ "updated": "2026-12-02T03:04:07+00:00",
  "brands": [
   {
    "id": "marukyu",
@@ -13,14 +13,14 @@
    "notes_url": "https://www.marukyu-koyamaen.co.jp/english/shop/faq",
    "schedule": null,
    "next_dates": [],
-   "stock_visible": false,
-   "total": 111,
-   "in_stock": 0,
-   "sold_out": 0,
+   "stock_visible": true,
+   "total": 131,
+   "in_stock": 5,
+   "sold_out": 97,
    "on_sale": 0,
-   "last_check": "2026-12-02T02:53:38+00:00",
-   "last_ok": "2026-12-02T02:43:58+00:00",
-   "error": "RuntimeError: Marukyu login failed - check MARUKYU_EMAIL / MARUKYU_PASSWORD"
+   "last_check": "2026-12-02T03:04:07+00:00",
+   "last_ok": "2026-12-02T03:04:07+00:00",
+   "error": null
   },
   {
    "id": "ippodo",
