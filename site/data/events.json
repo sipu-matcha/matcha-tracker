@@ -1,6 +1,23 @@
 {
- "updated": "2026-12-02T05:29:42+00:00",
+ "updated": "2026-12-02T06:01:40+00:00",
  "events": [
+  {
+   "ts": "2026-12-02T06:01:40+00:00",
+   "type": "soldout",
+   "brand": "marukyu",
+   "brand_name": "Marukyu Koyamaen",
+   "brand_ja": "丸久小山園",
+   "id": "marukyu:11a1040c1:11A1040C1",
+   "title": "Aoarashi (Principal matcha) – 40g can",
+   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11a1040c1",
+   "price": 2120,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-10-aoarashi-40g-7402-400x400.jpg",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null
+  },
   {
    "ts": "2026-12-02T03:52:37+00:00",
    "type": "news",
