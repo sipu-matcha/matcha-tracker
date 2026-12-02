@@ -15847,7 +15847,7 @@
    "price": 13800,
    "regular": null,
    "available": true,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [
@@ -15883,7 +15883,7 @@
    "price": 6980,
    "regular": null,
    "available": true,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [
@@ -15920,7 +15920,7 @@
    "price": 23760,
    "regular": null,
    "available": true,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [
@@ -16323,7 +16323,7 @@
    "price": 6980,
    "regular": null,
    "available": true,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [],
@@ -16355,7 +16355,7 @@
    "price": 7200,
    "regular": null,
    "available": true,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [],
@@ -16387,7 +16387,7 @@
    "price": 17500,
    "regular": null,
    "available": false,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [
@@ -16423,7 +16423,7 @@
    "price": 30000,
    "regular": null,
    "available": true,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [
@@ -16459,7 +16459,7 @@
    "price": 60000,
    "regular": null,
    "available": false,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [
@@ -16498,7 +16498,7 @@
    "price": 45000,
    "regular": null,
    "available": true,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [
@@ -16535,7 +16535,7 @@
    "price": 6980,
    "regular": null,
    "available": true,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [],
@@ -16567,7 +16567,7 @@
    "price": 7200,
    "regular": null,
    "available": true,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [],
@@ -16599,7 +16599,7 @@
    "price": 3380,
    "regular": null,
    "available": true,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [
@@ -16636,7 +16636,7 @@
    "price": 3600,
    "regular": null,
    "available": true,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [
@@ -16704,7 +16704,7 @@
    "price": 9720,
    "regular": null,
    "available": true,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [
@@ -16738,7 +16738,7 @@
    "price": 9940,
    "regular": null,
    "available": true,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [
@@ -16863,7 +16863,7 @@
    "price": 3380,
    "regular": null,
    "available": true,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [
@@ -16899,7 +16899,7 @@
    "price": 3600,
    "regular": null,
    "available": true,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [
@@ -16935,7 +16935,7 @@
    "price": 13800,
    "regular": null,
    "available": true,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [
@@ -16968,7 +16968,7 @@
    "price": 6980,
    "regular": null,
    "available": true,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [],
@@ -17000,7 +17000,7 @@
    "price": 7200,
    "regular": null,
    "available": true,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [],
@@ -17093,7 +17093,7 @@
    "price": 6980,
    "regular": null,
    "available": true,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [],
@@ -17125,7 +17125,7 @@
    "price": 7200,
    "regular": null,
    "available": true,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [],
@@ -17157,7 +17157,7 @@
    "price": 1980,
    "regular": null,
    "available": true,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [
@@ -17193,7 +17193,7 @@
    "price": 2200,
    "regular": null,
    "available": true,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [
@@ -17229,7 +17229,7 @@
    "price": 3380,
    "regular": null,
    "available": true,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [
@@ -17264,7 +17264,7 @@
    "price": 3600,
    "regular": null,
    "available": true,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [
@@ -17707,7 +17707,7 @@
    "price": 3950,
    "regular": null,
    "available": true,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [
@@ -17746,7 +17746,7 @@
    "price": 4170,
    "regular": null,
    "available": true,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [
@@ -17949,7 +17949,7 @@
    "price": 2480,
    "regular": null,
    "available": true,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [],
@@ -17981,7 +17981,7 @@
    "price": 2700,
    "regular": null,
    "available": true,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [],
@@ -18013,7 +18013,7 @@
    "price": 3380,
    "regular": null,
    "available": true,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [
@@ -18050,7 +18050,7 @@
    "price": 3600,
    "regular": null,
    "available": true,
-   "kind": "powder",
+   "kind": "other",
    "currency": "JPY",
    "taste": {
     "tags": [

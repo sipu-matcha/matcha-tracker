@@ -124,7 +124,8 @@ def diff_brand(brand, fresh, items, ts, first_run):
             if old.get("regular"):
                 ev("sale_end", cur)
         op, np_ = old.get("price"), f.get("price")
-        if op and np_ and np_ != op:
+        # ignore tiny moves (< 3%): converted-currency prices (e.g. Hatoya's HK$) drift with exchange rates
+        if op and np_ and abs(np_ - op) / op >= 0.03:
             cur["last_change"] = ts
             if np_ < op and not (f.get("regular") and not old.get("regular")):
                 ev("price_drop", cur, old_price=op)
