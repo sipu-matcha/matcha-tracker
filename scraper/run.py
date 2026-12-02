@@ -239,8 +239,7 @@ def write_feed(events):
 def notify(new_events):
     want_all = os.environ.get("ALERT_KINDS", "powder").lower() == "all"
     alerts = [e for e in new_events if e["type"] in ALERT_TYPES
-              and (want_all or e.get("kind") != "other")
-              and not (e["type"] == "new" and e.get("available") is False)]
+              and (want_all or e.get("kind") != "other")]   # new releases alert even when "coming soon" / sold out
     if not alerts:
         return 0
     # one message per brand keeps phones from buzzing 40 times
@@ -289,8 +288,9 @@ def update_rates():
 
 def main(only=None):
     ts = now_iso()
-    items = {i["id"]: i for i in load("items.json", {"items": []})["items"]}
-    events_log = load("events.json", {"events": []})["events"]
+    # Matcha only: anything classified as non-matcha (sweets, tools, other teas, mixes...) is not tracked at all
+    items = {i["id"]: i for i in load("items.json", {"items": []})["items"] if i.get("kind") != "other"}
+    events_log = [e for e in load("events.json", {"events": []})["events"] if e.get("kind") != "other"]
     brand_state = {b["id"]: b for b in load("brands.json", {"brands": []})["brands"]}
     new_events = []
 
@@ -302,7 +302,7 @@ def main(only=None):
         print(f"- {b['name']:28}", end=" ", flush=True)
         try:
             prev = [i for i in items.values() if i.get("brand") == b["id"] and not i.get("missing")]
-            fresh = ADAPTERS[b["adapter"]]({**b["options"], "_prev": prev})
+            fresh = [f for f in ADAPTERS[b["adapter"]]({**b["options"], "_prev": prev}) if f.get("kind") != "other"]
             if not fresh:
                 raise RuntimeError("no products found (shop layout may have changed)")
             evs = diff_brand(b, fresh, items, ts, first_run)

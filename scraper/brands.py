@@ -16,6 +16,8 @@ BRANDS = [
         "notes_url": "https://www.marukyu-koyamaen.co.jp/english/shop/faq",
         "options": {
             "list_url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/catalog/matcha?viewall=1",
+            # new limited/seasonal matcha sometimes appear only here
+            "extra_list_urls": ["https://www.marukyu-koyamaen.co.jp/english/shop/products/catalog/seasonal?viewall=1"],
         },
     },
     {
@@ -49,7 +51,8 @@ BRANDS = [
         "adapter": "hoshino",
         "shop_url": "https://www.hoshitea.com/shop/item?category_id=40025",
         "notes_url": "https://www.hoshitea.com/?mode=f1",
-        "options": {"category_ids": [40025]},
+        # 40025 = 抹茶; 2 = 限定品/注目商品, 40021 = seasonal, 29000 = 限定新茶 (matcha only from these)
+        "options": {"category_ids": [40025, 2, 40021, 29000]},
     },
     {
         "id": "horii",

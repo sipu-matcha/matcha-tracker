@@ -283,13 +283,15 @@ def marukyu(opts):
     if not member:
         msg = "Marukyu member login not active: MARUKYU_COOKIE is empty, so stock can't be read (guest mode)"
         print(("::warning::" if os.environ.get("GITHUB_ACTIONS") else "  ") + msg)
-    r = session.get(opts["list_url"], timeout=40)
-    r.raise_for_status()
-    s = BeautifulSoup(r.text, "html.parser")
-    cards = []
-    for li in s.select("li.product"):
+    cards, seen_urls = [], set()
+    lis = []
+    for n, list_url in enumerate([opts["list_url"]] + list(opts.get("extra_list_urls", []))):
+        r = session.get(list_url, timeout=40)
+        r.raise_for_status()
+        lis += [(li, n > 0) for li in BeautifulSoup(r.text, "html.parser").select("li.product")]
+    for li, extra in lis:
         a = li.select_one("a[href]")
-        if not a:
+        if not a or a["href"] in seen_urls:
             continue
         for sp in li.select(".woocs_price_code:not(.woocs_price_JPY)"):
             sp.decompose()
@@ -300,6 +302,9 @@ def marukyu(opts):
         flash = li.select_one(".product-flash")
         if flash and flash.get_text(strip=True) not in name:
             name = f"{name} ({flash.get_text(strip=True)})"
+        if extra and not is_matcha(name):      # seasonal catalogue also has sencha, sweets... keep matcha only
+            continue
+        seen_urls.add(a["href"])
         seq = re.search(r"\d+", li.get("id") or "")
         cards.append((a["href"], name, img, "outofstock" in (li.get("class") or []), int(seq.group()) if seq else None))
 
@@ -368,7 +373,7 @@ def marukyu(opts):
 
 # --------------------------------------------------------------------------- Hoshino (EC-CUBE 4 + Inertia)
 def hoshino(opts):
-    items = []
+    items, seen_cls = [], set()
     for cid in opts["category_ids"]:
         page = 1
         while True:
@@ -378,12 +383,15 @@ def hoshino(opts):
                 raise RuntimeError("Hoshino page data not found (site layout changed?)")
             props = json.loads(htmllib.unescape(m.group(1)))["props"]
             for p in props.get("products", []):
+                if cid != opts["category_ids"][0] and not is_matcha(p.get("name", "")):
+                    continue        # limited/seasonal categories: matcha only
                 img = ""
                 if p.get("product_images"):
                     img = p["product_images"][0].get("image_path") or ""
                 for c in p.get("product_classes", []) or []:
-                    if not c.get("visible", 1) or c.get("del_flg"):
+                    if not c.get("visible", 1) or c.get("del_flg") or c["id"] in seen_cls:
                         continue
+                    seen_cls.add(c["id"])
                     p1, p2 = yen(c.get("price01")), yen(c.get("price02"))
                     price = p2 or p1
                     stock_ok = bool(c.get("stock_unlimited")) or (c.get("stock") or 0) > 0

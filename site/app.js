@@ -403,7 +403,7 @@
   }
 
   function renderEvents() {
-    const powder = $("#act-powder").checked;
+    const powder = true;   // only matcha is tracked
     // Past 7 days only, and just the latest change per item (a later change replaces an earlier one).
     const weekAgo = Date.now() - 7 * 86400000;
     const seen = new Set();
@@ -469,7 +469,7 @@
     const q = $("#q").value.trim().toLowerCase();
     const brand = $("#f-brand").value || state.brandFilter;
     const st = $("#f-status").value;
-    const powder = $("#f-powder").checked;
+    const powder = true;   // only matcha is tracked
     const series = $("#f-series").value;
     const sort = $("#f-sort").value;
     const sel = $("#f-brand");
@@ -581,10 +581,9 @@
   });
 
   $("#f-brand").addEventListener("change", (e) => { state.brandFilter = e.target.value; renderBrands(); renderEvents(); renderItems(); });
-  ["#q", "#f-status", "#f-powder", "#f-series", "#f-sort"].forEach((s) => $(s).addEventListener("input", renderItems));
+  ["#q", "#f-status", "#f-series", "#f-sort"].forEach((s) => $(s).addEventListener("input", renderItems));
   $("#f-cur").value = state.cur;
   $("#f-cur").addEventListener("input", (e) => { state.cur = e.target.value; store.set("mw.cur", state.cur); renderItems(); renderWatch(); renderEvents(); });
-  $("#act-powder").addEventListener("change", renderEvents);
   $("#btn-alerts").addEventListener("click", () => $("#alerts").showModal());
   $("#btn-lang").addEventListener("click", () => {
     state.lang = state.lang === "zh" ? "en" : "zh";
