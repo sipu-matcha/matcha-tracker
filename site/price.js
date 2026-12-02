@@ -13,28 +13,32 @@
       cur_hkd: "Prices in HK$", cur_twd: "Prices in NT$", cur_usd: "Prices in US$", cur_none: "Yen only",
       ps_brand: "By brand", ps_rise: "Biggest official price rise", ps_premium: "Biggest resale markup", ps_pergram: "Price per gram",
       all_brands: "All brands",
-      how: "Official price = the shop's own price for the reference size. History comes from archived copies of the official product pages (Internet Archive) plus this site's own daily record. Resale = listings found on 露天 Ruten (Taiwan) and international reseller shops (Wafuu, Japan With Love); markups compare price per gram. Instagram / Threads / Shopee listings can't be read automatically, so they aren't included.",
+      how: "Sources — Official price: the shop's own product page for the reference size, at three kinds of time point: archived copies of the official page (Internet Archive, 2023+), archived pages of Sazen Tea, an Uji tea retailer (for 2019–2023, labelled separately), and this site's own check of the official shop (from Dec 2026). Resale: Yahoo! Auctions Japan (current listings and items sold in the last ~4 months), 露天 Ruten (Taiwan), and reseller shops Wafuu (HK/Macau), Japan With Love, Japanese Taste and Osara (Australia); each row shows its date. Markups compare price per gram. Instagram / Threads / Shopee can't be read automatically, so they aren't included.",
       footer: "Exchange rates are daily and approximate. Resale prices exclude shipping; listings can be outdated or sold out. Beware of counterfeits on resale platforms.",
       official: "Official", now: "now", per_g: "/g", since: "since {d}", no_hist: "No older official price found yet",
       resale: "Resale listings", no_resale: "No resale listings found today", markup: "markup", cheaper: "below official",
       size_unknown: "size not stated", out: "sold out", ref: "Reference size: {s}",
       summary: "<b>{n}</b> classic matcha · official prices up <b class=\"bad\">{r}</b> on average since the oldest record · resale averages <b class=\"bad\">{p}</b> above official",
       summary_nores: "<b>{n}</b> classic matcha · official prices up <b class=\"bad\">{r}</b> on average since the oldest record",
-      updated: "Resale checked {d}", hist_pts: "{n} price points",
+      updated: "Resale checked {d}", hist_pts: "{n} price points", show_sources: "show dates & sources",
+      src_official: "Official shop page (archived)", src_sazen: "Sazen Tea retailer (archived)", src_own: "Official shop (this site's check)",
+      sold_on: "sold {d}", seen_on: "listed, seen {d}",
     },
     zh: {
       title: "抹茶價格走勢", subtitle: "官方價格歷年變化 對比 轉售市場價格", to_stock: "庫存",
       cur_hkd: "價格顯示：港幣", cur_twd: "價格顯示：新台幣", cur_usd: "價格顯示：美元", cur_none: "只顯示日圓",
       ps_brand: "按品牌", ps_rise: "官方漲幅最大", ps_premium: "轉售溢價最高", ps_pergram: "每克價格",
       all_brands: "所有品牌",
-      how: "官方價格＝茶舖官網的參考規格售價。歷年價格來自官網商品頁的網頁封存（Internet Archive），並加上本站每日記錄。轉售價格來自露天拍賣（台灣）及國際轉售網店（Wafuu、Japan With Love），溢價以每克價格比較。Instagram／Threads／蝦皮的貼文及商品無法自動讀取，故未包括在內。",
+      how: "資料來源 — 官方價格：茶舖官網參考規格的售價，來自三類時間點：官網商品頁的網頁封存（Internet Archive，2023 年起）、宇治茶葉零售商 Sazen Tea 的網頁封存（2019–2023 年，另行標示）、本站對官網的檢查（2026 年 12 月起）。轉售價格：Yahoo!拍賣（日本，出售中及最近約 4 個月已售出）、露天拍賣（台灣），以及轉售網店 Wafuu（港澳）、Japan With Love、Japanese Taste、Osara（澳洲）；每項均標示日期。溢價以每克價格比較。Instagram／Threads／蝦皮無法自動讀取，故未包括在內。",
       footer: "匯率每日更新，換算僅供參考。轉售價格不含運費，商品資料可能過時或已售罄。轉售平台或有假貨，購買時請小心。",
       official: "官方價格", now: "現價", per_g: "／克", since: "自 {d}", no_hist: "暫未找到較舊的官方價格",
       resale: "轉售價格", no_resale: "今日未找到轉售商品", markup: "溢價", cheaper: "低於官方價",
       size_unknown: "未註明規格", out: "售罄", ref: "參考規格：{s}",
       summary: "<b>{n}</b> 款經典抹茶・官方價格自最早記錄平均上升 <b class=\"bad\">{r}</b>・轉售價格平均高於官方 <b class=\"bad\">{p}</b>",
       summary_nores: "<b>{n}</b> 款經典抹茶・官方價格自最早記錄平均上升 <b class=\"bad\">{r}</b>",
-      updated: "轉售價格更新於 {d}", hist_pts: "{n} 個價格記錄",
+      updated: "轉售價格更新於 {d}", hist_pts: "{n} 個價格記錄", show_sources: "顯示日期及來源",
+      src_official: "官網商品頁（網頁封存）", src_sazen: "Sazen Tea 茶葉零售商（網頁封存）", src_own: "官網（本站檢查）",
+      sold_on: "{d} 售出", seen_on: "出售中，{d} 所見",
     },
   };
   const state = {
@@ -70,13 +74,15 @@
     for (const c of D.classics) {
       const it = officialItem(c);
       const now = yenOf(it);
-      const pts = new Map();
-      for (const [d, p] of (D.hist[c.key] || [])) pts.set(d, p);
-      if (it) for (const [d, p] of (D.log[it.id] || [])) pts.set(d, p);
-      if (now) pts.set(new Date().toISOString().slice(0, 10), now);
-      const series = [...pts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+      const pts = new Map();   // date -> [price, source, link]
+      for (const [d, p, src, link] of (D.hist[c.key] || [])) pts.set(d + "|" + (src || "official"), [p, src || "official", link || null]);
+      if (it) for (const [d, p] of (D.log[it.id] || [])) pts.set(d + "|own", [p, "own", it.url]);
+      if (now) pts.set(new Date().toISOString().slice(0, 10) + "|own", [now, "own", it ? it.url : null]);
+      const series = [...pts.entries()].map(([k, v]) => [k.split("|")[0], v[0], v[1], v[2]])
+        .sort((a, b) => a[0].localeCompare(b[0]) || (a[2] === "own") - (b[2] === "own"));
       const first = series[0];
       const rise = first && now && series.length > 1 && first[0] < series[series.length - 1][0] ? now / first[1] - 1 : null;
+      const firstSrc = first ? first[2] : null;
       const perg = now && c.grams ? now / c.grams : null;
       const resale = (D.resale[c.key] || []).map((x) => {
         const g = x.grams || null;
@@ -84,7 +90,7 @@
         return { ...x, perg: rp, prem: rp && perg ? rp / perg - 1 : (x.price_jpy && now && !g ? x.price_jpy / now - 1 : null) };
       }).sort((a, b) => (a.perg ?? 1e12) - (b.perg ?? 1e12));
       const prems = resale.map((x) => x.prem).filter((x) => x != null);
-      rows.push({ c, it, now, series, rise, perg, resale, avgPrem: prems.length ? prems.reduce((a, b) => a + b, 0) / prems.length : null,
+      rows.push({ c, it, now, series, rise, firstSrc, perg, resale, avgPrem: prems.length ? prems.reduce((a, b) => a + b, 0) / prems.length : null,
         prio: (D.brands.find((b) => b.id === c.brand) || {}).priority || 99 });
     }
     return rows;
@@ -102,7 +108,7 @@
       const x = X(Date.parse(d)), y = Y(p);
       path += k === 0 ? `M${x},${y}` : `H${x}V${y}`;
     });
-    const dots = series.map(([d, p]) => `<circle cx="${X(Date.parse(d))}" cy="${Y(p)}" r="2.6"><title>${esc(d)} ¥${p.toLocaleString()}</title></circle>`).join("");
+    const dots = series.map(([d, p, src]) => `<circle class="src-${src}" cx="${X(Date.parse(d))}" cy="${Y(p)}" r="3"><title>${esc(d)} ¥${p.toLocaleString()} · ${esc(T("src_" + src))}</title></circle>`).join("");
     const yr = (d) => d.slice(0, 7);
     return `<svg class="pchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="price history">
       <path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2"/>${dots}
@@ -116,9 +122,9 @@
     const name = state.lang === "zh" ? c.ja : c.en;
     const sub = state.lang === "zh" ? c.en : c.ja;
     const img = it && it.image ? `<img loading="lazy" src="${esc(it.image)}" alt="" referrerpolicy="no-referrer">` : "";
-    const riseTxt = rise != null ? `<span class="rise ${rise > 0 ? "up" : "down"}">${pct(rise)}</span> <span class="muted">${T("since", { d: esc(series[0][0].slice(0, 7)) })}</span>` : `<span class="muted">${T("no_hist")}</span>`;
+    const riseTxt = rise != null ? `<span class="rise ${rise > 0 ? "up" : "down"}">${pct(rise)}</span> <span class="muted">${T("since", { d: esc(series[0][0].slice(0, 7)) })} (${esc(T("src_" + r.firstSrc))})</span>` : `<span class="muted">${T("no_hist")}</span>`;
     const res = resale.length ? `<table class="rs"><tbody>${resale.map((x) => `<tr class="${x.available ? "" : "rs-out"}">
-        <td><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)}</a><div class="muted">${esc(x.region)}</div></td>
+        <td><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)}</a><div class="muted">${esc(x.region)} · ${x.kind === "sold" && x.date ? esc(T("sold_on", { d: x.date })) : esc(T("seen_on", { d: (D.resaleUpdated || "").slice(0, 10) }))}</div></td>
         <td class="num">${fmt(x.price, x.currency)}${x.currency !== "JPY" && x.price_jpy ? `<div class="muted">¥${x.price_jpy.toLocaleString()}</div>` : ""}</td>
         <td class="num">${x.grams ? x.grams + "g" : `<span class="muted">${T("size_unknown")}</span>`}${x.perg ? `<div class="muted">¥${Math.round(x.perg)}${T("per_g")}</div>` : ""}</td>
         <td class="num">${x.prem != null ? `<b class="${x.prem > 0 ? "bad" : "ok"}">${pct(x.prem)}</b>` : ""}${x.available ? "" : `<div class="muted">${T("out")}</div>`}</td></tr>`).join("")}</tbody></table>`
@@ -130,7 +136,10 @@
       <div class="pr-official"><div><div class="muted">${T("official")} · ${T("now")}</div>
         <div class="big">${now ? "¥" + now.toLocaleString() : "—"}<span class="muted">${conv(now)}</span></div>
         <div class="muted">${perg ? "¥" + Math.round(perg) + T("per_g") : ""}</div><div>${riseTxt}</div></div>
-        <div>${chart(series)}<div class="muted small">${series.length > 1 ? T("hist_pts", { n: series.length }) : ""}</div></div></div>
+        <div>${chart(series)}</div></div>
+      ${series.length ? `<details class="pts"><summary>${T("hist_pts", { n: series.length })} · ${T("show_sources")}</summary><table class="rs"><tbody>${series.slice().reverse().map(([d, p, src, link]) => `<tr>
+        <td>${esc(d)}</td><td class="num">¥${p.toLocaleString()}</td>
+        <td><span class="srcdot src-${src}"></span>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(T("src_" + src))}</a>` : esc(T("src_" + src))}</td></tr>`).join("")}</tbody></table></details>` : ""}
       <div class="pr-resale"><div class="muted">${T("resale")}</div>${res}</div></article>`;
   }
 

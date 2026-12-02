@@ -289,3 +289,10 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
 .summary .sizes-note { display: inline; width: auto; }
 .nprefs { display: grid; gap: 7px; margin: 8px 0 10px; }
 .nprefs .check { align-items: flex-start; }
+.pchart circle.src-official { fill: var(--accent); }
+.pchart circle.src-sazen { fill: #c27c0e; }
+.pchart circle.src-own { fill: #1f5f8b; }
+.srcdot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; background: var(--accent); }
+.srcdot.src-sazen { background: #c27c0e; } .srcdot.src-own { background: #1f5f8b; }
+.pts { margin: 2px 0 8px; font-size: 12.5px; }
+.pts summary { cursor: pointer; color: var(--muted); }
