@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "*/30 * * * *"   # every 30 minutes (GitHub may delay runs a few minutes)
   workflow_dispatch: {}
+  push:                      # deploy + check right away when the code changes (the bot's data commits don't trigger this)
+    branches: [main]
+    paths-ignore: ["site/data/**", "README.md"]
 
 permissions:
   contents: write

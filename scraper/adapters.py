@@ -276,7 +276,7 @@ def marukyu(opts):
     prev_by_url = {}
     for it in prev:
         prev_by_url.setdefault(it["url"], []).append(it)
-    batch = int(opts.get("pages_per_run", 20))  # the shop blocks bursts (~30 pages), so rotate through products
+    batch = int(opts.get("pages_per_run", 24))  # the shop blocks fast bursts (~30 pages), so rotate, slowly
     member = marukyu_login(session)
     r = session.get(opts["list_url"], timeout=40)
     r.raise_for_status()
@@ -312,7 +312,7 @@ def marukyu(opts):
         slug = url.rstrip("/").rsplit("/", 1)[-1]
         rows = None
         if url in to_fetch and not blocked:
-            time.sleep(POLITE_DELAY * 2.5)
+            time.sleep(POLITE_DELAY * 3.5)
             resp = session.get(url, timeout=40)
             if resp.status_code in (403, 429):
                 blocked = True          # back off for this run; keep last known data
@@ -397,6 +397,7 @@ def hoshino(opts):
                         "kind": kind_of(p["name"]),
                         "taste": tst,
                         "listed_at": p.get("create_date"),
+                        "shop_updated": c.get("update_date"),
                     })
             pg = props.get("pagination") or {}
             if page >= (pg.get("last_page") or 1):

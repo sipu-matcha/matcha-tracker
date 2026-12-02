@@ -75,7 +75,8 @@ def diff_brand(brand, fresh, items, ts, first_run):
         e = {"ts": ts, "type": kind, "brand": bid, "brand_name": brand["name"], "brand_ja": brand.get("name_ja", ""),
              "id": it["id"], "title": label(it), "url": it["url"], "price": it.get("price"),
              "regular": it.get("regular"), "kind": it.get("kind"), "image": it.get("image", ""),
-             "currency": it.get("currency", "JPY"), "alt_prices": it.get("alt_prices")}
+             "currency": it.get("currency", "JPY"), "alt_prices": it.get("alt_prices"),
+             "shop_time": it.get("shop_updated")}   # the shop's own update time, when it publishes a real per-item one
         e.update(extra)
         events.append(e)
 
