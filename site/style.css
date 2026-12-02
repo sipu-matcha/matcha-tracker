@@ -195,3 +195,50 @@ dialog::backdrop { background: rgba(10, 15, 5, .45); }
 .stk.unk { background: var(--unk-bg); color: var(--muted); font-weight: 700; }
 .size.is-out .sp s, .size.is-out .sp { text-decoration-color: var(--muted); }
 .taste .srcnote { color: var(--muted); font-size: 11px; }
+
+.reviews summary { cursor: pointer; list-style: none; }
+.reviews summary::-webkit-details-marker { display: none; }
+.reviews summary::after { content: " ▾"; color: var(--muted); }
+.reviews[open] summary::after { content: " ▴"; }
+.reviews summary b { color: var(--muted); }
+
+/* ---------- phones ---------- */
+@media (max-width: 560px) {
+  .top-inner { padding-top: 8px; padding-bottom: 8px; gap: 8px; }
+  .dot { width: 26px; height: 26px; }
+  h1 { font-size: 16px; line-height: 1.2; }
+  .sub .subtitle, .sub .dotsep { display: none; }
+  .sub { font-size: 11.5px; }
+  .actions { gap: 6px; }
+  .btn { padding: 6px 10px; font-size: 13px; }
+  .btn.ghost { padding: 6px 9px; }
+  .brands { margin-top: 10px; }
+  .tab { padding: 9px 10px; }
+  .filters { gap: 8px; }
+  .filters input[type=search] { flex: 1 1 100%; }
+  .filters select { flex: 1 1 calc(50% - 4px); min-width: 0; }
+  .chips { gap: 5px; }
+  .item .pic { aspect-ratio: 16 / 10; background: #fff; }
+  .item .pic img { object-fit: contain; }
+  .stockbar { font-size: 19px; padding: 10px 12px; }
+  .item-body { padding: 8px 10px 6px; }
+  .item .nm { font-size: 15.5px; }
+  .size { grid-template-columns: minmax(52px, 1fr) auto auto 26px; gap: 2px 6px; padding: 6px 5px; }
+  .size .sz { font-size: 13.5px; }
+  .stk { font-size: 13px; padding: 4px 9px; }
+  .ev { padding: 8px 10px; gap: 10px; }
+}
+/* keep the photo from stretching its box: the box's aspect-ratio decides the height */
+.item .pic img, .item .pic .thumb-ph { position: absolute; inset: 0; }
+
+/* phones: every brand visible at once in a compact 2-column grid */
+@media (max-width: 560px) {
+  .brands { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; overflow: visible; margin: 10px 0; padding: 0; scroll-snap-type: none; }
+  .bcard { padding: 7px 9px; border-radius: 10px; }
+  .bcard .rank { display: none; }
+  .bcard .nm { font-size: 13.5px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bcard .ja { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar { height: 5px; margin: 5px 0 4px; }
+  .bstats { font-size: 11.5px; gap: 0 7px; }
+  .bnote { font-size: 10.5px; margin-top: 2px; }
+}

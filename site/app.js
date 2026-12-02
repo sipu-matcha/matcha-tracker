@@ -35,7 +35,7 @@
       allow_notif: "Allow notifications", notif_on: "Notifications on ✓", notif_blocked: "Blocked – allow in browser settings", notif_unsupported: "Not supported in this browser",
       cal_h: "📅 Sale calendar", cal_p: "Adds Morihan's monthly sale (every 20th) with a reminder the evening before.", cal_btn: "Add to calendar (.ics)",
       rss_h: "📰 RSS feed", rss_p: "Every restock, release and discount as a feed.", copy: "Copy", copied: "Copied", done: "Done",
-      in_stock: "in stock", sold_out: "sold out", on_sale: "on sale", listed: "listed", sizes: "sizes",
+      in_stock: "in stock", sold_out: "sold out", unknown: "unknown", intl_shop: "international shop", on_sale: "on sale", listed: "listed", sizes: "sizes",
       next_sale: "Next sale: {d}", stock_hidden: "Stock needs member login · tracking sizes & prices", check_failed: "Last updated: {t}", never_updated: "Not updated yet",
       b_in: "In stock", b_out: "Sold out", b_unk: "Stock n/a", from: "from ",
       mk_member: "Marukyu Koyamaen shows stock only to members, so its stock is checked with a member account, about every 2 hours per product.",
@@ -45,7 +45,7 @@
       count: "{g} products · {s} sizes · {i} in stock",
       no_match: "No items match.", no_watch: "You're not watching anything yet. Open the Stock tab and tap ☆ next to a size.",
       no_events: "No changes yet. The first check records what's in stock; restocks, new releases and discounts show up here from the next check on.",
-      no_events_filtered: "Nothing matches these filters yet.",
+      no_events_filtered: "No matching changes in the past 7 days.",
       updated: "updated {t}", no_data: "no data yet", load_fail: "could not load data",
       just_now: "just now", min_ago: "{n} min ago", h_ago: "{n} h ago", d_ago: "{n} d ago",
       watch: "Watch", unwatch: "Stop watching", single: "—",
@@ -78,7 +78,7 @@
       allow_notif: "允許通知", notif_on: "已開啟通知 ✓", notif_blocked: "已封鎖，請在瀏覽器設定中允許", notif_unsupported: "此瀏覽器不支援通知",
       cal_h: "📅 優惠日曆", cal_p: "加入森半每月 20 日的優惠日，並於前一晚提醒。", cal_btn: "加入日曆（.ics）",
       rss_h: "📰 RSS 訂閱", rss_p: "所有補貨、新品及優惠消息。", copy: "複製", copied: "已複製", done: "完成",
-      in_stock: "有貨", sold_out: "售罄", on_sale: "優惠中", listed: "已上架", sizes: "個規格",
+      in_stock: "有貨", sold_out: "售罄", unknown: "不明", intl_shop: "國際網店", on_sale: "優惠中", listed: "已上架", sizes: "個規格",
       next_sale: "下次優惠：{d}", stock_hidden: "庫存需會員登入・追蹤規格及價格", check_failed: "最後更新：{t}", never_updated: "尚未更新",
       b_in: "有貨", b_out: "售罄", b_unk: "庫存不明", from: "",
       mk_member: "丸久小山園只向會員顯示庫存，因此以會員帳戶檢查，每件商品約每 2 小時更新一次。",
@@ -88,7 +88,7 @@
       count: "{g} 件商品・{s} 個規格・{i} 個有貨",
       no_match: "沒有符合條件的商品。", no_watch: "你尚未關注任何商品。請到「庫存」分頁，按規格旁的 ☆。",
       no_events: "暫時未有變動。首次檢查只記錄現有庫存，之後的補貨、新品及優惠會在這裏顯示。",
-      no_events_filtered: "暫時沒有符合篩選條件的動態。",
+      no_events_filtered: "過去 7 日沒有符合篩選條件的動態。",
       updated: "更新於{t}", no_data: "暫無資料", load_fail: "無法載入資料",
       just_now: "剛剛", min_ago: "{n} 分鐘前", h_ago: "{n} 小時前", d_ago: "{n} 日前",
       watch: "關注", unwatch: "取消關注", single: "—",
@@ -178,6 +178,58 @@
 
   let REVIEWS = [];
   let LINEUP = {};
+  let NAMES_ZH = { names: {}, schools: [] };
+
+  // ---- Chinese-version names: original Japanese kanji or a Chinese translation ----
+  function longestMatch(list, name) {
+    let best = null, len = 0;
+    for (const [m, zh] of list || []) {
+      if (name.toLowerCase().includes(m.toLowerCase()) && m.length > len) { best = zh; len = m.length; }
+    }
+    return best;
+  }
+  function cleanJa(t) {
+    return t.replace(/【[^】]*】/g, "").replace(/[(（][ぁ-んァ-ヶー・\s]+[)）]/g, "")
+      .replace(SIZE_RE, " ").replace(/\s+/g, " ").trim();
+  }
+  function zhName(g) {
+    const intl = /【EN】/.test(g.name) ? " · " + T("intl_shop") : "";
+    return zhNameBase(g) + intl;
+  }
+  function zhNameBase(g) {
+    let name = g.name.replace(/【EN】/g, "").trim();
+    if (state.lang !== "zh") return name;
+    const ja = g.sizes.find((x) => x.product_ja)?.product_ja;
+    if (ja) return cleanJa(ja).replace(/^抹茶[\s　]+/, "");
+    name = name.replace(/^抹茶[\s　]+/, "");
+    const mapped = longestMatch(NAMES_ZH.names[g.brand], name);
+    if (mapped) return mapped;
+    const school = longestMatch(NAMES_ZH.schools, name);
+    if (school) {
+      const m = name.match(/Favored Matcha\s+(.+?)(\s*\(|$)/i);
+      const blend = m ? m[1].replace(/\(GOLD\)/i, "（金）").trim() : "";
+      const gold = /\(GOLD\)/i.test(name) && !blend.includes("金") ? "（金）" : "";
+      return `${school} ${blend}${gold}`.trim();
+    }
+    return name.replace(/\s*\((Principal matcha|Limited Edition Teas|Matcha for Cooking|Sweetened Matcha)\)/i, "");
+  }
+  const SIZE_ZH = [[/refill pack/gi, "補充裝"], [/single-serve stick/gi, "獨立條裝"], [/pcs in box/gi, "支盒裝"],
+    [/large pack/gi, "大包裝"], [/packets?/gi, "包"], [/\bcans?\b/gi, "罐"], [/\bbox(es)?\b/gi, "盒"], [/\bbags?\b/gi, "袋"],
+    [/\bsifter\b/gi, "篩"], [/\bin\b/gi, ""]];
+  function sizeLabel(t) {
+    if (!t || state.lang !== "zh") return t;
+    let out = t;
+    for (const [re, zh] of SIZE_ZH) out = out.replace(re, zh);
+    return out.replace(/\s+/g, " ").replace(/\(\s*/g, "（").replace(/\s*\)/g, "）").trim();
+  }
+  function zhTitleForEvent(e) {
+    if (state.lang !== "zh") return e.title;
+    const it = state.items.find((x) => x.id === e.id);
+    if (!it) return e.title;
+    const { base, size } = splitSize(it);
+    const name = zhName({ brand: it.brand, name: base, sizes: [it] });
+    return size ? `${name} – ${sizeLabel(size)}` : name;
+  }
   // position in the brand's core classic lineup (longest matching name wins), or -1
   function lineupIndex(g) {
     const list = LINEUP[g.brand] || [];
@@ -217,8 +269,9 @@
     let html = li.length ? `<ul class="taste">${li.join("")}</ul>` : "";
     if (rv) {
       const pts = rv[state.lang] || rv.en || [];
-      html += `<div class="reviews"><b>${T("t_reviews")}:</b><ul>${pts.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` +
-        `<span class="src">${(rv.sources || []).map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">[${i + 1}]</a>`).join(" ")}</span></div>`;
+      const wide = matchMedia("(min-width: 561px)").matches;   // folded on phones to keep cards short
+      html += `<details class="reviews" ${wide ? "open" : ""}><summary><b>${T("t_reviews")}</b> (${pts.length})</summary><ul>${pts.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` +
+        `<span class="src">${(rv.sources || []).map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">[${i + 1}]</a>`).join(" ")}</span></details>`;
     }
     return html;
   }
@@ -230,10 +283,12 @@
   }
 
   async function load() {
-    const [b, i, e, r, l] = await Promise.all([getJSON("data/brands.json"), getJSON("data/items.json"), getJSON("data/events.json"),
-      getJSON("data/reviews.json").catch(() => ({ reviews: [] })), getJSON("data/lineup.json").catch(() => ({ lineup: {} }))]);
+    const [b, i, e, r, l, nz] = await Promise.all([getJSON("data/brands.json"), getJSON("data/items.json"), getJSON("data/events.json"),
+      getJSON("data/reviews.json").catch(() => ({ reviews: [] })), getJSON("data/lineup.json").catch(() => ({ lineup: {} })),
+      getJSON("data/names_zh.json").catch(() => ({ names: {}, schools: [] }))]);
     REVIEWS = r.reviews || [];
     LINEUP = l.lineup || {};
+    NAMES_ZH = nz;
     const prevItems = new Map(state.items.map((x) => [x.id, x]));
     const first = !state.items.length;
     state.brands = b.brands.sort((x, y) => x.priority - y.priority);
@@ -270,9 +325,11 @@
 
   function renderBrands() {
     $("#brands").innerHTML = state.brands.map((b) => {
+      if (b.unknown == null) b.unknown = state.items.filter((i) => i.brand === b.id && i.available == null).length;
       const pct = b.total ? Math.round(100 * b.in_stock / b.total) : 0;
       const stockLine = b.stock_visible
-        ? `<span><b>${b.in_stock}</b> ${T("in_stock")}</span><span><b>${b.sold_out}</b> ${T("sold_out")}</span>`
+        ? `<span><b>${b.in_stock}</b> ${T("in_stock")}</span><span><b>${b.sold_out}</b> ${T("sold_out")}</span>` +
+          (b.unknown ? `<span><b>${b.unknown}</b> ${T("unknown")}</span>` : "")
         : `<span><b>${b.total}</b> ${T("sizes")}</span>`;
       let note = "";
       if (b.error) {
@@ -297,14 +354,22 @@
     const note = e.note === "back in the shop" ? T("back_in_shop") : e.note === "removed from the shop" ? T("removed") : e.note;
     const b = brandById(e.brand);
     return `<li class="ev">${thumb(e.image, e.title)}
-      <div><div class="t"><span class="badge b-${e.type}">${esc(T("ev")[e.type] || e.type)}</span><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a></div>
+      <div><div class="t"><span class="badge b-${e.type}">${esc(T("ev")[e.type] || e.type)}</span><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(zhTitleForEvent(e))}</a></div>
       <div class="m">${esc(brandName(b))}${price ? " · " + price : ""}${note ? " · " + esc(note) : ""}</div></div>
       <div class="when" title="${esc(new Date(e.ts).toLocaleString(locale()))}">${ago(e.ts)}</div></li>`;
   }
 
   function renderEvents() {
     const powder = $("#act-powder").checked;
-    const list = state.events.filter((e) =>
+    // Past 7 days only, and just the latest change per item (a later change replaces an earlier one).
+    const weekAgo = Date.now() - 7 * 86400000;
+    const seen = new Set();
+    const recent = state.events.filter((e) => {
+      if (new Date(e.ts).getTime() < weekAgo || seen.has(e.id)) return false;
+      seen.add(e.id);   // events are newest-first, so the first one per item is its latest change
+      return true;
+    });
+    const list = recent.filter((e) =>
       state.types.has(TYPE_GROUP[e.type]) &&
       (!powder || e.kind !== "other") &&
       (!state.brandFilter || e.brand === state.brandFilter)).slice(0, 300);
@@ -331,7 +396,7 @@
     const on = state.watch.has(s.id);
     const alt = altMoney(s.alt_prices);
     return `<li class="size ${s.available === false ? "is-out" : s.available === true ? "is-in" : ""}">
-      <span class="sz">${esc(s.size || T("single"))}</span>
+      <span class="sz">${esc(sizeLabel(s.size) || T("single"))}</span>
       <span class="sp">${s.variant === "from" ? T("from") : ""}${money(s.price, s.currency)}${s.regular ? ` <s>${money(s.regular, s.currency)}</s>` : ""}${alt ? `<span class="alt">${esc(alt)}</span>` : ""}</span>
       <span class="ss">${sale}${status}</span>
       <button class="star ${on ? "on" : ""}" data-watch="${esc(s.id)}" type="button" aria-pressed="${on}" aria-label="${esc((on ? T("unwatch") : T("watch")) + " " + s.product + " " + (s.size || ""))}">${on ? "★" : "☆"}</button>
@@ -352,7 +417,7 @@
     else { cls = "some"; label = `✓ ${T("g_some", { n: nIn, m: g.sizes.length })}`; }
     return `<article class="item st-${cls}"><a class="pic" href="${esc(g.url)}" target="_blank" rel="noopener">${img}${flag}${isSpecial(g) ? `<span class="flag spc">${T("special")}</span>` : ""}<span class="stockbar ${cls}">${label}</span></a>
       <div class="item-body"><div class="br">${esc(brandName(b))}</div>
-      <h3 class="nm"><a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.name)}</a></h3>
+      <h3 class="nm"><a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(zhName(g))}</a></h3>
       ${tasteBlock(g)}
       <ul class="sizes">${g.sizes.map(sizeRow).join("")}</ul></div></article>`;
   }
@@ -370,7 +435,8 @@
     sel.value = brand;
     const base = state.items.filter((it) =>
       (!brand || it.brand === brand) && (!powder || it.kind !== "other") &&
-      (!q || (it.product + " " + it.variant + " " + brandById(it.brand).name + " " + brandById(it.brand).name_ja).toLowerCase().includes(q)));
+      (!q || (it.product + " " + it.variant + " " + (it.product_ja || "") + " " + zhName({ brand: it.brand, name: splitSize(it).base, sizes: [it] }) + " " +
+        brandById(it.brand).name + " " + brandById(it.brand).name_ja).toLowerCase().includes(q)));
     let groups = groupItems(base).filter((g) => !st ||
       (st === "in" && g.anyIn) || (st === "out" && g.sizes.some((s) => s.available === false)) ||
       (st === "sale" && g.anySale) || (st === "restocked" && g.sizes.some((s) => s.restock_count > 0)))

@@ -1,0 +1,40 @@
+{
+ "note": "Names shown in the Chinese version for products whose shop lists them only in English. Original Japanese kanji where verified (Marukyu: Sazen Tea's Japanese listing; Ippodo: the Japanese store), otherwise a Chinese translation. Longest matching 'match' wins.",
+ "names": {
+  "marukyu": [
+   ["Kiwami Choan", "極長安"], ["Choan", "長安"], ["Tenju", "天授"], ["Eiju", "永寿"], ["Wako", "和光"], ["Yugen", "又玄"],
+   ["Chigi no Shiro", "千木の白"], ["Isuzu", "五十鈴"], ["Aoarashi", "青嵐"], ["Kinrin", "金輪"], ["Unkaku", "雲鶴"],
+   ["Seijo no Shiro", "清浄の白"], ["Saiho no Mukashi", "彩鳳の昔"], ["Kissho", "吉祥"], ["Zuisen no Shiro", "瑞泉の白"],
+   ["Wakatake", "若竹（料理用）"], ["Cooking Matcha", "料理用抹茶（篩罐）"], ["Low Caffeine Matcha", "低咖啡因抹茶"],
+   ["Gabaron Matcha", "GABA 抹茶"], ["Matcha Obukucha (GOLD)", "大福茶（金）"], ["Matcha Obukucha", "大福茶"],
+   ["Seiya no Shiro", "聖夜の白（聖誕限定）"], ["Awaraku", "冷水用抹茶 Awaraku"], ["Suzukumo", "冷水用抹茶 Suzukumo"]
+  ],
+  "ippodo": [
+   ["Sayaka", "さやかの昔"], ["Ummon", "雲門の昔"], ["Ikuyo", "幾世の昔"], ["Kanza", "閑坐"], ["Kuon", "久遠"],
+   ["Shoin", "松韻の昔"], ["Kan-no-shiro", "関の白"], ["Wakaki", "若き白"], ["Hatsu-mukashi", "初昔"],
+   ["Organic Matcha", "有機抹茶"], ["Matcha To-Go Packets", "抹茶條裝（2g×10）"]
+  ],
+  "hatoya": [
+   ["Roasted Matcha Ichi", "焙煎抹茶 一"], ["Roasted Matcha  Ni", "焙煎抹茶 二"], ["Roasted Matcha Ni", "焙煎抹茶 二"],
+   ["Matcha Ichi", "抹茶 一"], ["Midori", "綠（Midori）"],
+   ["[GORIGARI] Okumidori", "單一品種 奧綠"], ["[GORIGARI] Samidori", "單一品種 早綠"], ["[GORIGARI] Yabukita", "單一品種 藪北"],
+   ["Premium - Etsu", "頂級「悅」"], ["Premium - Hana", "頂級「華」"], ["Premium - Miyabi", "頂級「雅」"],
+   ["Premium - Zen", "頂級「禪」"], ["Premium - Kaoru", "頂級「薰」"], ["Premium - Rin", "頂級「凜」"],
+   ["Limited - Fermented", "限定「發酵」"], ["Limited - Okumidori", "限定「奧綠」"], ["Limited - Tsuyuhikari", "限定「露光」"],
+   ["Seasonal - Joyo", "季節限定 Joyo"]
+  ]
+ },
+ "schools": [
+  ["Urasenke Konnichian HOUNSAI Sosho", "裏千家 鵬雲齋大宗匠 御好"],
+  ["Urasenke Konnichian ZABOSAI Iemoto", "裏千家 坐忘齋家元 御好"],
+  ["Omotesenke Fushin'an JIMYOSAI Sosho", "表千家 而妙齋宗匠 御好"],
+  ["Omotesenke Fushin'an YUYUSAI Iemoto", "表千家 猶有齋家元 御好"],
+  ["Mushakoji Senke Kankyuan FUTETSUSAI Iemoto", "武者小路千家 不徹齋家元 御好"],
+  ["Sohenryu Fushinan YUYUSAI Iemoto", "宗徧流 幽々齋家元 御好"],
+  ["Yabunouchi Ennan SEISEISAI Iemoto", "藪內流 青々齋家元 御好"],
+  ["Yabunouchi Ennan INYUSAI Iemoto", "藪內流家元 御好"],
+  ["Enshuryu Fudenan KOBORISOJITSU Iemoto", "遠州流 小堀宗實家元 御好"],
+  ["Daitokuji Temple", "大德寺 御好"],
+  ["Shokokuji Temple", "相國寺 御好"]
+ ]
+}

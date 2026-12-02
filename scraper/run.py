@@ -311,6 +311,7 @@ def main(only=None):
             "stock_visible": any(i.get("available") is not None for i in mine),
             "total": len(mine), "in_stock": sum(1 for i in mine if i.get("available")),
             "sold_out": sum(1 for i in mine if i.get("available") is False),
+            "unknown": sum(1 for i in mine if i.get("available") is None),
             "on_sale": sum(1 for i in mine if i.get("regular")),
             "last_check": st.get("last_check"), "last_ok": st.get("last_ok"), "error": st.get("error"),
         })

@@ -27,7 +27,7 @@ BRANDS = [
         "adapter": "shopify",
         "shop_url": "https://global.ippodo-tea.co.jp/collections/matcha",
         "notes_url": "https://global.ippodo-tea.co.jp/blogs/news/the-current-state-of-matcha-at-ippodo-tea",
-        "options": {"base": "https://global.ippodo-tea.co.jp", "currency": "JPY"},
+        "options": {"base": "https://global.ippodo-tea.co.jp", "currency": "JPY", "ja_base": "https://ippodo-tea.co.jp"},
     },
     {
         "id": "yamamasa",

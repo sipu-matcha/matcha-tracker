@@ -128,7 +128,7 @@ def cached(prev_items, url, field):
 # --------------------------------------------------------------------------- Shopify
 def shopify(opts):
     base = opts["base"].rstrip("/")
-    items, page = [], 1
+    items, page, data_all = [], 1, []
     while True:
         # Shopify Markets localise price AND availability to the visitor's country, so pin one market.
         # Default: Japan / JPY. Shops that don't sell domestically online (e.g. Hatoya) use another market.
@@ -138,6 +138,7 @@ def shopify(opts):
         products = data.get("products", [])
         if not products:
             break
+        data_all.extend(products)
         for p in products:
             tags = p.get("tags") or []
             tags = tags if isinstance(tags, list) else str(tags).split(",")
@@ -169,6 +170,19 @@ def shopify(opts):
         if len(products) < 250 or page >= 20:
             break
         page += 1
+    # Japanese product names from the brand's Japanese store, matched by SKU (e.g. Ippodo global -> ippodo-tea.co.jp)
+    if opts.get("ja_base"):
+        try:
+            time.sleep(POLITE_DELAY)
+            jp = get(f"{opts['ja_base'].rstrip('/')}/products.json", params={"limit": 250}).json().get("products", [])
+            ja = {str(v.get("sku")): p["title"] for p in jp for v in p.get("variants", []) if v.get("sku")}
+            sku_of = {str(v["id"]): str(v.get("sku")) for p in data_all for v in p.get("variants", [])}
+            for it in items:
+                t = ja.get(sku_of.get(it["key"], ""))
+                if t:
+                    it["product_ja"] = t
+        except Exception as ex:
+            print("  (Japanese names unavailable:", ex, ")")
     # Extra markets only add a second price to show (e.g. Hatoya in TWD); stock comes from the main market.
     for country2, cur2 in opts.get("extra_markets", []):
         prices, page = {}, 1
@@ -259,7 +273,7 @@ def marukyu(opts):
     prev_by_url = {}
     for it in prev:
         prev_by_url.setdefault(it["url"], []).append(it)
-    batch = int(opts.get("pages_per_run", 15))  # the shop blocks bursts (~30 pages), so rotate through products
+    batch = int(opts.get("pages_per_run", 20))  # the shop blocks bursts (~30 pages), so rotate through products
     member = marukyu_login(session)
     r = session.get(opts["list_url"], timeout=40)
     r.raise_for_status()
@@ -280,11 +294,15 @@ def marukyu(opts):
             name = f"{name} ({flash.get_text(strip=True)})"
         cards.append((a["href"], name, img, "outofstock" in (li.get("class") or [])))
 
-    # visit products we've never seen first, then the ones checked longest ago
-    def last_checked(url):
+    # Visit order: products we've never seen; then (when logged in) products whose stock is still unknown;
+    # then the ones checked longest ago.
+    def visit_key(url):
         olds = prev_by_url.get(url)
-        return min((o.get("checked_at") or "") for o in olds) if olds else ""
-    to_fetch = {u for u, *_ in sorted(cards, key=lambda c: last_checked(c[0]))[:batch]}
+        if not olds:
+            return (0, "")
+        unknown = member and any(o.get("available") is None for o in olds)
+        return (1 if unknown else 2, min((o.get("checked_at") or "") for o in olds))
+    to_fetch = {u for u, *_ in sorted(cards, key=lambda c: visit_key(c[0]))[:batch]}
 
     items, debug_saved, blocked = [], False, False
     for url, name, img, listing_out in cards:
