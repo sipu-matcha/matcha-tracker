@@ -147,7 +147,7 @@ def shopify(opts):
             ptype = p.get("product_type") or ""
             tst = taste(clean_text(p.get("body_html")))
             listed = p.get("created_at")
-            kind = "other" if re.search(r"Apparel|Clothing|Food, Beverages|Accessories", ptype) else kind_of(p["title"], ptype)
+            kind = "other" if re.search(r"Apparel|Clothing|Accessories|Food Items|Cooking & Baking|Candy|Snack", ptype)                 else kind_of(p["title"])
             for v in p.get("variants", []):
                 vt = v.get("title") or ""
                 vt = "" if vt.lower() == "default title" else vt

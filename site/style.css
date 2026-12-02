@@ -194,3 +194,4 @@ dialog::backdrop { background: rgba(10, 15, 5, .45); }
 .stk.out { background: #b3261e; color: #fff; }
 .stk.unk { background: var(--unk-bg); color: var(--muted); font-weight: 700; }
 .size.is-out .sp s, .size.is-out .sp { text-decoration-color: var(--muted); }
+.taste .srcnote { color: var(--muted); font-size: 11px; }
