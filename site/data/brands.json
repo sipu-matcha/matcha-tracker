@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T02:52:48+00:00",
+ "updated": "2026-12-02T02:53:38+00:00",
  "brands": [
   {
    "id": "marukyu",
@@ -18,7 +18,7 @@
    "in_stock": 0,
    "sold_out": 0,
    "on_sale": 0,
-   "last_check": "2026-12-02T02:52:48+00:00",
+   "last_check": "2026-12-02T02:53:38+00:00",
    "last_ok": "2026-12-02T02:43:58+00:00",
    "error": "RuntimeError: Marukyu login failed - check MARUKYU_EMAIL / MARUKYU_PASSWORD"
   },

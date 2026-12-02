@@ -32,6 +32,7 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MARUKYU_COOKIE: ${{ secrets.MARUKYU_COOKIE }}
           MARUKYU_EMAIL: ${{ secrets.MARUKYU_EMAIL }}
           MARUKYU_PASSWORD: ${{ secrets.MARUKYU_PASSWORD }}
           ALERT_KINDS: ${{ vars.ALERT_KINDS || 'powder' }}

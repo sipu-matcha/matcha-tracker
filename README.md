@@ -23,14 +23,21 @@ Tracks restocks, new releases and discounts for 11 popular Japanese matcha shops
 - **Taste notes:** short point-form bullets. Flavour, bitterness and best use are taken from each shop's own description (`scraper/flavor.py`, tags only). "Reviews say" bullets for popular matchas are hand-curated in `site/data/reviews.json`, with source links.
 - **Filters and sorting:** filter by brand, status (in stock, sold out, on sale, restocked before), series (Classic or Special: limited, seasonal, premium or single-cultivar) and "Matcha tea only", which hides blends, sweetened mixes, sweets, tools and merch. Sort by price (low→high or high→low) or by listing date (newest or oldest). Prices in other currencies are roughly converted to yen for sorting only.
 
-## Marukyu member login (optional)
+## Marukyu member stock (optional)
 
-Marukyu shows stock only to logged-in members. To track it, give the checker your own account through environment variables. **Never put them in a file or share them in chat.**
+Marukyu shows stock only to logged-in members, and its International Online Shop emails a verification code at every login. So the checker can't log in by itself. Instead it reuses **your own logged-in browser session**. Anyone who has this session value is logged in as you, so treat it like a password: put it only into the test prompt or a GitHub secret, never in a file or a chat.
 
-- **On this PC:** in the PowerShell window that runs `run_local.ps1`, enter `$env:MARUKYU_EMAIL = "you@example.com"` and `$env:MARUKYU_PASSWORD = Read-Host "Marukyu password"` before starting it.
-- **On GitHub:** add the secrets `MARUKYU_EMAIL` and `MARUKYU_PASSWORD`.
-- **Before relying on it:** run once with `$env:MARUKYU_DEBUG = "1"`. This saves the size and stock section of one product page to `scraper/marukyu_debug.html`, which contains no account details, so the stock parser can be checked against the member layout.
-- **Caution:** automated logins may go against the shop's terms and could put the account at risk. Use a low check frequency.
+1. In Chrome or Edge, log in at https://www.marukyu-koyamaen.co.jp/english/shop/account with your email, password and code. Tick **Remember me** so the session lasts longer.
+2. Still on that page, press **F12** to open DevTools, then open the **Network** tab and press **F5** to reload.
+3. Click the first request (`account`). Under **Request Headers**, find **Cookie**, then right-click its value and copy it.
+4. Test it: run `marukyu_login_test.ps1` and paste the value at the hidden prompt. It should say "Member access OK".
+5. Online: add it as the GitHub secret `MARUKYU_COOKIE`.
+
+When the session expires (usually after a few weeks, or if you log out on that browser), the Marukyu card shows **"⚠ last check failed"**. Repeat steps 1–3 and update the secret. Logging out of the shop in that browser ends the session, so close the tab instead.
+
+Accounts without a verification code can use the secrets `MARUKYU_EMAIL` and `MARUKYU_PASSWORD` instead.
+
+**Caution:** Marukyu shows stock only to members, and publishing it may go against the shop's terms and could put the account at risk.
 
 ## Run it on this PC
 

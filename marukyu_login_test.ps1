@@ -1,25 +1,27 @@
-# One-off test of the Marukyu member login. You type your email and password; nothing is saved to disk.
+# One-off test of Marukyu member access using your own logged-in browser session.
+# You paste the session yourself (hidden); nothing is saved to disk.
 # It checks a few Marukyu products and writes scraper\marukyu_debug.html (only the size/stock block of one
 # product page - no name, email or address) so the stock parser can be verified.
 $ErrorActionPreference = "Stop"
 Set-Location (Split-Path -Parent $MyInvocation.MyCommand.Path)
 
-$env:MARUKYU_EMAIL = Read-Host "Marukyu login email"
-$sec = Read-Host "Marukyu password (hidden)" -AsSecureString
+Write-Host "Paste the Cookie value copied from your browser (see README 'Marukyu member stock'), then press Enter."
+$sec = Read-Host "Marukyu session cookie (hidden)" -AsSecureString
 $bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec)
-$env:MARUKYU_PASSWORD = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($bstr)
+$env:MARUKYU_COOKIE = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($bstr)
 [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstr)
+Remove-Item Env:MARUKYU_EMAIL, Env:MARUKYU_PASSWORD -ErrorAction SilentlyContinue
 $env:MARUKYU_DEBUG = "1"
 $env:PYTHONIOENCODING = "utf-8"
 
 try {
     python scraper/run.py marukyu
 } finally {
-    Remove-Item Env:MARUKYU_PASSWORD, Env:MARUKYU_EMAIL, Env:MARUKYU_DEBUG -ErrorAction SilentlyContinue
+    Remove-Item Env:MARUKYU_COOKIE, Env:MARUKYU_DEBUG -ErrorAction SilentlyContinue
 }
 
 if (Test-Path scraper\marukyu_debug.html) {
-    Write-Host "`nLogin OK - test file saved. Tell Claude it's done." -ForegroundColor Green
+    Write-Host "`nMember access OK - test file saved. Tell Claude it's done." -ForegroundColor Green
 } else {
-    Write-Host "`nNo test file was created - see the messages above (login may have failed)." -ForegroundColor Yellow
+    Write-Host "`nNo test file was created - see the messages above." -ForegroundColor Yellow
 }

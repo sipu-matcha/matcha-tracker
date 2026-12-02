@@ -192,8 +192,23 @@ def shopify(opts):
 
 # --------------------------------------------------------------------------- Marukyu (WooCommerce)
 def marukyu_login(session):
-    """Log in with the member account given in MARUKYU_EMAIL / MARUKYU_PASSWORD (set by the owner as
-    environment variables or GitHub secrets - never stored in this repo). Returns True when logged in."""
+    """Become a logged-in member. Two ways, both set by the account owner as environment variables /
+    GitHub secrets (never stored in this repo):
+      MARUKYU_COOKIE   the Cookie header copied from the owner's own logged-in browser session. Needed when
+                       the shop asks for an emailed verification code at login. Lasts until the session ends.
+      MARUKYU_EMAIL + MARUKYU_PASSWORD   plain login, only for accounts without a verification code.
+    Returns True when logged in."""
+    account = "https://www.marukyu-koyamaen.co.jp/english/shop/account"
+    cookie = (os.environ.get("MARUKYU_COOKIE") or "").strip()
+    if cookie:
+        if cookie.lower().startswith("cookie:"):
+            cookie = cookie[7:].strip()
+        session.headers["Cookie"] = cookie
+        r = session.get(account, timeout=40)
+        if "customer-logout" not in r.text.lower():
+            raise RuntimeError("Marukyu session expired or invalid - log in again in your browser and update "
+                               "MARUKYU_COOKIE")
+        return True
     email, pw = os.environ.get("MARUKYU_EMAIL"), os.environ.get("MARUKYU_PASSWORD")
     if not (email and pw):
         return False
@@ -204,10 +219,22 @@ def marukyu_login(session):
         raise RuntimeError("Marukyu login form not found")
     data = {i.get("name"): i.get("value", "") for i in form.select("input[name]") if i.get("type") != "checkbox"}
     data.update({"username": email, "password": pw, "rememberme": "forever", "login": "Log in"})
-    r = session.post(urljoin(url, form.get("action") or url), data=data, timeout=40)
-    ok = "woocommerce-form-login" not in r.text or "logout" in r.text.lower()
+    r = session.post(urljoin(url, form.get("action") or url), data=data, timeout=40,
+                     headers={"Referer": url, "Origin": "https://www.marukyu-koyamaen.co.jp"})
+    low = r.text.lower()
+    if re.search(r"verification code|one[- ]time (code|password)|authentication code|two[- ]factor|2fa|"
+                 r"認証コード|確認コード|ワンタイム", low) and "customer-logout" not in low:
+        raise RuntimeError("Marukyu asked for a verification code after the password - unattended login is "
+                           "not possible with this account")
+    ok = "woocommerce-form-login" not in r.text or "customer-logout" in low
     if not ok:
-        raise RuntimeError("Marukyu login failed - check MARUKYU_EMAIL / MARUKYU_PASSWORD")
+        # Show the shop's own reason (e.g. unknown email / wrong password), with the email blanked out.
+        res = BeautifulSoup(r.text, "html.parser")
+        msgs = [e.get_text(" ", strip=True) for e in res.select(".woocommerce-error, .woocommerce-notices-wrapper li, "
+                                                                 ".woocommerce-message, .woocommerce-info")]
+        reason = " | ".join(m for m in msgs if m and "limited availability" not in m.lower())[:300]
+        reason = reason.replace(email, "<your email>") if email else reason
+        raise RuntimeError(f"Marukyu login failed (HTTP {r.status_code}): {reason or 'no message from the shop'}")
     return True
 
 
