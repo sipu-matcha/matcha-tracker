@@ -22,8 +22,7 @@
     <nav class="actions">
       <a class="btn ghost" href="price.html" data-i18n="to_prices">Prices</a>
       <button id="btn-lang" class="btn ghost" type="button" aria-label="Language / 語言">EN</button>
-      <!-- alerts hidden for now (phone push not set up for viewers yet); remove "hidden" to show again -->
-      <button id="btn-alerts" class="btn primary" type="button" data-i18n="get_alerts" hidden>Get alerts</button>
+      <button id="btn-alerts" class="btn primary" type="button" data-i18n="get_alerts">Get alerts</button>
       <button id="btn-theme" class="btn ghost" type="button" aria-label="Dark mode">◐</button>
     </nav>
   </div>
@@ -99,22 +98,30 @@
 <dialog id="alerts">
   <form method="dialog" class="dlg">
     <h2 data-i18n="get_alerts">Get alerts</h2>
-    <div class="opt">
+    <!-- phone push / calendar / RSS hidden for now; remove "hidden" on these three blocks to offer them again -->
+    <div class="opt" hidden>
       <h3 data-i18n="push_h">📱 Phone push</h3>
       <p data-i18n="push_p"></p>
       <p class="code"><code id="ntfy-topic">—</code> <button type="button" class="btn small" data-copy="ntfy-topic" data-i18n="copy">Copy</button></p>
     </div>
     <div class="opt">
       <h3 data-i18n="browser_h">🔔 Browser notifications</h3>
-      <p data-i18n="browser_p"></p>
+      <p data-i18n="browser_how"></p>
+      <div class="nprefs">
+        <label class="check"><input type="checkbox" data-npref="watched" checked> <span data-i18n="np_watched">Sizes I starred: restock, sale or price drop</span></label>
+        <label class="check"><input type="checkbox" data-npref="new" checked> <span data-i18n="np_new">New matcha releases (any shop)</span></label>
+        <label class="check"><input type="checkbox" data-npref="news" checked> <span data-i18n="np_news">Official announcements about matcha, releases or sales</span></label>
+        <label class="check"><input type="checkbox" data-npref="restock"> <span data-i18n="np_restock">Every restock (any matcha, can be many)</span></label>
+      </div>
       <button type="button" class="btn" id="btn-notify" data-i18n="allow_notif">Allow notifications</button>
+      <button type="button" class="btn small" id="btn-test-notif" data-i18n="test_notif">Send a test</button>
     </div>
-    <div class="opt">
+    <div class="opt" hidden>
       <h3 data-i18n="cal_h">📅 Sale calendar</h3>
       <p data-i18n="cal_p"></p>
       <a class="btn" href="data/calendar.ics" download data-i18n="cal_btn">Add to calendar (.ics)</a>
     </div>
-    <div class="opt">
+    <div class="opt" hidden>
       <h3 data-i18n="rss_h">📰 RSS feed</h3>
       <p data-i18n="rss_p"></p>
       <p class="code"><code id="rss-url">data/feed.xml</code> <button type="button" class="btn small" data-copy="rss-url" data-i18n="copy">Copy</button></p>

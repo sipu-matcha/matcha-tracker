@@ -135,7 +135,9 @@ def backfill(max_snaps=14, only_brand=None):
         if len(stamps) > max_snaps:   # spread evenly, always keep the first and last
             step = (len(stamps) - 1) / (max_snaps - 1)
             stamps = sorted({stamps[round(k * step)] for k in range(max_snaps)})
-        got = dict((d, p) for d, p in hist["history"].get(c["key"], []))
+        old = hist["history"].get(c["key"], [])
+        keep = [pt for pt in old if len(pt) > 2 and pt[2] != "official"]          # other sources stay
+        got = {pt[0]: (pt[1], pt[3] if len(pt) > 3 else None) for pt in old if len(pt) <= 2 or pt[2] == "official"}
         for ts in stamps:
             day = f"{ts[:4]}-{ts[4:6]}-{ts[6:8]}"
             if day in got:
@@ -144,15 +146,74 @@ def backfill(max_snaps=14, only_brand=None):
                 html = S.get(f"http://web.archive.org/web/{ts}id_/https://{url}", timeout=60).text
                 p = archived_price(c, html, sku=it["key"].split(":")[-1] if c["brand"] == "marukyu" else None)
                 if p and p > 50:
-                    got[day] = p
+                    got[day] = (p, f"https://web.archive.org/web/{ts}/https://{url}")
             except Exception as ex:
                 print("   snapshot failed", ts, ex)
             time.sleep(2)
-        hist["history"][c["key"]] = sorted(got.items())
-        print(f"  {c['key']:24} {len(got)} archived prices", sorted(got.items())[:1], "->", sorted(got.items())[-1:])
+        pts = [[d, v[0], "official", v[1] or f"https://web.archive.org/web/{d.replace('-', '')}/https://{url}"] for d, v in got.items()]
+        hist["history"][c["key"]] = sorted(pts + keep)
+        print(f"  {c['key']:24} {len(got)} official archived prices")
         save("price_history.json", hist)
     hist["updated"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     hist["source"] = "Internet Archive (web.archive.org) copies of the official product pages"
+    save("price_history.json", hist)
+
+
+# --------------------------------------------------------------------------- Sazen Tea (Uji retailer), 2019-2023
+SAZEN_PAGES = {   # a few Sazen product pages per brand; each lists the brand's other teas with "¥ price / grams"
+    "marukyu": ["p160-matcha-aoarashi", "p156-matcha-wako", "p154-matcha-unkaku", "p151-matcha-tenju"],
+    "yamamasa": ["p825-matcha-samidori", "p823-matcha-ogurayama", "p820-matcha-tennouzan"],
+    "horii": ["p337-matcha-uji-mukashi", "p336-matcha-agata-no-shiro"],
+}
+
+
+def sazen_backfill(years=range(2019, 2025), per_year=2):
+    """Retail prices on Sazen Tea's archived English pages - fills the years before the official shop pages were archived.
+    Points are labelled 'sazen' (a retailer, not the official shop)."""
+    hist = load("price_history.json", {"history": {}})
+    cl = [c for c in classics() if c["brand"] in SAZEN_PAGES]
+    found = {c["key"]: {} for c in cl}
+    for brand, pages in SAZEN_PAGES.items():
+        mine = [c for c in cl if c["brand"] == brand]
+        for page in pages:
+            url = f"www.sazentea.com/en/products/{page}.html"
+            try:
+                rows = S.get("http://web.archive.org/cdx/search/cdx", timeout=60, params={
+                    "url": url, "output": "json", "fl": "timestamp", "filter": "statuscode:200", "collapse": "timestamp:6"}).json()[1:]
+            except Exception as ex:
+                print("  cdx failed", page, ex)
+                continue
+            stamps = []
+            for y in years:
+                ys = [r[0] for r in rows if r[0].startswith(str(y))]
+                stamps += ys[:: max(1, len(ys) // per_year)][:per_year]
+            for ts in stamps:
+                try:
+                    from bs4 import BeautifulSoup
+                    html = S.get(f"http://web.archive.org/web/{ts}id_/https://{url}", timeout=60).text
+                    text = BeautifulSoup(html, "html.parser").get_text(" ", strip=True)
+                except Exception as ex:
+                    print("   snapshot failed", ts, ex)
+                    continue
+                day = f"{ts[:4]}-{ts[4:6]}-{ts[6:8]}"
+                for c in mine:
+                    m = re.search(r"\b" + re.escape(c["en"]) + r"\b[^¥]{0,260}?¥\s?([\d,]+)\s*/\s*(\d+)", text)
+                    if m:
+                        price, grams = int(m.group(1).replace(",", "")), int(m.group(2))
+                        if grams and price > 100:
+                            ref = round(price * c["grams"] / grams)
+                            found[c["key"]][day] = [day, ref, "sazen", f"https://web.archive.org/web/{ts}/https://{url}", grams]
+                time.sleep(2)
+        for c in mine:
+            print(f"  {c['key']:24} {len(found[c['key']])} Sazen prices")
+    for k, pts in found.items():
+        old = [pt for pt in hist["history"].get(k, []) if not (len(pt) > 2 and pt[2] == "sazen")]
+        old = [pt if len(pt) > 2 else [pt[0], pt[1], "official", None] for pt in old]
+        hist["history"][k] = sorted(old + list(pts.values()))
+    hist["updated"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    hist["sources"] = {"official": "Official shop product page, archived by the Internet Archive (web.archive.org)",
+                       "sazen": "Sazen Tea (Uji tea retailer) product page, archived by the Internet Archive",
+                       "own": "This site's own daily check of the official shop"}
     save("price_history.json", hist)
 
 
@@ -293,6 +354,8 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "backfill":
         backfill(only_brand=sys.argv[2] if len(sys.argv) > 2 else None)
+    elif cmd == "sazen":
+        sazen_backfill()
     elif cmd == "resale":
         update_resale(force=True)
     else:
