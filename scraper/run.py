@@ -295,6 +295,8 @@ def main(only=None):
                 raise RuntimeError("no products found (shop layout may have changed)")
             evs = diff_brand(b, fresh, items, ts, first_run)
             st.update(last_ok=ts, error=None)
+            from adapters import STATUS
+            st["access"] = STATUS.get(b["id"])
             print(f"{len(fresh):4} items, {len(evs)} changes" + (" (baseline)" if first_run else ""))
         except Exception as ex:
             evs = []
@@ -321,6 +323,7 @@ def main(only=None):
             "unknown": sum(1 for i in mine if i.get("available") is None),
             "on_sale": sum(1 for i in mine if i.get("regular")),
             "last_check": st.get("last_check"), "last_ok": st.get("last_ok"), "error": st.get("error"),
+            "access": st.get("access"),
         })
 
     events_log = (new_events + events_log)[:MAX_EVENTS]

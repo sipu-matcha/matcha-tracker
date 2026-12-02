@@ -31,6 +31,7 @@ UA = (
 SESSION = requests.Session()
 SESSION.headers.update({"User-Agent": UA, "Accept-Language": "ja,en;q=0.8"})
 POLITE_DELAY = 1.0  # seconds between detail-page requests
+STATUS = {}         # per-brand notes for the site, e.g. {"marukyu": "guest"} when the member login isn't active
 
 MATCHA_WORDS = ("matcha", "抹茶", "まっちゃ", "薄茶", "濃茶", "usucha", "koicha")
 OTHER_WORDS = (
@@ -278,6 +279,10 @@ def marukyu(opts):
         prev_by_url.setdefault(it["url"], []).append(it)
     batch = int(opts.get("pages_per_run", 24))  # the shop blocks fast bursts (~30 pages), so rotate, slowly
     member = marukyu_login(session)
+    STATUS["marukyu"] = "member" if member else "guest"
+    if not member:
+        msg = "Marukyu member login not active: MARUKYU_COOKIE is empty, so stock can't be read (guest mode)"
+        print(("::warning::" if os.environ.get("GITHUB_ACTIONS") else "  ") + msg)
     r = session.get(opts["list_url"], timeout=40)
     r.raise_for_status()
     s = BeautifulSoup(r.text, "html.parser")
