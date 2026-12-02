@@ -16,7 +16,7 @@
       get_alerts: "Get alerts", tab_activity: "Activity", tab_stock: "Stock", tab_watch: "My watchlist",
       chip_restock: "Restocks", chip_new: "New releases", chip_sale: "Discounts", chip_soldout: "Sell-outs",
       se_all: "All series", se_classic: "Classic series", se_special: "Special series",
-      so_default: "Sort: recommended", so_price_asc: "Price: low → high", so_price_desc: "Price: high → low", so_new: "Newest first", so_old: "Oldest first",
+      so_default: "Sort: classics first", so_price_asc: "Price: low → high", so_price_desc: "Price: high → low", so_new: "Newest first", so_old: "Oldest first",
       special: "Special", t_flavour: "Flavour", t_bitter: "Bitterness", t_use: "Best for", t_reviews: "Reviews say", t_official: "from the shop's description", t_from_reviews: "(reviews)", t_from_official: "(official)",
       bitter_low: "low", bitter: "noticeable",
       tags: { umami: "umami", sweet: "sweet", mellow: "smooth & mellow", rich: "rich / full-bodied", light: "light", fresh: "fresh & bright",
@@ -59,7 +59,7 @@
       get_alerts: "接收通知", tab_activity: "最新動態", tab_stock: "庫存", tab_watch: "我的關注",
       chip_restock: "補貨", chip_new: "新品", chip_sale: "優惠", chip_soldout: "售罄",
       se_all: "所有系列", se_classic: "經典系列", se_special: "特別系列",
-      so_default: "排序：推薦", so_price_asc: "價格：低至高", so_price_desc: "價格：高至低", so_new: "最新上架", so_old: "最早上架",
+      so_default: "排序：經典優先", so_price_asc: "價格：低至高", so_price_desc: "價格：高至低", so_new: "最新上架", so_old: "最早上架",
       special: "特別", t_flavour: "風味", t_bitter: "苦澀味", t_use: "適合", t_reviews: "網上評價", t_official: "根據官方商品介紹", t_from_reviews: "（評價）", t_from_official: "（官方）",
       bitter_low: "低", bitter: "明顯",
       tags: { umami: "旨味", sweet: "甘甜", mellow: "圓潤順滑", rich: "濃郁醇厚", light: "清淡", fresh: "清新明亮",
@@ -143,6 +143,7 @@
     if (size) {
       const i = name.lastIndexOf(size);
       if (i > 0) name = name.slice(0, i) + name.slice(i + size.length).replace(/^入り?/, "");
+      name = name.replace(/\s*[(（]\s*(large pack|大容量)?\s*[)）]/i, "");   // "Midori (large pack 100g)" -> "Midori"
       return { base: name.replace(/[\s　／/]+$/, "").trim() || it.product, size };
     }
     let m = name.match(SIZE_PAREN);
@@ -176,6 +177,17 @@
   const groupDate = (g) => g.sizes.map((s) => s.listed_at || s.first_seen || "").sort()[0] || "";
 
   let REVIEWS = [];
+  let LINEUP = {};
+  // position in the brand's core classic lineup (longest matching name wins), or -1
+  function lineupIndex(g) {
+    const list = LINEUP[g.brand] || [];
+    let best = -1, bestLen = 0;
+    const name = g.name.toLowerCase();
+    list.forEach((m, i) => { const k = m.toLowerCase(); if (name.includes(k) && k.length > bestLen) { best = i; bestLen = k.length; } });
+    return best;
+  }
+  // 0 = core classic lineup, 1 = limited / special editions, 2 = everything else
+  const tierOf = (g) => (isSpecial(g) ? 1 : lineupIndex(g) >= 0 ? 0 : 2);
   const reviewFor = (g) => REVIEWS.find((r) => r.brand === g.brand && g.name.toLowerCase().includes(r.match.toLowerCase()));
 
   function tasteBlock(g) {
@@ -218,9 +230,10 @@
   }
 
   async function load() {
-    const [b, i, e, r] = await Promise.all([getJSON("data/brands.json"), getJSON("data/items.json"), getJSON("data/events.json"),
-      getJSON("data/reviews.json").catch(() => ({ reviews: [] }))]);
+    const [b, i, e, r, l] = await Promise.all([getJSON("data/brands.json"), getJSON("data/items.json"), getJSON("data/events.json"),
+      getJSON("data/reviews.json").catch(() => ({ reviews: [] })), getJSON("data/lineup.json").catch(() => ({ lineup: {} }))]);
     REVIEWS = r.reviews || [];
+    LINEUP = l.lineup || {};
     const prevItems = new Map(state.items.map((x) => [x.id, x]));
     const first = !state.items.length;
     state.brands = b.brands.sort((x, y) => x.priority - y.priority);
@@ -370,7 +383,12 @@
     else if (sort === "price_desc") groups.sort((a, b) => priceCmp(a, b, -1));
     else if (sort === "new") groups.sort((a, b) => groupDate(b).localeCompare(groupDate(a)) || byName(a, b));
     else if (sort === "old") groups.sort((a, b) => groupDate(a).localeCompare(groupDate(b)) || byName(a, b));
-    else groups.sort((a, b) => brandById(a.brand).priority - brandById(b.brand).priority || rank(a) - rank(b) || byName(a, b));
+    else groups.sort((a, b) => {
+      // brand order, then: core classics (in lineup order) -> limited/special -> others; in-stock first inside a tier
+      const ta = tierOf(a), tb = tierOf(b);
+      return brandById(a.brand).priority - brandById(b.brand).priority || ta - tb ||
+        (ta === 0 ? lineupIndex(a) - lineupIndex(b) : 0) || rank(a) - rank(b) || byName(a, b);
+    });
     const nSizes = groups.reduce((n, g) => n + g.sizes.length, 0);
     const nIn = groups.reduce((n, g) => n + g.sizes.filter((s) => s.available === true).length, 0);
     $("#stock-count").textContent = T("count", { g: groups.length, s: nSizes, i: nIn });
