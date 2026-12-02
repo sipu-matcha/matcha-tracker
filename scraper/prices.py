@@ -163,15 +163,27 @@ BRAND_WORDS = {"marukyu": ["marukyu", "koyamaen", "丸久"], "ippodo": ["ippodo"
                "yamamasa": ["yamamasa", "山政"], "horii": ["horii", "堀井"], "kanbayashi": ["kanbayashi", "上林"],
                "tokichi": ["tokichi", "中村藤吉"], "giontsujiri": ["tsujiri", "辻利"], "fukujuen": ["fukujuen", "福寿園", "福壽園"],
                "hatoya": ["hatoya"]}
-RESELLERS = [   # international online shops that ship to HK / TW (Shopify search endpoint)
+RESELLERS = [   # online reseller shops (Shopify search endpoint)
     {"id": "wafuu", "name": "Wafuu", "region": "HK / Macau", "base": "https://wafuu.com", "currency": "JPY"},
     {"id": "japanwithlove", "name": "Japan With Love", "region": "Ships worldwide", "base": "https://japanwithlovestore.com", "currency": "USD"},
+    {"id": "japanesetaste", "name": "Japanese Taste", "region": "Ships worldwide", "base": "https://www.japanesetaste.com", "currency": "USD"},
+    {"id": "osara", "name": "Osara", "region": "Australia", "base": "https://osara.com.au", "currency": "AUD"},
 ]
+BRAND_JA = {"marukyu": "丸久小山園", "ippodo": "一保堂", "yamamasa": "山政小山園", "horii": "堀井七茗園", "kanbayashi": "上林春松",
+            "tokichi": "中村藤吉", "giontsujiri": "辻利", "fukujuen": "福寿園"}
 
 
 def grams_in(title):
-    m = re.search(r"(\d+(?:\.\d+)?)\s*(?:g|ｇ|G|克|公克)(?![a-z])", title)
-    return float(m.group(1)) if m else None
+    """Total grams in a listing, counting multi-packs ("40g缶 5個セット", "20g x 3", "30g×2缶")."""
+    m = re.search(r"(\d+(?:\.\d+)?)\s*(?:g|ｇ|G|グラム|克|公克)(?![a-z])", title)
+    if not m:
+        return None
+    g = float(m.group(1))
+    q = (re.search(r"(\d+)\s*(?:個|缶|袋|本|箱|点|罐|入り?)\s*(?:セット|組|set)", title, re.I)
+         or re.search(r"【\s*(\d+)\s*(?:個|缶|袋)?\s*セット", title)
+         or re.search(r"[x×＊*]\s*(\d+)(?!\s*(?:g|ｇ|G))", title[m.end():m.end() + 12]))
+    qty = int(q.group(1)) if q else 1
+    return g * qty if 1 <= qty <= 50 else g
 
 
 def matches(c, title, need_brand=True):
@@ -217,7 +229,37 @@ def update_resale(force=False):
             print("  ruten failed", brand, ex)
         time.sleep(1.5)
 
-    # international resellers - one search per classic
+    # Yahoo! Auctions Japan - current listings and items sold in the last ~4 months
+    for c in cl:
+        bj = BRAND_JA.get(c["brand"])
+        name_ja = next((a for a in c["aliases"] if re.search(r"[぀-ヿ一-鿿]", a)), None)
+        if not bj or not name_ja:
+            continue
+        for kind, url in (("listing", "https://auctions.yahoo.co.jp/search/search"),
+                          ("sold", "https://auctions.yahoo.co.jp/closedsearch/closedsearch")):
+            try:
+                html = S.get(url, params={"p": f"{bj} {name_ja}", "n": 50}, timeout=30).text
+                m = re.search(r"__NEXT_DATA__[^>]*>(.*?)</script>", html, re.S)
+                data = json.loads(m.group(1)) if m else {}
+                lst = (((data.get("props", {}).get("pageProps", {}).get("initialState", {}).get("search", {})
+                         .get("items", {}).get("listing", {})).get("items")) or [])
+                n_added = 0
+                for x in lst:
+                    title = x.get("title") or ""
+                    if not matches(c, title) or not x.get("price"):
+                        continue
+                    add(c, "Yahoo!オークション", "Japan", title, f"https://auctions.yahoo.co.jp/jp/auction/{x['auctionId']}",
+                        x["price"], "JPY", kind == "listing")
+                    out[c["key"]][-1]["kind"] = kind
+                    out[c["key"]][-1]["date"] = (x.get("endTime") or "")[:10] if kind == "sold" else None
+                    n_added += 1
+                    if n_added >= 15:
+                        break
+            except Exception as ex:
+                print("  yahoo auctions failed", c["key"], kind, ex)
+            time.sleep(2.5)
+
+    # online reseller shops - one search per classic
     for shop in RESELLERS:
         for c in cl:
             try:

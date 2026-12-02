@@ -22,7 +22,8 @@
     <nav class="actions">
       <a class="btn ghost" href="price.html" data-i18n="to_prices">Prices</a>
       <button id="btn-lang" class="btn ghost" type="button" aria-label="Language / 語言">EN</button>
-      <button id="btn-alerts" class="btn primary" type="button" data-i18n="get_alerts">Get alerts</button>
+      <!-- alerts hidden for now (phone push not set up for viewers yet); remove "hidden" to show again -->
+      <button id="btn-alerts" class="btn primary" type="button" data-i18n="get_alerts" hidden>Get alerts</button>
       <button id="btn-theme" class="btn ghost" type="button" aria-label="Dark mode">◐</button>
     </nav>
   </div>
@@ -88,7 +89,7 @@
   </section>
 
   <section id="panel-watch" class="panel" hidden>
-    <p class="hint"><span data-i18n="watch_hint"></span> <a href="#" class="open-alerts" data-i18n="watch_hint_link">phone push, RSS or calendar</a></p>
+    <p class="hint"><span data-i18n="watch_hint_short"></span></p>
     <div id="watch-items" class="items"></div>
   </section>
 </main>

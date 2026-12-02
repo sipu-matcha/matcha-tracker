@@ -336,7 +336,7 @@ def update_rates():
     try:
         d = requests.get("https://open.er-api.com/v6/latest/JPY", timeout=20).json()
         if d.get("result") == "success":
-            rates = {k: d["rates"][k] for k in ("JPY", "HKD", "TWD", "USD") if k in d["rates"]}
+            rates = {k: d["rates"][k] for k in ("JPY", "HKD", "TWD", "USD", "AUD") if k in d["rates"]}
             save("rates.json", {"base": "JPY", "rates": rates, "updated": d.get("time_last_update_utc"),
                                 "source": "https://www.exchangerate-api.com (open.er-api.com)"})
     except Exception as ex:
