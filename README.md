@@ -33,7 +33,7 @@ Marukyu shows stock only to logged-in members, and its International Online Shop
 4. Test it: run `marukyu_login_test.ps1` and paste the value at the hidden prompt. It should say "Member access OK".
 5. Online: add it as the GitHub secret `MARUKYU_COOKIE`.
 
-When the session expires (usually after a few weeks, or if you log out on that browser), the Marukyu card shows **"⚠ last check failed"**. Repeat steps 1–3 and update the secret. Logging out of the shop in that browser ends the session, so close the tab instead.
+When the session expires (usually after a few weeks, or if you log out on that browser), the Marukyu card stops updating and shows the time of its **last successful update**. Repeat steps 1–3 and update the secret. Logging out of the shop in that browser ends the session, so close the tab instead.
 
 Accounts without a verification code can use the secrets `MARUKYU_EMAIL` and `MARUKYU_PASSWORD` instead.
 

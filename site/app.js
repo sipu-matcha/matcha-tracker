@@ -36,7 +36,7 @@
       cal_h: "📅 Sale calendar", cal_p: "Adds Morihan's monthly sale (every 20th) with a reminder the evening before.", cal_btn: "Add to calendar (.ics)",
       rss_h: "📰 RSS feed", rss_p: "Every restock, release and discount as a feed.", copy: "Copy", copied: "Copied", done: "Done",
       in_stock: "in stock", sold_out: "sold out", on_sale: "on sale", listed: "listed", sizes: "sizes",
-      next_sale: "Next sale: {d}", stock_hidden: "Stock needs member login · tracking sizes & prices", check_failed: "⚠ last check failed · last OK {t}",
+      next_sale: "Next sale: {d}", stock_hidden: "Stock needs member login · tracking sizes & prices", check_failed: "Last updated: {t}", never_updated: "Not updated yet",
       b_in: "In stock", b_out: "Sold out", b_unk: "Stock n/a", from: "from ",
       mk_member: "Marukyu Koyamaen shows stock only to members, so its stock is checked with a member account, about every 2 hours per product.",
       mk_guest: "Marukyu Koyamaen shows stock only to members; its sizes and prices are tracked but stock shows as unknown.",
@@ -79,7 +79,7 @@
       cal_h: "📅 優惠日曆", cal_p: "加入森半每月 20 日的優惠日，並於前一晚提醒。", cal_btn: "加入日曆（.ics）",
       rss_h: "📰 RSS 訂閱", rss_p: "所有補貨、新品及優惠消息。", copy: "複製", copied: "已複製", done: "完成",
       in_stock: "有貨", sold_out: "售罄", on_sale: "優惠中", listed: "已上架", sizes: "個規格",
-      next_sale: "下次優惠：{d}", stock_hidden: "庫存需會員登入・追蹤規格及價格", check_failed: "⚠ 上次檢查失敗・最後成功：{t}",
+      next_sale: "下次優惠：{d}", stock_hidden: "庫存需會員登入・追蹤規格及價格", check_failed: "最後更新：{t}", never_updated: "尚未更新",
       b_in: "有貨", b_out: "售罄", b_unk: "庫存不明", from: "",
       mk_member: "丸久小山園只向會員顯示庫存，因此以會員帳戶檢查，每件商品約每 2 小時更新一次。",
       mk_guest: "丸久小山園只向會員顯示庫存；現時只追蹤規格及價格，庫存顯示為「不明」。",
@@ -256,7 +256,10 @@
         ? `<span><b>${b.in_stock}</b> ${T("in_stock")}</span><span><b>${b.sold_out}</b> ${T("sold_out")}</span>`
         : `<span><b>${b.total}</b> ${T("sizes")}</span>`;
       let note = "";
-      if (b.error) note = `<div class="bnote err" title="${esc(b.error)}">${esc(T("check_failed", { t: ago(b.last_ok) }))}</div>`;
+      if (b.error) {
+        const when = b.last_ok ? new Date(b.last_ok).toLocaleString(locale(), { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+        note = `<div class="bnote" title="${esc(b.error)}">${esc(when ? T("check_failed", { t: when }) : T("never_updated"))}</div>`;
+      }
       else if (b.schedule && b.next_dates?.length) note = `<div class="bnote sale">${esc(T("next_sale", { d: new Date(b.next_dates[0] + "T00:00:00").toLocaleDateString(locale(), { month: "short", day: "numeric" }) }))}</div>`;
       else if (!b.stock_visible) note = `<div class="bnote">${esc(T("stock_hidden"))}</div>`;
       return `<button class="bcard ${state.brandFilter === b.id ? "active" : ""}" data-brand="${b.id}" type="button">
