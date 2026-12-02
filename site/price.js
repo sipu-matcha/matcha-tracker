@@ -1,0 +1,188 @@
+(() => {
+  "use strict";
+  const $ = (s, el = document) => el.querySelector(s);
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } },
+  };
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  const I18N = {
+    en: {
+      title: "Matcha prices", subtitle: "Official prices over the years vs the resale market", to_stock: "Stock",
+      cur_hkd: "Prices in HK$", cur_twd: "Prices in NT$", cur_usd: "Prices in US$", cur_none: "Yen only",
+      ps_brand: "By brand", ps_rise: "Biggest official price rise", ps_premium: "Biggest resale markup", ps_pergram: "Price per gram",
+      all_brands: "All brands",
+      how: "Official price = the shop's own price for the reference size. History comes from archived copies of the official product pages (Internet Archive) plus this site's own daily record. Resale = listings found on 露天 Ruten (Taiwan) and international reseller shops (Wafuu, Japan With Love); markups compare price per gram. Instagram / Threads / Shopee listings can't be read automatically, so they aren't included.",
+      footer: "Exchange rates are daily and approximate. Resale prices exclude shipping; listings can be outdated or sold out. Beware of counterfeits on resale platforms.",
+      official: "Official", now: "now", per_g: "/g", since: "since {d}", no_hist: "No older official price found yet",
+      resale: "Resale listings", no_resale: "No resale listings found today", markup: "markup", cheaper: "below official",
+      size_unknown: "size not stated", out: "sold out", ref: "Reference size: {s}",
+      summary: "<b>{n}</b> classic matcha · official prices up <b class=\"bad\">{r}</b> on average since the oldest record · resale averages <b class=\"bad\">{p}</b> above official",
+      summary_nores: "<b>{n}</b> classic matcha · official prices up <b class=\"bad\">{r}</b> on average since the oldest record",
+      updated: "Resale checked {d}", hist_pts: "{n} price points",
+    },
+    zh: {
+      title: "抹茶價格走勢", subtitle: "官方價格歷年變化 對比 轉售市場價格", to_stock: "庫存",
+      cur_hkd: "價格顯示：港幣", cur_twd: "價格顯示：新台幣", cur_usd: "價格顯示：美元", cur_none: "只顯示日圓",
+      ps_brand: "按品牌", ps_rise: "官方漲幅最大", ps_premium: "轉售溢價最高", ps_pergram: "每克價格",
+      all_brands: "所有品牌",
+      how: "官方價格＝茶舖官網的參考規格售價。歷年價格來自官網商品頁的網頁封存（Internet Archive），並加上本站每日記錄。轉售價格來自露天拍賣（台灣）及國際轉售網店（Wafuu、Japan With Love），溢價以每克價格比較。Instagram／Threads／蝦皮的貼文及商品無法自動讀取，故未包括在內。",
+      footer: "匯率每日更新，換算僅供參考。轉售價格不含運費，商品資料可能過時或已售罄。轉售平台或有假貨，購買時請小心。",
+      official: "官方價格", now: "現價", per_g: "／克", since: "自 {d}", no_hist: "暫未找到較舊的官方價格",
+      resale: "轉售價格", no_resale: "今日未找到轉售商品", markup: "溢價", cheaper: "低於官方價",
+      size_unknown: "未註明規格", out: "售罄", ref: "參考規格：{s}",
+      summary: "<b>{n}</b> 款經典抹茶・官方價格自最早記錄平均上升 <b class=\"bad\">{r}</b>・轉售價格平均高於官方 <b class=\"bad\">{p}</b>",
+      summary_nores: "<b>{n}</b> 款經典抹茶・官方價格自最早記錄平均上升 <b class=\"bad\">{r}</b>",
+      updated: "轉售價格更新於 {d}", hist_pts: "{n} 個價格記錄",
+    },
+  };
+  const state = {
+    lang: store.get("mw.lang", null) || ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en"),
+    cur: store.get("mw.cur", "HKD"),
+    brand: "", sort: "",
+  };
+  const T = (k, v) => { let s = I18N[state.lang][k] ?? I18N.en[k] ?? k; if (v) for (const [a, b] of Object.entries(v)) s = s.replace("{" + a + "}", b); return s; };
+  const locale = () => (state.lang === "zh" ? "zh-HK" : "en");
+  const SYMBOL = { JPY: "¥", HKD: "HK$", TWD: "NT$", USD: "US$" };
+  let RATES = { JPY: 1, HKD: 0.049, TWD: 0.21, USD: 0.0063 };
+  const fmt = (n, cur) => n == null ? "" : (SYMBOL[cur] || cur + " ") + Number(n).toLocaleString("en-US",
+    { maximumFractionDigits: cur === "USD" && n < 100 ? 2 : 0, minimumFractionDigits: cur === "USD" && n < 100 ? 2 : 0 });
+  const conv = (jpy) => (state.cur && jpy != null ? " ≈ " + fmt(jpy * RATES[state.cur], state.cur) : "");
+  const pct = (x) => (x >= 0 ? "+" : "") + Math.round(x * 100) + "%";
+
+  let D = {};
+
+  async function getJSON(p, d) { try { const r = await fetch(p + "?t=" + Date.now(), { cache: "no-store" }); return r.ok ? r.json() : d; } catch { return d; } }
+
+  function officialItem(c) {
+    const cands = D.items.filter((i) => i.brand === c.brand && !i.missing &&
+      i.product.toLowerCase().includes(c.official.toLowerCase()) &&
+      (!c.size || (i.product + " " + (i.variant || "")).toLowerCase().includes(c.size.toLowerCase())));
+    cands.sort((a, b) => (a.product.includes("【EN】") - b.product.includes("【EN】")) ||
+      (/large/i.test(a.product) - /large/i.test(b.product)) || a.product.length - b.product.length);
+    return cands[0] || null;
+  }
+  const yenOf = (it) => !it ? null : (it.currency && it.currency !== "JPY") ? (it.base_price || {}).price || null : it.price;
+
+  function build() {
+    const rows = [];
+    for (const c of D.classics) {
+      const it = officialItem(c);
+      const now = yenOf(it);
+      const pts = new Map();
+      for (const [d, p] of (D.hist[c.key] || [])) pts.set(d, p);
+      if (it) for (const [d, p] of (D.log[it.id] || [])) pts.set(d, p);
+      if (now) pts.set(new Date().toISOString().slice(0, 10), now);
+      const series = [...pts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+      const first = series[0];
+      const rise = first && now && series.length > 1 && first[0] < series[series.length - 1][0] ? now / first[1] - 1 : null;
+      const perg = now && c.grams ? now / c.grams : null;
+      const resale = (D.resale[c.key] || []).map((x) => {
+        const g = x.grams || null;
+        const rp = x.price_jpy != null && g ? x.price_jpy / g : null;
+        return { ...x, perg: rp, prem: rp && perg ? rp / perg - 1 : (x.price_jpy && now && !g ? x.price_jpy / now - 1 : null) };
+      }).sort((a, b) => (a.perg ?? 1e12) - (b.perg ?? 1e12));
+      const prems = resale.map((x) => x.prem).filter((x) => x != null);
+      rows.push({ c, it, now, series, rise, perg, resale, avgPrem: prems.length ? prems.reduce((a, b) => a + b, 0) / prems.length : null,
+        prio: (D.brands.find((b) => b.id === c.brand) || {}).priority || 99 });
+    }
+    return rows;
+  }
+
+  function chart(series) {
+    if (series.length < 2) return "";
+    const W = 300, H = 92, P = 6;
+    const xs = series.map(([d]) => Date.parse(d)), ys = series.map(([, p]) => p);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys) * 0.92, y1 = Math.max(...ys) * 1.05;
+    const X = (x) => P + (x1 === x0 ? 0 : (x - x0) / (x1 - x0)) * (W - 2 * P);
+    const Y = (y) => H - 16 - (y1 === y0 ? 0 : (y - y0) / (y1 - y0)) * (H - 26);
+    let path = "";
+    series.forEach(([d, p], k) => {   // step line: a price holds until the next change
+      const x = X(Date.parse(d)), y = Y(p);
+      path += k === 0 ? `M${x},${y}` : `H${x}V${y}`;
+    });
+    const dots = series.map(([d, p]) => `<circle cx="${X(Date.parse(d))}" cy="${Y(p)}" r="2.6"><title>${esc(d)} ¥${p.toLocaleString()}</title></circle>`).join("");
+    const yr = (d) => d.slice(0, 7);
+    return `<svg class="pchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="price history">
+      <path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2"/>${dots}
+      <text x="${P}" y="${H - 3}" class="ax">${esc(yr(series[0][0]))}</text>
+      <text x="${W - P}" y="${H - 3}" class="ax" text-anchor="end">${esc(yr(series[series.length - 1][0]))}</text></svg>`;
+  }
+
+  function card(r) {
+    const { c, it, now, series, rise, perg, resale } = r;
+    const brand = D.brands.find((b) => b.id === c.brand) || { name: c.brand, name_ja: "" };
+    const name = state.lang === "zh" ? c.ja : c.en;
+    const sub = state.lang === "zh" ? c.en : c.ja;
+    const img = it && it.image ? `<img loading="lazy" src="${esc(it.image)}" alt="" referrerpolicy="no-referrer">` : "";
+    const riseTxt = rise != null ? `<span class="rise ${rise > 0 ? "up" : "down"}">${pct(rise)}</span> <span class="muted">${T("since", { d: esc(series[0][0].slice(0, 7)) })}</span>` : `<span class="muted">${T("no_hist")}</span>`;
+    const res = resale.length ? `<table class="rs"><tbody>${resale.map((x) => `<tr class="${x.available ? "" : "rs-out"}">
+        <td><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)}</a><div class="muted">${esc(x.region)}</div></td>
+        <td class="num">${fmt(x.price, x.currency)}${x.currency !== "JPY" && x.price_jpy ? `<div class="muted">¥${x.price_jpy.toLocaleString()}</div>` : ""}</td>
+        <td class="num">${x.grams ? x.grams + "g" : `<span class="muted">${T("size_unknown")}</span>`}${x.perg ? `<div class="muted">¥${Math.round(x.perg)}${T("per_g")}</div>` : ""}</td>
+        <td class="num">${x.prem != null ? `<b class="${x.prem > 0 ? "bad" : "ok"}">${pct(x.prem)}</b>` : ""}${x.available ? "" : `<div class="muted">${T("out")}</div>`}</td></tr>`).join("")}</tbody></table>`
+      : `<p class="muted">${T("no_resale")}</p>`;
+    return `<article class="pr-card">
+      <div class="pr-head">${img}<div><div class="br">${esc(state.lang === "zh" ? brand.name_ja || brand.name : brand.name)}</div>
+        <h3 class="nm">${it ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(name)}</a>` : esc(name)}</h3>
+        <div class="muted">${esc(sub)} · ${T("ref", { s: c.grams + "g" })}</div></div></div>
+      <div class="pr-official"><div><div class="muted">${T("official")} · ${T("now")}</div>
+        <div class="big">${now ? "¥" + now.toLocaleString() : "—"}<span class="muted">${conv(now)}</span></div>
+        <div class="muted">${perg ? "¥" + Math.round(perg) + T("per_g") : ""}</div><div>${riseTxt}</div></div>
+        <div>${chart(series)}<div class="muted small">${series.length > 1 ? T("hist_pts", { n: series.length }) : ""}</div></div></div>
+      <div class="pr-resale"><div class="muted">${T("resale")}</div>${res}</div></article>`;
+  }
+
+  function render() {
+    document.documentElement.lang = state.lang === "zh" ? "zh-Hant" : "en";
+    document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = T(el.dataset.i18n)));
+    $("#btn-lang").textContent = state.lang === "zh" ? "EN" : "中文";
+    document.title = T("title") + " · Matcha Watch";
+    const sel = $("#p-brand");
+    const brands = [...new Set(D.classics.map((c) => c.brand))];
+    sel.innerHTML = `<option value="">${esc(T("all_brands"))}</option>` + brands.map((id) => {
+      const b = D.brands.find((x) => x.id === id) || { name: id };
+      return `<option value="${id}">${esc(state.lang === "zh" ? b.name_ja || b.name : b.name)}</option>`;
+    }).join("");
+    sel.value = state.brand;
+    $("#p-cur").value = state.cur;
+
+    let rows = build();
+    const rises = rows.map((r) => r.rise).filter((x) => x != null);
+    const prems = rows.flatMap((r) => r.resale.map((x) => x.prem)).filter((x) => x != null);
+    const avg = (a) => a.reduce((s, x) => s + x, 0) / a.length;
+    $("#pr-summary").innerHTML = (prems.length ? T("summary", { n: rows.length, r: rises.length ? pct(avg(rises)) : "—", p: pct(avg(prems)) })
+      : T("summary_nores", { n: rows.length, r: rises.length ? pct(avg(rises)) : "—" })) +
+      (D.resaleUpdated ? ` · <span class="muted">${esc(T("updated", { d: new Date(D.resaleUpdated).toLocaleDateString(locale()) }))}</span>` : "");
+
+    if (state.brand) rows = rows.filter((r) => r.c.brand === state.brand);
+    const by = { rise: (r) => -(r.rise ?? -9), premium: (r) => -(r.avgPrem ?? -9), pergram: (r) => -(r.perg ?? 0) };
+    if (by[state.sort]) rows.sort((a, b) => by[state.sort](a) - by[state.sort](b));
+    else rows.sort((a, b) => a.prio - b.prio);
+    $("#classics").innerHTML = rows.map(card).join("");
+  }
+
+  $("#btn-lang").addEventListener("click", () => { state.lang = state.lang === "zh" ? "en" : "zh"; store.set("mw.lang", state.lang); render(); });
+  $("#btn-theme").addEventListener("click", () => {
+    const root = document.documentElement;
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark"; store.set("mw.theme", root.dataset.theme);
+  });
+  $("#p-brand").addEventListener("input", (e) => { state.brand = e.target.value; render(); });
+  $("#p-cur").addEventListener("input", (e) => { state.cur = e.target.value; store.set("mw.cur", state.cur); render(); });
+  $("#p-sort").addEventListener("input", (e) => { state.sort = e.target.value; render(); });
+  const theme = store.get("mw.theme", null);
+  if (theme) document.documentElement.dataset.theme = theme;
+
+  (async () => {
+    const [items, classics, hist, log, resale, rates, brands] = await Promise.all([
+      getJSON("data/items.json", { items: [] }), getJSON("data/classics.json", { classics: [] }),
+      getJSON("data/price_history.json", { history: {} }), getJSON("data/price_log.json", { prices: {} }),
+      getJSON("data/resale.json", { listings: {} }), getJSON("data/rates.json", null), getJSON("data/brands.json", { brands: [] })]);
+    if (rates && rates.rates) RATES = rates.rates;
+    D = { items: items.items, classics: classics.classics, hist: hist.history || {}, log: log.prices || {},
+      resale: resale.listings || {}, resaleUpdated: resale.updated, brands: brands.brands };
+    render();
+  })();
+})();

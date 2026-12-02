@@ -1,0 +1,172 @@
+{
+ "updated": "2026-12-02T07:19:48+00:00",
+ "listings": {
+  "marukyu-aoarashi": [],
+  "marukyu-isuzu": [],
+  "marukyu-wako": [],
+  "marukyu-yugen": [],
+  "marukyu-unkaku": [
+   {
+    "source": "露天 Ruten",
+    "region": "Taiwan",
+    "title": "丸久小山園抹茶 雲鶴 20g賞味期：26.3",
+    "url": "https://www.ruten.com.tw/item/show?22631260057509",
+    "price": 2068,
+    "currency": "TWD",
+    "price_jpy": 10058,
+    "grams": 20.0,
+    "available": true
+   }
+  ],
+  "marukyu-kinrin": [
+   {
+    "source": "Japan With Love",
+    "region": "Ships worldwide",
+    "title": "Marukyu Hill Garden Kinrin Matcha 20g Can Premium Japanese Green Tea",
+    "url": "https://japanwithlovestore.com/products/marukyu-hill-garden-kinrin-matcha-20g-can-premium-japanese-green-tea",
+    "price": 36.32,
+    "currency": "USD",
+    "price_jpy": 5824,
+    "grams": 20.0,
+    "available": true
+   },
+   {
+    "source": "Japan With Love",
+    "region": "Ships worldwide",
+    "title": "Marukyu Koyamaen Kinrin Uji Matcha Powder Japanese Green Tea 40g",
+    "url": "https://japanwithlovestore.com/products/marukyu-koyamaen-kinrin-uji-matcha-powder-japanese-green-tea-40g",
+    "price": 53.68,
+    "currency": "USD",
+    "price_jpy": 8608,
+    "grams": 40.0,
+    "available": true
+   }
+  ],
+  "marukyu-chigi": [
+   {
+    "source": "Japan With Love",
+    "region": "Ships worldwide",
+    "title": "Marukyu Hill Garden Usucha Matcha 40g Light Brown and White Chigi Can",
+    "url": "https://japanwithlovestore.com/products/marukyu-hill-garden-usucha-matcha-40g-light-brown-and-white-chigi-can",
+    "price": 33.43,
+    "currency": "USD",
+    "price_jpy": 5361,
+    "grams": 40.0,
+    "available": true
+   }
+  ],
+  "marukyu-tenju": [
+   {
+    "source": "Japan With Love",
+    "region": "Ships worldwide",
+    "title": "Marukyu Koyamaen Tenjyu Extra Premium Uji Matcha Japanese Green Tea 40g",
+    "url": "https://japanwithlovestore.com/products/marukyu-koyamaen-tenjyu-extra-premium-uji-matcha-japanese-green-tea-40g",
+    "price": 354.64,
+    "currency": "USD",
+    "price_jpy": 56870,
+    "grams": 40.0,
+    "available": true
+   }
+  ],
+  "marukyu-choan": [
+   {
+    "source": "Japan With Love",
+    "region": "Ships worldwide",
+    "title": "Marukyu Koyamaen Choan Premium Uji Matcha Powder 40G Japanese Green Tea",
+    "url": "https://japanwithlovestore.com/products/marukyu-koyamaen-choan-premium-uji-matcha-powder-40g-japanese-green-tea",
+    "price": 129.29,
+    "currency": "USD",
+    "price_jpy": 20733,
+    "grams": 40.0,
+    "available": true
+   }
+  ],
+  "ippodo-sayaka": [
+   {
+    "source": "Wafuu",
+    "region": "HK / Macau",
+    "title": "Ippodo Tea Shop Matcha Sayaka no Mukashi 20g  Kyoto  with Pocket Tissue",
+    "url": "https://wafuu.com/products/ippodo-tea-shop-matcha-sayaka-no-mukashi-20g-kyoto-with-pocket-tissue",
+    "price": 4353.0,
+    "currency": "JPY",
+    "price_jpy": 4353,
+    "grams": 20.0,
+    "available": true
+   }
+  ],
+  "ippodo-ummon": [
+   {
+    "source": "Japan With Love",
+    "region": "Ships worldwide",
+    "title": "Ippodo Tea Shop Matcha Unmon No Mukashi 40G Can Premium Green Tea",
+    "url": "https://japanwithlovestore.com/products/ippodo-tea-shop-matcha-unmon-no-mukashi-40g-can-premium-green-tea",
+    "price": 85.74,
+    "currency": "USD",
+    "price_jpy": 13749,
+    "grams": 40.0,
+    "available": false
+   },
+   {
+    "source": "Japan With Love",
+    "region": "Ships worldwide",
+    "title": "Ippodo Tea Shop Unmon No Mukashi Matcha Powder 20g - Japanese Tea Kyoto",
+    "url": "https://japanwithlovestore.com/products/ippodo-tea-shop-unmon-no-mukashi-matcha-powder-20g-japanese-tea-kyoto",
+    "price": 59.26,
+    "currency": "USD",
+    "price_jpy": 9503,
+    "grams": 20.0,
+    "available": false
+   }
+  ],
+  "ippodo-ikuyo": [
+   {
+    "source": "Japan With Love",
+    "region": "Ships worldwide",
+    "title": "Ippodo Tea Shop Matcha Ikuyo No Mukashi 30g Box | Kyoto Japanese Powder Tea",
+    "url": "https://japanwithlovestore.com/products/ippodo-tea-shop-matcha-ikuyo-no-mukashi-30g-box-kyoto-japanese-powder-tea",
+    "price": 29.89,
+    "currency": "USD",
+    "price_jpy": 4793,
+    "grams": 30.0,
+    "available": false
+   }
+  ],
+  "ippodo-kanza": [],
+  "ippodo-kuon": [],
+  "ippodo-kan": [
+   {
+    "source": "露天 Ruten",
+    "region": "Taiwan",
+    "title": "日本 一保堂茶舖 關之白 抹茶粉 下午茶 日本茶 伴手禮 抹茶 甜點  【愛購者】",
+    "url": "https://www.ruten.com.tw/item/show?22111188690054",
+    "price": 1699,
+    "currency": "TWD",
+    "price_jpy": 8263,
+    "grams": null,
+    "available": true
+   }
+  ],
+  "ippodo-wakaki": [],
+  "yamamasa-samidori": [],
+  "yamamasa-ogurayama": [],
+  "yamamasa-matsukaze": [],
+  "yamamasa-yomo": [],
+  "yamamasa-shikibu": [],
+  "yamamasa-tennouzan": [],
+  "horii-ujimukashi": [],
+  "horii-agata": [],
+  "kanbayashi-ayanomori": [],
+  "kanbayashi-biwa": [],
+  "tokichi-hatsumukashi": [],
+  "gion-seifu": [],
+  "gion-kyomukashi": [],
+  "fukujuen-shiro": [],
+  "hatoya-midori": [],
+  "hatoya-ichi": []
+ },
+ "sources": [
+  "露天 Ruten (Taiwan)",
+  "Wafuu (HK / Macau)",
+  "Japan With Love (Ships worldwide)"
+ ]
+}

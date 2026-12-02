@@ -253,3 +253,37 @@ dialog::backdrop { background: rgba(10, 15, 5, .45); }
 .flag.newr { top: auto; bottom: 58px; left: 10px; background: #1f5f8b; color: #fff; }
 .b-news { background: var(--new-bg); color: var(--new); }
 @media (max-width: 560px) { .flag.newr { bottom: 50px; } }
+
+/* ---------- price page ---------- */
+.pr-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; padding-bottom: 30px; }
+.pr-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; box-shadow: var(--shadow); }
+.pr-head { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: center; }
+.pr-head img { width: 64px; height: 64px; object-fit: contain; background: #fff; border-radius: 8px; }
+.pr-head .nm { margin: 0; font-size: 16px; }
+.pr-head .nm a { color: inherit; text-decoration: none; }
+.pr-official { display: grid; grid-template-columns: 1fr 1.25fr; gap: 10px; margin: 10px 0; align-items: center; }
+.pr-official .big { font-size: 22px; font-weight: 750; line-height: 1.2; }
+.pr-official .big .muted { font-size: 13px; font-weight: 500; margin-left: 4px; }
+.muted { color: var(--muted); font-size: 12.5px; }
+.small { font-size: 11px; }
+.rise { font-weight: 800; font-size: 15px; }
+.rise.up { color: var(--bad); }
+.rise.down { color: var(--ok); }
+.pchart { width: 100%; height: auto; }
+.pchart circle { fill: var(--accent); }
+.pchart .ax { font-size: 10px; fill: var(--muted); }
+.pr-resale { border-top: 1px solid var(--line); padding-top: 8px; }
+.rs { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 4px; }
+.rs td { padding: 5px 4px; border-bottom: 1px dashed var(--line); vertical-align: top; }
+.rs tr:last-child td { border-bottom: 0; }
+.rs .num { text-align: right; white-space: nowrap; }
+.rs a { font-weight: 600; }
+.rs-out { opacity: .55; }
+b.ok { color: var(--ok); } b.bad { color: var(--bad); }
+a.btn { text-decoration: none; display: inline-flex; align-items: center; }
+@media (max-width: 560px) {
+  .pr-list { grid-template-columns: 1fr; }
+  .pr-official { grid-template-columns: 1fr; }
+}
+.sizes-note { display: block; width: 100%; font-size: 11.5px; color: var(--muted); }
+.summary .sizes-note { display: inline; width: auto; }

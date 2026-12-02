@@ -325,20 +325,27 @@ def marukyu(opts):
             continue
         seen_urls.add(a["href"])
         seq = re.search(r"\d+", li.get("id") or "")
-        cards.append((a["href"], name, img, "outofstock" in (li.get("class") or []), int(seq.group()) if seq else None))
+        cls = li.get("class") or []
+        cards.append((a["href"], name, img, "outofstock" in cls, int(seq.group()) if seq else None, "instock" in cls))
 
     # Visit order: products we've never seen; then (when logged in) products whose stock is still unknown;
     # then the ones checked longest ago.
-    def visit_key(url):
+    # Visit order: never seen -> (member) products the catalogue marks in stock, so per-size stock and restocks are
+    # caught every run -> stock still unknown -> checked longest ago. Out-of-stock products need no visit: the
+    # catalogue already says every size is sold out.
+    def visit_key(card):
+        url, in_stock = card[0], card[5]
         olds = prev_by_url.get(url)
         if not olds:
             return (0, "")
+        if member and in_stock:
+            return (1, "")
         unknown = member and any(o.get("available") is None for o in olds)
-        return (1 if unknown else 2, min((o.get("checked_at") or "") for o in olds))
-    to_fetch = {c[0] for c in sorted(cards, key=lambda c: visit_key(c[0]))[:batch]}
+        return (2 if unknown else 3, min((o.get("checked_at") or "") for o in olds))
+    to_fetch = {c[0] for c in sorted(cards, key=visit_key)[:batch]}
 
     items, debug_saved, blocked = [], False, False
-    for url, name, img, listing_out, seq in cards:
+    for url, name, img, listing_out, seq, _listing_in in cards:
         slug = url.rstrip("/").rsplit("/", 1)[-1]
         rows = None
         if url in to_fetch and not blocked:

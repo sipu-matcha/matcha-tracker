@@ -1,0 +1,45 @@
+{
+ "note": "Most popular classic matcha per brand, for the price page. 'official' = substring of the product name in items.json, 'size' = reference size label to compare (grams in 'grams'). 'aliases' = names resellers use (romaji / kanji / Chinese) for matching listings. 'q' = search phrase for international reseller shops.",
+ "classics": [
+  {"key": "marukyu-aoarashi", "brand": "marukyu", "ja": "青嵐", "en": "Aoarashi", "official": "Aoarashi", "size": "40g can", "grams": 40, "aliases": ["aoarashi", "青嵐", "青岚"], "q": "Marukyu Aoarashi"},
+  {"key": "marukyu-isuzu", "brand": "marukyu", "ja": "五十鈴", "en": "Isuzu", "official": "Isuzu", "size": "40g can", "grams": 40, "aliases": ["isuzu", "五十鈴", "五十铃"], "q": "Marukyu Isuzu"},
+  {"key": "marukyu-wako", "brand": "marukyu", "ja": "和光", "en": "Wako", "official": "Wako", "size": "40g can", "grams": 40, "aliases": ["wako", "和光"], "q": "Marukyu Wako"},
+  {"key": "marukyu-yugen", "brand": "marukyu", "ja": "又玄", "en": "Yugen", "official": "Yugen", "size": "40g can", "grams": 40, "aliases": ["yugen", "又玄"], "q": "Marukyu Yugen"},
+  {"key": "marukyu-unkaku", "brand": "marukyu", "ja": "雲鶴", "en": "Unkaku", "official": "Unkaku", "size": "40g can", "grams": 40, "aliases": ["unkaku", "雲鶴", "云鹤"], "q": "Marukyu Unkaku"},
+  {"key": "marukyu-kinrin", "brand": "marukyu", "ja": "金輪", "en": "Kinrin", "official": "Kinrin", "size": "40g can", "grams": 40, "aliases": ["kinrin", "金輪", "金轮"], "q": "Marukyu Kinrin"},
+  {"key": "marukyu-chigi", "brand": "marukyu", "ja": "千木の白", "en": "Chigi no Shiro", "official": "Chigi no Shiro", "size": "40g can", "grams": 40, "aliases": ["chigi", "千木の白", "千木之白"], "q": "Marukyu Chigi no Shiro"},
+  {"key": "marukyu-tenju", "brand": "marukyu", "ja": "天授", "en": "Tenju", "official": "Tenju", "size": "40g can", "grams": 40, "aliases": ["tenju", "tenjyu", "天授"], "q": "Marukyu Tenju"},
+  {"key": "marukyu-choan", "brand": "marukyu", "ja": "長安", "en": "Choan", "official": "Choan", "size": "40g can", "grams": 40, "aliases": ["choan", "長安", "长安"], "q": "Marukyu Choan"},
+
+  {"key": "ippodo-sayaka", "brand": "ippodo", "ja": "明昔（さやかの昔）", "en": "Sayaka-no-mukashi", "official": "Sayaka-no-mukashi", "size": "20g Box", "grams": 20, "aliases": ["sayaka", "さやか", "明昔"], "q": "Ippodo Sayaka"},
+  {"key": "ippodo-ummon", "brand": "ippodo", "ja": "雲門の昔", "en": "Ummon-no-mukashi", "official": "Ummon-no-mukashi", "size": "20g Box", "grams": 20, "aliases": ["ummon", "unmon", "雲門", "云门"], "q": "Ippodo Ummon"},
+  {"key": "ippodo-ikuyo", "brand": "ippodo", "ja": "幾世の昔", "en": "Ikuyo-no-mukashi", "official": "Ikuyo-no-mukashi", "size": "20g Box", "grams": 20, "aliases": ["ikuyo", "幾世", "几世"], "q": "Ippodo Ikuyo"},
+  {"key": "ippodo-kanza", "brand": "ippodo", "ja": "閑坐", "en": "Kanza", "official": "Kanza", "size": "20g Box", "grams": 20, "aliases": ["kanza", "閑坐", "勘座"], "q": "Ippodo Kanza"},
+  {"key": "ippodo-kuon", "brand": "ippodo", "ja": "久遠", "en": "Kuon", "official": "Kuon", "size": "20g Box", "grams": 20, "aliases": ["kuon", "久遠", "久远"], "q": "Ippodo Kuon"},
+  {"key": "ippodo-kan", "brand": "ippodo", "ja": "関の白", "en": "Kan-no-shiro", "official": "Kan-no-shiro", "size": "20g Box", "grams": 20, "aliases": ["kan-no-shiro", "kan no shiro", "関の白", "關之白", "关之白"], "q": "Ippodo Kan no shiro"},
+  {"key": "ippodo-wakaki", "brand": "ippodo", "ja": "若き白", "en": "Wakaki-shiro", "official": "Wakaki-shiro", "size": "20g Box", "grams": 20, "aliases": ["wakaki", "若き白", "若木"], "q": "Ippodo Wakaki"},
+
+  {"key": "yamamasa-samidori", "brand": "yamamasa", "ja": "さみどり", "en": "Samidori", "official": "さみどり", "size": "30g缶", "grams": 30, "aliases": ["samidori", "さみどり", "早綠", "早绿"], "q": "Yamamasa Samidori"},
+  {"key": "yamamasa-ogurayama", "brand": "yamamasa", "ja": "小倉山", "en": "Ogurayama", "official": "【抹茶】小倉山", "size": "30g缶", "grams": 30, "aliases": ["ogurayama", "小倉山", "小仓山"], "q": "Yamamasa Ogurayama"},
+  {"key": "yamamasa-matsukaze", "brand": "yamamasa", "ja": "松風", "en": "Matsukaze", "official": "【抹茶】松風", "size": "30g缶", "grams": 30, "aliases": ["matsukaze", "松風", "松风"], "q": "Yamamasa Matsukaze"},
+  {"key": "yamamasa-yomo", "brand": "yamamasa", "ja": "四方の薫", "en": "Yomo no Kaori", "official": "四方の薫", "size": "30g缶", "grams": 30, "aliases": ["yomo no kaori", "四方の薫", "四方之薰"], "q": "Yamamasa Yomo no Kaori"},
+  {"key": "yamamasa-shikibu", "brand": "yamamasa", "ja": "式部の昔", "en": "Shikibu no Mukashi", "official": "式部の昔", "size": "30g缶", "grams": 30, "aliases": ["shikibu", "式部"], "q": "Yamamasa Shikibu"},
+  {"key": "yamamasa-tennouzan", "brand": "yamamasa", "ja": "天王山", "en": "Tennouzan", "official": "天王山", "size": "30g缶", "grams": 30, "aliases": ["tennouzan", "tennozan", "天王山"], "q": "Yamamasa Tennouzan"},
+
+  {"key": "horii-ujimukashi", "brand": "horii", "ja": "宇治昔", "en": "Uji Mukashi", "official": "抹茶　宇治昔", "size": "30g", "grams": 30, "aliases": ["uji mukashi", "宇治昔"], "q": "Horii Shichimeien Uji Mukashi"},
+  {"key": "horii-agata", "brand": "horii", "ja": "縣の白", "en": "Agata no Shiro", "official": "抹茶　縣の白", "size": "30g", "grams": 30, "aliases": ["agata", "縣の白", "县之白"], "q": "Horii Shichimeien Agata no Shiro"},
+
+  {"key": "kanbayashi-ayanomori", "brand": "kanbayashi", "ja": "綾の森", "en": "Aya no Mori", "official": "綾の森", "size": "40g", "grams": 40, "aliases": ["aya no mori", "綾の森", "綾之森"], "q": "Kanbayashi Aya no Mori"},
+  {"key": "kanbayashi-biwa", "brand": "kanbayashi", "ja": "琵琶の白", "en": "Biwa no Shiro", "official": "琵琶の白", "size": "40g", "grams": 40, "aliases": ["biwa no shiro", "琵琶の白", "琵琶之白"], "q": "Kanbayashi Biwa no Shiro"},
+
+  {"key": "tokichi-hatsumukashi", "brand": "tokichi", "ja": "初昔", "en": "Hatsu Mukashi", "official": "初昔／", "size": "", "grams": 30, "aliases": ["hatsu mukashi", "hatsu-mukashi", "初昔"], "q": "Nakamura Tokichi Hatsu Mukashi"},
+
+  {"key": "gion-seifu", "brand": "giontsujiri", "ja": "清風", "en": "Seifu", "official": "抹茶 清風", "size": "40g", "grams": 40, "aliases": ["seifu", "清風", "清风"], "q": "Tsujiri Seifu matcha"},
+  {"key": "gion-kyomukashi", "brand": "giontsujiri", "ja": "京昔", "en": "Kyo Mukashi", "official": "抹茶 京昔", "size": "40g", "grams": 40, "aliases": ["kyo mukashi", "京昔"], "q": "Tsujiri Kyo Mukashi"},
+
+  {"key": "fukujuen-shiro", "brand": "fukujuen", "ja": "石臼挽き抹茶 白", "en": "Stone-milled Shiro", "official": "石臼挽き抹茶 白", "size": "40g袋", "grams": 40, "aliases": ["石臼挽き抹茶 白", "石臼挽抹茶 白", "stone milled matcha shiro"], "q": "Fukujuen stone milled matcha"},
+
+  {"key": "hatoya-midori", "brand": "hatoya", "ja": "Midori", "en": "Midori", "official": "Midori", "size": "20g", "grams": 20, "aliases": ["hatoya midori"], "q": "Hatoya Midori matcha"},
+  {"key": "hatoya-ichi", "brand": "hatoya", "ja": "抹茶 一", "en": "Matcha Ichi", "official": "Matcha Ichi", "size": "20g", "grams": 20, "aliases": ["matcha ichi", "hatoya"], "q": "Hatoya Matcha Ichi"}
+ ]
+}

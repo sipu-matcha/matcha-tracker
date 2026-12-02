@@ -36,7 +36,7 @@
       allow_notif: "Allow notifications", notif_on: "Notifications on ✓", notif_blocked: "Blocked – allow in browser settings", notif_unsupported: "Not supported in this browser",
       cal_h: "📅 Sale calendar", cal_p: "Adds Morihan's monthly sale (every 20th) with a reminder the evening before.", cal_btn: "Add to calendar (.ics)",
       rss_h: "📰 RSS feed", rss_p: "Every restock, release and discount as a feed.", copy: "Copy", copied: "Copied", done: "Done",
-      in_stock: "in stock", sold_out: "sold out", unknown: "unknown", intl_shop: "international shop", posted_at: "Posted by the shop", member_expired: "Member login expired - update the MARUKYU_COOKIE secret", new_badge: "NEW", st_new: "New releases (last 14 days)", summary: "<b>{b}</b> shops · <b>{s}</b> matcha sizes tracked · <b class=\"ok\">{i}</b> in stock · <b class=\"bad\">{o}</b> sold out", summary_unk: "{u} unknown", summary_sale: "{n} on sale", member_off: "Member login not active - stock can't be read", shop_updated_at: "Shop data updated", detected_at: "Spotted by our check",
+      in_stock: "in stock", sold_out: "sold out", unknown: "unknown", intl_shop: "international shop", p_in: "in stock", p_out: "sold out", p_unk: "unknown", p_count: "products", sizes_line: "{i} of {s} sizes in stock", to_prices: "Prices", posted_at: "Posted by the shop", member_expired: "Member login expired - update the MARUKYU_COOKIE secret", new_badge: "NEW", st_new: "New releases (last 14 days)", summary: "<b>{b}</b> shops · <b>{s}</b> matcha products · <b class=\"ok\">{i}</b> in stock · <b class=\"bad\">{o}</b> sold out", summary_unk: "{u} unknown", summary_sale: "{n} on sale", member_off: "Member login not active - stock can't be read", shop_updated_at: "Shop data updated", detected_at: "Spotted by our check",
       time_note: "Times show when our automatic check (about every 30 min) spotted the change - not a restock or sale time announced by the shop. The actual change may have happened up to one check earlier.", on_sale: "on sale", listed: "listed", sizes: "sizes",
       next_sale: "Next sale: {d}", stock_hidden: "Stock needs member login · tracking sizes & prices", check_failed: "Last updated: {t}", never_updated: "Not updated yet",
       b_in: "In stock", b_out: "Sold out", b_unk: "Stock n/a", from: "from ",
@@ -44,7 +44,7 @@
       mk_guest: "Marukyu Koyamaen shows stock only to members; its sizes and prices are tracked but stock shows as unknown.",
       g_in: "In stock", g_some: "{n} of {m} sizes in stock", g_out: "Sold out", g_unk: "Stock unknown",
       hist_restock: "restocked {n}× · last {t}", hist_soldout: "sold out {t}",
-      count: "{g} products · {s} sizes · {i} in stock",
+      count: "{g} products · {s} sizes · {i} sizes in stock",
       no_match: "No items match.", no_watch: "You're not watching anything yet. Open the Stock tab and tap ☆ next to a size.",
       no_events: "No changes yet. The first check records what's in stock; restocks, new releases and discounts show up here from the next check on.",
       no_events_filtered: "No matching changes in the past 7 days.",
@@ -81,7 +81,7 @@
       allow_notif: "允許通知", notif_on: "已開啟通知 ✓", notif_blocked: "已封鎖，請在瀏覽器設定中允許", notif_unsupported: "此瀏覽器不支援通知",
       cal_h: "📅 優惠日曆", cal_p: "加入森半每月 20 日的優惠日，並於前一晚提醒。", cal_btn: "加入日曆（.ics）",
       rss_h: "📰 RSS 訂閱", rss_p: "所有補貨、新品及優惠消息。", copy: "複製", copied: "已複製", done: "完成",
-      in_stock: "有貨", sold_out: "售罄", unknown: "不明", intl_shop: "國際網店", posted_at: "官網發佈於", member_expired: "會員登入已過期，請更新 MARUKYU_COOKIE", new_badge: "NEW 新品", st_new: "新品（近 14 日）", summary: "<b>{b}</b> 家茶舖・追蹤 <b>{s}</b> 個抹茶規格・<b class=\"ok\">{i}</b> 個有貨・<b class=\"bad\">{o}</b> 個售罄", summary_unk: "{u} 個不明", summary_sale: "{n} 個優惠中", member_off: "會員登入未生效，暫時無法讀取庫存", shop_updated_at: "官網資料更新", detected_at: "本站偵測到",
+      in_stock: "有貨", sold_out: "售罄", unknown: "不明", intl_shop: "國際網店", p_in: "款有貨", p_out: "款售罄", p_unk: "款不明", p_count: "款", sizes_line: "{s} 個規格中 {i} 個有貨", to_prices: "價格走勢", posted_at: "官網發佈於", member_expired: "會員登入已過期，請更新 MARUKYU_COOKIE", new_badge: "NEW 新品", st_new: "新品（近 14 日）", summary: "<b>{b}</b> 家茶舖・<b>{s}</b> 款抹茶・<b class=\"ok\">{i}</b> 款有貨・<b class=\"bad\">{o}</b> 款售罄", summary_unk: "{u} 款不明", summary_sale: "{n} 款優惠中", member_off: "會員登入未生效，暫時無法讀取庫存", shop_updated_at: "官網資料更新", detected_at: "本站偵測到",
       time_note: "時間為本站自動檢查（約每 30 分鐘一次）偵測到變動的時間，並非官方公佈的補貨或優惠時間；實際變動可能早於此時間（最多約一次檢查的間隔）。", on_sale: "優惠中", listed: "已上架", sizes: "個規格",
       next_sale: "下次優惠：{d}", stock_hidden: "庫存需會員登入・追蹤規格及價格", check_failed: "最後更新：{t}", never_updated: "尚未更新",
       b_in: "有貨", b_out: "售罄", b_unk: "庫存不明", from: "",
@@ -89,7 +89,7 @@
       mk_guest: "丸久小山園只向會員顯示庫存；現時只追蹤規格及價格，庫存顯示為「不明」。",
       g_in: "有貨", g_some: "{m} 個規格中 {n} 個有貨", g_out: "售罄", g_unk: "庫存不明",
       hist_restock: "曾補貨 {n} 次・上次 {t}", hist_soldout: "{t}售罄",
-      count: "{g} 件商品・{s} 個規格・{i} 個有貨",
+      count: "{g} 款・{s} 個規格・{i} 個規格有貨",
       no_match: "沒有符合條件的商品。", no_watch: "你尚未關注任何商品。請到「庫存」分頁，按規格旁的 ☆。",
       no_events: "暫時未有變動。首次檢查只記錄現有庫存，之後的補貨、新品及優惠會在這裏顯示。",
       no_events_filtered: "過去 7 日沒有符合篩選條件的動態。",
@@ -361,25 +361,33 @@
 
   function renderBrands() {
     // Counts come straight from the item list the site shows (matcha only), so the top always matches the cards.
-    const tot = { sizes: 0, in: 0, out: 0, unk: 0, sale: 0 };
+    // Counted the same way as the product list: a product (one card, all its sizes) is "in stock" when any size is,
+    // "sold out" when every size is; sizes are shown as a second, smaller figure.
+    const tot = { prods: 0, in: 0, out: 0, unk: 0, sizes: 0, sizesIn: 0, sale: 0 };
     for (const b of state.brands) {
       const mine = state.items.filter((i) => i.brand === b.id && i.kind !== "other");
-      b.total = mine.length;
-      b.in_stock = mine.filter((i) => i.available === true).length;
-      b.sold_out = mine.filter((i) => i.available === false).length;
-      b.unknown = mine.filter((i) => i.available == null).length;
-      b.on_sale = mine.filter((i) => i.regular).length;
-      b.stock_visible = b.in_stock + b.sold_out > 0;
-      tot.sizes += b.total; tot.in += b.in_stock; tot.out += b.sold_out; tot.unk += b.unknown; tot.sale += b.on_sale;
+      const groups = groupItems(mine);
+      b.total = groups.length;
+      b.in_stock = groups.filter((g) => g.anyIn).length;
+      b.sold_out = groups.filter((g) => g.sizes.every((x) => x.available === false)).length;
+      b.unknown = b.total - b.in_stock - b.sold_out;
+      b.sizes = mine.length;
+      b.sizes_in = mine.filter((i) => i.available === true).length;
+      b.on_sale = groups.filter((g) => g.anySale).length;
+      b.stock_visible = mine.some((i) => i.available != null);
+      tot.prods += b.total; tot.in += b.in_stock; tot.out += b.sold_out; tot.unk += b.unknown;
+      tot.sizes += b.sizes; tot.sizesIn += b.sizes_in; tot.sale += b.on_sale;
     }
-    $("#summary").innerHTML = T("summary", { b: state.brands.length, s: tot.sizes, i: tot.in, o: tot.out }) +
-      (tot.unk ? ` · ${T("summary_unk", { u: tot.unk })}` : "") + (tot.sale ? ` · ${T("summary_sale", { n: tot.sale })}` : "");
+    $("#summary").innerHTML = T("summary", { b: state.brands.length, s: tot.prods, i: tot.in, o: tot.out }) +
+      (tot.unk ? ` · ${T("summary_unk", { u: tot.unk })}` : "") + (tot.sale ? ` · ${T("summary_sale", { n: tot.sale })}` : "") +
+      ` <span class="sizes-note">(${T("sizes_line", { i: tot.sizesIn, s: tot.sizes })})</span>`;
     $("#brands").innerHTML = state.brands.map((b) => {
       const pct = b.total ? Math.round(100 * b.in_stock / b.total) : 0;
       const stockLine = b.stock_visible
-        ? `<span><b>${b.in_stock}</b> ${T("in_stock")}</span><span><b>${b.sold_out}</b> ${T("sold_out")}</span>` +
-          (b.unknown ? `<span><b>${b.unknown}</b> ${T("unknown")}</span>` : "")
-        : `<span><b>${b.total}</b> ${T("sizes")}</span>`;
+        ? `<span><b>${b.in_stock}</b> ${T("p_in")}</span><span><b>${b.sold_out}</b> ${T("p_out")}</span>` +
+          (b.unknown ? `<span><b>${b.unknown}</b> ${T("p_unk")}</span>` : "") +
+          `<span class="sizes-note">${T("sizes_line", { i: b.sizes_in, s: b.sizes })}</span>`
+        : `<span><b>${b.total}</b> ${T("p_count")}</span>`;
       let note = "";
       if (b.error && /session expired/i.test(b.error)) {
         note = `<div class="bnote err">${esc(T("member_expired"))}</div>`;

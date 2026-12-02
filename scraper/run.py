@@ -407,6 +407,14 @@ def main(only=None):
     save("brands.json", {"updated": ts, "brands": brands_out})
     write_feed(events_log)
     update_rates()
+    # price page: our own record of official prices (every run) + resale listings (once a day)
+    try:
+        import prices
+        prices.record_official(list(items.values()), ts)
+        if not only:
+            prices.update_resale()
+    except Exception as ex:
+        print("  price data failed:", ex)
     write_ics()
     sent = notify(new_events)
     print(f"Done: {len(new_events)} new events, {sent} alerts sent.")
