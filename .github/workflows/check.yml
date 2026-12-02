@@ -2,7 +2,7 @@ name: Check matcha stock
 
 on:
   schedule:
-    - cron: "*/30 * * * *"   # every 30 minutes (GitHub may delay runs a few minutes)
+    - cron: "7,37 * * * *"   # backup timer; GitHub's scheduler is unreliable, so runs also chain themselves (job "next")
   workflow_dispatch: {}
   push:                      # deploy + check right away when the code changes (the bot's data commits don't trigger this)
     branches: [main]
@@ -12,14 +12,14 @@ permissions:
   contents: write
   pages: write
   id-token: write
-
-concurrency:
-  group: check
-  cancel-in-progress: false
+  actions: write
 
 jobs:
   check:
     runs-on: ubuntu-latest
+    concurrency:              # one check at a time; a newer request waits its turn
+      group: check
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -55,3 +55,19 @@ jobs:
           path: site
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Self-chaining timer: after each check (even a failed one), wait ~28 minutes and start the next check.
+  # Only one waiter exists at a time - a newer run replaces an older waiter.
+  next:
+    needs: check
+    if: always()
+    runs-on: ubuntu-latest
+    concurrency:
+      group: next-run
+      cancel-in-progress: true
+    steps:
+      - run: sleep 1680
+      - name: Start the next check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run check.yml --repo "${{ github.repository }}" --ref main
