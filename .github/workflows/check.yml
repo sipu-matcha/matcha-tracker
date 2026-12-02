@@ -1,4 +1,5 @@
 name: Check matcha stock
+# Repository: sipu-matcha/matcha-tracker  ->  https://sipu-matcha.github.io/matcha-tracker/
 
 on:
   schedule:
