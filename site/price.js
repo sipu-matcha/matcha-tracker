@@ -20,7 +20,7 @@
       size_unknown: "size not stated", out: "sold out", ref: "Reference size: {s}",
       summary: "<b>{n}</b> classic matcha · official prices up <b class=\"bad\">{r}</b> on average since the oldest record · resale averages <b class=\"bad\">{p}</b> above official",
       summary_nores: "<b>{n}</b> classic matcha · official prices up <b class=\"bad\">{r}</b> on average since the oldest record",
-      updated: "Resale checked {d}", hist_pts: "{n} price points", show_sources: "show dates & sources", resale_all: "Show all {n} resale records", resale_latest: "Resale market · latest records",
+      updated: "Resale checked {d}", hist_pts: "{n} price points", show_sources: "show dates & sources", resale_all: "Show all {n} resale records", resale_latest: "Resale market · latest records", markup_basis: "Markup % = resale price per gram vs the latest official price (¥{p}/g)",
       src_official: "Official shop page (archived)", src_sazen: "Sazen Tea retailer (archived)", src_own: "Official shop (this site's check)",
       sold_on: "sold {d}", seen_on: "listed, seen {d}",
     },
@@ -36,7 +36,7 @@
       size_unknown: "未註明規格", out: "售罄", ref: "參考規格：{s}",
       summary: "<b>{n}</b> 款經典抹茶・官方價格自最早記錄平均上升 <b class=\"bad\">{r}</b>・轉售價格平均高於官方 <b class=\"bad\">{p}</b>",
       summary_nores: "<b>{n}</b> 款經典抹茶・官方價格自最早記錄平均上升 <b class=\"bad\">{r}</b>",
-      updated: "轉售價格更新於 {d}", hist_pts: "{n} 個價格記錄", show_sources: "顯示日期及來源", resale_all: "顯示全部 {n} 個轉售記錄", resale_latest: "轉售市場・最新價格記錄",
+      updated: "轉售價格更新於 {d}", hist_pts: "{n} 個價格記錄", show_sources: "顯示日期及來源", resale_all: "顯示全部 {n} 個轉售記錄", resale_latest: "轉售市場・最新價格記錄", markup_basis: "溢價％＝轉售每克價格 對比 最新官方價格（¥{p}／克）",
       src_official: "官網商品頁（網頁封存）", src_sazen: "Sazen Tea 茶葉零售商（網頁封存）", src_own: "官網（本站檢查）",
       sold_on: "{d} 售出", seen_on: "出售中，{d} 所見",
     },
@@ -87,7 +87,8 @@
       const resale = (D.resale[c.key] || []).map((x) => {
         const g = x.grams || null;
         const rp = x.price_jpy != null && g ? x.price_jpy / g : null;
-        return { ...x, perg: rp, prem: rp && perg ? rp / perg - 1 : (x.price_jpy && now && !g ? x.price_jpy / now - 1 : null) };
+        // markup = resale price per gram vs the LATEST official price per gram; no size stated -> no percentage
+        return { ...x, perg: rp, prem: rp && perg ? rp / perg - 1 : null };
       }).sort((a, b) => (a.perg ?? 1e12) - (b.perg ?? 1e12));
       const prems = resale.map((x) => x.prem).filter((x) => x != null);
       rows.push({ c, it, now, series, rise, firstSrc, perg, resale, avgPrem: prems.length ? prems.reduce((a, b) => a + b, 0) / prems.length : null,
@@ -150,7 +151,7 @@
         const top = latest.slice(0, 3), rest = latest.slice(3);
         return `<details class="pts"><summary>${T("hist_pts", { n: series.length })} · ${T("show_sources")}</summary><table class="rs"><tbody>${latest.map(row).join("")}</tbody></table></details>`;
       })()}
-      ${res ? `<div class="pr-resale"><div class="muted">${T("resale_latest")}</div>${res}</div>` : ""}</article>`;
+      ${res ? `<div class="pr-resale"><div class="muted">${T("resale_latest")}</div>${perg ? `<div class="muted small">${T("markup_basis", { p: Math.round(perg) })}</div>` : ""}${res}</div>` : ""}</article>`;
   }
 
   function render() {
