@@ -1,6 +1,6 @@
 # Matcha Watch 抹茶在庫ウォッチ
 
-Tracks restocks, new releases and discounts for 12 popular Japanese matcha shops and alerts people by phone push, Telegram, RSS, calendar and browser notifications.
+Tracks restocks, new releases and discounts for 13 popular Japanese matcha shops and alerts people by phone push, Telegram, RSS, calendar and browser notifications.
 
 | # | Brand | How it's read | Stock visible? |
 |---|---|---|---|

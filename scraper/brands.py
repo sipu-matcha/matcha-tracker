@@ -157,4 +157,15 @@ BRANDS = [
         "notes_url": "https://www.ochamura.com/",
         "options": {"category_urls": ["https://www.ochamura.com/Form/Product/ProductList.aspx?shop=0&cat=200001&dpcnt=100"]},
     },
+    {
+        "id": "atami",
+        "name": "Atami Seiyousha",
+        "name_ja": "熱海青葉舎",
+        "priority": 13,
+        "watch": ["restock"],
+        "adapter": "shopify",
+        "shop_url": "https://atamiseiyousha.myshopify.com/",
+        "notes_url": "https://atamiseiyousha.myshopify.com/",
+        "options": {"base": "https://atamiseiyousha.myshopify.com", "currency": "JPY"},
+    },
 ]

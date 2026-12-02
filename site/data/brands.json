@@ -23,6 +23,7 @@
    "last_ok": "2026-12-02T07:05:08+00:00",
    "error": null,
    "access": "member",
+   "diag": null,
    "news_seen": []
   },
   {
@@ -48,6 +49,7 @@
    "last_ok": "2026-12-02T07:05:08+00:00",
    "error": null,
    "access": null,
+   "diag": null,
    "news_seen": [
     "https://global.ippodo-tea.co.jp/blogs/news/kabokumenu_20261201",
     "https://global.ippodo-tea.co.jp/blogs/news/newyearmatcha2027",
@@ -103,6 +105,7 @@
    "last_ok": "2026-12-02T07:05:08+00:00",
    "error": null,
    "access": null,
+   "diag": null,
    "news_seen": [
     "https://yamamasa-koyamaen.com/blogs/news/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E3%81%AE%E9%85%8D%E9%80%81%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6",
     "https://yamamasa-koyamaen.com/blogs/news/20210817"
@@ -130,6 +133,7 @@
    "last_ok": "2026-12-02T07:05:08+00:00",
    "error": null,
    "access": null,
+   "diag": null,
    "news_seen": []
   },
   {
@@ -155,6 +159,7 @@
    "last_ok": "2026-12-02T07:05:08+00:00",
    "error": null,
    "access": null,
+   "diag": null,
    "news_seen": [
     "https://horiishichimeien.com/blogs/topics/%E3%81%BB%E3%81%86%E3%81%98%E8%8C%B6%E3%83%91%E3%82%A6%E3%83%80%E3%83%BC-%E3%83%91%E3%83%83%E3%82%B1%E3%83%BC%E3%82%B8%E3%83%AA%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%A2%E3%83%AB%E3%81%AE%E3%81%94%E6%A1%88%E5%86%85",
     "https://horiishichimeien.com/blogs/topics/matcha-sales-resumption",
@@ -195,6 +200,7 @@
    "last_ok": "2026-12-02T07:05:08+00:00",
    "error": null,
    "access": null,
+   "diag": null,
    "news_seen": [
     "抹茶のご注文について【Regarding Orders of Matcha】",
     "抹茶価格改定と抹茶ご注文方法についての重要なお知らせ",
@@ -225,6 +231,7 @@
    "last_ok": "2026-12-02T07:05:08+00:00",
    "error": null,
    "access": null,
+   "diag": null,
    "news_seen": [
     "https://tokichi.jp/blogs/news/2026_2027",
     "https://tokichi.jp/blogs/news/2026-2027fukuhako",
@@ -279,6 +286,7 @@
    "last_ok": "2026-12-02T07:05:08+00:00",
    "error": null,
    "access": null,
+   "diag": null,
    "news_seen": [
     "https://shop.giontsujiri.co.jp/blogs/news/tea_trends_price2026",
     "https://shop.giontsujiri.co.jp/blogs/news/20230622"
@@ -307,6 +315,7 @@
    "last_ok": "2026-12-02T07:05:08+00:00",
    "error": null,
    "access": null,
+   "diag": null,
    "news_seen": []
   },
   {
@@ -340,6 +349,7 @@
    "last_ok": "2026-12-02T07:05:08+00:00",
    "error": null,
    "access": null,
+   "diag": null,
    "news_seen": []
   },
   {
@@ -366,6 +376,7 @@
    "last_ok": "2026-12-02T07:05:08+00:00",
    "error": null,
    "access": null,
+   "diag": null,
    "news_seen": [
     "https://8108global.com/blogs/news/important-removal-of-15-us-reciprocal-tariff-on-matcha-how-to-dispute-incorrect-charges",
     "https://8108global.com/blogs/news/%F0%9F%8D%B5-important-update-on-tariffs-for-japanese-green-tea-and-matcha-products",
@@ -400,6 +411,32 @@
    "last_ok": "2026-12-02T07:05:08+00:00",
    "error": null,
    "access": null,
+   "diag": null,
+   "news_seen": []
+  },
+  {
+   "id": "atami",
+   "name": "Atami Seiyousha",
+   "name_ja": "熱海青葉舎",
+   "priority": 13,
+   "watch": [
+    "restock"
+   ],
+   "shop_url": "https://atamiseiyousha.myshopify.com/",
+   "notes_url": "https://atamiseiyousha.myshopify.com/",
+   "schedule": null,
+   "next_dates": [],
+   "stock_visible": true,
+   "total": 2,
+   "in_stock": 1,
+   "sold_out": 1,
+   "unknown": 0,
+   "on_sale": 0,
+   "last_check": "2026-12-02T07:09:04+00:00",
+   "last_ok": "2026-12-02T07:09:04+00:00",
+   "error": null,
+   "access": null,
+   "diag": null,
    "news_seen": []
   }
  ]

@@ -366,6 +366,7 @@ def main(only=None):
             st.update(last_ok=ts, error=None)
             from adapters import STATUS
             st["access"] = STATUS.get(b["id"])
+            st["diag"] = STATUS.get(b["id"] + "_diag")
             print(f"{len(fresh):4} items, {len(evs)} changes" + (" (baseline)" if first_run else ""))
         except Exception as ex:
             evs = []
@@ -396,6 +397,7 @@ def main(only=None):
             "on_sale": sum(1 for i in mine if i.get("regular")),
             "last_check": st.get("last_check"), "last_ok": st.get("last_ok"), "error": st.get("error"),
             "access": st.get("access"),
+            "diag": st.get("diag"),
             "news_seen": st.get("news_seen") or [],
         })
 

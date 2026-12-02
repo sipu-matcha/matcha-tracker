@@ -11,6 +11,7 @@
     kind       "powder" (matcha powder/tea) or "other" (sweets, drinks, ware...)
 """
 
+import collections
 import html as htmllib
 import json
 import os
@@ -283,6 +284,24 @@ def marukyu(opts):
     if not member:
         msg = "Marukyu member login not active: MARUKYU_COOKIE is empty, so stock can't be read (guest mode)"
         print(("::warning::" if os.environ.get("GITHUB_ACTIONS") else "  ") + msg)
+    if member:
+        # Diagnostics (no account data): can members see stock for ALL products on one page?
+        # 1) stock classes on the logged-in catalogue page, 2) the WooCommerce product feed (403 for guests).
+        diag = {}
+        try:
+            lp = BeautifulSoup(session.get(opts["list_url"], timeout=40).text, "html.parser")
+            cls = [c for li in lp.select("li.product") for c in (li.get("class") or []) if "stock" in c or "backorder" in c]
+            diag["list_classes"] = dict(collections.Counter(cls))
+            diag["list_text_sold_out"] = sum(1 for li in lp.select("li.product")
+                                             if re.search(r"sold out|out of stock|在庫切れ", li.get_text(" ", strip=True), re.I))
+            api = session.get("https://www.marukyu-koyamaen.co.jp/english/shop/wp-json/wc/store/v1/products",
+                              params={"per_page": 2, "type": "variable"}, timeout=40)
+            diag["store_api_status"] = api.status_code
+            diag["store_api_has_stock"] = "is_in_stock" in api.text or "stock_status" in api.text
+        except Exception as ex:
+            diag["error"] = str(ex)[:120]
+        STATUS["marukyu_diag"] = diag
+        print("  marukyu diagnostics:", diag)
     cards, seen_urls = [], set()
     lis = []
     for n, list_url in enumerate([opts["list_url"]] + list(opts.get("extra_list_urls", []))):

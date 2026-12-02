@@ -2,6 +2,76 @@
  "updated": "2026-12-02T07:05:08+00:00",
  "items": [
   {
+   "key": "45172972060866",
+   "product": "熱海青葉舎オリジナル抹茶〈缶〉",
+   "variant": "",
+   "url": "https://atamiseiyousha.myshopify.com/products/熱海青葉舎オリジナル抹茶?variant=45172972060866",
+   "image": "https://cdn.shopify.com/s/files/1/0676/5815/4178/files/DSC_2350.jpg?v=1749628937",
+   "price": 3000,
+   "regular": null,
+   "available": false,
+   "kind": "powder",
+   "currency": "JPY",
+   "taste": {
+    "tags": [
+     "umami",
+     "rich",
+     "nutty",
+     "roasted",
+     "aromatic",
+     "lingering"
+    ],
+    "use": []
+   },
+   "listed_at": "2025-06-11T17:03:34+09:00",
+   "id": "atami:45172972060866",
+   "brand": "atami",
+   "last_seen": "2026-12-02T07:09:04+00:00",
+   "missing": false,
+   "checked_at": "2026-12-02T07:09:04+00:00",
+   "first_seen": "2026-12-02T07:09:04+00:00",
+   "last_change": "2026-12-02T07:09:04+00:00",
+   "restock_count": 0,
+   "last_restock": null,
+   "last_soldout": null,
+   "sale_since": null
+  },
+  {
+   "key": "47500113379522",
+   "product": "熱海青葉舎オリジナル抹茶〈袋〉10g",
+   "variant": "",
+   "url": "https://atamiseiyousha.myshopify.com/products/熱海青葉舎オリジナル抹茶-袋-10g?variant=47500113379522",
+   "image": "https://cdn.shopify.com/s/files/1/0676/5815/4178/files/E9BBBAB6-DDEA-48D5-AB2B-419C3B437210_1_101_o.jpg?v=1777016680",
+   "price": 1000,
+   "regular": null,
+   "available": true,
+   "kind": "powder",
+   "currency": "JPY",
+   "taste": {
+    "tags": [
+     "umami",
+     "rich",
+     "nutty",
+     "roasted",
+     "aromatic",
+     "lingering"
+    ],
+    "use": []
+   },
+   "listed_at": "2026-04-24T16:59:26+09:00",
+   "id": "atami:47500113379522",
+   "brand": "atami",
+   "last_seen": "2026-12-02T07:09:04+00:00",
+   "missing": false,
+   "checked_at": "2026-12-02T07:09:04+00:00",
+   "first_seen": "2026-12-02T07:09:04+00:00",
+   "last_change": "2026-12-02T07:09:04+00:00",
+   "restock_count": 0,
+   "last_restock": null,
+   "last_soldout": null,
+   "sale_since": null
+  },
+  {
    "key": "g0513820",
    "product": "坐忘斎宗匠監修 抹茶スティック 2g×10袋入",
    "variant": "",
