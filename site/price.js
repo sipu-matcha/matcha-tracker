@@ -137,8 +137,11 @@
         <td class="num">${x.grams ? x.grams + "g" : `<span class="muted">${T("size_unknown")}</span>`}${x.perg ? `<div class="muted">¥${Math.round(x.perg)}${T("per_g")}</div>` : ""}</td>
         <td class="num">${x.prem != null ? `<b class="${x.prem > 0 ? "bad" : "ok"}">${pct(x.prem)}</b>` : ""}</td></tr>`;
     // newest first: sold date for completed sales, the check date for current listings
+    // Hong Kong first, then Taiwan, then other markets; newest first inside each
+    const regionRank = (r) => (/hong kong|macau/i.test(r || "") ? 0 : /taiwan/i.test(r || "") ? 1 : 2);
     const dated = resale.map((x) => ({ x, d: x.kind === "sold" && x.date ? x.date : (D.resaleUpdated || "").slice(0, 10) }))
-      .sort((a, b) => b.d.localeCompare(a.d) || (a.x.kind === "sold") - (b.x.kind === "sold")).map((o) => o.x);
+      .sort((a, b) => regionRank(a.x.region) - regionRank(b.x.region) || b.d.localeCompare(a.d) ||
+        (a.x.kind === "sold") - (b.x.kind === "sold")).map((o) => o.x);
     const res = dated.length ? `<table class="rs"><tbody>${dated.slice(0, 3).map(rowR).join("")}</tbody></table>` +
       (dated.length > 3 ? `<details class="pts"><summary>${T("resale_all", { n: dated.length })}</summary><table class="rs"><tbody>${dated.slice(3).map(rowR).join("")}</tbody></table></details>` : "")
       : "";   // no resale listings -> no resale section at all
