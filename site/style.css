@@ -306,3 +306,4 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
 .ptip { position: absolute; z-index: 20; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 8px;
   box-shadow: 0 4px 14px rgba(0,0,0,.15); padding: 6px 9px; font-size: 12.5px; line-height: 1.35; pointer-events: none; max-width: 220px; }
 .ptip b { font-size: 14px; }
+.date-note { margin-top: 2px; line-height: 1.3; }

@@ -20,7 +20,8 @@
       size_unknown: "size not stated", out: "sold out", ref: "Reference size: {s}",
       summary: "<b>{n}</b> classic matcha · official prices up <b class=\"bad\">{r}</b> on average since the oldest record · resale averages <b class=\"bad\">{p}</b> above official",
       summary_nores: "<b>{n}</b> classic matcha · official prices up <b class=\"bad\">{r}</b> on average since the oldest record",
-      updated: "Resale checked {d}", hist_pts: "{n} price points", show_sources: "show dates & sources", resale_all: "Show all {n} resale records", resale_latest: "Resale market · latest records", markup_basis: "Markup % = resale price per gram vs the latest official price (¥{p}/g)",
+      updated: "Resale checked {d}", hist_pts: "{n} price points", show_sources: "show dates & sources", resale_all: "Show all {n} resale records", rec_date: "Record date",
+      date_note: "Dates show when each price was found (archived page or this site's check), not when the shop actually changed it.", resale_latest: "Resale market · latest records", markup_basis: "Markup % = resale price per gram vs the latest official price (¥{p}/g)",
       resale_warn: "For price comparison only - not a recommendation. Resale items may be fake, expired or badly stored.",
       src_official: "Official shop page (archived)", src_sazen: "Sazen Tea retailer (archived)", src_own: "Official shop (this site's check)",
       sold_on: "sold {d}", seen_on: "price seen {d}",
@@ -37,7 +38,8 @@
       size_unknown: "未註明規格", out: "售罄", ref: "參考規格：{s}",
       summary: "<b>{n}</b> 款經典抹茶・官方價格自最早記錄平均上升 <b class=\"bad\">{r}</b>・轉售價格平均高於官方 <b class=\"bad\">{p}</b>",
       summary_nores: "<b>{n}</b> 款經典抹茶・官方價格自最早記錄平均上升 <b class=\"bad\">{r}</b>",
-      updated: "轉售價格更新於 {d}", hist_pts: "{n} 個價格記錄", show_sources: "顯示日期及來源", resale_all: "顯示全部 {n} 個轉售記錄", resale_latest: "轉售市場・最新價格記錄", markup_basis: "溢價％＝轉售每克價格 對比 最新官方價格（¥{p}／克）",
+      updated: "轉售價格更新於 {d}", hist_pts: "{n} 個價格記錄", show_sources: "顯示日期及來源", resale_all: "顯示全部 {n} 個轉售記錄", rec_date: "記錄日期",
+      date_note: "日期為找到該價格的資料日期（網頁封存或本站檢查），並非實際調價日期。", resale_latest: "轉售市場・最新價格記錄", markup_basis: "溢價％＝轉售每克價格 對比 最新官方價格（¥{p}／克）",
       resale_warn: "僅供價格比較，並非推薦。轉售商品可能是假貨、過期或保存不當。",
       src_official: "官網商品頁（網頁封存）", src_sazen: "Sazen Tea 茶葉零售商（網頁封存）", src_own: "官網（本站檢查）",
       sold_on: "{d} 成交", seen_on: "{d} 所見價格",
@@ -152,7 +154,7 @@
       <div class="pr-official"><div><div class="muted">${T("official")} · ${T("now")}</div>
         <div class="big">${now ? "¥" + now.toLocaleString() : "—"}<span class="muted">${conv(now)}</span></div>
         <div class="muted">${perg ? "¥" + Math.round(perg) + T("per_g") : ""}</div><div>${riseTxt}</div></div>
-        <div>${chart(series)}</div></div>
+        <div>${chart(series)}${series.length > 1 ? `<div class="muted small date-note">${T("date_note")}</div>` : ""}</div></div>
       ${(() => {   // latest 3 price records shown; the rest behind "show all"
         if (!series.length) return "";
         const row = ([d, p, src, link]) => `<tr><td>${esc(d)}</td><td class="num">¥${p.toLocaleString()}</td>
@@ -197,7 +199,7 @@
   const tip = document.createElement("div");
   tip.className = "ptip"; tip.hidden = true; document.body.appendChild(tip);
   function showTip(dot) {
-    tip.innerHTML = `<b>${esc(dot.dataset.p)}</b><div>${esc(dot.dataset.d)}</div><div class="muted">${esc(dot.dataset.s)}</div>`;
+    tip.innerHTML = `<b>${esc(dot.dataset.p)}</b><div>${esc(T("rec_date"))}: ${esc(dot.dataset.d)}</div><div class="muted">${esc(dot.dataset.s)}</div>`;
     tip.hidden = false;
     const r = dot.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
     let left = r.left + r.width / 2 - tw / 2 + window.scrollX;
