@@ -1,6 +1,41 @@
 {
- "updated": "2026-12-02T08:02:32+00:00",
+ "updated": "2026-12-02T08:07:35+00:00",
  "events": [
+  {
+   "ts": "2026-12-02T08:07:35+00:00",
+   "type": "soldout",
+   "brand": "morihan",
+   "brand_name": "Morihan",
+   "brand_ja": "森半",
+   "id": "morihan:000000000846",
+   "title": "森半 <有機抹茶> 鹿児島 [30g缶入り]",
+   "url": "https://www.tea-and-coffee.shop/view/item/000000000846",
+   "price": 1944,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://makeshop-multi-images.akamaized.net/morihan1836/itemimages/0000000008462_PCidlde.webp",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null
+  },
+  {
+   "ts": "2026-12-02T08:07:35+00:00",
+   "type": "soldout",
+   "brand": "morihan",
+   "brand_name": "Morihan",
+   "brand_ja": "森半",
+   "id": "morihan:000000000800",
+   "title": "【第38期竜王戦 勝負めし選出】森半  <単一品種 宇治抹茶> 鳳春(ほうしゅん) [20g缶入り]",
+   "url": "https://www.tea-and-coffee.shop/view/item/000000000800",
+   "price": 5400,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://makeshop-multi-images.akamaized.net/morihan1836/itemimages/0000000008002_xceGv5G.jpg",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null,
+   "note": "removed from the shop"
+  },
   {
    "ts": "2026-12-02T07:36:30+00:00",
    "type": "soldout",
