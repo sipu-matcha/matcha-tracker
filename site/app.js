@@ -176,7 +176,20 @@
   const isSpecial = (g) => g.sizes.some((s) => SPECIAL_RE.test(s.product + " " + (s.variant || "")));
   const TO_JPY = { JPY: 1, HKD: 19.5, TWD: 4.7, USD: 150 };   // rough, only used for sorting across currencies
   const groupPrice = (g) => Math.min(...g.sizes.map((s) => (s.price || Infinity) * (TO_JPY[s.currency || "JPY"] || 1)));
-  const groupDate = (g) => g.sizes.map((s) => s.listed_at || s.first_seen || "").sort()[0] || "";
+  // Listing order: the shop's own listing date when it has one; otherwise its product numbers, which some shops
+  // issue in sequence (only comparable within the same brand). Items with neither go last.
+  function groupListed(g) {
+    const ts = g.sizes.map((s) => Date.parse(s.listed_at || "")).filter((x) => !isNaN(x));
+    const seq = g.sizes.map((s) => s.listed_seq).filter((x) => typeof x === "number");
+    return { t: ts.length ? Math.min(...ts) : null, seq: seq.length ? Math.min(...seq) : null };
+  }
+  function cmpListed(a, b, dir) {   // dir = -1 newest first, 1 oldest first
+    const A = groupListed(a), B = groupListed(b);
+    if (A.t != null && B.t != null) return dir * (A.t - B.t);
+    if (a.brand === b.brand && A.seq != null && B.seq != null) return dir * (A.seq - B.seq);
+    const ka = A.t != null || A.seq != null, kb = B.t != null || B.seq != null;
+    return (kb ? 1 : 0) - (ka ? 1 : 0);
+  }
 
   let REVIEWS = [];
   let LINEUP = {};
@@ -456,8 +469,11 @@
     const priceCmp = (a, b, dir) => (P(a) === Infinity) - (P(b) === Infinity) || dir * (P(a) - P(b)) || byName(a, b);
     if (sort === "price_asc") groups.sort((a, b) => priceCmp(a, b, 1));
     else if (sort === "price_desc") groups.sort((a, b) => priceCmp(a, b, -1));
-    else if (sort === "new") groups.sort((a, b) => groupDate(b).localeCompare(groupDate(a)) || byName(a, b));
-    else if (sort === "old") groups.sort((a, b) => groupDate(a).localeCompare(groupDate(b)) || byName(a, b));
+    else if (sort === "new" || sort === "old") {
+      const dir = sort === "new" ? -1 : 1;
+      // keep brands together (brand order), then listing order inside each brand
+      groups.sort((a, b) => brandById(a.brand).priority - brandById(b.brand).priority || cmpListed(a, b, dir) || byName(a, b));
+    }
     else groups.sort((a, b) => {
       // brand order, then: core classics (in lineup order) -> limited/special -> others; in-stock first inside a tier
       const ta = tierOf(a), tb = tierOf(b);

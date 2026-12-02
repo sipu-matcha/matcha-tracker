@@ -300,7 +300,8 @@ def marukyu(opts):
         flash = li.select_one(".product-flash")
         if flash and flash.get_text(strip=True) not in name:
             name = f"{name} ({flash.get_text(strip=True)})"
-        cards.append((a["href"], name, img, "outofstock" in (li.get("class") or [])))
+        seq = re.search(r"\d+", li.get("id") or "")
+        cards.append((a["href"], name, img, "outofstock" in (li.get("class") or []), int(seq.group()) if seq else None))
 
     # Visit order: products we've never seen; then (when logged in) products whose stock is still unknown;
     # then the ones checked longest ago.
@@ -310,10 +311,10 @@ def marukyu(opts):
             return (0, "")
         unknown = member and any(o.get("available") is None for o in olds)
         return (1 if unknown else 2, min((o.get("checked_at") or "") for o in olds))
-    to_fetch = {u for u, *_ in sorted(cards, key=lambda c: visit_key(c[0]))[:batch]}
+    to_fetch = {c[0] for c in sorted(cards, key=lambda c: visit_key(c[0]))[:batch]}
 
     items, debug_saved, blocked = [], False, False
-    for url, name, img, listing_out in cards:
+    for url, name, img, listing_out, seq in cards:
         slug = url.rstrip("/").rsplit("/", 1)[-1]
         rows = None
         if url in to_fetch and not blocked:
@@ -342,6 +343,7 @@ def marukyu(opts):
                     if listing_out:
                         keep["available"] = False
                     keep["carried"] = True
+                    keep["listed_seq"] = seq
                     items.append(keep)
             else:
                 items.append({"key": f"{slug}:?", "product": name, "variant": "", "url": url, "image": img,
@@ -359,7 +361,7 @@ def marukyu(opts):
                 "key": f"{slug}:{sku.get_text(strip=True) if sku else row.get('data-variation_id', '')}",
                 "product": name, "variant": size.get_text(" ", strip=True) if size else "", "url": url,
                 "image": img, "price": yen(price.get_text(" ", strip=True)) if price else None, "regular": None,
-                "available": avail, "kind": kind_of(name), "taste": page_taste,
+                "available": avail, "kind": kind_of(name), "taste": page_taste, "listed_seq": seq,
             })
     return items
 
@@ -488,6 +490,8 @@ def fukujuen(opts):
                 "kind": kind_of(name),
             })
             it = items[-1]
+            num = re.sub(r"\D", "", it["key"])
+            it["listed_seq"] = int(num) if num else None
             tst = cached(opts.get("_prev"), it["url"], "taste")
             if tst is None and budget > 0 and it["kind"] == "powder":
                 budget -= 1
@@ -545,6 +549,9 @@ def morihan(opts):
             "available": None, "kind": kind_of(name)})
         it["price"] = price
         it["regular"] = regular if regular and price and regular > price else None
+    for it in items.values():
+        num = re.sub(r"\D", "", it["key"])
+        it["listed_seq"] = int(num) if num else None
 
     # 3) stock for matcha tea items (one page each; skip sweets/goods to stay polite)
     for it in items.values():
@@ -594,6 +601,7 @@ def w2_list(opts):
                 "available": it.select_one(".item__soldout") is None,
                 "kind": kind_of(name),
                 "taste": taste(name),
+                "listed_seq": int(pid.group(1)) if pid and pid.group(1).isdigit() else None,
             })
     return items
 
