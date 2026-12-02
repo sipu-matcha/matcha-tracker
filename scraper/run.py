@@ -17,8 +17,10 @@ Push alerts (optional, set as environment variables / GitHub secrets):
     ALERT_KINDS                "powder" (default) = only matcha tea itself, "all" = include sweets
 """
 
+import html as htmllib
 import json
 import os
+import re
 import sys
 import traceback
 from datetime import datetime, timedelta, timezone
@@ -37,7 +39,9 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "site" / "data"
 SITE_URL = os.environ.get("SITE_URL", "").rstrip("/")
 MAX_EVENTS = 1500
-ALERT_TYPES = {"restock", "new", "sale", "price_drop", "scheduled"}
+ALERT_TYPES = {"restock", "new", "sale", "price_drop", "scheduled", "news"}
+# official announcements worth a phone alert (releases, restocks, sales, limits)
+NEWS_ALERT_RE = re.compile(r"抹茶|matcha|販売|発売|再開|入荷|限定|新茶|release|restock|limited|sale|セール|割引|クーポン", re.I)
 
 
 def now_iso():
@@ -90,6 +94,7 @@ def diff_brand(brand, fresh, items, ts, first_run):
             cur.update(first_seen=ts, last_change=ts, restock_count=0, last_restock=None, last_soldout=None,
                        sale_since=ts if f.get("regular") else None)
             if not first_run and f["url"] not in placeholder_urls and not iid.endswith(":?"):
+                cur["released_at"] = ts          # a genuinely new listing -> "NEW" badge on the site
                 ev("new", cur, available=f["available"])
                 if f.get("regular"):
                     ev("sale", cur)
@@ -152,6 +157,57 @@ def diff_brand(brand, fresh, items, ts, first_run):
     return events
 
 
+def check_news(brand, st, ts):
+    """Official announcements (shop blog / news page), checked on every run. New posts become 'news' events;
+    on the very first check, only posts from the last 7 days are shown."""
+    cfg = brand.get("news")
+    if not cfg:
+        return []
+    from adapters import get
+    posts = []
+    try:
+        text = get(cfg["url"]).text
+        if cfg["type"] == "atom":
+            for e in re.findall(r"<entry>(.*?)</entry>", text, re.S):
+                title = re.search(r"<title[^>]*>(.*?)</title>", e, re.S)
+                link = re.search(r'<link[^>]*rel="alternate"[^>]*href="([^"]+)"', e) or re.search(r'<link[^>]*href="([^"]+)"', e)
+                pub = re.search(r"<published>(.*?)</published>", e)
+                if title:
+                    t = htmllib.unescape(re.sub(r"<[^>]+>", "", title.group(1))).strip()
+                    posts.append({"id": (link.group(1) if link else t), "title": t,
+                                  "url": link.group(1) if link else cfg["url"], "published": pub.group(1) if pub else None})
+        elif cfg["type"] == "w2news":
+            from bs4 import BeautifulSoup
+            soup_ = BeautifulSoup(text, "html.parser")
+            for a in soup_.select("a[href*='News']"):
+                t = a.get_text(" ", strip=True)
+                if len(t) > 6:
+                    posts.append({"id": t, "title": t, "url": cfg["url"], "published": None})
+    except Exception as ex:
+        print(f"  news check failed for {brand['id']}: {ex}")
+        return []
+    seen = set(st.get("news_seen") or [])
+    first = not st.get("news_seen")
+    evs = []
+    week_ago = datetime.now(timezone.utc) - timedelta(days=7)
+    for p in posts:
+        if p["id"] in seen:
+            continue
+        recent = True
+        if first:
+            try:
+                recent = p["published"] and datetime.fromisoformat(p["published"]) >= week_ago
+            except Exception:
+                recent = False
+        if recent:
+            evs.append({"ts": ts, "type": "news", "brand": brand["id"], "brand_name": brand["name"],
+                        "brand_ja": brand.get("name_ja", ""), "id": f"{brand['id']}:news:{p['id']}", "title": p["title"],
+                        "url": p["url"], "kind": "powder", "shop_time": p["published"],
+                        "relevant": bool(NEWS_ALERT_RE.search(p["title"]))})
+    st["news_seen"] = list(dict.fromkeys([p["id"] for p in posts] + list(seen)))[:200]
+    return evs
+
+
 def scheduled_events(brand, ts, events_log):
     """Emit a 'scheduled' reminder on the day of a recurring sale (once per day)."""
     sch = brand.get("schedule")
@@ -199,7 +255,7 @@ def write_ics():
     (DATA / "calendar.ics").write_text("\r\n".join(lines) + "\r\n", encoding="utf-8")
 
 
-TYPE_LABEL = {"restock": "Restocked", "new": "New", "sale": "On sale", "price_drop": "Price drop",
+TYPE_LABEL = {"restock": "Restocked", "new": "New", "sale": "On sale", "price_drop": "Price drop", "news": "Announcement",
               "soldout": "Sold out", "sale_end": "Sale ended", "price_up": "Price up", "scheduled": "Sale day"}
 
 
@@ -239,7 +295,8 @@ def write_feed(events):
 def notify(new_events):
     want_all = os.environ.get("ALERT_KINDS", "powder").lower() == "all"
     alerts = [e for e in new_events if e["type"] in ALERT_TYPES
-              and (want_all or e.get("kind") != "other")]   # new releases alert even when "coming soon" / sold out
+              and (want_all or e.get("kind") != "other")    # new releases alert even when "coming soon" / sold out
+              and (e["type"] != "news" or e.get("relevant"))]  # announcements: only matcha/release/sale-related
     if not alerts:
         return 0
     # one message per brand keeps phones from buzzing 40 times
@@ -314,8 +371,11 @@ def main(only=None):
             evs = []
             st.update(error=f"{type(ex).__name__}: {ex}"[:300])
             print("ERROR", st["error"])
+            if "session expired" in str(ex):
+                print("::warning::Marukyu session expired - copy a fresh cookie into the MARUKYU_COOKIE secret")
             traceback.print_exc(limit=1)
         evs += scheduled_events(b, ts, events_log)
+        evs += check_news(b, st, ts)
         new_events += evs
         st["last_check"] = ts
         brand_state[b["id"]] = st
@@ -336,6 +396,7 @@ def main(only=None):
             "on_sale": sum(1 for i in mine if i.get("regular")),
             "last_check": st.get("last_check"), "last_ok": st.get("last_ok"), "error": st.get("error"),
             "access": st.get("access"),
+            "news_seen": st.get("news_seen") or [],
         })
 
     events_log = (new_events + events_log)[:MAX_EVENTS]

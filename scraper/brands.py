@@ -22,6 +22,7 @@ BRANDS = [
     },
     {
         "id": "ippodo",
+        "news": {"type": "atom", "url": "https://global.ippodo-tea.co.jp/blogs/news.atom"},
         "name": "Ippodo Tea",
         "name_ja": "一保堂茶舖",
         "priority": 2,
@@ -33,6 +34,7 @@ BRANDS = [
     },
     {
         "id": "yamamasa",
+        "news": {"type": "atom", "url": "https://yamamasa-koyamaen.com/blogs/news.atom"},
         "name": "Yamamasa Koyamaen",
         "name_ja": "山政小山園",
         "priority": 3,
@@ -56,6 +58,7 @@ BRANDS = [
     },
     {
         "id": "horii",
+        "news": {"type": "atom", "url": "https://horiishichimeien.com/blogs/topics.atom"},
         "name": "Horii Shichimeien",
         "name_ja": "堀井七茗園",
         "priority": 5,
@@ -67,6 +70,7 @@ BRANDS = [
     },
     {
         "id": "kanbayashi",
+        "news": {"type": "w2news", "url": "https://shop.shunsho.co.jp/Form/NewsList.aspx?bid=shunsho"},
         "name": "Kanbayashi Shunsho Honten",
         "name_ja": "上林春松本店",
         "priority": 6,
@@ -78,6 +82,7 @@ BRANDS = [
     },
     {
         "id": "tokichi",
+        "news": {"type": "atom", "url": "https://tokichi.jp/blogs/news.atom"},
         "name": "Nakamura Tokichi Honten",
         "name_ja": "中村藤吉本店",
         "priority": 7,
@@ -89,6 +94,7 @@ BRANDS = [
     },
     {
         "id": "giontsujiri",
+        "news": {"type": "atom", "url": "https://shop.giontsujiri.co.jp/blogs/news.atom"},
         "name": "Gion Tsujiri",
         "name_ja": "祇園辻利",
         "priority": 8,
@@ -124,6 +130,7 @@ BRANDS = [
     },
     {
         "id": "hatoya",
+        "news": {"type": "atom", "url": "https://8108global.com/blogs/news.atom"},
         "name": "Hatoya",
         "name_ja": "はとや",
         "priority": 11,

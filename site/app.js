@@ -14,7 +14,7 @@
       title: "Matcha Watch",
       subtitle: "Restocks, new releases and discounts from {n} Japanese tea houses",
       get_alerts: "Get alerts", tab_activity: "Activity", tab_stock: "Stock", tab_watch: "My watchlist",
-      chip_restock: "Restocks", chip_new: "New releases", chip_sale: "Discounts", chip_soldout: "Sell-outs",
+      chip_restock: "Restocks", chip_new: "New releases", chip_sale: "Discounts", chip_soldout: "Sell-outs", chip_news: "Announcements",
       se_all: "All series", se_classic: "Classic series", se_special: "Special series",
       so_default: "Sort: classics first", so_stock: "In stock first",
       cur_hkd: "Prices in HK$", cur_twd: "Prices in NT$", cur_usd: "Prices in US$", cur_none: "Original prices only", rate_note: "≈ converted at {d} exchange rates (approximate)", so_price_asc: "Price: low → high", so_price_desc: "Price: high → low", so_new: "Newest first", so_old: "Oldest first",
@@ -36,7 +36,7 @@
       allow_notif: "Allow notifications", notif_on: "Notifications on ✓", notif_blocked: "Blocked – allow in browser settings", notif_unsupported: "Not supported in this browser",
       cal_h: "📅 Sale calendar", cal_p: "Adds Morihan's monthly sale (every 20th) with a reminder the evening before.", cal_btn: "Add to calendar (.ics)",
       rss_h: "📰 RSS feed", rss_p: "Every restock, release and discount as a feed.", copy: "Copy", copied: "Copied", done: "Done",
-      in_stock: "in stock", sold_out: "sold out", unknown: "unknown", intl_shop: "international shop", summary: "<b>{b}</b> shops · <b>{s}</b> matcha sizes tracked · <b class=\"ok\">{i}</b> in stock · <b class=\"bad\">{o}</b> sold out", summary_unk: "{u} unknown", summary_sale: "{n} on sale", member_off: "Member login not active - stock can't be read", shop_updated_at: "Shop data updated", detected_at: "Spotted by our check",
+      in_stock: "in stock", sold_out: "sold out", unknown: "unknown", intl_shop: "international shop", posted_at: "Posted by the shop", member_expired: "Member login expired - update the MARUKYU_COOKIE secret", new_badge: "NEW", st_new: "New releases (last 14 days)", summary: "<b>{b}</b> shops · <b>{s}</b> matcha sizes tracked · <b class=\"ok\">{i}</b> in stock · <b class=\"bad\">{o}</b> sold out", summary_unk: "{u} unknown", summary_sale: "{n} on sale", member_off: "Member login not active - stock can't be read", shop_updated_at: "Shop data updated", detected_at: "Spotted by our check",
       time_note: "Times show when our automatic check (about every 30 min) spotted the change - not a restock or sale time announced by the shop. The actual change may have happened up to one check earlier.", on_sale: "on sale", listed: "listed", sizes: "sizes",
       next_sale: "Next sale: {d}", stock_hidden: "Stock needs member login · tracking sizes & prices", check_failed: "Last updated: {t}", never_updated: "Not updated yet",
       b_in: "In stock", b_out: "Sold out", b_unk: "Stock n/a", from: "from ",
@@ -51,7 +51,7 @@
       updated: "updated {t}", no_data: "no data yet", load_fail: "could not load data",
       just_now: "just now", min_ago: "{n} min ago", h_ago: "{n} h ago", d_ago: "{n} d ago",
       watch: "Watch", unwatch: "Stop watching", single: "—",
-      ev: { restock: "Restocked", new: "New", sale: "On sale", price_drop: "Price drop", soldout: "Sold out", sale_end: "Sale ended", price_up: "Price up", scheduled: "Sale day" },
+      ev: { news: "Announcement", restock: "Restocked", new: "New", sale: "On sale", price_drop: "Price drop", soldout: "Sold out", sale_end: "Sale ended", price_up: "Price up", scheduled: "Sale day" },
       n_back: "Back in stock", n_sale: "On sale {p} (was {r})", n_drop: "Price drop {o} → {p}",
       back_in_shop: "back in the shop", removed: "removed from the shop",
     },
@@ -59,7 +59,7 @@
       title: "抹茶庫存追蹤",
       subtitle: "追蹤日本 {n} 家茶舖的補貨、新品及優惠",
       get_alerts: "接收通知", tab_activity: "最新動態", tab_stock: "庫存", tab_watch: "我的關注",
-      chip_restock: "補貨", chip_new: "新品", chip_sale: "優惠", chip_soldout: "售罄",
+      chip_restock: "補貨", chip_new: "新品", chip_sale: "優惠", chip_soldout: "售罄", chip_news: "官方公告",
       se_all: "所有系列", se_classic: "經典系列", se_special: "特別系列",
       so_default: "排序：經典優先", so_stock: "有貨優先",
       cur_hkd: "價格顯示：港幣", cur_twd: "價格顯示：新台幣", cur_usd: "價格顯示：美元", cur_none: "只顯示原價", rate_note: "≈ 按 {d} 匯率換算（約數）", so_price_asc: "價格：低至高", so_price_desc: "價格：高至低", so_new: "最新上架", so_old: "最早上架",
@@ -81,7 +81,7 @@
       allow_notif: "允許通知", notif_on: "已開啟通知 ✓", notif_blocked: "已封鎖，請在瀏覽器設定中允許", notif_unsupported: "此瀏覽器不支援通知",
       cal_h: "📅 優惠日曆", cal_p: "加入森半每月 20 日的優惠日，並於前一晚提醒。", cal_btn: "加入日曆（.ics）",
       rss_h: "📰 RSS 訂閱", rss_p: "所有補貨、新品及優惠消息。", copy: "複製", copied: "已複製", done: "完成",
-      in_stock: "有貨", sold_out: "售罄", unknown: "不明", intl_shop: "國際網店", summary: "<b>{b}</b> 家茶舖・追蹤 <b>{s}</b> 個抹茶規格・<b class=\"ok\">{i}</b> 個有貨・<b class=\"bad\">{o}</b> 個售罄", summary_unk: "{u} 個不明", summary_sale: "{n} 個優惠中", member_off: "會員登入未生效，暫時無法讀取庫存", shop_updated_at: "官網資料更新", detected_at: "本站偵測到",
+      in_stock: "有貨", sold_out: "售罄", unknown: "不明", intl_shop: "國際網店", posted_at: "官網發佈於", member_expired: "會員登入已過期，請更新 MARUKYU_COOKIE", new_badge: "NEW 新品", st_new: "新品（近 14 日）", summary: "<b>{b}</b> 家茶舖・追蹤 <b>{s}</b> 個抹茶規格・<b class=\"ok\">{i}</b> 個有貨・<b class=\"bad\">{o}</b> 個售罄", summary_unk: "{u} 個不明", summary_sale: "{n} 個優惠中", member_off: "會員登入未生效，暫時無法讀取庫存", shop_updated_at: "官網資料更新", detected_at: "本站偵測到",
       time_note: "時間為本站自動檢查（約每 30 分鐘一次）偵測到變動的時間，並非官方公佈的補貨或優惠時間；實際變動可能早於此時間（最多約一次檢查的間隔）。", on_sale: "優惠中", listed: "已上架", sizes: "個規格",
       next_sale: "下次優惠：{d}", stock_hidden: "庫存需會員登入・追蹤規格及價格", check_failed: "最後更新：{t}", never_updated: "尚未更新",
       b_in: "有貨", b_out: "售罄", b_unk: "庫存不明", from: "",
@@ -96,7 +96,7 @@
       updated: "更新於{t}", no_data: "暫無資料", load_fail: "無法載入資料",
       just_now: "剛剛", min_ago: "{n} 分鐘前", h_ago: "{n} 小時前", d_ago: "{n} 日前",
       watch: "關注", unwatch: "取消關注", single: "—",
-      ev: { restock: "補貨", new: "新品", sale: "優惠", price_drop: "減價", soldout: "售罄", sale_end: "優惠結束", price_up: "加價", scheduled: "優惠日" },
+      ev: { news: "官方公告", restock: "補貨", new: "新品", sale: "優惠", price_drop: "減價", soldout: "售罄", sale_end: "優惠結束", price_up: "加價", scheduled: "優惠日" },
       n_back: "已補貨", n_sale: "優惠 {p}（原價 {r}）", n_drop: "減價 {o} → {p}",
       back_in_shop: "重新上架", removed: "已下架",
     },
@@ -110,7 +110,7 @@
     brandFilter: "",
     tab: store.get("mw.tab", "activity"),
     cur: store.get("mw.cur", "HKD"),
-    types: new Set(store.get("mw.types", ["restock", "new", "sale"])),
+    types: new Set(store.get("mw.types2", ["restock", "new", "sale", "news"])),
   };
   const T = (k, vars) => {
     let s = I18N[state.lang][k] ?? I18N.en[k] ?? k;
@@ -118,7 +118,7 @@
     return s;
   };
   const locale = () => (state.lang === "zh" ? "zh-HK" : "en");
-  const TYPE_GROUP = { restock: "restock", new: "new", sale: "sale", price_drop: "sale", scheduled: "sale", soldout: "soldout" };
+  const TYPE_GROUP = { restock: "restock", new: "new", sale: "sale", price_drop: "sale", scheduled: "sale", soldout: "soldout", news: "news" };
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const SYMBOL = { JPY: "¥", HKD: "HK$", TWD: "NT$", USD: "US$" };   // used by money() and fmtMoney()
@@ -381,7 +381,9 @@
           (b.unknown ? `<span><b>${b.unknown}</b> ${T("unknown")}</span>` : "")
         : `<span><b>${b.total}</b> ${T("sizes")}</span>`;
       let note = "";
-      if (b.error) {
+      if (b.error && /session expired/i.test(b.error)) {
+        note = `<div class="bnote err">${esc(T("member_expired"))}</div>`;
+      } else if (b.error) {
         const when = b.last_ok ? new Date(b.last_ok).toLocaleString(locale(), { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
         note = `<div class="bnote" title="${esc(b.error)}">${esc(when ? T("check_failed", { t: when }) : T("never_updated"))}</div>`;
       }
@@ -400,6 +402,7 @@
   // The shop's own update time when it publishes one per item; otherwise when our check detected the change.
   function whenLabel(e) {
     const fmt = (iso) => new Date(iso).toLocaleString(locale(), { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+    if (e.type === "news" && e.shop_time) return `${T("posted_at")}<br>${esc(fmt(e.shop_time))}`;
     return e.shop_time ? `${T("shop_updated_at")}<br>${esc(fmt(e.shop_time))}` : `${T("detected_at")}<br>${esc(fmt(e.ts))}`;
   }
   function eventRow(e) {
@@ -460,6 +463,7 @@
     </li>`;
   }
 
+  const isNewRelease = (g) => g.sizes.some((x) => x.released_at && Date.now() - Date.parse(x.released_at) < 14 * 86400000);
   function groupCard(g) {
     const b = brandById(g.brand);
     const img = g.image ? `<img loading="lazy" src="${esc(g.image)}" alt="${esc(g.name)}" referrerpolicy="no-referrer">` : `<div class="thumb-ph"></div>`;
@@ -471,7 +475,7 @@
     else if (nIn === 0) { cls = "out"; label = `✕ ${T("g_out")}`; }
     else if (nIn === g.sizes.length || g.sizes.length === 1) { cls = "in"; label = `✓ ${T("g_in")}`; }
     else { cls = "some"; label = `✓ ${T("g_some", { n: nIn, m: g.sizes.length })}`; }
-    return `<article class="item st-${cls}"><a class="pic" href="${esc(g.url)}" target="_blank" rel="noopener">${img}${flag}${isSpecial(g) ? `<span class="flag spc">${T("special")}</span>` : ""}<span class="stockbar ${cls}">${label}</span></a>
+    return `<article class="item st-${cls}"><a class="pic" href="${esc(g.url)}" target="_blank" rel="noopener">${img}${flag}${isSpecial(g) ? `<span class="flag spc">${T("special")}</span>` : ""}${isNewRelease(g) ? `<span class="flag newr">${T("new_badge")}</span>` : ""}<span class="stockbar ${cls}">${label}</span></a>
       <div class="item-body"><div class="br">${esc(brandName(b))}</div>
       <h3 class="nm"><a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(zhName(g))}</a></h3>
       ${tasteBlock(g)}
@@ -495,7 +499,7 @@
         brandById(it.brand).name + " " + brandById(it.brand).name_ja).toLowerCase().includes(q)));
     let groups = groupItems(base).filter((g) => !st ||
       (st === "in" && g.anyIn) || (st === "out" && g.sizes.some((s) => s.available === false)) ||
-      (st === "sale" && g.anySale) || (st === "restocked" && g.sizes.some((s) => s.restock_count > 0)))
+      (st === "sale" && g.anySale) || (st === "restocked" && g.sizes.some((s) => s.restock_count > 0)) || (st === "new" && isNewRelease(g)))
       .filter((g) => !series || (series === "special") === isSpecial(g));
     const rank = (g) => (g.anySale ? 0 : g.anyIn ? 1 : g.sizes.some((s) => s.available == null) ? 2 : 3);
     const byName = (a, b) => a.name.localeCompare(b.name, "ja");
@@ -580,7 +584,7 @@
       const k = chip.dataset.type;
       state.types.has(k) ? state.types.delete(k) : state.types.add(k);
       chip.classList.toggle("on", state.types.has(k));
-      store.set("mw.types", [...state.types]);
+      store.set("mw.types2", [...state.types]);
       renderEvents();
       return;
     }
