@@ -35,7 +35,8 @@
       allow_notif: "Allow notifications", notif_on: "Notifications on ✓", notif_blocked: "Blocked – allow in browser settings", notif_unsupported: "Not supported in this browser",
       cal_h: "📅 Sale calendar", cal_p: "Adds Morihan's monthly sale (every 20th) with a reminder the evening before.", cal_btn: "Add to calendar (.ics)",
       rss_h: "📰 RSS feed", rss_p: "Every restock, release and discount as a feed.", copy: "Copy", copied: "Copied", done: "Done",
-      in_stock: "in stock", sold_out: "sold out", unknown: "unknown", intl_shop: "international shop", shop_updated_at: "Shop updated", detected_at: "Detected", on_sale: "on sale", listed: "listed", sizes: "sizes",
+      in_stock: "in stock", sold_out: "sold out", unknown: "unknown", intl_shop: "international shop", shop_updated_at: "Shop data updated", detected_at: "Spotted by our check",
+      time_note: "Times show when our automatic check (about every 30 min) spotted the change - not a restock or sale time announced by the shop. The actual change may have happened up to one check earlier.", on_sale: "on sale", listed: "listed", sizes: "sizes",
       next_sale: "Next sale: {d}", stock_hidden: "Stock needs member login · tracking sizes & prices", check_failed: "Last updated: {t}", never_updated: "Not updated yet",
       b_in: "In stock", b_out: "Sold out", b_unk: "Stock n/a", from: "from ",
       mk_member: "Marukyu Koyamaen shows stock only to members, so its stock is checked with a member account, about every 2 hours per product.",
@@ -78,7 +79,8 @@
       allow_notif: "允許通知", notif_on: "已開啟通知 ✓", notif_blocked: "已封鎖，請在瀏覽器設定中允許", notif_unsupported: "此瀏覽器不支援通知",
       cal_h: "📅 優惠日曆", cal_p: "加入森半每月 20 日的優惠日，並於前一晚提醒。", cal_btn: "加入日曆（.ics）",
       rss_h: "📰 RSS 訂閱", rss_p: "所有補貨、新品及優惠消息。", copy: "複製", copied: "已複製", done: "完成",
-      in_stock: "有貨", sold_out: "售罄", unknown: "不明", intl_shop: "國際網店", shop_updated_at: "官網更新", detected_at: "偵測於", on_sale: "優惠中", listed: "已上架", sizes: "個規格",
+      in_stock: "有貨", sold_out: "售罄", unknown: "不明", intl_shop: "國際網店", shop_updated_at: "官網資料更新", detected_at: "本站偵測到",
+      time_note: "時間為本站自動檢查（約每 30 分鐘一次）偵測到變動的時間，並非官方公佈的補貨或優惠時間；實際變動可能早於此時間（最多約一次檢查的間隔）。", on_sale: "優惠中", listed: "已上架", sizes: "個規格",
       next_sale: "下次優惠：{d}", stock_hidden: "庫存需會員登入・追蹤規格及價格", check_failed: "最後更新：{t}", never_updated: "尚未更新",
       b_in: "有貨", b_out: "售罄", b_unk: "庫存不明", from: "",
       mk_member: "丸久小山園只向會員顯示庫存，因此以會員帳戶檢查，每件商品約每 2 小時更新一次。",
@@ -382,7 +384,7 @@
       $("#events").innerHTML = `<li class="empty">${esc(state.events.length ? T("no_events_filtered") : T("no_events"))}</li>`;
       return;
     }
-    let html = "", last = "";
+    let html = `<li class="time-note">${esc(T("time_note"))}</li>`, last = "";
     for (const e of list) {
       const d = dayKey(e.ts);
       if (d !== last) { html += `<li class="day">${esc(d)}</li>`; last = d; }
