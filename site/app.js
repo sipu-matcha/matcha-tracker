@@ -16,7 +16,8 @@
       get_alerts: "Get alerts", tab_activity: "Activity", tab_stock: "Stock", tab_watch: "My watchlist",
       chip_restock: "Restocks", chip_new: "New releases", chip_sale: "Discounts", chip_soldout: "Sell-outs",
       se_all: "All series", se_classic: "Classic series", se_special: "Special series",
-      so_default: "Sort: classics first", so_stock: "In stock first", so_price_asc: "Price: low → high", so_price_desc: "Price: high → low", so_new: "Newest first", so_old: "Oldest first",
+      so_default: "Sort: classics first", so_stock: "In stock first",
+      cur_hkd: "Prices in HK$", cur_twd: "Prices in NT$", cur_usd: "Prices in US$", cur_none: "Original prices only", rate_note: "≈ converted at {d} exchange rates (approximate)", so_price_asc: "Price: low → high", so_price_desc: "Price: high → low", so_new: "Newest first", so_old: "Oldest first",
       special: "Special", t_flavour: "Flavour", t_bitter: "Bitterness", t_use: "Best for", t_reviews: "Reviews say", t_official: "from the shop's description", t_from_reviews: "(reviews)", t_from_official: "(official)",
       bitter_low: "low", bitter: "noticeable",
       tags: { umami: "umami", sweet: "sweet", mellow: "smooth & mellow", rich: "rich / full-bodied", light: "light", fresh: "fresh & bright",
@@ -60,7 +61,8 @@
       get_alerts: "接收通知", tab_activity: "最新動態", tab_stock: "庫存", tab_watch: "我的關注",
       chip_restock: "補貨", chip_new: "新品", chip_sale: "優惠", chip_soldout: "售罄",
       se_all: "所有系列", se_classic: "經典系列", se_special: "特別系列",
-      so_default: "排序：經典優先", so_stock: "有貨優先", so_price_asc: "價格：低至高", so_price_desc: "價格：高至低", so_new: "最新上架", so_old: "最早上架",
+      so_default: "排序：經典優先", so_stock: "有貨優先",
+      cur_hkd: "價格顯示：港幣", cur_twd: "價格顯示：新台幣", cur_usd: "價格顯示：美元", cur_none: "只顯示原價", rate_note: "≈ 按 {d} 匯率換算（約數）", so_price_asc: "價格：低至高", so_price_desc: "價格：高至低", so_new: "最新上架", so_old: "最早上架",
       special: "特別", t_flavour: "風味", t_bitter: "苦澀味", t_use: "適合", t_reviews: "網上評價", t_official: "根據官方商品介紹", t_from_reviews: "（評價）", t_from_official: "（官方）",
       bitter_low: "低", bitter: "明顯",
       tags: { umami: "旨味", sweet: "甘甜", mellow: "圓潤順滑", rich: "濃郁醇厚", light: "清淡", fresh: "清新明亮",
@@ -107,6 +109,7 @@
     watch: new Set(store.get("mw.watch", [])),
     brandFilter: "",
     tab: store.get("mw.tab", "activity"),
+    cur: store.get("mw.cur", "HKD"),
     types: new Set(store.get("mw.types", ["restock", "new", "sale"])),
   };
   const T = (k, vars) => {
@@ -118,7 +121,7 @@
   const TYPE_GROUP = { restock: "restock", new: "new", sale: "sale", price_drop: "sale", scheduled: "sale", soldout: "soldout" };
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const SYMBOL = { JPY: "¥", HKD: "HK$", TWD: "NT$", USD: "US$" };
+  const SYMBOL = { JPY: "¥", HKD: "HK$", TWD: "NT$", USD: "US$" };   // used by money() and fmtMoney()
   const money = (n, cur) => (n || n === 0) ? (SYMBOL[cur || "JPY"] || (cur + " ")) + Number(n).toLocaleString("en-US") : "";
   const altMoney = (alt) => alt ? Object.entries(alt).map(([c, v]) => money(v.price, c)).join(" · ") : "";
   function ago(iso) {
@@ -174,8 +177,23 @@
 
   const SPECIAL_RE = /limited|seasonal|special|premium|new year|christmas|celebration|gorigari|single[- ]?(origin|cultivar)|gold|限定|季節|新抹茶|迎春|正月|年賀|口切|大福茶|冷用|受注|竜王戦|記念|単一品種|自園|別製|特撰|ノエル/i;
   const isSpecial = (g) => g.sizes.some((s) => SPECIAL_RE.test(s.product + " " + (s.variant || "")));
-  const TO_JPY = { JPY: 1, HKD: 19.5, TWD: 4.7, USD: 150 };   // rough, only used for sorting across currencies
-  const groupPrice = (g) => Math.min(...g.sizes.map((s) => (s.price || Infinity) * (TO_JPY[s.currency || "JPY"] || 1)));
+  // ---- currency conversion (daily rates: 1 JPY = x HKD / TWD / USD) ----
+  let RATES = { JPY: 1, HKD: 0.049, TWD: 0.21, USD: 0.0063 };   // replaced by data/rates.json
+  let RATES_DATE = "";
+  const toJPY = (n, cur) => n / (RATES[cur || "JPY"] || 1);
+  function convert(n, from, to) { return (n || n === 0) ? toJPY(n, from) * (RATES[to] || 1) : null; }
+  function fmtMoney(n, cur) {
+    if (n == null) return "";
+    const dec = cur === "USD" ? (n < 100 ? 2 : 0) : 0;
+    return (SYMBOL[cur] || cur + " ") + Number(n).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  }
+  // "≈ HK$185" in the viewer's chosen currency, unless the price is already in it
+  function approx(n, from) {
+    const to = state.cur;
+    if (!to || !n || (from || "JPY") === to) return "";
+    return "≈ " + fmtMoney(convert(n, from || "JPY", to), to);
+  }
+  const groupPrice = (g) => Math.min(...g.sizes.map((s) => s.price ? toJPY(s.price, s.currency) : Infinity));
   // Listing order: the shop's own listing date when it has one; otherwise its product numbers, which some shops
   // issue in sequence (only comparable within the same brand). Items with neither go last.
   function groupListed(g) {
@@ -299,12 +317,14 @@
   }
 
   async function load() {
-    const [b, i, e, r, l, nz] = await Promise.all([getJSON("data/brands.json"), getJSON("data/items.json"), getJSON("data/events.json"),
+    const [b, i, e, r, l, nz, fx] = await Promise.all([getJSON("data/brands.json"), getJSON("data/items.json"), getJSON("data/events.json"),
       getJSON("data/reviews.json").catch(() => ({ reviews: [] })), getJSON("data/lineup.json").catch(() => ({ lineup: {} })),
-      getJSON("data/names_zh.json").catch(() => ({ names: {}, schools: [] }))]);
+      getJSON("data/names_zh.json").catch(() => ({ names: {}, schools: [] })),
+      getJSON("data/rates.json").catch(() => null)]);
     REVIEWS = r.reviews || [];
     LINEUP = l.lineup || {};
     NAMES_ZH = nz;
+    if (fx && fx.rates) { RATES = fx.rates; RATES_DATE = fx.updated || ""; }
     const prevItems = new Map(state.items.map((x) => [x.id, x]));
     const first = !state.items.length;
     state.brands = b.brands.sort((x, y) => x.priority - y.priority);
@@ -373,6 +393,7 @@
     const c = e.currency;
     let price = e.price ? `${money(e.price, c)}${e.regular ? ` <s>${money(e.regular, c)}</s>` : e.old_price ? ` <s>${money(e.old_price, c)}</s>` : ""}` : "";
     if (price && e.alt_prices) price += ` · ${altMoney(e.alt_prices)}`;
+    else if (price && approx(e.price, c)) price += ` (${approx(e.price, c)})`;
     const note = e.note === "back in the shop" ? T("back_in_shop") : e.note === "removed from the shop" ? T("removed") : e.note;
     const b = brandById(e.brand);
     return `<li class="ev">${thumb(e.image, e.title)}
@@ -419,7 +440,7 @@
     const alt = altMoney(s.alt_prices);
     return `<li class="size ${s.available === false ? "is-out" : s.available === true ? "is-in" : ""}">
       <span class="sz">${esc(sizeLabel(s.size) || T("single"))}</span>
-      <span class="sp">${s.variant === "from" ? T("from") : ""}${money(s.price, s.currency)}${s.regular ? ` <s>${money(s.regular, s.currency)}</s>` : ""}${alt ? `<span class="alt">${esc(alt)}</span>` : ""}</span>
+      <span class="sp">${s.variant === "from" ? T("from") : ""}${money(s.price, s.currency)}${s.regular ? ` <s>${money(s.regular, s.currency)}</s>` : ""}${alt && !(state.cur && s.alt_prices && s.alt_prices[state.cur]) ? `<span class="alt">${esc(alt)}</span>` : ""}${(() => { const own = state.cur && s.alt_prices && s.alt_prices[state.cur]; const a = own ? fmtMoney(own.price, state.cur) : approx(s.price, s.currency); return a ? `<span class="alt conv">${esc(own ? a : a)}</span>` : ""; })()}</span>
       <span class="ss">${sale}${status}</span>
       <button class="star ${on ? "on" : ""}" data-watch="${esc(s.id)}" type="button" aria-pressed="${on}" aria-label="${esc((on ? T("unwatch") : T("watch")) + " " + s.product + " " + (s.size || ""))}">${on ? "★" : "☆"}</button>
       ${hist.length ? `<span class="hist">${esc(hist.join(" · "))}</span>` : ""}
@@ -488,7 +509,8 @@
     });
     const nSizes = groups.reduce((n, g) => n + g.sizes.length, 0);
     const nIn = groups.reduce((n, g) => n + g.sizes.filter((s) => s.available === true).length, 0);
-    $("#stock-count").textContent = T("count", { g: groups.length, s: nSizes, i: nIn });
+    $("#stock-count").textContent = T("count", { g: groups.length, s: nSizes, i: nIn }) +
+      (state.cur && RATES_DATE ? " · " + T("rate_note", { d: new Date(RATES_DATE).toLocaleDateString(locale()) }) : "");
     $("#items").innerHTML = groups.length ? groups.slice(0, 500).map(groupCard).join("") : `<p class="empty">${esc(T("no_match"))}</p>`;
   }
 
@@ -560,6 +582,8 @@
 
   $("#f-brand").addEventListener("change", (e) => { state.brandFilter = e.target.value; renderBrands(); renderEvents(); renderItems(); });
   ["#q", "#f-status", "#f-powder", "#f-series", "#f-sort"].forEach((s) => $(s).addEventListener("input", renderItems));
+  $("#f-cur").value = state.cur;
+  $("#f-cur").addEventListener("input", (e) => { state.cur = e.target.value; store.set("mw.cur", state.cur); renderItems(); renderWatch(); renderEvents(); });
   $("#act-powder").addEventListener("change", renderEvents);
   $("#btn-alerts").addEventListener("click", () => $("#alerts").showModal());
   $("#btn-lang").addEventListener("click", () => {

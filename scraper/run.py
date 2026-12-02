@@ -275,6 +275,18 @@ def notify(new_events):
     return sent
 
 
+def update_rates():
+    """Daily exchange rates (1 JPY = x HKD/TWD/USD) for the site's currency converter. Keeps the old file on failure."""
+    try:
+        d = requests.get("https://open.er-api.com/v6/latest/JPY", timeout=20).json()
+        if d.get("result") == "success":
+            rates = {k: d["rates"][k] for k in ("JPY", "HKD", "TWD", "USD") if k in d["rates"]}
+            save("rates.json", {"base": "JPY", "rates": rates, "updated": d.get("time_last_update_utc"),
+                                "source": "https://www.exchangerate-api.com (open.er-api.com)"})
+    except Exception as ex:
+        print("  exchange rates unavailable:", ex)
+
+
 def main(only=None):
     ts = now_iso()
     items = {i["id"]: i for i in load("items.json", {"items": []})["items"]}
@@ -331,6 +343,7 @@ def main(only=None):
     save("events.json", {"updated": ts, "events": events_log})
     save("brands.json", {"updated": ts, "brands": brands_out})
     write_feed(events_log)
+    update_rates()
     write_ics()
     sent = notify(new_events)
     print(f"Done: {len(new_events)} new events, {sent} alerts sent.")

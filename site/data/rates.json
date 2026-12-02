@@ -1,0 +1,11 @@
+{
+ "base": "JPY",
+ "rates": {
+  "JPY": 1,
+  "HKD": 0.048918,
+  "TWD": 0.205616,
+  "USD": 0.006236
+ },
+ "updated": "Wed, 02 Dec 2026 00:02:32 +0000",
+ "source": "https://www.exchangerate-api.com (open.er-api.com)"
+}
