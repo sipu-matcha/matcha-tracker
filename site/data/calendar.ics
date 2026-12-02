@@ -1,22 +1,22 @@
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//matcha-stock-tracker//EN
-CALSCALE:GREGORIAN
-X-WR-CALNAME:Matcha sales & releases
-X-WR-TIMEZONE:Asia/Tokyo
-BEGIN:VEVENT
-UID:morihan-monthly-sale@matcha-tracker
-DTSTAMP:20261202T032644Z
-DTSTART;VALUE=DATE:20261220
-DTEND;VALUE=DATE:20261221
-RRULE:FREQ=MONTHLY;BYMONTHDAY=20
-SUMMARY:Morihan monthly sale (20th)
-URL:https://www.tea-and-coffee.shop/view/category/sale
-DESCRIPTION:Morihan 森半 – https://www.tea-and-coffee.shop/view/category/sale
-BEGIN:VALARM
-TRIGGER:-PT15H
-ACTION:DISPLAY
-DESCRIPTION:Morihan monthly sale (20th) tomorrow
-END:VALARM
-END:VEVENT
-END:VCALENDAR
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//matcha-stock-tracker//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Matcha sales & releases
+X-WR-TIMEZONE:Asia/Tokyo
+BEGIN:VEVENT
+UID:morihan-monthly-sale@matcha-tracker
+DTSTAMP:20261202T032906Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+RRULE:FREQ=MONTHLY;BYMONTHDAY=20
+SUMMARY:Morihan monthly sale (20th)
+URL:https://www.tea-and-coffee.shop/view/category/sale
+DESCRIPTION:Morihan 森半 – https://www.tea-and-coffee.shop/view/category/sale
+BEGIN:VALARM
+TRIGGER:-PT15H
+ACTION:DISPLAY
+DESCRIPTION:Morihan monthly sale (20th) tomorrow
+END:VALARM
+END:VEVENT
+END:VCALENDAR

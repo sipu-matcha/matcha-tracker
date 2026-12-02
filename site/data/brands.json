@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T03:23:36+00:00",
+ "updated": "2026-12-02T03:29:05+00:00",
  "brands": [
   {
    "id": "marukyu",
@@ -21,7 +21,8 @@
    "on_sale": 0,
    "last_check": "2026-12-02T03:23:36+00:00",
    "last_ok": "2026-12-02T03:23:36+00:00",
-   "error": null
+   "error": null,
+   "access": null
   },
   {
    "id": "ippodo",
@@ -44,7 +45,8 @@
    "on_sale": 0,
    "last_check": "2026-12-02T03:23:36+00:00",
    "last_ok": "2026-12-02T03:23:36+00:00",
-   "error": null
+   "error": null,
+   "access": null
   },
   {
    "id": "yamamasa",
@@ -66,7 +68,8 @@
    "on_sale": 0,
    "last_check": "2026-12-02T03:23:36+00:00",
    "last_ok": "2026-12-02T03:23:36+00:00",
-   "error": null
+   "error": null,
+   "access": null
   },
   {
    "id": "hoshino",
@@ -88,7 +91,8 @@
    "on_sale": 0,
    "last_check": "2026-12-02T03:23:36+00:00",
    "last_ok": "2026-12-02T03:23:36+00:00",
-   "error": null
+   "error": null,
+   "access": null
   },
   {
    "id": "horii",
@@ -111,7 +115,8 @@
    "on_sale": 0,
    "last_check": "2026-12-02T03:23:36+00:00",
    "last_ok": "2026-12-02T03:23:36+00:00",
-   "error": null
+   "error": null,
+   "access": null
   },
   {
    "id": "kanbayashi",
@@ -134,7 +139,8 @@
    "on_sale": 0,
    "last_check": "2026-12-02T03:23:36+00:00",
    "last_ok": "2026-12-02T03:23:36+00:00",
-   "error": null
+   "error": null,
+   "access": null
   },
   {
    "id": "tokichi",
@@ -156,7 +162,8 @@
    "on_sale": 0,
    "last_check": "2026-12-02T03:23:36+00:00",
    "last_ok": "2026-12-02T03:23:36+00:00",
-   "error": null
+   "error": null,
+   "access": null
   },
   {
    "id": "giontsujiri",
@@ -179,7 +186,8 @@
    "on_sale": 0,
    "last_check": "2026-12-02T03:23:36+00:00",
    "last_ok": "2026-12-02T03:23:36+00:00",
-   "error": null
+   "error": null,
+   "access": null
   },
   {
    "id": "fukujuen",
@@ -202,7 +210,8 @@
    "on_sale": 0,
    "last_check": "2026-12-02T03:23:36+00:00",
    "last_ok": "2026-12-02T03:23:36+00:00",
-   "error": null
+   "error": null,
+   "access": null
   },
   {
    "id": "morihan",
@@ -233,7 +242,8 @@
    "on_sale": 34,
    "last_check": "2026-12-02T03:23:36+00:00",
    "last_ok": "2026-12-02T03:23:36+00:00",
-   "error": null
+   "error": null,
+   "access": null
   },
   {
    "id": "hatoya",
@@ -257,7 +267,31 @@
    "on_sale": 0,
    "last_check": "2026-12-02T03:23:36+00:00",
    "last_ok": "2026-12-02T03:23:36+00:00",
-   "error": null
+   "error": null,
+   "access": null
+  },
+  {
+   "id": "ochamura",
+   "name": "Ochamura",
+   "name_ja": "お茶村",
+   "priority": 12,
+   "watch": [
+    "restock"
+   ],
+   "shop_url": "https://www.ochamura.com/Form/Product/ProductList.aspx?shop=0&cat=200001",
+   "notes_url": "https://www.ochamura.com/",
+   "schedule": null,
+   "next_dates": [],
+   "stock_visible": true,
+   "total": 16,
+   "in_stock": 13,
+   "sold_out": 3,
+   "unknown": 0,
+   "on_sale": 0,
+   "last_check": "2026-12-02T03:29:05+00:00",
+   "last_ok": "2026-12-02T03:29:05+00:00",
+   "error": null,
+   "access": null
   }
  ]
 }

@@ -136,4 +136,15 @@ BRANDS = [
         "options": {"base": "https://8108global.com", "country": "HK", "currency": "HKD",
                     "extra_markets": [["TW", "TWD"], ["JP", "JPY"]], "base_currency": "JPY"},
     },
+    {
+        "id": "ochamura",
+        "name": "Ochamura",
+        "name_ja": "お茶村",
+        "priority": 12,
+        "watch": ["restock"],
+        "adapter": "w2_list",
+        "shop_url": "https://www.ochamura.com/Form/Product/ProductList.aspx?shop=0&cat=200001",
+        "notes_url": "https://www.ochamura.com/",
+        "options": {"category_urls": ["https://www.ochamura.com/Form/Product/ProductList.aspx?shop=0&cat=200001&dpcnt=100"]},
+    },
 ]

@@ -1,6 +1,6 @@
 # Matcha Watch 抹茶在庫ウォッチ
 
-Tracks restocks, new releases and discounts for 11 popular Japanese matcha shops and alerts people by phone push, Telegram, RSS, calendar and browser notifications.
+Tracks restocks, new releases and discounts for 12 popular Japanese matcha shops and alerts people by phone push, Telegram, RSS, calendar and browser notifications.
 
 | # | Brand | How it's read | Stock visible? |
 |---|---|---|---|
@@ -15,6 +15,7 @@ Tracks restocks, new releases and discounts for 11 popular Japanese matcha shops
 | 9 | Fukujuen 福寿園 | Matcha category page | Yes (SOLD OUT label) |
 | 10 | Morihan 森半 | Matcha search plus each item page, the sale page, and a calendar entry for the 20th | Yes, per item. Each size is its own item |
 | 11 | Hatoya (8108global.com) | Shopify feed, **Hong Kong market (HK$) with Taiwan prices (NT$)** shown alongside. The Japan market shows everything unavailable | Yes, per size |
+| 12 | Ochamura お茶村 (ochamura.com, Yame) | Matcha category page; each item shows a SOLDOUT badge | Yes, per item. Each size is its own item |
 
 ## Website features
 

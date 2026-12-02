@@ -566,7 +566,40 @@ def morihan(opts):
     return list(items.values())
 
 
+# --------------------------------------------------------------------------- w2 Commerce list pages (Ochamura)
+def w2_list(opts):
+    """Shops on w2 Commerce whose category list marks sold-out items ('item__soldout'), so one page per
+    category gives stock for every item (each size is its own item)."""
+    items = []
+    for url in opts["category_urls"]:
+        s, _ = soup(url)
+        for it in s.select(".product-list__item"):
+            a = it.select_one(".detail__name a[href]")
+            if not a:
+                continue
+            name = a.get_text(" ", strip=True)
+            pid = re.search(r"pid=([^&]+)", a["href"])
+            img = it.select_one(".item__image img")
+            price = it.select_one(".detail__price--sale, .detail__price--normal")
+            regular = it.select_one(".detail__price--normal") if it.select_one(".detail__price--sale") else None
+            p, r = (yen(price.get_text(" ", strip=True)) if price else None), (yen(regular.get_text(" ", strip=True)) if regular else None)
+            items.append({
+                "key": pid.group(1) if pid else a["href"],
+                "product": name,
+                "variant": "",
+                "url": urljoin(url, a["href"]),
+                "image": urljoin(url, img["src"]) if img and img.get("src") else "",
+                "price": p,
+                "regular": r if r and p and r > p else None,
+                "available": it.select_one(".item__soldout") is None,
+                "kind": kind_of(name),
+                "taste": taste(name),
+            })
+    return items
+
+
 ADAPTERS = {
+    "w2_list": w2_list,
     "shopify": shopify,
     "marukyu": marukyu,
     "hoshino": hoshino,

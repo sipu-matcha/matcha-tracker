@@ -199,8 +199,9 @@
     return zhNameBase(g) + intl;
   }
   function zhNameBase(g) {
-    let name = g.name.replace(/【EN】/g, "").trim();
+    let name = g.name.replace(/【EN】/g, "").replace(/_n(?=[\s　【]|$)/g, "").trim();
     if (state.lang !== "zh") return name;
+    name = name.replace(/【[A-Za-z0-9 &.'-]+】/g, "").trim();   // drop romanised tags like 【OKUMIDORI】
     const ja = g.sizes.find((x) => x.product_ja)?.product_ja;
     if (ja) return cleanJa(ja).replace(/^抹茶[\s　]+/, "");
     name = name.replace(/^抹茶[\s　]+/, "");
