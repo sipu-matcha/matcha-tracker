@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T03:53:15+00:00",
+ "updated": "2026-12-02T03:49:59+00:00",
  "brands": [
   {
    "id": "marukyu",
@@ -19,11 +19,10 @@
    "sold_out": 121,
    "unknown": 0,
    "on_sale": 0,
-   "last_check": "2026-12-02T03:46:13+00:00",
-   "last_ok": "2026-12-02T03:46:13+00:00",
+   "last_check": "2026-12-02T03:49:59+00:00",
+   "last_ok": "2026-12-02T03:49:59+00:00",
    "error": null,
-   "access": "member",
-   "news_seen": []
+   "access": "member"
   },
   {
    "id": "ippodo",
@@ -44,42 +43,10 @@
    "sold_out": 0,
    "unknown": 0,
    "on_sale": 0,
-   "last_check": "2026-12-02T03:53:15+00:00",
-   "last_ok": "2026-12-02T03:53:15+00:00",
+   "last_check": "2026-12-02T03:49:59+00:00",
+   "last_ok": "2026-12-02T03:49:59+00:00",
    "error": null,
-   "access": null,
-   "news_seen": [
-    "https://global.ippodo-tea.co.jp/blogs/news/kabokumenu_20261201",
-    "https://global.ippodo-tea.co.jp/blogs/news/newyearmatcha2027",
-    "https://global.ippodo-tea.co.jp/blogs/news/winter-holiday-2026-2027",
-    "https://global.ippodo-tea.co.jp/blogs/news/kabokumenu_20261115",
-    "https://global.ippodo-tea.co.jp/blogs/news/tokyo-shin-marunouchi-store-tea-tasting-event-on-november-25th",
-    "https://global.ippodo-tea.co.jp/blogs/news/delightful-holidays-with-ippodo-2026",
-    "https://global.ippodo-tea.co.jp/blogs/news/obukucha_20241115",
-    "https://global.ippodo-tea.co.jp/blogs/news/shin-marunouchi-store-irregular-holiday-on-wednesday-nov-11th",
-    "https://global.ippodo-tea.co.jp/blogs/news/tokyo-aoyama-store-tea-tasting-event-on-november-7th",
-    "https://global.ippodo-tea.co.jp/blogs/news/renewal_bancha_20261101",
-    "https://global.ippodo-tea.co.jp/blogs/news/tokyo-aoyama-store-matcha-mini-workshop",
-    "https://global.ippodo-tea.co.jp/blogs/news/matcha-tsukikage",
-    "https://global.ippodo-tea.co.jp/blogs/news/new-releases-one-pot-teabag-hojicha-and-sencha",
-    "https://global.ippodo-tea.co.jp/blogs/news/effective-oct-1-2026-dhl-international-shipping-rate-revision",
-    "https://global.ippodo-tea.co.jp/blogs/news/pop-up-store-ippodo-tea-at-takashimaya-singapore-2026",
-    "https://global.ippodo-tea.co.jp/blogs/news/shin-marunouchi-store-20260921",
-    "https://global.ippodo-tea.co.jp/blogs/news/20260901",
-    "https://global.ippodo-tea.co.jp/blogs/news/kyoto-main-store-tea-tasting-event-on-august-26th",
-    "https://global.ippodo-tea.co.jp/blogs/news/kyoto-main-store-tea-tasting-event-on-july-24th",
-    "https://global.ippodo-tea.co.jp/blogs/news/premium-gyokuro-2026",
-    "https://global.ippodo-tea.co.jp/blogs/news/new-release-new-harvest-matcha-2026",
-    "https://global.ippodo-tea.co.jp/blogs/news/kyoto-main-store-tea-tasting-event-on-june-24th",
-    "https://global.ippodo-tea.co.jp/blogs/news/aoyama-store-change-of-opening-hours-due-to-the-typhoon",
-    "https://global.ippodo-tea.co.jp/blogs/news/shincha-diary-2026",
-    "https://global.ippodo-tea.co.jp/blogs/news/kyoto-main-store-tea-tasting-event-on-april-21st-1",
-    "https://global.ippodo-tea.co.jp/blogs/news/pricelist202606",
-    "https://global.ippodo-tea.co.jp/blogs/news/kyoto-main-store-tea-tasting-event-on-april-21st",
-    "https://global.ippodo-tea.co.jp/blogs/news/20260401",
-    "https://global.ippodo-tea.co.jp/blogs/news/shincha2026",
-    "https://global.ippodo-tea.co.jp/blogs/news/kyoto-main-store-tea-tasting-event-on-march-25th"
-   ]
+   "access": null
   },
   {
    "id": "yamamasa",
@@ -99,11 +66,10 @@
    "sold_out": 77,
    "unknown": 0,
    "on_sale": 0,
-   "last_check": "2026-12-02T03:46:13+00:00",
-   "last_ok": "2026-12-02T03:46:13+00:00",
+   "last_check": "2026-12-02T03:49:59+00:00",
+   "last_ok": "2026-12-02T03:49:59+00:00",
    "error": null,
-   "access": null,
-   "news_seen": []
+   "access": null
   },
   {
    "id": "hoshino",
@@ -123,11 +89,10 @@
    "sold_out": 12,
    "unknown": 0,
    "on_sale": 0,
-   "last_check": "2026-12-02T03:46:13+00:00",
-   "last_ok": "2026-12-02T03:46:13+00:00",
+   "last_check": "2026-12-02T03:49:59+00:00",
+   "last_ok": "2026-12-02T03:49:59+00:00",
    "error": null,
-   "access": null,
-   "news_seen": []
+   "access": null
   },
   {
    "id": "horii",
@@ -148,26 +113,10 @@
    "sold_out": 20,
    "unknown": 0,
    "on_sale": 0,
-   "last_check": "2026-12-02T03:52:37+00:00",
-   "last_ok": "2026-12-02T03:52:37+00:00",
+   "last_check": "2026-12-02T03:49:59+00:00",
+   "last_ok": "2026-12-02T03:49:59+00:00",
    "error": null,
-   "access": null,
-   "news_seen": [
-    "https://horiishichimeien.com/blogs/topics/%E3%81%BB%E3%81%86%E3%81%98%E8%8C%B6%E3%83%91%E3%82%A6%E3%83%80%E3%83%BC-%E3%83%91%E3%83%83%E3%82%B1%E3%83%BC%E3%82%B8%E3%83%AA%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%A2%E3%83%AB%E3%81%AE%E3%81%94%E6%A1%88%E5%86%85",
-    "https://horiishichimeien.com/blogs/topics/matcha-sales-resumption",
-    "https://horiishichimeien.com/blogs/topics/%E3%83%86%E3%82%A3%E3%83%BC%E3%83%90%E3%83%83%E3%82%B0%E5%95%86%E5%93%81-%E3%83%AA%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%A2%E3%83%AB%E3%81%AE%E3%81%94%E6%A1%88%E5%86%85",
-    "https://horiishichimeien.com/blogs/topics/ujifudo",
-    "https://horiishichimeien.com/blogs/topics/iori",
-    "https://horiishichimeien.com/blogs/topics/matcha-price-revision",
-    "https://horiishichimeien.com/blogs/topics/gift-wrapping-fee",
-    "https://horiishichimeien.com/blogs/topics/ujikyusu",
-    "https://horiishichimeien.com/blogs/topics/uji-tea-competition-minister-award",
-    "https://horiishichimeien.com/blogs/topics/uji-city-tea-garden-competition-first-prize",
-    "https://horiishichimeien.com/blogs/topics/buratamori",
-    "https://horiishichimeien.com/blogs/topics/media",
-    "https://horiishichimeien.com/blogs/topics/about",
-    "https://horiishichimeien.com/blogs/topics/howto"
-   ]
+   "access": null
   },
   {
    "id": "kanbayashi",
@@ -188,17 +137,10 @@
    "sold_out": 0,
    "unknown": 0,
    "on_sale": 0,
-   "last_check": "2026-12-02T03:52:37+00:00",
-   "last_ok": "2026-12-02T03:52:37+00:00",
+   "last_check": "2026-12-02T03:49:59+00:00",
+   "last_ok": "2026-12-02T03:49:59+00:00",
    "error": null,
-   "access": null,
-   "news_seen": [
-    "抹茶のご注文について【Regarding Orders of Matcha】",
-    "抹茶価格改定と抹茶ご注文方法についての重要なお知らせ",
-    "お支払い方法（後払い停止）の変更について",
-    "パスワード再設定のお願い",
-    "オンラインショプがリニューアルいたしました！"
-   ]
+   "access": null
   },
   {
    "id": "tokichi",
@@ -218,40 +160,10 @@
    "sold_out": 2,
    "unknown": 0,
    "on_sale": 0,
-   "last_check": "2026-12-02T03:52:37+00:00",
-   "last_ok": "2026-12-02T03:52:37+00:00",
+   "last_check": "2026-12-02T03:49:59+00:00",
+   "last_ok": "2026-12-02T03:49:59+00:00",
    "error": null,
-   "access": null,
-   "news_seen": [
-    "https://tokichi.jp/blogs/news/2026_2027",
-    "https://tokichi.jp/blogs/news/2026-2027fukuhako",
-    "https://tokichi.jp/blogs/news/2026-7",
-    "https://tokichi.jp/blogs/news/%E9%A0%98%E5%8F%8E%E6%9B%B8%E7%99%BA%E8%A1%8C%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B",
-    "https://tokichi.jp/blogs/news/%E9%87%8D%E8%A6%81-php%E8%84%86%E5%BC%B1%E6%80%A7%E5%AF%BE%E7%AD%96%E3%81%AB%E4%BC%B4%E3%81%86%E4%B8%80%E9%83%A8%E3%81%8A%E6%94%AF%E6%89%95%E3%81%84%E6%96%B9%E6%B3%95%E3%81%AE%E4%B8%80%E6%99%82%E5%81%9C%E6%AD%A2%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6",
-    "https://tokichi.jp/blogs/news/e%E3%82%AE%E3%83%95%E3%83%88%E3%81%94%E6%B3%A8%E6%96%87%E3%81%AE%E4%B8%8D%E5%85%B7%E5%90%88%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6",
-    "https://tokichi.jp/blogs/news/price-update",
-    "https://tokichi.jp/blogs/news/%E9%87%8D%E8%A6%81-%E3%81%8A%E9%9B%BB%E8%A9%B1-%E3%83%81%E3%83%A3%E3%83%83%E3%83%88%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6",
-    "https://tokichi.jp/blogs/news/%E6%8A%B9%E8%8C%B6%E3%81%AE%E3%81%94%E6%B3%A8%E6%96%87%E6%95%B0%E5%88%B6%E9%99%90%E8%A7%A3%E9%99%A4%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B",
-    "https://tokichi.jp/blogs/news/202507-kukihoujicha-origin",
-    "https://tokichi.jp/blogs/news/%E9%87%8D%E8%A6%81-instagram%E3%81%AE%E5%81%BD%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E3%81%AB%E3%81%94%E6%B3%A8%E6%84%8F%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84",
-    "https://tokichi.jp/blogs/news/matcha-can-redesign",
-    "https://tokichi.jp/blogs/news/20241125",
-    "https://tokichi.jp/blogs/news/outofstock-matcha",
-    "https://tokichi.jp/blogs/news/np-info",
-    "https://tokichi.jp/blogs/news/%E6%B3%A8%E6%96%87%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E8%87%AA%E5%8B%95%E9%80%81%E4%BF%A1%E3%83%A1%E3%83%BC%E3%83%AB%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6",
-    "https://tokichi.jp/blogs/news/how-to-use-coupons",
-    "https://tokichi.jp/blogs/news/20240306",
-    "https://tokichi.jp/blogs/news/important-notice-charge-for-handbag",
-    "https://tokichi.jp/blogs/news/%E6%9C%AC%E6%97%A5-%E4%B8%AD%E6%9D%91%E8%97%A4%E5%90%89%E5%9B%9B%E6%9D%A1%E5%BA%97%E3%81%AE%E5%86%85%E8%A6%A7%E4%BC%9A%E3%81%8C%E8%A1%8C%E3%82%8F%E3%82%8C%E3%81%BE%E3%81%97%E3%81%9F",
-    "https://tokichi.jp/blogs/news/web20230920",
-    "https://tokichi.jp/blogs/news/%E4%B8%8D%E6%AD%A3%E8%BB%A2%E5%A3%B2%E5%95%86%E5%93%81%E3%81%AB%E3%81%94%E6%B3%A8%E6%84%8F%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84",
-    "https://tokichi.jp/blogs/news/yamato-oshirase230425",
-    "https://tokichi.jp/blogs/news/periodicpurchase",
-    "https://tokichi.jp/blogs/news/%E9%A0%98%E5%8F%8E%E6%9B%B8-%E7%B4%8D%E5%93%81%E6%9B%B8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6",
-    "https://tokichi.jp/blogs/news/buthuryuline",
-    "https://tokichi.jp/blogs/news/2023%E5%B9%B43%E6%9C%8814%E6%97%A5%E3%81%BE%E3%81%A7%E3%81%AB%E4%BC%9A%E5%93%A1%E7%99%BB%E9%8C%B2%E3%81%84%E3%81%9F%E3%81%A0%E3%81%84%E3%81%9F%E3%81%8A%E5%AE%A2%E6%A7%98%E3%81%B8",
-    "https://tokichi.jp/blogs/news/important-cart-ownership"
-   ]
+   "access": null
   },
   {
    "id": "giontsujiri",
@@ -272,11 +184,10 @@
    "sold_out": 13,
    "unknown": 0,
    "on_sale": 0,
-   "last_check": "2026-12-02T03:46:13+00:00",
-   "last_ok": "2026-12-02T03:46:13+00:00",
+   "last_check": "2026-12-02T03:49:59+00:00",
+   "last_ok": "2026-12-02T03:49:59+00:00",
    "error": null,
-   "access": null,
-   "news_seen": []
+   "access": null
   },
   {
    "id": "fukujuen",
@@ -297,11 +208,10 @@
    "sold_out": 0,
    "unknown": 0,
    "on_sale": 0,
-   "last_check": "2026-12-02T03:46:13+00:00",
-   "last_ok": "2026-12-02T03:46:13+00:00",
+   "last_check": "2026-12-02T03:49:59+00:00",
+   "last_ok": "2026-12-02T03:49:59+00:00",
    "error": null,
-   "access": null,
-   "news_seen": []
+   "access": null
   },
   {
    "id": "morihan",
@@ -330,11 +240,10 @@
    "sold_out": 0,
    "unknown": 3,
    "on_sale": 3,
-   "last_check": "2026-12-02T03:46:13+00:00",
-   "last_ok": "2026-12-02T03:46:13+00:00",
+   "last_check": "2026-12-02T03:49:59+00:00",
+   "last_ok": "2026-12-02T03:49:59+00:00",
    "error": null,
-   "access": null,
-   "news_seen": []
+   "access": null
   },
   {
    "id": "hatoya",
@@ -356,21 +265,10 @@
    "sold_out": 0,
    "unknown": 0,
    "on_sale": 0,
-   "last_check": "2026-12-02T03:52:37+00:00",
-   "last_ok": "2026-12-02T03:52:37+00:00",
+   "last_check": "2026-12-02T03:49:59+00:00",
+   "last_ok": "2026-12-02T03:49:59+00:00",
    "error": null,
-   "access": null,
-   "news_seen": [
-    "https://8108global.com/blogs/news/important-removal-of-15-us-reciprocal-tariff-on-matcha-how-to-dispute-incorrect-charges",
-    "https://8108global.com/blogs/news/%F0%9F%8D%B5-important-update-on-tariffs-for-japanese-green-tea-and-matcha-products",
-    "https://8108global.com/blogs/news/change-of-product-name-half-baked-to-lava-cake",
-    "https://8108global.com/blogs/news/classic-matcha-price-down",
-    "https://8108global.com/blogs/news/an-important-announcement-regarding-our-prices",
-    "https://8108global.com/blogs/news/weve-expanded-our-shipping-list-again-%E2%9C%88%EF%B8%8F",
-    "https://8108global.com/blogs/news/temporary-suspension-of-shipments-to-canada",
-    "https://8108global.com/blogs/news/were-so-excited-to-announce-that-were-shipping-to-even-more-countries",
-    "https://8108global.com/blogs/news/hatoya-global-is-officially-launched"
-   ]
+   "access": null
   },
   {
    "id": "ochamura",
@@ -390,11 +288,10 @@
    "sold_out": 3,
    "unknown": 0,
    "on_sale": 0,
-   "last_check": "2026-12-02T03:46:13+00:00",
-   "last_ok": "2026-12-02T03:46:13+00:00",
+   "last_check": "2026-12-02T03:49:59+00:00",
+   "last_ok": "2026-12-02T03:49:59+00:00",
    "error": null,
-   "access": null,
-   "news_seen": []
+   "access": null
   }
  ]
 }
