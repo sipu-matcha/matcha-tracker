@@ -236,6 +236,9 @@ BRAND_JA = {"marukyu": "丸久小山園", "ippodo": "一保堂", "yamamasa": "�
 
 def grams_in(title):
     """Total grams in a listing, counting multi-packs ("40g缶 5個セット", "20g x 3", "30g×2缶")."""
+    kg = re.search(r"(\d+(?:\.\d+)?)\s*(?:kg|KG|Kg|公斤|キロ)", title)
+    if kg:
+        return float(kg.group(1)) * 1000
     m = re.search(r"(\d+(?:\.\d+)?)\s*(?:g|ｇ|G|グラム|克|公克)(?![a-z])", title)
     if not m:
         return None
@@ -252,6 +255,31 @@ def matches(c, title, need_brand=True):
     t = title.lower()
     brand_ok = (not need_brand) or any(w.lower() in t for w in BRAND_WORDS.get(c["brand"], []))
     return any(a.lower() in t for a in c["aliases"]) and brand_ok and is_matcha(title) and kind_of(title) == "powder"
+
+
+
+# BigGo price comparison: Hong Kong (collects Carousell 旋轉拍賣 ...) and Taiwan (Shopee 蝦皮, Yahoo拍賣, Coupang, momo ...)
+BIGGO = [("https://biggo.hk", "Hong Kong", "HKD"), ("https://biggo.com.tw", "Taiwan", "TWD")]
+FLIGHT = re.compile(r'self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)', re.S)
+
+
+def biggo_records(domain, q):
+    html = S.get(domain + "/s/" + requests.utils.quote(q), timeout=30).text
+    if "Verify to Continue" in html[:3000]:
+        return None          # bot check: caller stops using BigGo for this run
+    txt = "".join(json.loads('"' + c + '"') for c in FLIGHT.findall(html))
+    out = []
+    for rc in txt.split('{"nindex":')[1:]:
+        t = re.search(r'"title":"((?:[^"\\]|\\.)*)"', rc)
+        pr = re.search(r'"price":([\d.]+)', rc)
+        cur = re.search(r'"currency":"([A-Z]{3})"', rc)
+        st = re.search(r'"store":\{[^{}]*?"name":"([^"]*)"', rc)
+        link = re.search(r'"url":"((?:[^"\\]|\\.)*)"', rc)
+        if t and pr:
+            out.append({"title": json.loads('"' + t.group(1) + '"'), "price": float(pr.group(1)),
+                        "currency": cur.group(1) if cur else None, "store": st.group(1) if st else "BigGo",
+                        "url": json.loads('"' + link.group(1) + '"') if link else domain})
+    return out
 
 
 def update_resale(force=False):
@@ -319,6 +347,42 @@ def update_resale(force=False):
             except Exception as ex:
                 print("  yahoo auctions failed", c["key"], kind, ex)
             time.sleep(2.5)
+
+    # BigGo Hong Kong + Taiwan - gently: one search per brand and site, 10 s apart. BigGo shows a "Verify to
+    # Continue" check after bursts of searches; when it appears we stop for the day (never try to get around it)
+    # and keep the previous BigGo listings instead.
+    BRAND_Q = {"marukyu": "丸久小山園 抹茶", "ippodo": "一保堂 抹茶", "yamamasa": "山政小山園 抹茶", "horii": "堀井七茗園 抹茶",
+               "kanbayashi": "上林春松 抹茶", "tokichi": "中村藤吉 抹茶", "giontsujiri": "辻利 抹茶", "fukujuen": "福壽園 抹茶"}
+    biggo_blocked = False
+    for domain, region, default_cur in BIGGO:
+        for brand, q in BRAND_Q.items():
+            if biggo_blocked:
+                break
+            try:
+                recs = biggo_records(domain, q)
+                if recs is None:
+                    biggo_blocked = True
+                    print("  BigGo asked for verification - stopping BigGo for today")
+                    break
+                mine = [c for c in cl if c["brand"] == brand]
+                for rec in recs:
+                    title = rec["title"]
+                    hits = [c for c in mine if matches(c, title)]
+                    # a listing must name exactly one classic blend; bundles ("青嵐 五十鈴 又玄") can't be priced per blend
+                    named = [c for c in mine if any(a.lower() in title.lower() for a in c["aliases"] if len(a) > 1)]
+                    if len(hits) != 1 or len(named) > 1:
+                        continue
+                    c = hits[0]
+                    add(c, f"{rec['store']} (BigGo)", region, title, rec["url"], rec["price"],
+                        rec["currency"] or default_cur, True)
+                    out[c["key"]][-1]["kind"] = "listing"
+            except Exception as ex:
+                print("  biggo failed", domain, brand, ex)
+            time.sleep(10)
+    if biggo_blocked:   # keep yesterday's BigGo rows for blends we couldn't refresh
+        for k, rows in res.get("listings", {}).items():
+            if k in out and not any("(BigGo)" in x["source"] for x in out[k]):
+                out[k] += [x for x in rows if "(BigGo)" in x.get("source", "")]
 
     # online reseller shops - one search per classic
     for shop in RESELLERS:

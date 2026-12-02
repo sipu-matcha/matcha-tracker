@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T07:42:46+00:00",
+ "updated": "2026-12-02T08:28:16+00:00",
  "listings": {
   "marukyu-aoarashi": [
    {
@@ -380,6 +380,18 @@
     "date": "2026-11-14"
    },
    {
+    "source": "旋轉拍賣 (BigGo)",
+    "region": "Hong Kong",
+    "title": "丸久小山園 青嵐抹茶粉 1kg",
+    "url": "https://biggo.hk",
+    "price": 2150.0,
+    "currency": "HKD",
+    "price_jpy": 43951,
+    "grams": 1000.0,
+    "available": true,
+    "kind": "listing"
+   },
+   {
     "source": "Osara",
     "region": "Australia",
     "title": "Marukyu Koyamaen - Matcha Powder 40g - Aoarashi / 丸久小山園 抹茶 青嵐",
@@ -731,6 +743,18 @@
     "date": "2026-11-03"
    },
    {
+    "source": "旋轉拍賣 (BigGo)",
+    "region": "Hong Kong",
+    "title": "丸久小山園 五十鈴 宇治抹茶",
+    "url": "https://biggo.hk",
+    "price": 232.0,
+    "currency": "HKD",
+    "price_jpy": 4743,
+    "grams": null,
+    "available": true,
+    "kind": "listing"
+   },
+   {
     "source": "Osara",
     "region": "Australia",
     "title": "Marukyu Koyamaen - Matcha Powder 40g - ISUZU / 丸久小山園 抹茶 五十鈴",
@@ -746,12 +770,12 @@
    {
     "source": "Yahoo!オークション",
     "region": "Japan",
-    "title": "宇治 丸久小山園 抹茶 和光100g袋 賞味期限2027年6月以降",
-    "url": "https://auctions.yahoo.co.jp/jp/auction/z735575090",
-    "price": 10800,
+    "title": "宇治 丸久小山園 抹茶 和光100g袋【3個セット】賞味期限2027年6月以降",
+    "url": "https://auctions.yahoo.co.jp/jp/auction/z735572706",
+    "price": 31000,
     "currency": "JPY",
-    "price_jpy": 10800,
-    "grams": 100.0,
+    "price_jpy": 31000,
+    "grams": 300.0,
     "available": true,
     "kind": "listing",
     "date": null
@@ -759,12 +783,12 @@
    {
     "source": "Yahoo!オークション",
     "region": "Japan",
-    "title": "宇治 丸久小山園 抹茶 和光100g袋【3個セット】賞味期限2027年6月以降",
-    "url": "https://auctions.yahoo.co.jp/jp/auction/z735572706",
-    "price": 31800,
+    "title": "宇治 丸久小山園 抹茶 和光100g袋 賞味期限2027年6月以降",
+    "url": "https://auctions.yahoo.co.jp/jp/auction/z735575090",
+    "price": 10800,
     "currency": "JPY",
-    "price_jpy": 31800,
-    "grams": 300.0,
+    "price_jpy": 10800,
+    "grams": 100.0,
     "available": true,
     "kind": "listing",
     "date": null
@@ -1093,6 +1117,18 @@
     "available": false,
     "kind": "sold",
     "date": "2026-10-12"
+   },
+   {
+    "source": "旋轉拍賣 (BigGo)",
+    "region": "Hong Kong",
+    "title": "丸久小山園抹茶和光40g",
+    "url": "https://biggo.hk",
+    "price": 360.0,
+    "currency": "HKD",
+    "price_jpy": 7359,
+    "grams": 40.0,
+    "available": true,
+    "kind": "listing"
    },
    {
     "source": "Japanese Taste",
@@ -1470,6 +1506,18 @@
     "date": "2026-09-17"
    },
    {
+    "source": "旋轉拍賣 (BigGo)",
+    "region": "Hong Kong",
+    "title": "丸久小山園 抹茶 又玄 100g",
+    "url": "https://biggo.hk",
+    "price": 580.0,
+    "currency": "HKD",
+    "price_jpy": 11857,
+    "grams": 100.0,
+    "available": true,
+    "kind": "listing"
+   },
+   {
     "source": "Osara",
     "region": "Australia",
     "title": "Marukyu Koyamaen - Matcha Powder 20g - Yugen / 丸久小山園 抹茶 又玄",
@@ -1674,6 +1722,18 @@
     "available": false,
     "kind": "sold",
     "date": "2026-07-04"
+   },
+   {
+    "source": "旋轉拍賣 (BigGo)",
+    "region": "Hong Kong",
+    "title": "丸久小山園 雲鶴 宇治抹茶",
+    "url": "https://biggo.hk",
+    "price": 548.0,
+    "currency": "HKD",
+    "price_jpy": 11202,
+    "grams": null,
+    "available": true,
+    "kind": "listing"
    },
    {
     "source": "Wafuu",
@@ -1919,6 +1979,18 @@
     "available": false,
     "kind": "sold",
     "date": "2026-07-08"
+   },
+   {
+    "source": "旋轉拍賣 (BigGo)",
+    "region": "Hong Kong",
+    "title": "丸久小山園 金輪 宇治抹茶",
+    "url": "https://biggo.hk",
+    "price": 440.0,
+    "currency": "HKD",
+    "price_jpy": 8995,
+    "grams": null,
+    "available": true,
+    "kind": "listing"
    },
    {
     "source": "Japan With Love",
@@ -2240,6 +2312,18 @@
   ],
   "marukyu-tenju": [
    {
+    "source": "旋轉拍賣 (BigGo)",
+    "region": "Hong Kong",
+    "title": "Marukyu Koyamaen Tenju Matcha 丸久小山園 天授抹茶 20g",
+    "url": "https://biggo.hk",
+    "price": 1550.0,
+    "currency": "HKD",
+    "price_jpy": 31686,
+    "grams": 20.0,
+    "available": true,
+    "kind": "listing"
+   },
+   {
     "source": "Japan With Love",
     "region": "Ships worldwide",
     "title": "Marukyu Koyamaen Tenjyu Extra Premium Uji Matcha Japanese Green Tea 40g",
@@ -2286,6 +2370,18 @@
     "available": true,
     "kind": "listing",
     "date": null
+   },
+   {
+    "source": "旋轉拍賣 (BigGo)",
+    "region": "Hong Kong",
+    "title": "丸久小山園 長安 抹茶粉",
+    "url": "https://biggo.hk",
+    "price": 600.0,
+    "currency": "HKD",
+    "price_jpy": 12265,
+    "grams": null,
+    "available": true,
+    "kind": "listing"
    },
    {
     "source": "Japan With Love",
@@ -2388,6 +2484,18 @@
   ],
   "ippodo-ikuyo": [
    {
+    "source": "旋轉拍賣 (BigGo)",
+    "region": "Hong Kong",
+    "title": "一保堂 Ippodo 幾世之昔 抹茶粉 matcha",
+    "url": "https://biggo.hk",
+    "price": 109.0,
+    "currency": "HKD",
+    "price_jpy": 2228,
+    "grams": null,
+    "available": true,
+    "kind": "listing"
+   },
+   {
     "source": "Japan With Love",
     "region": "Ships worldwide",
     "title": "Ippodo Tea Shop Matcha Ikuyo No Mukashi 30g Box | Kyoto Japanese Powder Tea",
@@ -2438,6 +2546,18 @@
     "available": false,
     "kind": "sold",
     "date": "2026-07-07"
+   },
+   {
+    "source": "旋轉拍賣 (BigGo)",
+    "region": "Hong Kong",
+    "title": "預購 日本直送 一保堂茶鋪 抹茶 関の白(かんのしろ)30g箱",
+    "url": "https://biggo.hk",
+    "price": 188.0,
+    "currency": "HKD",
+    "price_jpy": 3843,
+    "grams": 30.0,
+    "available": true,
+    "kind": "listing"
    }
   ],
   "ippodo-wakaki": [
@@ -2505,6 +2625,18 @@
     "available": false,
     "kind": "sold",
     "date": "2026-07-07"
+   },
+   {
+    "source": "旋轉拍賣 (BigGo)",
+    "region": "Hong Kong",
+    "title": "預購 日本直送 一保堂茶鋪 抹茶 若き白(わかきしろ) 40g",
+    "url": "https://biggo.hk",
+    "price": 138.0,
+    "currency": "HKD",
+    "price_jpy": 2821,
+    "grams": 40.0,
+    "available": true,
+    "kind": "listing"
    }
   ],
   "yamamasa-samidori": [
@@ -3068,6 +3200,18 @@
     "available": false,
     "kind": "sold",
     "date": "2026-08-02"
+   },
+   {
+    "source": "旋轉拍賣 (BigGo)",
+    "region": "Hong Kong",
+    "title": "山政小山園抹茶粉 小倉山",
+    "url": "https://biggo.hk",
+    "price": 240.0,
+    "currency": "HKD",
+    "price_jpy": 4906,
+    "grams": null,
+    "available": true,
+    "kind": "listing"
    }
   ],
   "yamamasa-matsukaze": [
