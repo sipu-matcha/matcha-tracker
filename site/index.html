@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matcha Watch 抹茶庫存</title>
+<meta name="description" content="Restock, new-release and discount alerts for popular Japanese matcha shops. 日本人氣抹茶店補貨、新品及優惠通知。">
+<link rel="alternate" type="application/rss+xml" title="Matcha alerts" href="data/feed.xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%234f7a3a'/><circle cx='16' cy='16' r='8' fill='%23a6c77d'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brandmark">
+      <span class="dot" aria-hidden="true"></span>
+      <div>
+        <h1 data-i18n="title">Matcha Watch</h1>
+        <p class="sub"><span data-i18n="subtitle"></span> · <span id="updated"></span></p>
+      </div>
+    </div>
+    <nav class="actions">
+      <button id="btn-lang" class="btn ghost" type="button" aria-label="Language / 語言">EN</button>
+      <button id="btn-alerts" class="btn primary" type="button" data-i18n="get_alerts">Get alerts</button>
+      <button id="btn-theme" class="btn ghost" type="button" aria-label="Dark mode">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="brands" class="brands"></section>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" class="tab" data-tab="activity" aria-selected="true" data-i18n="tab_activity">Activity</button>
+    <button role="tab" class="tab" data-tab="stock" aria-selected="false" data-i18n="tab_stock">Stock</button>
+    <button role="tab" class="tab" data-tab="watch" aria-selected="false"><span data-i18n="tab_watch">My watchlist</span> <span id="watch-count" class="pill">0</span></button>
+  </div>
+
+  <section id="panel-activity" class="panel">
+    <div class="filters">
+      <div class="chips" id="type-chips">
+        <button class="chip on" data-type="restock" data-i18n="chip_restock">Restocks</button>
+        <button class="chip on" data-type="new" data-i18n="chip_new">New releases</button>
+        <button class="chip on" data-type="sale" data-i18n="chip_sale">Discounts</button>
+        <button class="chip" data-type="soldout" data-i18n="chip_soldout">Sell-outs</button>
+      </div>
+      <label class="check"><input type="checkbox" id="act-powder" checked> <span data-i18n="matcha_only">Matcha tea only</span></label>
+    </div>
+    <ol id="events" class="events"></ol>
+  </section>
+
+  <section id="panel-stock" class="panel" hidden>
+    <div class="filters">
+      <input id="q" type="search" data-i18n-ph="search_ph" aria-label="Search">
+      <select id="f-brand" aria-label="Brand"><option value="" data-i18n="all_brands">All brands</option></select>
+      <select id="f-status" aria-label="Status">
+        <option value="" data-i18n="st_any">Any status</option>
+        <option value="in" data-i18n="st_in">In stock</option>
+        <option value="out" data-i18n="st_out">Sold out</option>
+        <option value="sale" data-i18n="st_sale">On sale</option>
+        <option value="restocked" data-i18n="st_restocked">Restocked before</option>
+      </select>
+      <select id="f-series" aria-label="Series">
+        <option value="" data-i18n="se_all">All series</option>
+        <option value="classic" data-i18n="se_classic">Classic series</option>
+        <option value="special" data-i18n="se_special">Special series</option>
+      </select>
+      <select id="f-sort" aria-label="Sort">
+        <option value="" data-i18n="so_default">Sort: recommended</option>
+        <option value="price_asc" data-i18n="so_price_asc">Price: low → high</option>
+        <option value="price_desc" data-i18n="so_price_desc">Price: high → low</option>
+        <option value="new" data-i18n="so_new">Newest first</option>
+        <option value="old" data-i18n="so_old">Oldest first</option>
+      </select>
+      <label class="check"><input type="checkbox" id="f-powder" checked> <span data-i18n="matcha_only">Matcha tea only</span></label>
+    </div>
+    <p class="count" id="stock-count"></p>
+    <div id="items" class="items"></div>
+  </section>
+
+  <section id="panel-watch" class="panel" hidden>
+    <p class="hint"><span data-i18n="watch_hint"></span> <a href="#" class="open-alerts" data-i18n="watch_hint_link">phone push, RSS or calendar</a></p>
+    <div id="watch-items" class="items"></div>
+  </section>
+</main>
+
+<footer class="wrap foot"><p data-i18n="footer"></p></footer>
+
+<dialog id="alerts">
+  <form method="dialog" class="dlg">
+    <h2 data-i18n="get_alerts">Get alerts</h2>
+    <div class="opt">
+      <h3 data-i18n="push_h">📱 Phone push</h3>
+      <p data-i18n="push_p"></p>
+      <p class="code"><code id="ntfy-topic">—</code> <button type="button" class="btn small" data-copy="ntfy-topic" data-i18n="copy">Copy</button></p>
+    </div>
+    <div class="opt">
+      <h3 data-i18n="browser_h">🔔 Browser notifications</h3>
+      <p data-i18n="browser_p"></p>
+      <button type="button" class="btn" id="btn-notify" data-i18n="allow_notif">Allow notifications</button>
+    </div>
+    <div class="opt">
+      <h3 data-i18n="cal_h">📅 Sale calendar</h3>
+      <p data-i18n="cal_p"></p>
+      <a class="btn" href="data/calendar.ics" download data-i18n="cal_btn">Add to calendar (.ics)</a>
+    </div>
+    <div class="opt">
+      <h3 data-i18n="rss_h">📰 RSS feed</h3>
+      <p data-i18n="rss_p"></p>
+      <p class="code"><code id="rss-url">data/feed.xml</code> <button type="button" class="btn small" data-copy="rss-url" data-i18n="copy">Copy</button></p>
+    </div>
+    <div class="dlg-foot"><button class="btn primary" value="close" data-i18n="done">Done</button></div>
+  </form>
+</dialog>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

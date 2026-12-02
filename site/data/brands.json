@@ -1,0 +1,252 @@
+{
+ "updated": "2026-12-02T02:52:48+00:00",
+ "brands": [
+  {
+   "id": "marukyu",
+   "name": "Marukyu Koyamaen",
+   "name_ja": "丸久小山園",
+   "priority": 1,
+   "watch": [
+    "restock"
+   ],
+   "shop_url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/catalog/matcha",
+   "notes_url": "https://www.marukyu-koyamaen.co.jp/english/shop/faq",
+   "schedule": null,
+   "next_dates": [],
+   "stock_visible": false,
+   "total": 111,
+   "in_stock": 0,
+   "sold_out": 0,
+   "on_sale": 0,
+   "last_check": "2026-12-02T02:52:48+00:00",
+   "last_ok": "2026-12-02T02:43:58+00:00",
+   "error": "RuntimeError: Marukyu login failed - check MARUKYU_EMAIL / MARUKYU_PASSWORD"
+  },
+  {
+   "id": "ippodo",
+   "name": "Ippodo Tea",
+   "name_ja": "一保堂茶舖",
+   "priority": 2,
+   "watch": [
+    "restock",
+    "seasonal"
+   ],
+   "shop_url": "https://global.ippodo-tea.co.jp/collections/matcha",
+   "notes_url": "https://global.ippodo-tea.co.jp/blogs/news/the-current-state-of-matcha-at-ippodo-tea",
+   "schedule": null,
+   "next_dates": [],
+   "stock_visible": true,
+   "total": 30,
+   "in_stock": 27,
+   "sold_out": 3,
+   "on_sale": 0,
+   "last_check": "2026-12-02T02:47:31+00:00",
+   "last_ok": "2026-12-02T02:47:31+00:00",
+   "error": null
+  },
+  {
+   "id": "yamamasa",
+   "name": "Yamamasa Koyamaen",
+   "name_ja": "山政小山園",
+   "priority": 3,
+   "watch": [
+    "restock"
+   ],
+   "shop_url": "https://yamamasa-koyamaen.com/",
+   "notes_url": "https://yurimatcha.com/research/matcha-restock-study-2026",
+   "schedule": null,
+   "next_dates": [],
+   "stock_visible": true,
+   "total": 198,
+   "in_stock": 106,
+   "sold_out": 92,
+   "on_sale": 0,
+   "last_check": "2026-12-02T02:47:19+00:00",
+   "last_ok": "2026-12-02T02:47:19+00:00",
+   "error": null
+  },
+  {
+   "id": "hoshino",
+   "name": "Hoshino Seichaen",
+   "name_ja": "星野製茶園",
+   "priority": 4,
+   "watch": [
+    "restock"
+   ],
+   "shop_url": "https://www.hoshitea.com/shop/item?category_id=40025",
+   "notes_url": "https://www.hoshitea.com/?mode=f1",
+   "schedule": null,
+   "next_dates": [],
+   "stock_visible": true,
+   "total": 12,
+   "in_stock": 0,
+   "sold_out": 12,
+   "on_sale": 0,
+   "last_check": "2026-12-02T02:47:19+00:00",
+   "last_ok": "2026-12-02T02:47:19+00:00",
+   "error": null
+  },
+  {
+   "id": "horii",
+   "name": "Horii Shichimeien",
+   "name_ja": "堀井七茗園",
+   "priority": 5,
+   "watch": [
+    "release",
+    "restock"
+   ],
+   "shop_url": "https://horiishichimeien.com/",
+   "notes_url": "https://horiishichimeien.com/blogs/topics/matcha-sales-resumption",
+   "schedule": null,
+   "next_dates": [],
+   "stock_visible": true,
+   "total": 25,
+   "in_stock": 4,
+   "sold_out": 21,
+   "on_sale": 0,
+   "last_check": "2026-12-02T02:47:19+00:00",
+   "last_ok": "2026-12-02T02:47:19+00:00",
+   "error": null
+  },
+  {
+   "id": "kanbayashi",
+   "name": "Kanbayashi Shunsho Honten",
+   "name_ja": "上林春松本店",
+   "priority": 6,
+   "watch": [
+    "restock",
+    "limits"
+   ],
+   "shop_url": "https://shop.shunsho.co.jp/",
+   "notes_url": "https://shop.shunsho.co.jp/Form/NewsList.aspx?bid=shunsho",
+   "schedule": null,
+   "next_dates": [],
+   "stock_visible": true,
+   "total": 67,
+   "in_stock": 67,
+   "sold_out": 0,
+   "on_sale": 0,
+   "last_check": "2026-12-02T02:43:58+00:00",
+   "last_ok": "2026-12-02T02:43:58+00:00",
+   "error": null
+  },
+  {
+   "id": "tokichi",
+   "name": "Nakamura Tokichi Honten",
+   "name_ja": "中村藤吉本店",
+   "priority": 7,
+   "watch": [
+    "restock"
+   ],
+   "shop_url": "https://tokichi.jp/",
+   "notes_url": "https://tokichi.jp/blogs/news",
+   "schedule": null,
+   "next_dates": [],
+   "stock_visible": true,
+   "total": 90,
+   "in_stock": 86,
+   "sold_out": 4,
+   "on_sale": 0,
+   "last_check": "2026-12-02T02:47:19+00:00",
+   "last_ok": "2026-12-02T02:47:19+00:00",
+   "error": null
+  },
+  {
+   "id": "giontsujiri",
+   "name": "Gion Tsujiri",
+   "name_ja": "祇園辻利",
+   "priority": 8,
+   "watch": [
+    "restock",
+    "seasonal"
+   ],
+   "shop_url": "https://shop.giontsujiri.co.jp/",
+   "notes_url": "https://shop.giontsujiri.co.jp/",
+   "schedule": null,
+   "next_dates": [],
+   "stock_visible": true,
+   "total": 70,
+   "in_stock": 48,
+   "sold_out": 22,
+   "on_sale": 0,
+   "last_check": "2026-12-02T02:47:19+00:00",
+   "last_ok": "2026-12-02T02:47:19+00:00",
+   "error": null
+  },
+  {
+   "id": "fukujuen",
+   "name": "Fukujuen",
+   "name_ja": "福寿園",
+   "priority": 9,
+   "watch": [
+    "restock",
+    "coupon"
+   ],
+   "shop_url": "https://www.fukujuen.com/shop/c/c100101/",
+   "notes_url": "https://shop.fukujuen.com/n/11807/",
+   "schedule": null,
+   "next_dates": [],
+   "stock_visible": true,
+   "total": 20,
+   "in_stock": 20,
+   "sold_out": 0,
+   "on_sale": 0,
+   "last_check": "2026-12-02T02:43:58+00:00",
+   "last_ok": "2026-12-02T02:43:58+00:00",
+   "error": null
+  },
+  {
+   "id": "morihan",
+   "name": "Morihan",
+   "name_ja": "森半",
+   "priority": 10,
+   "watch": [
+    "sale",
+    "coupon"
+   ],
+   "shop_url": "https://www.tea-and-coffee.shop/view/category/sale",
+   "notes_url": "https://www.tea-and-coffee.shop/view/category/sale",
+   "schedule": {
+    "kind": "monthly",
+    "day": 20,
+    "label": "Morihan monthly sale (20th)"
+   },
+   "next_dates": [
+    "2026-12-20",
+    "2027-01-20",
+    "2027-02-20"
+   ],
+   "stock_visible": true,
+   "total": 68,
+   "in_stock": 31,
+   "sold_out": 0,
+   "on_sale": 34,
+   "last_check": "2026-12-02T02:43:58+00:00",
+   "last_ok": "2026-12-02T02:43:58+00:00",
+   "error": null
+  },
+  {
+   "id": "hatoya",
+   "name": "Hatoya",
+   "name_ja": "はとや",
+   "priority": 11,
+   "watch": [
+    "restock",
+    "limited",
+    "sale"
+   ],
+   "shop_url": "https://8108global.com/collections",
+   "notes_url": "https://8108global.com/collections",
+   "schedule": null,
+   "next_dates": [],
+   "stock_visible": true,
+   "total": 59,
+   "in_stock": 49,
+   "sold_out": 10,
+   "on_sale": 0,
+   "last_check": "2026-12-02T02:47:19+00:00",
+   "last_ok": "2026-12-02T02:47:19+00:00",
+   "error": null
+  }
+ ]
+}

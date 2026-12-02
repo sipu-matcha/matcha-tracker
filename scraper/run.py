@@ -1,0 +1,328 @@
+"""Check every shop once, detect changes, write the website's data files and send alerts.
+
+    python scraper/run.py                # check all brands
+    python scraper/run.py ippodo horii   # check only these brands
+
+Writes into site/data/:
+    items.json     current state of every tracked item (also the memory between runs)
+    events.json    newest-first log of restocks, sell-outs, new releases and sales
+    brands.json    per-brand status (last check, counts, errors, scheduled sales)
+    feed.xml       RSS feed of the events (subscribe in any feed reader)
+    calendar.ics   recurring sale dates (e.g. Morihan's 20th) for calendar apps
+
+Push alerts (optional, set as environment variables / GitHub secrets):
+    MARUKYU_EMAIL + MARUKYU_PASSWORD   optional Marukyu member login, unlocks per-size stock there
+    NTFY_TOPIC                 free phone push via https://ntfy.sh  (anyone can subscribe to the topic)
+    TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID   post to a Telegram chat / channel
+    ALERT_KINDS                "powder" (default) = only matcha tea itself, "all" = include sweets
+"""
+
+import json
+import os
+import sys
+import traceback
+from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+import requests
+
+sys.path.insert(0, str(Path(__file__).parent))
+from adapters import ADAPTERS  # noqa: E402
+from brands import BRANDS  # noqa: E402
+
+JST = timezone(timedelta(hours=9))
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "site" / "data"
+SITE_URL = os.environ.get("SITE_URL", "").rstrip("/")
+MAX_EVENTS = 1500
+ALERT_TYPES = {"restock", "new", "sale", "price_drop", "scheduled"}
+
+
+def now_iso():
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+
+
+def load(name, default):
+    p = DATA / name
+    if p.exists():
+        try:
+            return json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return default
+
+
+def save(name, obj):
+    DATA.mkdir(parents=True, exist_ok=True)
+    (DATA / name).write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def label(it):
+    return it["product"] + (f" – {it['variant']}" if it.get("variant") else "")
+
+
+def diff_brand(brand, fresh, items, ts, first_run):
+    """Update `items` (dict id -> item) in place with `fresh`; return new events."""
+    events = []
+    bid = brand["id"]
+    seen = set()
+    # products we only knew as a placeholder (sizes not fetched yet): their sizes appearing isn't "new"
+    placeholder_urls = {i["url"] for i in items.values() if i.get("brand") == bid and i["id"].endswith(":?")}
+
+    def ev(kind, it, **extra):
+        e = {"ts": ts, "type": kind, "brand": bid, "brand_name": brand["name"], "brand_ja": brand.get("name_ja", ""),
+             "id": it["id"], "title": label(it), "url": it["url"], "price": it.get("price"),
+             "regular": it.get("regular"), "kind": it.get("kind"), "image": it.get("image", ""),
+             "currency": it.get("currency", "JPY"), "alt_prices": it.get("alt_prices")}
+        e.update(extra)
+        events.append(e)
+
+    for f in fresh:
+        iid = f"{bid}:{f['key']}"
+        seen.add(iid)
+        old = items.get(iid)
+        cur = dict(f, id=iid, brand=bid, last_seen=ts, missing=False)
+        cur["checked_at"] = (old or {}).get("checked_at") if f.get("carried") else ts
+        if old is None:
+            cur.update(first_seen=ts, last_change=ts, restock_count=0, last_restock=None, last_soldout=None,
+                       sale_since=ts if f.get("regular") else None)
+            if not first_run and f["url"] not in placeholder_urls and not iid.endswith(":?"):
+                ev("new", cur, available=f["available"])
+                if f.get("regular"):
+                    ev("sale", cur)
+            items[iid] = cur
+            continue
+
+        for k in ("first_seen", "restock_count", "last_restock", "last_soldout", "last_change", "sale_since"):
+            cur[k] = old.get(k)
+        was, now = old.get("available"), f.get("available")
+        if old.get("missing") and now is not False:
+            # product page came back
+            if now:
+                cur["restock_count"] = (old.get("restock_count") or 0) + 1
+                cur["last_restock"] = ts
+                ev("restock", cur, note="back in the shop")
+            cur["last_change"] = ts
+        elif was is False and now is True:
+            cur["restock_count"] = (old.get("restock_count") or 0) + 1
+            cur["last_restock"] = ts
+            cur["last_change"] = ts
+            ev("restock", cur)
+        elif was is True and now is False:
+            cur["last_soldout"] = ts
+            cur["last_change"] = ts
+            ev("soldout", cur)
+
+        # discounts
+        if f.get("regular") and not old.get("regular"):
+            cur["sale_since"] = ts
+            ev("sale", cur)
+        elif not f.get("regular"):
+            cur["sale_since"] = None
+            if old.get("regular"):
+                ev("sale_end", cur)
+        op, np_ = old.get("price"), f.get("price")
+        if op and np_ and np_ != op:
+            cur["last_change"] = ts
+            if np_ < op and not (f.get("regular") and not old.get("regular")):
+                ev("price_drop", cur, old_price=op)
+            elif np_ > op:
+                ev("price_up", cur, old_price=op)
+        items[iid] = cur
+
+    # items that vanished from the shop listing (delisted or hidden when sold out)
+    for iid, it in items.items():
+        if it.get("brand") == bid and iid not in seen and not it.get("missing"):
+            it["missing"] = True
+            it["missing_since"] = ts
+            if it.get("available"):
+                it["last_soldout"] = ts
+                ev("soldout", it, note="removed from the shop")
+            it["available"] = False if it.get("available") is not None else None
+    return events
+
+
+def scheduled_events(brand, ts, events_log):
+    """Emit a 'scheduled' reminder on the day of a recurring sale (once per day)."""
+    sch = brand.get("schedule")
+    if not sch or sch.get("kind") != "monthly":
+        return []
+    today = datetime.now(JST).date()
+    if today.day != sch["day"]:
+        return []
+    tag = f"{brand['id']}:schedule:{today.isoformat()}"
+    if any(e.get("id") == tag for e in events_log[:300]):
+        return []
+    return [{"ts": ts, "type": "scheduled", "brand": brand["id"], "brand_name": brand["name"],
+             "brand_ja": brand.get("name_ja", ""), "id": tag, "title": sch["label"] + " is on today",
+             "url": brand["shop_url"], "kind": "powder"}]
+
+
+def next_monthly(day, n=12):
+    d = datetime.now(JST).date()
+    out, y, m = [], d.year, d.month
+    if d.day > day:
+        m += 1
+    while len(out) < n:
+        y2, m2 = y + (m - 1) // 12, (m - 1) % 12 + 1
+        out.append(datetime(y2, m2, day).date())
+        m += 1
+    return out
+
+
+def write_ics():
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//matcha-stock-tracker//EN", "CALSCALE:GREGORIAN",
+             "X-WR-CALNAME:Matcha sales & releases", "X-WR-TIMEZONE:Asia/Tokyo"]
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    for b in BRANDS:
+        sch = b.get("schedule")
+        if not sch or sch.get("kind") != "monthly":
+            continue
+        first = next_monthly(sch["day"], 1)[0]
+        lines += ["BEGIN:VEVENT", f"UID:{b['id']}-monthly-sale@matcha-tracker", f"DTSTAMP:{stamp}",
+                  f"DTSTART;VALUE=DATE:{first:%Y%m%d}", f"DTEND;VALUE=DATE:{first + timedelta(days=1):%Y%m%d}",
+                  f"RRULE:FREQ=MONTHLY;BYMONTHDAY={sch['day']}", f"SUMMARY:{sch['label']}",
+                  f"URL:{b['shop_url']}", f"DESCRIPTION:{b['name']} {b.get('name_ja', '')} – {b['shop_url']}",
+                  "BEGIN:VALARM", "TRIGGER:-PT15H", "ACTION:DISPLAY", f"DESCRIPTION:{sch['label']} tomorrow",
+                  "END:VALARM", "END:VEVENT"]
+    lines.append("END:VCALENDAR")
+    (DATA / "calendar.ics").write_text("\r\n".join(lines) + "\r\n", encoding="utf-8")
+
+
+TYPE_LABEL = {"restock": "Restocked", "new": "New", "sale": "On sale", "price_drop": "Price drop",
+              "soldout": "Sold out", "sale_end": "Sale ended", "price_up": "Price up", "scheduled": "Sale day"}
+
+
+SYMBOL = {"JPY": "¥", "HKD": "HK$", "USD": "US$"}
+
+
+def money(n, cur):
+    return f"{SYMBOL.get(cur or 'JPY', (cur or '') + ' ')}{n:,}"
+
+
+def fmt_event(e):
+    cur = e.get("currency", "JPY")
+    p = f" {money(e['price'], cur)}" if e.get("price") else ""
+    if e.get("regular"):
+        p += f" (was {money(e['regular'], cur)})"
+    elif e.get("old_price"):
+        p += f" (was {money(e['old_price'], cur)})"
+    return f"{TYPE_LABEL.get(e['type'], e['type'])}: {e['brand_name']} – {e['title']}{p}"
+
+
+def write_feed(events):
+    items = []
+    for e in events[:200]:
+        dt = datetime.fromisoformat(e["ts"])
+        items.append(
+            f"<item><title>{escape(fmt_event(e))}</title><link>{escape(e.get('url', ''))}</link>"
+            f"<guid isPermaLink=\"false\">{escape(e['id'] + '@' + e['ts'] + e['type'])}</guid>"
+            f"<category>{e['type']}</category><pubDate>{format_datetime(dt)}</pubDate></item>")
+    xml = ("<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\"><channel>"
+           "<title>Matcha restock &amp; sale alerts</title>"
+           f"<link>{escape(SITE_URL or 'https://example.invalid/')}</link>"
+           "<description>Restocks, new releases and discounts from popular Japanese matcha shops</description>"
+           + "".join(items) + "</channel></rss>")
+    (DATA / "feed.xml").write_text(xml, encoding="utf-8")
+
+
+def notify(new_events):
+    want_all = os.environ.get("ALERT_KINDS", "powder").lower() == "all"
+    alerts = [e for e in new_events if e["type"] in ALERT_TYPES
+              and (want_all or e.get("kind") != "other")
+              and not (e["type"] == "new" and e.get("available") is False)]
+    if not alerts:
+        return 0
+    # one message per brand keeps phones from buzzing 40 times
+    by_brand = {}
+    for e in alerts:
+        by_brand.setdefault(e["brand"], []).append(e)
+    topic = os.environ.get("NTFY_TOPIC")
+    tg_token, tg_chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    sent = 0
+    for bid, evs in by_brand.items():
+        b = next(x for x in BRANDS if x["id"] == bid)
+        kinds = sorted({TYPE_LABEL[e["type"]] for e in evs})
+        title = f"{b['name']} {b.get('name_ja', '')}: {', '.join(kinds)}"
+        body_lines = [fmt_event(e).split(": ", 1)[1].split(" – ", 1)[-1] + f"  [{TYPE_LABEL[e['type']]}]"
+                      for e in evs[:12]]
+        if len(evs) > 12:
+            body_lines.append(f"…and {len(evs) - 12} more")
+        body = "\n".join(body_lines)
+        link = evs[0]["url"] if len(evs) == 1 else b["shop_url"]
+        try:
+            if topic:
+                requests.post(f"https://ntfy.sh/{topic}", data=body.encode("utf-8"), timeout=20, headers={
+                    "Title": title.encode("utf-8"), "Click": link, "Tags": "tea",
+                    "Priority": "high" if any(e["type"] == "restock" for e in evs) else "default"})
+                sent += 1
+            if tg_token and tg_chat:
+                requests.post(f"https://api.telegram.org/bot{tg_token}/sendMessage", timeout=20, json={
+                    "chat_id": tg_chat, "text": f"{title}\n{body}\n{link}", "disable_web_page_preview": True})
+                sent += 1
+        except Exception as ex:  # alerts must never break the run
+            print("  notify failed:", ex)
+    return sent
+
+
+def main(only=None):
+    ts = now_iso()
+    items = {i["id"]: i for i in load("items.json", {"items": []})["items"]}
+    events_log = load("events.json", {"events": []})["events"]
+    brand_state = {b["id"]: b for b in load("brands.json", {"brands": []})["brands"]}
+    new_events = []
+
+    for b in BRANDS:
+        if only and b["id"] not in only:
+            continue
+        st = brand_state.get(b["id"], {})
+        first_run = not any(i.get("brand") == b["id"] for i in items.values())
+        print(f"- {b['name']:28}", end=" ", flush=True)
+        try:
+            prev = [i for i in items.values() if i.get("brand") == b["id"] and not i.get("missing")]
+            fresh = ADAPTERS[b["adapter"]]({**b["options"], "_prev": prev})
+            if not fresh:
+                raise RuntimeError("no products found (shop layout may have changed)")
+            evs = diff_brand(b, fresh, items, ts, first_run)
+            st.update(last_ok=ts, error=None)
+            print(f"{len(fresh):4} items, {len(evs)} changes" + (" (baseline)" if first_run else ""))
+        except Exception as ex:
+            evs = []
+            st.update(error=f"{type(ex).__name__}: {ex}"[:300])
+            print("ERROR", st["error"])
+            traceback.print_exc(limit=1)
+        evs += scheduled_events(b, ts, events_log)
+        new_events += evs
+        st["last_check"] = ts
+        brand_state[b["id"]] = st
+
+    # brand summary for the site
+    brands_out = []
+    for b in BRANDS:
+        mine = [i for i in items.values() if i.get("brand") == b["id"] and not i.get("missing")]
+        st = brand_state.get(b["id"], {})
+        sch = b.get("schedule")
+        brands_out.append({
+            **{k: b[k] for k in ("id", "name", "name_ja", "priority", "watch", "shop_url", "notes_url")},
+            "schedule": sch, "next_dates": [d.isoformat() for d in next_monthly(sch["day"], 3)] if sch else [],
+            "stock_visible": any(i.get("available") is not None for i in mine),
+            "total": len(mine), "in_stock": sum(1 for i in mine if i.get("available")),
+            "sold_out": sum(1 for i in mine if i.get("available") is False),
+            "on_sale": sum(1 for i in mine if i.get("regular")),
+            "last_check": st.get("last_check"), "last_ok": st.get("last_ok"), "error": st.get("error"),
+        })
+
+    events_log = (new_events + events_log)[:MAX_EVENTS]
+    save("items.json", {"updated": ts, "items": sorted(items.values(), key=lambda i: (i["brand"], i["product"]))})
+    save("events.json", {"updated": ts, "events": events_log})
+    save("brands.json", {"updated": ts, "brands": brands_out})
+    write_feed(events_log)
+    write_ics()
+    sent = notify(new_events)
+    print(f"Done: {len(new_events)} new events, {sent} alerts sent.")
+
+
+if __name__ == "__main__":
+    main(set(sys.argv[1:]) or None)

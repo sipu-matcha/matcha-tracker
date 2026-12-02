@@ -1,0 +1,522 @@
+"""One fetcher per shop platform. Each returns a list of item dicts:
+
+    key        unique, stable id within the brand (variant level where possible)
+    product    product name
+    variant    size / variant label ("" if none)
+    url        product page
+    image      image url or ""
+    price      current price in JPY (int) or None
+    regular    regular / compare-at price (int) or None -> discount when regular > price
+    available  True (buyable) / False (sold out) / None (shop doesn't expose stock)
+    kind       "powder" (matcha powder/tea) or "other" (sweets, drinks, ware...)
+"""
+
+import html as htmllib
+import json
+import os
+import re
+import time
+from pathlib import Path
+from urllib.parse import urljoin
+
+import requests
+from bs4 import BeautifulSoup
+
+from flavor import clean_text, taste
+
+UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/126.0 Safari/537.36 matcha-stock-tracker"
+)
+SESSION = requests.Session()
+SESSION.headers.update({"User-Agent": UA, "Accept-Language": "ja,en;q=0.8"})
+POLITE_DELAY = 1.0  # seconds between detail-page requests
+
+MATCHA_WORDS = ("matcha", "抹茶", "まっちゃ", "薄茶", "濃茶", "usucha", "koicha")
+OTHER_WORDS = (
+    # Anything here means "not pure matcha tea" -> hidden by the "Matcha tea only" switch.
+    # -- other teas / blends that merely contain matcha
+    "抹茶入", "抹茶まぶし", "入り玄米茶", "玄米茶", "煎茶", "白折", "雁が音", "雁ケ音", "かりがね", "ほうじ茶",
+    "焙じ茶", "焙煎火入れ", "玉露", "かぶせ茶", "番茶", "麦茶", "和紅茶", "紅茶", "健康茶", "ウーロン", "ティーバッグ",
+    "tea bag", "teabag", "沈粉", "日本茶パウダー", "houjicha", "hojicha", "genmaicha", "sencha", "gyokuro",
+    # -- sweetened mixes & drinks
+    "グリーンティー", "加糖", "sweetened", "uji-shimizu", "砂糖入", "mix", "soda", "クールグリーン", "ラテ", "latte", "オーレ", "ミルク",
+    "milk", "ドリンク", "drink", "ボトル", "bottle", "お茶漬け",
+    # -- sweets & food
+    "チョコ", "ショコラ", "ちゃこれーと", "colate", "choco", "クッキー", "cookie", "ケーキ", "cake", "生大福",
+    "だいふく", "daifuku", "パフェ", "ゼリ", "jelly", "プリン", "pudding", "アイス", "ice cream", "氷", "ロール",
+    "クレープ", "フィナンシェ", "financier", "ワッフル", "ヴァッフェル", "ダックワーズ", "バウム", "羊羹", "ようかん",
+    "わらび", "餅", "団子", "だんご", "ぼうろ", "飴", "あめ", "キャンディ", "candy", "サブレ", "せんべい", "煎餅",
+    "カステラ", "スイーツ", "sweets", "菓子", "ソフト", "パウンド", "マドレーヌ", "シュー", "ティラミス", "tiramisu",
+    "ガトー", "テリーヌ", "サンド", "ナッツ", "nuts", "うじていら", "マルトベイク", "ベイク", "オチャノタネ", "むうす",
+    "ノエル", "はしっこ", "noodle", "そば", "蕎麦", "うどん", "塩", "salt", "lava", "ice box",
+    # -- tools, goods, merch
+    "茶筅", "chasen", "whisk", "茶碗", "bowl", "茶杓", "chashaku", "ladle", "scoop", "急須", "tumbler", "タンブラー",
+    "sieve", "strainer", "ふるい", "篩", "通し缶", "シェイカー", "shaker", "マグ", "mug", "お道具", "teaware",
+    "starter kit", "スターター", "線香", "incense", "りっぷ", "リップ", "lip", "t-shirt", "shirt", "tote", "socks",
+    "cap", "towel", "ギフト券", "gift card",
+)
+# words that look like exclusions but are fine inside these matcha names
+KEEP_WORDS = ("sifter can", "スターター／", "マッチャスターター", "抹茶大福茶", "お正月用抹茶")
+
+
+def is_matcha(*texts):
+    t = " ".join(x for x in texts if x).lower()
+    return any(w in t for w in MATCHA_WORDS)
+
+
+def kind_of(*texts):
+    t = " ".join(x for x in texts if x).lower()
+    for k in KEEP_WORDS:
+        t = t.replace(k.lower(), " ")
+    return "other" if any(w.lower() in t for w in OTHER_WORDS) else "powder"
+
+
+def yen(text):
+    """'¥12,600〜' / '3,780円' / '1100.00' -> 12600 / 3780 / 1100"""
+    if text is None:
+        return None
+    if isinstance(text, (int, float)):
+        return int(round(text))
+    m = re.search(r"\d[\d,]*(?:\.\d+)?", str(text))
+    return int(round(float(m.group(0).replace(",", "")))) if m else None
+
+
+def get(url, **kw):
+    r = SESSION.get(url, timeout=40, **kw)
+    r.raise_for_status()
+    return r
+
+
+def soup(url):
+    r = get(url)
+    r.encoding = r.apparent_encoding if not r.encoding or r.encoding.lower() == "iso-8859-1" else r.encoding
+    return BeautifulSoup(r.text, "html.parser"), r.text
+
+
+def page_desc(d):
+    """Official product description from a product page: schema.org data, meta description and
+    known description blocks (never navigation menus, which would add false taste tags)."""
+    parts = []
+    for sc in d.select('script[type="application/ld+json"]'):
+        try:
+            data = json.loads(sc.string or "")
+        except Exception:
+            continue
+        for obj in data if isinstance(data, list) else [data]:
+            if isinstance(obj, dict) and obj.get("@type") in ("Product", ["Product"]) and obj.get("description"):
+                parts.append(str(obj["description"]))
+    for sel in ('meta[name="description"]', 'meta[property="og:description"]'):
+        m = d.select_one(sel)
+        if m and m.get("content"):
+            parts.append(m["content"])
+    for sel in (".woocommerce-product-details__short-description", "#tab-description", "#spec_goods_comment",
+                ".gc_commnt", ".productDescription", ".product-description", ".item-description", "#itemDetail",
+                ".detail-text", ".goods-comment"):
+        for el in d.select(sel):
+            parts.append(el.get_text(" ", strip=True))
+    return clean_text(" ".join(dict.fromkeys(parts)))
+
+
+def cached(prev_items, url, field):
+    for o in prev_items or []:
+        if o.get("url") == url and field in o:
+            return o[field]
+    return None
+
+
+# --------------------------------------------------------------------------- Shopify
+def shopify(opts):
+    base = opts["base"].rstrip("/")
+    items, page = [], 1
+    while True:
+        # Shopify Markets localise price AND availability to the visitor's country, so pin one market.
+        # Default: Japan / JPY. Shops that don't sell domestically online (e.g. Hatoya) use another market.
+        country, cur = opts.get("country", "JP"), opts.get("currency", "JPY")
+        data = get(f"{base}/products.json", params={"limit": 250, "page": page, "country": country, "currency": cur},
+                   cookies={"localization": country, "cart_currency": cur}).json()
+        products = data.get("products", [])
+        if not products:
+            break
+        for p in products:
+            tags = p.get("tags") or []
+            tags = tags if isinstance(tags, list) else str(tags).split(",")
+            if not is_matcha(p["title"], p.get("handle"), p.get("product_type"), " ".join(tags)):
+                continue
+            img = (p.get("images") or [{}])[0].get("src", "")
+            ptype = p.get("product_type") or ""
+            tst = taste(clean_text(p.get("body_html")))
+            listed = p.get("created_at")
+            kind = "other" if re.search(r"Apparel|Clothing|Food, Beverages|Accessories", ptype) else kind_of(p["title"], ptype)
+            for v in p.get("variants", []):
+                vt = v.get("title") or ""
+                vt = "" if vt.lower() == "default title" else vt
+                price, cmp_ = yen(v.get("price")), yen(v.get("compare_at_price"))
+                items.append({
+                    "key": str(v["id"]),
+                    "product": p["title"],
+                    "variant": vt,
+                    "url": f"{base}/products/{p['handle']}?variant={v['id']}",
+                    "image": img,
+                    "price": price,
+                    "regular": cmp_ if cmp_ and price and cmp_ > price else None,
+                    "available": bool(v.get("available")),
+                    "kind": kind,
+                    "currency": cur,
+                    "taste": tst,
+                    "listed_at": listed,
+                })
+        if len(products) < 250 or page >= 20:
+            break
+        page += 1
+    # Extra markets only add a second price to show (e.g. Hatoya in TWD); stock comes from the main market.
+    for country2, cur2 in opts.get("extra_markets", []):
+        prices, page = {}, 1
+        while True:
+            time.sleep(POLITE_DELAY)
+            data = get(f"{base}/products.json", params={"limit": 250, "page": page, "country": country2, "currency": cur2},
+                       cookies={"localization": country2, "cart_currency": cur2}).json()
+            products = data.get("products", [])
+            for p in products:
+                for v in p.get("variants", []):
+                    pr, cmp_ = yen(v.get("price")), yen(v.get("compare_at_price"))
+                    prices[str(v["id"])] = {"price": pr, "regular": cmp_ if cmp_ and pr and cmp_ > pr else None}
+            if len(products) < 250 or page >= 20:
+                break
+            page += 1
+        for it in items:
+            if it["key"] in prices:
+                it.setdefault("alt_prices", {})[cur2] = prices[it["key"]]
+    return items
+
+
+# --------------------------------------------------------------------------- Marukyu (WooCommerce)
+def marukyu_login(session):
+    """Log in with the member account given in MARUKYU_EMAIL / MARUKYU_PASSWORD (set by the owner as
+    environment variables or GitHub secrets - never stored in this repo). Returns True when logged in."""
+    email, pw = os.environ.get("MARUKYU_EMAIL"), os.environ.get("MARUKYU_PASSWORD")
+    if not (email and pw):
+        return False
+    url = "https://www.marukyu-koyamaen.co.jp/english/shop/account"
+    page = BeautifulSoup(session.get(url, timeout=40).text, "html.parser")
+    form = page.select_one("form.woocommerce-form-login")
+    if not form:
+        raise RuntimeError("Marukyu login form not found")
+    data = {i.get("name"): i.get("value", "") for i in form.select("input[name]") if i.get("type") != "checkbox"}
+    data.update({"username": email, "password": pw, "rememberme": "forever", "login": "Log in"})
+    r = session.post(urljoin(url, form.get("action") or url), data=data, timeout=40)
+    ok = "woocommerce-form-login" not in r.text or "logout" in r.text.lower()
+    if not ok:
+        raise RuntimeError("Marukyu login failed - check MARUKYU_EMAIL / MARUKYU_PASSWORD")
+    return True
+
+
+def _marukyu_row_stock(row):
+    txt = row.get_text(" ", strip=True).lower()
+    if any(w in txt for w in ("out of stock", "sold out", "在庫切れ", "品切れ", "売り切れ", "unavailable")):
+        return False
+    if row.select_one("input[name*=quantity], input[type=number], select[name*=quantity], button[name=add-to-cart], "
+                      "button.single_add_to_cart_button, .add_to_cart_button, input[name=add-to-cart]"):
+        return True
+    if any(w in txt for w in ("in stock", "add to cart", "カートに入れる")):
+        return True
+    return None
+
+
+def marukyu(opts):
+    """Every size of every matcha. Sizes and prices are public; stock per size is only shown to
+    logged-in members, so `available` stays None unless MARUKYU_EMAIL / MARUKYU_PASSWORD are set."""
+    session = requests.Session()
+    session.headers.update(SESSION.headers)
+    prev = opts.get("_prev") or []          # last known items (passed in by run.py)
+    prev_by_url = {}
+    for it in prev:
+        prev_by_url.setdefault(it["url"], []).append(it)
+    batch = int(opts.get("pages_per_run", 15))  # the shop blocks bursts (~30 pages), so rotate through products
+    member = marukyu_login(session)
+    r = session.get(opts["list_url"], timeout=40)
+    r.raise_for_status()
+    s = BeautifulSoup(r.text, "html.parser")
+    cards = []
+    for li in s.select("li.product"):
+        a = li.select_one("a[href]")
+        if not a:
+            continue
+        for sp in li.select(".woocs_price_code:not(.woocs_price_JPY)"):
+            sp.decompose()
+        name_el = li.select_one(".product-name, .woocommerce-loop-product__title, h4, h2")
+        name = name_el.get_text(" ", strip=True) if name_el else li.get_text(" ", strip=True)[:60]
+        img = li.select_one("img")
+        img = (img.get("data-src") or img.get("src") or "") if img else ""
+        flash = li.select_one(".product-flash")
+        if flash and flash.get_text(strip=True) not in name:
+            name = f"{name} ({flash.get_text(strip=True)})"
+        cards.append((a["href"], name, img, "outofstock" in (li.get("class") or [])))
+
+    # visit products we've never seen first, then the ones checked longest ago
+    def last_checked(url):
+        olds = prev_by_url.get(url)
+        return min((o.get("checked_at") or "") for o in olds) if olds else ""
+    to_fetch = {u for u, *_ in sorted(cards, key=lambda c: last_checked(c[0]))[:batch]}
+
+    items, debug_saved, blocked = [], False, False
+    for url, name, img, listing_out in cards:
+        slug = url.rstrip("/").rsplit("/", 1)[-1]
+        rows = None
+        if url in to_fetch and not blocked:
+            time.sleep(POLITE_DELAY * 2.5)
+            resp = session.get(url, timeout=40)
+            if resp.status_code in (403, 429):
+                blocked = True          # back off for this run; keep last known data
+            elif resp.ok:
+                d = BeautifulSoup(resp.text, "html.parser")
+                form = d.select_one(".variations_form")
+                if member and form is not None and not debug_saved and os.environ.get("MARUKYU_DEBUG"):
+                    # Saves only the size/stock block of one product page (no account details) to tune the parser.
+                    Path(__file__).with_name("marukyu_debug.html").write_text(str(form), encoding="utf-8")
+                    debug_saved = True
+                rows = d.select(".product-form-row")
+                page_taste = taste(page_desc(d))
+        if rows is None:
+            # not checked this run (or blocked): carry forward what we knew, without the bookkeeping fields
+            olds = prev_by_url.get(url)
+            if olds:
+                for o in olds:
+                    keep = {k: o.get(k) for k in ("key", "product", "variant", "url", "image", "price", "regular",
+                                                  "available", "kind", "taste")}
+                    keep["key"] = o["id"].split(":", 1)[1]
+                    keep["product"], keep["image"] = name, img or o.get("image", "")
+                    if listing_out:
+                        keep["available"] = False
+                    keep["carried"] = True
+                    items.append(keep)
+            else:
+                items.append({"key": f"{slug}:?", "product": name, "variant": "", "url": url, "image": img,
+                              "price": None, "regular": None, "available": False if listing_out else None,
+                              "kind": kind_of(name), "carried": True})
+            continue
+        for row in rows:
+            for sp in row.select(".woocs_price_code:not(.woocs_price_JPY)"):
+                sp.decompose()
+            sku = row.select_one(".pa-sku dd")
+            size = row.select_one(".pa-size dd")
+            price = row.select_one(".price")
+            avail = False if listing_out else (_marukyu_row_stock(row) if member else None)
+            items.append({
+                "key": f"{slug}:{sku.get_text(strip=True) if sku else row.get('data-variation_id', '')}",
+                "product": name, "variant": size.get_text(" ", strip=True) if size else "", "url": url,
+                "image": img, "price": yen(price.get_text(" ", strip=True)) if price else None, "regular": None,
+                "available": avail, "kind": kind_of(name), "taste": page_taste,
+            })
+    return items
+
+
+# --------------------------------------------------------------------------- Hoshino (EC-CUBE 4 + Inertia)
+def hoshino(opts):
+    items = []
+    for cid in opts["category_ids"]:
+        page = 1
+        while True:
+            _, text = soup(f"https://www.hoshitea.com/shop/item?category_id={cid}&page={page}")
+            m = re.search(r'data-page="([^"]*)"', text)
+            if not m:
+                raise RuntimeError("Hoshino page data not found (site layout changed?)")
+            props = json.loads(htmllib.unescape(m.group(1)))["props"]
+            for p in props.get("products", []):
+                img = ""
+                if p.get("product_images"):
+                    img = p["product_images"][0].get("image_path") or ""
+                for c in p.get("product_classes", []) or []:
+                    if not c.get("visible", 1) or c.get("del_flg"):
+                        continue
+                    p1, p2 = yen(c.get("price01")), yen(c.get("price02"))
+                    price = p2 or p1
+                    stock_ok = bool(c.get("stock_unlimited")) or (c.get("stock") or 0) > 0
+                    raw_name = p["name"]
+                    tst = taste(clean_text(" ".join(str(p.get(k) or "") for k in
+                                                    ("description_list", "description_detail", "note"))))
+                    if re.search(r"SOLD\s*OUT|品切|売切", raw_name, re.I):
+                        stock_ok = False  # the shop marks sold-out items in the product name
+                    items.append({
+                        "key": str(c["id"]),
+                        "product": re.sub(r"[【\[]\s*(SOLD\s*OUT|品切れ?|売切れ?)\s*[】\]]", "", raw_name, flags=re.I).strip(),
+                        "variant": c.get("product_code") if len(p.get("product_classes")) > 1 else "",
+                        "url": f"https://www.hoshitea.com/shop/item/detail/{p['id']}",
+                        "image": img,
+                        "price": price,
+                        "regular": p1 if p1 and p2 and p1 > p2 else None,
+                        "available": stock_ok,
+                        "kind": kind_of(p["name"]),
+                        "taste": tst,
+                        "listed_at": p.get("create_date"),
+                    })
+            pg = props.get("pagination") or {}
+            if page >= (pg.get("last_page") or 1):
+                break
+            page += 1
+    return items
+
+
+# --------------------------------------------------------------------------- Kanbayashi Shunsho (w2 Commerce)
+def shunsho(opts):
+    base = "https://shop.shunsho.co.jp"
+    list_url = (f"{base}/Form/Product/ProductList.aspx?shop=0&bid=shunsho&dpcnt=100&swrd="
+                + requests.utils.quote(opts.get("keyword", "抹茶")))
+    s, _ = soup(list_url)
+    products = []
+    for it in s.select(".product-list__item"):
+        a = it.select_one(".detail__name a[href]")
+        if not a:
+            continue
+        name = a.get_text(" ", strip=True)
+        if not is_matcha(name):
+            continue
+        img = it.select_one("img")
+        products.append((name, urljoin(base, a["href"]), urljoin(base, img["src"]) if img else ""))
+    items = []
+    for name, url, img in products:
+        time.sleep(POLITE_DELAY)
+        d, _ = soup(url)
+        tst = taste(page_desc(d))
+        blocks = d.select(".multiVariation__contents-block")
+        if not blocks:  # single-variation product page
+            blocks = [d]
+        for i, b in enumerate(blocks):
+            label_el = b.select_one(".multiVariation__color")
+            label = label_el.get_text(" ", strip=True) if label_el else ""
+            vid = b.select_one("input[id$=hfVariation]")
+            cart = b.find("a", id=re.compile(r"lbCartAdd"), string=re.compile("カートに入れる"))
+            msg = b.select_one(".valStockMessageMain")
+            msg = msg.get_text(" ", strip=True) if msg else ""
+            pm = re.search(r"[¥￥]\s*([\d,]+)", label)
+            price = yen(pm.group(1)) if pm else None
+            items.append({
+                "key": vid["value"] if vid else f"{url}#{i}",
+                "product": name,
+                "variant": re.sub(r"[\s　]*[¥￥][\d,]+.*$", "", label).strip(),
+                "url": url,
+                "image": img,
+                "price": price,
+                "regular": None,
+                "available": bool(cart) and "在庫切" not in msg and "品切" not in msg,
+                "kind": kind_of(name),
+                "taste": tst,
+            })
+    return items
+
+
+# --------------------------------------------------------------------------- Fukujuen (futureshop)
+def fukujuen(opts):
+    items = []
+    budget = 8  # new description pages fetched per run
+    for url in opts["category_urls"]:
+        s, _ = soup(url)
+        for desc in s.select(".block-goods-detail-j--goods-description"):
+            a = desc.select_one(".block-goods-detail-j--goods-name a[href]")
+            if not a:
+                continue
+            card = desc.parent
+            name = a.get_text(" ", strip=True)
+            var = desc.select_one(".variation-name")
+            price_el = desc.select_one(".js-enhanced-ecommerce-goods-price, .block-goods-detail-j--price")
+            img = card.select_one("img")
+            sold = desc.select_one(".block-goods-detail-j--soldoutcomment")
+            sold_txt = sold.get_text(" ", strip=True) if sold else ""
+            items.append({
+                "key": a["href"].strip("/").rsplit("/", 1)[-1],
+                "product": name,
+                "variant": var.get_text(" ", strip=True).strip("（）()") if var else "",
+                "url": urljoin(url, a["href"]),
+                "image": urljoin(url, img.get("data-src") or img.get("src")) if img else "",
+                "price": yen(price_el.get_text(" ", strip=True)) if price_el else None,
+                "regular": None,
+                "available": not ("SOLD" in sold_txt.upper() or "品切" in sold_txt or "売切" in sold_txt),
+                "kind": kind_of(name),
+            })
+            it = items[-1]
+            tst = cached(opts.get("_prev"), it["url"], "taste")
+            if tst is None and budget > 0 and it["kind"] == "powder":
+                budget -= 1
+                time.sleep(POLITE_DELAY)
+                try:
+                    tst = taste(page_desc(soup(it["url"])[0]))
+                except Exception:
+                    tst = None
+            if tst is not None:
+                it["taste"] = tst
+    return items
+
+
+# --------------------------------------------------------------------------- Morihan (MakeShop) sale page
+def morihan(opts):
+    """Morihan (MakeShop): sale prices from the sale page, plus per-item stock for matcha tea.
+    Each size is its own item page; in stock = 'add to cart' button, sold out = restock-mail button."""
+    base = "https://www.tea-and-coffee.shop"
+    items = {}
+
+    def code(href):
+        return href.rstrip("/").rsplit("/", 1)[-1]
+
+    # 1) matcha items from the shop search (sizes are separate items)
+    s, _ = soup(opts.get("search_url", f"{base}/view/search?search_keyword=%E6%8A%B9%E8%8C%B6"))
+    for li in s.select("li.item-list"):
+        a = li.select_one(".item-list-name a[href]")
+        if not a:
+            continue
+        name = a.get_text(" ", strip=True)
+        if not is_matcha(name):
+            continue
+        img = li.select_one("img")
+        pr = li.select_one(".item-list-price")
+        items[code(a["href"])] = {
+            "key": code(a["href"]), "product": name, "variant": "", "url": urljoin(base, a["href"]),
+            "image": img.get("src", "") if img else "", "price": yen(pr.get_text(" ", strip=True)) if pr else None,
+            "regular": None, "available": None, "kind": kind_of(name),
+        }
+
+    # 2) sale page: discounted prices
+    s, _ = soup(opts["sale_url"])
+    for a in s.select("a.sale_item[href]"):
+        info = a.select_one(".sale_item_info")
+        name = info.get_text(" ", strip=True) if info else ""
+        if "茶" not in name and not is_matcha(name):  # skip coffee etc.
+            continue
+        before, after, off = a.select_one(".before_price"), a.select_one(".after_price"), a.select_one(".price_off")
+        price = yen(after.get_text(" ", strip=True)) if after else None
+        regular = yen(before.get_text(" ", strip=True)) if before else None
+        img = a.select_one("img")
+        it = items.setdefault(code(a["href"]), {
+            "key": code(a["href"]), "product": name if name.startswith("森半") else "森半 " + name, "variant": "",
+            "url": urljoin(opts["sale_url"], a["href"]), "image": img.get("src", "") if img else "",
+            "available": None, "kind": kind_of(name)})
+        it["price"] = price
+        it["regular"] = regular if regular and price and regular > price else None
+
+    # 3) stock for matcha tea items (one page each; skip sweets/goods to stay polite)
+    for it in items.values():
+        if it["kind"] != "powder":
+            continue
+        time.sleep(POLITE_DELAY)
+        try:
+            d, _ = soup(it["url"])
+        except Exception:
+            continue
+        it["taste"] = taste(page_desc(d))
+        hrefs = [a["href"] for a in d.find_all("a", href=True)]
+        cart = any(h.startswith(("#makeshop-item-cart-entry-url", "#makeshop-item-sku-cart-entry-url")) for h in hrefs)
+        restock = any(h.startswith(("#makeshop-item-restock-url", "#makeshop-item-sku-restock-url")) for h in hrefs)
+        if cart:
+            it["available"] = True
+        elif restock:
+            it["available"] = False
+    return list(items.values())
+
+
+ADAPTERS = {
+    "shopify": shopify,
+    "marukyu": marukyu,
+    "hoshino": hoshino,
+    "shunsho": shunsho,
+    "fukujuen": fukujuen,
+    "morihan": morihan,
+}

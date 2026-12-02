@@ -1,0 +1,472 @@
+(() => {
+  "use strict";
+  const CFG = window.MATCHA_CONFIG || {};
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } },
+  };
+
+  // ------------------------------------------------------------------ translations
+  const I18N = {
+    en: {
+      title: "Matcha Watch",
+      subtitle: "Restocks, new releases and discounts from {n} Japanese tea houses",
+      get_alerts: "Get alerts", tab_activity: "Activity", tab_stock: "Stock", tab_watch: "My watchlist",
+      chip_restock: "Restocks", chip_new: "New releases", chip_sale: "Discounts", chip_soldout: "Sell-outs",
+      se_all: "All series", se_classic: "Classic series", se_special: "Special series",
+      so_default: "Sort: recommended", so_price_asc: "Price: low → high", so_price_desc: "Price: high → low", so_new: "Newest first", so_old: "Oldest first",
+      special: "Special", t_flavour: "Flavour", t_bitter: "Bitterness", t_use: "Best for", t_reviews: "Reviews say", t_official: "from the shop's description",
+      bitter_low: "low", bitter: "noticeable",
+      tags: { umami: "umami", sweet: "sweet", mellow: "smooth & mellow", rich: "rich / full-bodied", light: "light", fresh: "fresh & bright",
+        nutty: "nutty", seaweed: "seaweed / marine", grassy: "grassy / vegetal", floral: "floral", creamy: "creamy", roasted: "roasted",
+        fruity: "fruity", cocoa: "cocoa", sesame: "sesame", aromatic: "highly aromatic", lingering: "long finish" },
+      uses: { koicha: "koicha (thick tea)", usucha: "usucha (thin tea)", latte: "lattes", cooking: "cooking & baking", cold: "cold / iced",
+        daily: "everyday drinking", ceremony: "tea ceremony" },
+      matcha_only: "Matcha tea only", search_ph: "Search e.g. 小倉山, Sayaka, 30g…", all_brands: "All brands",
+      st_any: "Any status", st_in: "In stock", st_out: "Sold out", st_sale: "On sale", st_restocked: "Restocked before",
+      watch_hint: "Tap ☆ next to any size to watch it. While this page is open you'll get a browser notification when a watched size restocks or goes on sale. For alerts when the page is closed, use",
+      watch_hint_link: "phone push, RSS or calendar",
+      footer: "Checked automatically every 30 minutes from each shop's public product pages. Always confirm on the official shop before buying. {marukyu} Hatoya's online shop doesn't sell within Japan, so it is tracked in Hong Kong (HK$) and Taiwan (NT$) prices.",
+      push_h: "📱 Phone push (free, no account)",
+      push_p: "Install the ntfy app (iOS / Android) from ntfy.sh, tap “+”, and subscribe to this topic:",
+      browser_h: "🔔 Browser notifications", browser_p: "Star sizes in the Stock tab, keep this page open, and allow notifications.",
+      allow_notif: "Allow notifications", notif_on: "Notifications on ✓", notif_blocked: "Blocked – allow in browser settings", notif_unsupported: "Not supported in this browser",
+      cal_h: "📅 Sale calendar", cal_p: "Adds Morihan's monthly sale (every 20th) with a reminder the evening before.", cal_btn: "Add to calendar (.ics)",
+      rss_h: "📰 RSS feed", rss_p: "Every restock, release and discount as a feed.", copy: "Copy", copied: "Copied", done: "Done",
+      in_stock: "in stock", sold_out: "sold out", on_sale: "on sale", listed: "listed", sizes: "sizes",
+      next_sale: "Next sale: {d}", stock_hidden: "Stock needs member login · tracking sizes & prices", check_failed: "⚠ last check failed · last OK {t}",
+      b_in: "In stock", b_out: "Sold out", b_unk: "Stock n/a", from: "from ",
+      mk_member: "Marukyu Koyamaen shows stock only to members, so its stock is checked with a member account, about every 2 hours per product.",
+      mk_guest: "Marukyu Koyamaen shows stock only to members; its sizes and prices are tracked but stock shows as unknown.",
+      g_in: "In stock", g_some: "{n} of {m} sizes in stock", g_out: "Sold out", g_unk: "Stock unknown",
+      hist_restock: "restocked {n}× · last {t}", hist_soldout: "sold out {t}",
+      count: "{g} products · {s} sizes · {i} in stock",
+      no_match: "No items match.", no_watch: "You're not watching anything yet. Open the Stock tab and tap ☆ next to a size.",
+      no_events: "No changes yet. The first check records what's in stock; restocks, new releases and discounts show up here from the next check on.",
+      no_events_filtered: "Nothing matches these filters yet.",
+      updated: "updated {t}", no_data: "no data yet", load_fail: "could not load data",
+      just_now: "just now", min_ago: "{n} min ago", h_ago: "{n} h ago", d_ago: "{n} d ago",
+      watch: "Watch", unwatch: "Stop watching", single: "—",
+      ev: { restock: "Restocked", new: "New", sale: "On sale", price_drop: "Price drop", soldout: "Sold out", sale_end: "Sale ended", price_up: "Price up", scheduled: "Sale day" },
+      n_back: "Back in stock", n_sale: "On sale {p} (was {r})", n_drop: "Price drop {o} → {p}",
+      back_in_shop: "back in the shop", removed: "removed from the shop",
+    },
+    zh: {
+      title: "抹茶庫存追蹤",
+      subtitle: "追蹤日本 {n} 家茶舖的補貨、新品及優惠",
+      get_alerts: "接收通知", tab_activity: "最新動態", tab_stock: "庫存", tab_watch: "我的關注",
+      chip_restock: "補貨", chip_new: "新品", chip_sale: "優惠", chip_soldout: "售罄",
+      se_all: "所有系列", se_classic: "經典系列", se_special: "特別系列",
+      so_default: "排序：推薦", so_price_asc: "價格：低至高", so_price_desc: "價格：高至低", so_new: "最新上架", so_old: "最早上架",
+      special: "特別", t_flavour: "風味", t_bitter: "苦澀味", t_use: "適合", t_reviews: "網上評價", t_official: "根據官方商品介紹",
+      bitter_low: "低", bitter: "明顯",
+      tags: { umami: "旨味", sweet: "甘甜", mellow: "圓潤順滑", rich: "濃郁醇厚", light: "清淡", fresh: "清新明亮",
+        nutty: "堅果香", seaweed: "海苔／海藻味", grassy: "青草／蔬菜味", floral: "花香", creamy: "奶滑", roasted: "焙炒香",
+        fruity: "果香", cocoa: "可可", sesame: "芝麻香", aromatic: "香氣濃郁", lingering: "餘韻悠長" },
+      uses: { koicha: "濃茶", usucha: "薄茶", latte: "抹茶拿鐵", cooking: "烹飪及烘焙", cold: "冷泡／冰飲",
+        daily: "日常飲用", ceremony: "茶道" },
+      matcha_only: "只顯示抹茶", search_ph: "搜尋，例如：小倉山、初昔、30g…", all_brands: "所有品牌",
+      st_any: "所有狀態", st_in: "有貨", st_out: "售罄", st_sale: "優惠中", st_restocked: "曾經補貨",
+      watch_hint: "按任何規格旁的 ☆ 即可關注。網頁開啟期間，關注的規格補貨或減價時，瀏覽器會通知你。如需在網頁關閉時收到通知，請使用",
+      watch_hint_link: "手機推送、RSS 或日曆",
+      footer: "系統每 30 分鐘自動檢查各茶舖的公開商品頁面。購買前請以官方網店為準。{marukyu}はとや的網店不向日本境內銷售，因此以香港（HK$）及台灣（NT$）價格追蹤。",
+      push_h: "📱 手機推送（免費，毋須註冊）",
+      push_p: "從 ntfy.sh 安裝 ntfy 應用程式（iOS／Android），按「＋」並訂閱以下主題：",
+      browser_h: "🔔 瀏覽器通知", browser_p: "在「庫存」分頁為規格加上星號，保持網頁開啟並允許通知。",
+      allow_notif: "允許通知", notif_on: "已開啟通知 ✓", notif_blocked: "已封鎖，請在瀏覽器設定中允許", notif_unsupported: "此瀏覽器不支援通知",
+      cal_h: "📅 優惠日曆", cal_p: "加入森半每月 20 日的優惠日，並於前一晚提醒。", cal_btn: "加入日曆（.ics）",
+      rss_h: "📰 RSS 訂閱", rss_p: "所有補貨、新品及優惠消息。", copy: "複製", copied: "已複製", done: "完成",
+      in_stock: "有貨", sold_out: "售罄", on_sale: "優惠中", listed: "已上架", sizes: "個規格",
+      next_sale: "下次優惠：{d}", stock_hidden: "庫存需會員登入・追蹤規格及價格", check_failed: "⚠ 上次檢查失敗・最後成功：{t}",
+      b_in: "有貨", b_out: "售罄", b_unk: "庫存不明", from: "",
+      mk_member: "丸久小山園只向會員顯示庫存，因此以會員帳戶檢查，每件商品約每 2 小時更新一次。",
+      mk_guest: "丸久小山園只向會員顯示庫存；現時只追蹤規格及價格，庫存顯示為「不明」。",
+      g_in: "有貨", g_some: "{m} 個規格中 {n} 個有貨", g_out: "售罄", g_unk: "庫存不明",
+      hist_restock: "曾補貨 {n} 次・上次 {t}", hist_soldout: "{t}售罄",
+      count: "{g} 件商品・{s} 個規格・{i} 個有貨",
+      no_match: "沒有符合條件的商品。", no_watch: "你尚未關注任何商品。請到「庫存」分頁，按規格旁的 ☆。",
+      no_events: "暫時未有變動。首次檢查只記錄現有庫存，之後的補貨、新品及優惠會在這裏顯示。",
+      no_events_filtered: "暫時沒有符合篩選條件的動態。",
+      updated: "更新於{t}", no_data: "暫無資料", load_fail: "無法載入資料",
+      just_now: "剛剛", min_ago: "{n} 分鐘前", h_ago: "{n} 小時前", d_ago: "{n} 日前",
+      watch: "關注", unwatch: "取消關注", single: "—",
+      ev: { restock: "補貨", new: "新品", sale: "優惠", price_drop: "減價", soldout: "售罄", sale_end: "優惠結束", price_up: "加價", scheduled: "優惠日" },
+      n_back: "已補貨", n_sale: "優惠 {p}（原價 {r}）", n_drop: "減價 {o} → {p}",
+      back_in_shop: "重新上架", removed: "已下架",
+    },
+  };
+  const initialLang = store.get("mw.lang", null) || ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en");
+
+  const state = {
+    lang: initialLang,
+    brands: [], items: [], events: [], updated: null,
+    watch: new Set(store.get("mw.watch", [])),
+    brandFilter: "",
+    tab: store.get("mw.tab", "activity"),
+    types: new Set(store.get("mw.types", ["restock", "new", "sale"])),
+  };
+  const T = (k, vars) => {
+    let s = I18N[state.lang][k] ?? I18N.en[k] ?? k;
+    if (vars) for (const [a, b] of Object.entries(vars)) s = s.replace("{" + a + "}", b);
+    return s;
+  };
+  const locale = () => (state.lang === "zh" ? "zh-HK" : "en");
+  const TYPE_GROUP = { restock: "restock", new: "new", sale: "sale", price_drop: "sale", scheduled: "sale", soldout: "soldout" };
+
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const SYMBOL = { JPY: "¥", HKD: "HK$", TWD: "NT$", USD: "US$" };
+  const money = (n, cur) => (n || n === 0) ? (SYMBOL[cur || "JPY"] || (cur + " ")) + Number(n).toLocaleString("en-US") : "";
+  const altMoney = (alt) => alt ? Object.entries(alt).map(([c, v]) => money(v.price, c)).join(" · ") : "";
+  function ago(iso) {
+    if (!iso) return "";
+    const s = (Date.now() - new Date(iso).getTime()) / 1000;
+    if (s < 90) return T("just_now");
+    if (s < 3600) return T("min_ago", { n: Math.round(s / 60) });
+    if (s < 86400) return T("h_ago", { n: Math.round(s / 3600) });
+    if (s < 86400 * 30) return T("d_ago", { n: Math.round(s / 86400) });
+    return new Date(iso).toLocaleDateString(locale());
+  }
+  const dayKey = (iso) => new Date(iso).toLocaleDateString(locale(), { weekday: "short", month: "short", day: "numeric" });
+  const brandById = (id) => state.brands.find((b) => b.id === id) || { name: id, name_ja: "", priority: 99 };
+  const brandName = (b) => state.lang === "zh" ? `${b.name_ja || b.name}` : b.name;
+  const brandSub = (b) => state.lang === "zh" ? (b.name_ja ? b.name : "") : b.name_ja;
+  const thumb = (src, alt = "") => src ? `<img loading="lazy" src="${esc(src)}" alt="${esc(alt)}" referrerpolicy="no-referrer">` : `<div class="thumb-ph"></div>`;
+
+  // ------------------------------------------------------------------ sizes: group variants of one product
+  const SIZE_PAREN = /\s*[(（][^()（）]*?(\d+(?:\.\d+)?\s*[gｇ])[^()（）]*[)）]/;
+  const SIZE_RE = /[\s　]*[\[［／/]?\s*(\d+(?:\.\d+)?\s*[gｇ](?:\s*[×x]\s*\d+\S*?)?\s*(?:チャック袋入|缶入り?|袋入り?|箱入り?|缶|袋|箱|Box|Bag|Can|box|bag|can)?(?:\s*[（(][^)）]*[)）])?)\s*[\]］]?/;
+  function splitSize(it) {
+    let name = it.product.trim();
+    let size = it.variant && it.variant !== "from" ? it.variant.trim() : "";
+    if (size) {
+      const i = name.lastIndexOf(size);
+      if (i > 0) name = name.slice(0, i) + name.slice(i + size.length).replace(/^入り?/, "");
+      return { base: name.replace(/[\s　／/]+$/, "").trim() || it.product, size };
+    }
+    let m = name.match(SIZE_PAREN);
+    if (m) return { base: name.replace(m[0], "").trim(), size: m[0].trim().replace(/^[(（]|[)）]$/g, "") };
+    m = name.match(SIZE_RE);
+    if (m && m.index > 0) return { base: (name.slice(0, m.index) + name.slice(m.index + m[0].length)).replace(/[\s　／/]+$/, "").trim(), size: m[1].trim() };
+    return { base: name, size: "" };
+  }
+  function groupItems(list) {
+    const groups = new Map();
+    for (const it of list) {
+      const { base, size } = splitSize(it);
+      const key = it.brand + "|" + base;
+      if (!groups.has(key)) groups.set(key, { key, brand: it.brand, name: base, image: it.image, url: it.url, kind: it.kind, sizes: [] });
+      const g = groups.get(key);
+      if (!g.image && it.image) g.image = it.image;
+      g.sizes.push({ ...it, size });
+    }
+    for (const g of groups.values()) {
+      g.sizes.sort((a, b) => (a.price || 0) - (b.price || 0));
+      g.anyIn = g.sizes.some((s) => s.available === true);
+      g.anySale = g.sizes.some((s) => s.regular);
+    }
+    return [...groups.values()];
+  }
+
+  const SPECIAL_RE = /limited|seasonal|special|premium|new year|christmas|celebration|gorigari|single[- ]?(origin|cultivar)|gold|限定|季節|新抹茶|迎春|正月|年賀|口切|大福茶|冷用|受注|竜王戦|記念|単一品種|自園|別製|特撰|ノエル/i;
+  const isSpecial = (g) => g.sizes.some((s) => SPECIAL_RE.test(s.product + " " + (s.variant || "")));
+  const TO_JPY = { JPY: 1, HKD: 19.5, TWD: 4.7, USD: 150 };   // rough, only used for sorting across currencies
+  const groupPrice = (g) => Math.min(...g.sizes.map((s) => (s.price || Infinity) * (TO_JPY[s.currency || "JPY"] || 1)));
+  const groupDate = (g) => g.sizes.map((s) => s.listed_at || s.first_seen || "").sort()[0] || "";
+
+  let REVIEWS = [];
+  const reviewFor = (g) => REVIEWS.find((r) => r.brand === g.brand && g.name.toLowerCase().includes(r.match.toLowerCase()));
+
+  function tasteBlock(g) {
+    let t = g.sizes.find((s) => s.taste && (s.taste.tags?.length || s.taste.use?.length))?.taste;
+    if (!t?.use?.length) {   // fall back to what the product name itself says
+      const use = [];
+      if (/濃茶|koicha/i.test(g.name)) use.push("koicha");
+      if (/薄茶|usucha/i.test(g.name)) use.push("usucha");
+      if (/食品用|加工用|cooking|culinary|業務用/i.test(g.name)) use.push("cooking");
+      if (use.length) t = { tags: t?.tags || [], use };
+    }
+    const rv = reviewFor(g);
+    if (!t && !rv) return "";
+    const tags = (t?.tags || []).filter((k) => !k.startsWith("bitter"));
+    const bitter = (t?.tags || []).find((k) => k.startsWith("bitter"));
+    const L = I18N[state.lang];
+    const li = [];
+    if (tags.length) li.push(`<li><b>${T("t_flavour")}:</b> ${tags.map((k) => esc(L.tags[k] || k)).join(state.lang === "zh" ? "、" : ", ")}</li>`);
+    if (bitter) li.push(`<li><b>${T("t_bitter")}:</b> ${esc(T(bitter))}</li>`);
+    if (t?.use?.length) li.push(`<li><b>${T("t_use")}:</b> ${t.use.map((k) => esc(L.uses[k] || k)).join(state.lang === "zh" ? "、" : ", ")}</li>`);
+    let html = li.length ? `<ul class="taste" title="${esc(T("t_official"))}">${li.join("")}</ul>` : "";
+    if (rv) {
+      const pts = rv[state.lang] || rv.en || [];
+      html += `<div class="reviews"><b>${T("t_reviews")}:</b><ul>${pts.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` +
+        `<span class="src">${(rv.sources || []).map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">[${i + 1}]</a>`).join(" ")}</span></div>`;
+    }
+    return html;
+  }
+
+  async function getJSON(path) {
+    const r = await fetch(path + "?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error(path + " " + r.status);
+    return r.json();
+  }
+
+  async function load() {
+    const [b, i, e, r] = await Promise.all([getJSON("data/brands.json"), getJSON("data/items.json"), getJSON("data/events.json"),
+      getJSON("data/reviews.json").catch(() => ({ reviews: [] }))]);
+    REVIEWS = r.reviews || [];
+    const prevItems = new Map(state.items.map((x) => [x.id, x]));
+    const first = !state.items.length;
+    state.brands = b.brands.sort((x, y) => x.priority - y.priority);
+    state.items = i.items.filter((x) => !x.missing);
+    state.events = e.events;
+    state.updated = i.updated;
+    if (!first) notifyWatched(prevItems);
+    render();
+  }
+
+  // ------------------------------------------------------------------ rendering
+  function applyStatic() {
+    document.documentElement.lang = state.lang === "zh" ? "zh-Hant" : "en";
+    $$("[data-i18n]").forEach((el) => {
+      const k = el.dataset.i18n;
+      const mk = state.brands.find((b) => b.id === "marukyu");
+      el.textContent = k === "subtitle" ? T(k, { n: state.brands.length || 11 })
+        : k === "footer" ? T(k, { marukyu: T(mk && mk.stock_visible ? "mk_member" : "mk_guest") }) : T(k);
+    });
+    $$("[data-i18n-ph]").forEach((el) => (el.placeholder = T(el.dataset.i18nPh)));
+    $("#btn-lang").textContent = state.lang === "zh" ? "EN" : "中文";
+    document.title = state.lang === "zh" ? "抹茶庫存追蹤 Matcha Watch" : "Matcha Watch 抹茶庫存";
+  }
+
+  function render() {
+    applyStatic();
+    $("#updated").textContent = state.updated ? T("updated", { t: ago(state.updated) }) : T("no_data");
+    $("#updated").title = state.updated ? new Date(state.updated).toLocaleString(locale()) : "";
+    renderBrands();
+    renderEvents();
+    renderItems();
+    renderWatch();
+  }
+
+  function renderBrands() {
+    $("#brands").innerHTML = state.brands.map((b) => {
+      const pct = b.total ? Math.round(100 * b.in_stock / b.total) : 0;
+      const stockLine = b.stock_visible
+        ? `<span><b>${b.in_stock}</b> ${T("in_stock")}</span><span><b>${b.sold_out}</b> ${T("sold_out")}</span>`
+        : `<span><b>${b.total}</b> ${T("sizes")}</span>`;
+      let note = "";
+      if (b.error) note = `<div class="bnote err" title="${esc(b.error)}">${esc(T("check_failed", { t: ago(b.last_ok) }))}</div>`;
+      else if (b.schedule && b.next_dates?.length) note = `<div class="bnote sale">${esc(T("next_sale", { d: new Date(b.next_dates[0] + "T00:00:00").toLocaleDateString(locale(), { month: "short", day: "numeric" }) }))}</div>`;
+      else if (!b.stock_visible) note = `<div class="bnote">${esc(T("stock_hidden"))}</div>`;
+      return `<button class="bcard ${state.brandFilter === b.id ? "active" : ""}" data-brand="${b.id}" type="button">
+        <div class="rank">#${b.priority}</div>
+        <div class="nm">${esc(brandName(b))}</div><div class="ja">${esc(brandSub(b))}</div>
+        <div class="bar ${b.stock_visible ? "" : "unknown"}"><span style="width:${b.stock_visible ? pct : 0}%"></span></div>
+        <div class="bstats">${stockLine}${b.on_sale ? `<span><b>${b.on_sale}</b> ${T("on_sale")}</span>` : ""}</div>${note}
+      </button>`;
+    }).join("");
+  }
+
+  function eventRow(e) {
+    const c = e.currency;
+    let price = e.price ? `${money(e.price, c)}${e.regular ? ` <s>${money(e.regular, c)}</s>` : e.old_price ? ` <s>${money(e.old_price, c)}</s>` : ""}` : "";
+    if (price && e.alt_prices) price += ` · ${altMoney(e.alt_prices)}`;
+    const note = e.note === "back in the shop" ? T("back_in_shop") : e.note === "removed from the shop" ? T("removed") : e.note;
+    const b = brandById(e.brand);
+    return `<li class="ev">${thumb(e.image, e.title)}
+      <div><div class="t"><span class="badge b-${e.type}">${esc(T("ev")[e.type] || e.type)}</span><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a></div>
+      <div class="m">${esc(brandName(b))}${price ? " · " + price : ""}${note ? " · " + esc(note) : ""}</div></div>
+      <div class="when" title="${esc(new Date(e.ts).toLocaleString(locale()))}">${ago(e.ts)}</div></li>`;
+  }
+
+  function renderEvents() {
+    const powder = $("#act-powder").checked;
+    const list = state.events.filter((e) =>
+      state.types.has(TYPE_GROUP[e.type]) &&
+      (!powder || e.kind !== "other") &&
+      (!state.brandFilter || e.brand === state.brandFilter)).slice(0, 300);
+    if (!list.length) {
+      $("#events").innerHTML = `<li class="empty">${esc(state.events.length ? T("no_events_filtered") : T("no_events"))}</li>`;
+      return;
+    }
+    let html = "", last = "";
+    for (const e of list) {
+      const d = dayKey(e.ts);
+      if (d !== last) { html += `<li class="day">${esc(d)}</li>`; last = d; }
+      html += eventRow(e);
+    }
+    $("#events").innerHTML = html;
+  }
+
+  function sizeRow(s) {
+    const status = s.available === true ? `<span class="stk in">✓ ${T("b_in")}</span>`
+      : s.available === false ? `<span class="stk out">✕ ${T("b_out")}</span>` : `<span class="stk unk">? ${T("b_unk")}</span>`;
+    const sale = s.regular ? `<span class="badge b-sale">−${Math.round(100 * (1 - s.price / s.regular))}%</span>` : "";
+    const hist = [];
+    if (s.restock_count) hist.push(T("hist_restock", { n: s.restock_count, t: ago(s.last_restock) }));
+    if (s.available === false && s.last_soldout) hist.push(T("hist_soldout", { t: ago(s.last_soldout) }));
+    const on = state.watch.has(s.id);
+    const alt = altMoney(s.alt_prices);
+    return `<li class="size ${s.available === false ? "is-out" : s.available === true ? "is-in" : ""}">
+      <span class="sz">${esc(s.size || T("single"))}</span>
+      <span class="sp">${s.variant === "from" ? T("from") : ""}${money(s.price, s.currency)}${s.regular ? ` <s>${money(s.regular, s.currency)}</s>` : ""}${alt ? `<span class="alt">${esc(alt)}</span>` : ""}</span>
+      <span class="ss">${sale}${status}</span>
+      <button class="star ${on ? "on" : ""}" data-watch="${esc(s.id)}" type="button" aria-pressed="${on}" aria-label="${esc((on ? T("unwatch") : T("watch")) + " " + s.product + " " + (s.size || ""))}">${on ? "★" : "☆"}</button>
+      ${hist.length ? `<span class="hist">${esc(hist.join(" · "))}</span>` : ""}
+    </li>`;
+  }
+
+  function groupCard(g) {
+    const b = brandById(g.brand);
+    const img = g.image ? `<img loading="lazy" src="${esc(g.image)}" alt="${esc(g.name)}" referrerpolicy="no-referrer">` : `<div class="thumb-ph"></div>`;
+    const flag = g.anySale ? `<span class="flag sale">SALE</span>` : "";
+    const known = g.sizes.filter((s) => s.available != null);
+    const nIn = g.sizes.filter((s) => s.available === true).length;
+    let cls, label;
+    if (!known.length) { cls = "unk"; label = `? ${T("g_unk")}`; }
+    else if (nIn === 0) { cls = "out"; label = `✕ ${T("g_out")}`; }
+    else if (nIn === g.sizes.length || g.sizes.length === 1) { cls = "in"; label = `✓ ${T("g_in")}`; }
+    else { cls = "some"; label = `✓ ${T("g_some", { n: nIn, m: g.sizes.length })}`; }
+    return `<article class="item st-${cls}"><a class="pic" href="${esc(g.url)}" target="_blank" rel="noopener">${img}${flag}${isSpecial(g) ? `<span class="flag spc">${T("special")}</span>` : ""}<span class="stockbar ${cls}">${label}</span></a>
+      <div class="item-body"><div class="br">${esc(brandName(b))}</div>
+      <h3 class="nm"><a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.name)}</a></h3>
+      ${tasteBlock(g)}
+      <ul class="sizes">${g.sizes.map(sizeRow).join("")}</ul></div></article>`;
+  }
+
+  function renderItems() {
+    const q = $("#q").value.trim().toLowerCase();
+    const brand = $("#f-brand").value || state.brandFilter;
+    const st = $("#f-status").value;
+    const powder = $("#f-powder").checked;
+    const series = $("#f-series").value;
+    const sort = $("#f-sort").value;
+    const sel = $("#f-brand");
+    sel.innerHTML = `<option value="">${esc(T("all_brands"))}</option>` +
+      state.brands.map((b) => `<option value="${b.id}">${esc(brandName(b))}${brandSub(b) ? " " + esc(brandSub(b)) : ""}</option>`).join("");
+    sel.value = brand;
+    const base = state.items.filter((it) =>
+      (!brand || it.brand === brand) && (!powder || it.kind !== "other") &&
+      (!q || (it.product + " " + it.variant + " " + brandById(it.brand).name + " " + brandById(it.brand).name_ja).toLowerCase().includes(q)));
+    let groups = groupItems(base).filter((g) => !st ||
+      (st === "in" && g.anyIn) || (st === "out" && g.sizes.some((s) => s.available === false)) ||
+      (st === "sale" && g.anySale) || (st === "restocked" && g.sizes.some((s) => s.restock_count > 0)))
+      .filter((g) => !series || (series === "special") === isSpecial(g));
+    const rank = (g) => (g.anySale ? 0 : g.anyIn ? 1 : g.sizes.some((s) => s.available == null) ? 2 : 3);
+    const byName = (a, b) => a.name.localeCompare(b.name, "ja");
+    const P = (g) => groupPrice(g);   // Infinity when no price is known yet -> always listed last
+    const priceCmp = (a, b, dir) => (P(a) === Infinity) - (P(b) === Infinity) || dir * (P(a) - P(b)) || byName(a, b);
+    if (sort === "price_asc") groups.sort((a, b) => priceCmp(a, b, 1));
+    else if (sort === "price_desc") groups.sort((a, b) => priceCmp(a, b, -1));
+    else if (sort === "new") groups.sort((a, b) => groupDate(b).localeCompare(groupDate(a)) || byName(a, b));
+    else if (sort === "old") groups.sort((a, b) => groupDate(a).localeCompare(groupDate(b)) || byName(a, b));
+    else groups.sort((a, b) => brandById(a.brand).priority - brandById(b.brand).priority || rank(a) - rank(b) || byName(a, b));
+    const nSizes = groups.reduce((n, g) => n + g.sizes.length, 0);
+    const nIn = groups.reduce((n, g) => n + g.sizes.filter((s) => s.available === true).length, 0);
+    $("#stock-count").textContent = T("count", { g: groups.length, s: nSizes, i: nIn });
+    $("#items").innerHTML = groups.length ? groups.slice(0, 500).map(groupCard).join("") : `<p class="empty">${esc(T("no_match"))}</p>`;
+  }
+
+  function renderWatch() {
+    $("#watch-count").textContent = state.watch.size;
+    const list = state.items.filter((it) => state.watch.has(it.id));
+    $("#watch-items").innerHTML = list.length ? groupItems(list).map(groupCard).join("") : `<p class="empty">${esc(T("no_watch"))}</p>`;
+  }
+
+  // ------------------------------------------------------------------ alerts for watched sizes
+  function notifyWatched(prev) {
+    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    for (const it of state.items) {
+      if (!state.watch.has(it.id)) continue;
+      const old = prev.get(it.id);
+      if (!old) continue;
+      let msg = "";
+      if (old.available === false && it.available === true) msg = T("n_back");
+      else if (it.regular && !old.regular) msg = T("n_sale", { p: money(it.price, it.currency), r: money(it.regular, it.currency) });
+      else if (old.price && it.price && it.price < old.price) msg = T("n_drop", { o: money(old.price, it.currency), p: money(it.price, it.currency) });
+      if (!msg) continue;
+      const n = new Notification(`${brandName(brandById(it.brand))}: ${it.product}`, { body: `${msg}${it.variant ? " · " + it.variant : ""}`, icon: it.image || undefined, tag: it.id });
+      n.onclick = () => window.open(it.url, "_blank", "noopener");
+    }
+  }
+
+  // ------------------------------------------------------------------ events
+  function setTab(t) {
+    state.tab = t; store.set("mw.tab", t);
+    $$(".tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
+    $$(".panel").forEach((p) => (p.hidden = p.id !== "panel-" + t));
+  }
+
+  document.addEventListener("click", (ev) => {
+    const t = ev.target.closest("[data-tab]");
+    if (t) return setTab(t.dataset.tab);
+    const w = ev.target.closest("[data-watch]");
+    if (w) {
+      const id = w.dataset.watch;
+      state.watch.has(id) ? state.watch.delete(id) : state.watch.add(id);
+      store.set("mw.watch", [...state.watch]);
+      if (state.watch.size === 1 && "Notification" in window && Notification.permission === "default") Notification.requestPermission();
+      renderItems(); renderWatch();
+      return;
+    }
+    const bc = ev.target.closest("[data-brand]");
+    if (bc) {
+      state.brandFilter = state.brandFilter === bc.dataset.brand ? "" : bc.dataset.brand;
+      renderBrands(); renderEvents(); $("#f-brand").value = state.brandFilter; renderItems();
+      return;
+    }
+    const chip = ev.target.closest("[data-type]");
+    if (chip) {
+      const k = chip.dataset.type;
+      state.types.has(k) ? state.types.delete(k) : state.types.add(k);
+      chip.classList.toggle("on", state.types.has(k));
+      store.set("mw.types", [...state.types]);
+      renderEvents();
+      return;
+    }
+    const cp = ev.target.closest("[data-copy]");
+    if (cp) {
+      const txt = $("#" + cp.dataset.copy).textContent;
+      navigator.clipboard?.writeText(txt).then(() => { cp.textContent = T("copied"); setTimeout(() => (cp.textContent = T("copy")), 1500); });
+      return;
+    }
+    if (ev.target.closest(".open-alerts")) { ev.preventDefault(); $("#alerts").showModal(); }
+  });
+
+  $("#f-brand").addEventListener("change", (e) => { state.brandFilter = e.target.value; renderBrands(); renderEvents(); renderItems(); });
+  ["#q", "#f-status", "#f-powder", "#f-series", "#f-sort"].forEach((s) => $(s).addEventListener("input", renderItems));
+  $("#act-powder").addEventListener("change", renderEvents);
+  $("#btn-alerts").addEventListener("click", () => $("#alerts").showModal());
+  $("#btn-lang").addEventListener("click", () => {
+    state.lang = state.lang === "zh" ? "en" : "zh";
+    store.set("mw.lang", state.lang);
+    render();
+  });
+  $("#btn-notify").addEventListener("click", async (e) => {
+    if (!("Notification" in window)) { e.target.textContent = T("notif_unsupported"); return; }
+    const p = await Notification.requestPermission();
+    e.target.textContent = p === "granted" ? T("notif_on") : T("notif_blocked");
+  });
+  $("#btn-theme").addEventListener("click", () => {
+    const root = document.documentElement;
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    store.set("mw.theme", root.dataset.theme);
+  });
+
+  // ------------------------------------------------------------------ init
+  const theme = store.get("mw.theme", null);
+  if (theme) document.documentElement.dataset.theme = theme;
+  $$("#type-chips .chip").forEach((c) => c.classList.toggle("on", state.types.has(c.dataset.type)));
+  $("#ntfy-topic").textContent = CFG.ntfyTopic || "—";
+  $("#rss-url").textContent = new URL("data/feed.xml", location.href).href;
+  applyStatic();
+  setTab(state.tab);
+  load().catch((err) => {
+    $("#updated").textContent = T("load_fail");
+    $("#events").innerHTML = `<li class="empty">${esc(T("load_fail"))} (${esc(err.message)})</li>`;
+  });
+  setInterval(() => load().catch(() => {}), (CFG.refreshMinutes || 5) * 60 * 1000);
+  setInterval(() => { $("#updated").textContent = state.updated ? T("updated", { t: ago(state.updated) }) : ""; }, 60 * 1000);
+})();

@@ -1,0 +1,84 @@
+{
+ "updated": "2026-12-02T02:52:48+00:00",
+ "events": [
+  {
+   "ts": "2026-12-02T02:43:58+00:00",
+   "type": "restock",
+   "brand": "tokichi",
+   "brand_name": "Nakamura Tokichi Honten",
+   "brand_ja": "中村藤吉本店",
+   "id": "tokichi:44030281973973",
+   "title": "WEBメンバー限定　うじていらのはしっこ",
+   "url": "https://tokichi.jp/products/bk20-h?variant=44030281973973",
+   "price": 1296,
+   "regular": null,
+   "kind": "other",
+   "image": "https://cdn.shopify.com/s/files/1/0636/5718/1397/files/1284x1284.jpg?v=1761187634",
+   "currency": "JPY",
+   "alt_prices": null
+  },
+  {
+   "ts": "2026-12-02T02:43:58+00:00",
+   "type": "restock",
+   "brand": "hatoya",
+   "brand_name": "Hatoya",
+   "brand_ja": "はとや",
+   "id": "hatoya:41488924246091",
+   "title": "Matcha Addict T shirt – M",
+   "url": "https://8108global.com/products/matcha-addict-t-shirt?variant=41488924246091",
+   "price": 420,
+   "regular": null,
+   "kind": "other",
+   "image": "https://cdn.shopify.com/s/files/1/0600/6731/5787/files/IMG_5968_9b5090c3-a671-4661-bb98-51b75fc574d1.jpg?v=1748228294",
+   "currency": "HKD",
+   "alt_prices": {
+    "TWD": {
+     "price": 1694,
+     "regular": null
+    }
+   }
+  },
+  {
+   "ts": "2026-12-02T02:43:58+00:00",
+   "type": "restock",
+   "brand": "hatoya",
+   "brand_name": "Hatoya",
+   "brand_ja": "はとや",
+   "id": "hatoya:41289725739083",
+   "title": "Lava Cake & Matcha Financier – 4( 2 Lava Cake Matcha + 2 Matcha Financier )",
+   "url": "https://8108global.com/products/lavacake-matcha-matcha-financier?variant=41289725739083",
+   "price": 245,
+   "regular": null,
+   "kind": "other",
+   "image": "https://cdn.shopify.com/s/files/1/0600/6731/5787/files/4AE2FCAB-DCB4-4CB8-B1A1-27F1D15367BA.jpg?v=1739626974",
+   "currency": "HKD",
+   "alt_prices": {
+    "TWD": {
+     "price": 994,
+     "regular": null
+    }
+   }
+  },
+  {
+   "ts": "2026-12-02T02:43:58+00:00",
+   "type": "restock",
+   "brand": "hatoya",
+   "brand_name": "Hatoya",
+   "brand_ja": "はとや",
+   "id": "hatoya:41841559666763",
+   "title": "Limited - Fermented – 20g",
+   "url": "https://8108global.com/products/recommended-fermented-20g?variant=41841559666763",
+   "price": 225,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://cdn.shopify.com/s/files/1/0600/6731/5787/files/LINE_ALBUM_EC____251205_43.jpg?v=1766074283",
+   "currency": "HKD",
+   "alt_prices": {
+    "TWD": {
+     "price": 904,
+     "regular": null
+    }
+   }
+  }
+ ]
+}

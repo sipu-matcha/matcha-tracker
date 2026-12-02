@@ -1,0 +1,5 @@
+scraper/marukyu_debug.html
+__pycache__/
+*.pyc
+.env
+.claude/
