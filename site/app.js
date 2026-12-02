@@ -18,11 +18,13 @@
       se_all: "All series", se_classic: "Classic series", se_special: "Special series",
       so_default: "Sort: classics first", so_stock: "In stock first",
       cur_hkd: "Prices in HK$", cur_twd: "Prices in NT$", cur_usd: "Prices in US$", cur_none: "Original prices only", rate_note: "≈ converted at {d} exchange rates (approximate)", so_price_asc: "Price: low → high", so_price_desc: "Price: high → low", so_new: "Newest first", so_old: "Oldest first",
-      special: "Special", t_flavour: "Flavour", t_bitter: "Bitterness", t_use: "Best for", t_reviews: "Reviews say", t_official: "from the shop's description", t_from_reviews: "(reviews)", t_from_official: "(official)",
+      special: "Special", t_flavour: "Flavour", t_bitter: "Bitterness", t_use: "Best for", t_reviews: "Reviews say", t_aroma: "Aroma", t_official: "from the shop's description", t_from_reviews: "(reviews)", t_from_official: "(official)",
       bitter_low: "low", bitter: "noticeable",
       tags: { umami: "umami", sweet: "sweet", mellow: "smooth & mellow", rich: "rich / full-bodied", light: "light", fresh: "fresh & bright",
         nutty: "nutty", seaweed: "seaweed / marine", grassy: "grassy / vegetal", floral: "floral", creamy: "creamy", roasted: "roasted",
-        fruity: "fruity", cocoa: "cocoa / chocolate", sesame: "sesame", tart: "slightly tart", caramel: "caramel / toffee", aromatic: "highly aromatic", lingering: "long finish" },
+        fruity: "fruity", cocoa: "cocoa / chocolate", sesame: "sesame", tart: "slightly tart", caramel: "caramel / toffee", aromatic: "highly aromatic", lingering: "long finish", pine: "piney / woodsy" },
+      aromas: { floral: "floral", seaweed: "seaweed / sea breeze", grassy: "fresh grass / spinach", nutty: "nutty", roasted: "toasty / roasted",
+        sweet: "sweet", creamy: "creamy", aromatic: "strongly fragrant", pine: "pine" },
       uses: { koicha: "koicha (thick tea)", usucha: "usucha (thin tea)", latte: "lattes", cooking: "cooking & baking", cold: "cold / iced",
         daily: "everyday drinking", ceremony: "tea ceremony" },
       matcha_only: "Matcha tea only", search_ph: "Search e.g. 小倉山, Sayaka, 30g…", all_brands: "All brands",
@@ -63,11 +65,13 @@
       se_all: "所有系列", se_classic: "經典系列", se_special: "特別系列",
       so_default: "排序：經典優先", so_stock: "有貨優先",
       cur_hkd: "價格顯示：港幣", cur_twd: "價格顯示：新台幣", cur_usd: "價格顯示：美元", cur_none: "只顯示原價", rate_note: "≈ 按 {d} 匯率換算（約數）", so_price_asc: "價格：低至高", so_price_desc: "價格：高至低", so_new: "最新上架", so_old: "最早上架",
-      special: "特別", t_flavour: "風味", t_bitter: "苦澀味", t_use: "適合", t_reviews: "網上評價", t_official: "根據官方商品介紹", t_from_reviews: "（評價）", t_from_official: "（官方）",
+      special: "特別", t_flavour: "風味", t_bitter: "苦澀味", t_use: "適合", t_reviews: "網上評價", t_aroma: "香氣", t_official: "根據官方商品介紹", t_from_reviews: "（評價）", t_from_official: "（官方）",
       bitter_low: "低", bitter: "明顯",
       tags: { umami: "旨味", sweet: "甘甜", mellow: "圓潤順滑", rich: "濃郁醇厚", light: "清淡", fresh: "清新明亮",
         nutty: "堅果香", seaweed: "海苔／海藻味", grassy: "青草／蔬菜味", floral: "花香", creamy: "奶滑", roasted: "焙炒香",
-        fruity: "果香", cocoa: "可可／朱古力", sesame: "芝麻香", tart: "微酸", caramel: "焦糖／太妃糖香", aromatic: "香氣濃郁", lingering: "餘韻悠長" },
+        fruity: "果香", cocoa: "可可／朱古力", sesame: "芝麻香", tart: "微酸", caramel: "焦糖／太妃糖香", aromatic: "香氣濃郁", lingering: "餘韻悠長", pine: "松木香" },
+      aromas: { floral: "花香", seaweed: "海苔／海風香", grassy: "青草／菠菜香", nutty: "堅果香", roasted: "烘焙香",
+        sweet: "甜香", creamy: "奶香", aromatic: "香氣濃郁", pine: "松木香" },
       uses: { koicha: "濃茶", usucha: "薄茶", latte: "抹茶拿鐵", cooking: "烹飪及烘焙", cold: "冷泡／冰飲",
         daily: "日常飲用", ceremony: "茶道" },
       matcha_only: "只顯示抹茶", search_ph: "搜尋，例如：小倉山、初昔、30g…", all_brands: "所有品牌",
@@ -293,6 +297,7 @@
     // Flavour: user reviews first; the shop's own description only when there are no reviews
     if (rv?.tags?.length) {
       li.push(`<li><b>${T("t_flavour")}:</b> ${rv.tags.map((k) => esc(L.tags[k] || k)).join(sep)} <span class="srcnote">${T("t_from_reviews")}</span></li>`);
+      if (rv.aroma?.length) li.push(`<li><b>${T("t_aroma")}:</b> ${rv.aroma.map((k) => esc((L.aromas || {})[k] || L.tags[k] || k)).join(sep)} <span class="srcnote">${T("t_from_reviews")}</span></li>`);
     } else {
       const tags = (t?.tags || []).filter((k) => !k.startsWith("bitter"));
       const bitter = (t?.tags || []).find((k) => k.startsWith("bitter"));

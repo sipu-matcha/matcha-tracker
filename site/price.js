@@ -21,9 +21,9 @@
       summary: "<b>{n}</b> classic matcha · official prices up <b class=\"bad\">{r}</b> on average since the oldest record · resale averages <b class=\"bad\">{p}</b> above official",
       summary_nores: "<b>{n}</b> classic matcha · official prices up <b class=\"bad\">{r}</b> on average since the oldest record",
       updated: "Resale checked {d}", hist_pts: "{n} price points", show_sources: "show dates & sources", resale_all: "Show all {n} resale records", resale_latest: "Resale market · latest records", markup_basis: "Markup % = resale price per gram vs the latest official price (¥{p}/g)",
-      resale_warn: "For price comparison only - not a recommendation. Resale items may be fake, expired or badly stored. Buy from the official shop or its authorised stockists.",
+      resale_warn: "For price comparison only - not a recommendation. Resale items may be fake, expired or badly stored.",
       src_official: "Official shop page (archived)", src_sazen: "Sazen Tea retailer (archived)", src_own: "Official shop (this site's check)",
-      sold_on: "sold {d}", seen_on: "listed, seen {d}",
+      sold_on: "sold {d}", seen_on: "price seen {d}",
     },
     zh: {
       title: "抹茶價格走勢", subtitle: "官方價格歷年變化 對比 轉售市場價格", to_stock: "庫存",
@@ -38,9 +38,9 @@
       summary: "<b>{n}</b> 款經典抹茶・官方價格自最早記錄平均上升 <b class=\"bad\">{r}</b>・轉售價格平均高於官方 <b class=\"bad\">{p}</b>",
       summary_nores: "<b>{n}</b> 款經典抹茶・官方價格自最早記錄平均上升 <b class=\"bad\">{r}</b>",
       updated: "轉售價格更新於 {d}", hist_pts: "{n} 個價格記錄", show_sources: "顯示日期及來源", resale_all: "顯示全部 {n} 個轉售記錄", resale_latest: "轉售市場・最新價格記錄", markup_basis: "溢價％＝轉售每克價格 對比 最新官方價格（¥{p}／克）",
-      resale_warn: "僅供價格比較，並非推薦。轉售商品可能是假貨、過期或保存不當，請向官方或其授權店舖購買。",
+      resale_warn: "僅供價格比較，並非推薦。轉售商品可能是假貨、過期或保存不當。",
       src_official: "官網商品頁（網頁封存）", src_sazen: "Sazen Tea 茶葉零售商（網頁封存）", src_own: "官網（本站檢查）",
-      sold_on: "{d} 售出", seen_on: "出售中，{d} 所見",
+      sold_on: "{d} 成交", seen_on: "{d} 所見價格",
     },
   };
   const state = {
@@ -111,9 +111,17 @@
       const x = X(Date.parse(d)), y = Y(p);
       path += k === 0 ? `M${x},${y}` : `H${x}V${y}`;
     });
-    const dots = series.map(([d, p, src]) => `<circle class="src-${src}" cx="${X(Date.parse(d))}" cy="${Y(p)}" r="3"><title>${esc(d)} ¥${p.toLocaleString()} · ${esc(T("src_" + src))}</title></circle>`).join("");
+    const dots = series.map(([d, p, src], k) => {
+      const x = X(Date.parse(d)), y = Y(p);
+      const anchor = k === 0 ? "start" : k === series.length - 1 ? "end" : "middle";
+      const ly = k % 2 ? y + 13 : y - 6;          // alternate above / below so neighbouring labels don't collide
+      return `<circle class="src-${src}" cx="${x}" cy="${y}" r="3"><title>${esc(d)} ¥${p.toLocaleString()} · ${esc(T("src_" + src))}</title></circle>` +
+        // label where the price changes (plus first and last), so identical neighbouring prices don't stack up
+        (k === 0 || k === series.length - 1 || p !== series[k - 1][1]
+          ? `<text class="lbl" x="${x}" y="${Math.max(9, Math.min(H - 18, ly))}" text-anchor="${anchor}">¥${p.toLocaleString()}</text>` : "");
+    }).join("");
     const yr = (d) => d.slice(0, 7);
-    return `<svg class="pchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="price history">
+    return `<svg class="pchart" tabindex="0" viewBox="0 0 ${W} ${H}" role="img" aria-label="price history">
       <path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2"/>${dots}
       <text x="${P}" y="${H - 3}" class="ax">${esc(yr(series[0][0]))}</text>
       <text x="${W - P}" y="${H - 3}" class="ax" text-anchor="end">${esc(yr(series[series.length - 1][0]))}</text></svg>`;
@@ -126,11 +134,11 @@
     const sub = state.lang === "zh" ? c.en : c.ja;
     const img = it && it.image ? `<img loading="lazy" src="${esc(it.image)}" alt="" referrerpolicy="no-referrer">` : "";
     const riseTxt = rise != null ? `<span class="rise ${rise > 0 ? "up" : "down"}">${pct(rise)}</span> <span class="muted">${T("since", { d: esc(series[0][0].slice(0, 7)) })} (${esc(T("src_" + r.firstSrc))})</span>` : `<span class="muted">${T("no_hist")}</span>`;
-    const rowR = (x) => `<tr class="${x.available ? "" : "rs-out"}">
+    const rowR = (x) => `<tr>
         <td><span class="rs-src">${esc(x.source)}</span><div class="muted">${esc(x.region)} · ${x.kind === "sold" && x.date ? esc(T("sold_on", { d: x.date })) : esc(T("seen_on", { d: (D.resaleUpdated || "").slice(0, 10) }))}</div></td>
         <td class="num">${fmt(x.price, x.currency)}${x.currency !== "JPY" && x.price_jpy ? `<div class="muted">¥${x.price_jpy.toLocaleString()}</div>` : ""}</td>
         <td class="num">${x.grams ? x.grams + "g" : `<span class="muted">${T("size_unknown")}</span>`}${x.perg ? `<div class="muted">¥${Math.round(x.perg)}${T("per_g")}</div>` : ""}</td>
-        <td class="num">${x.prem != null ? `<b class="${x.prem > 0 ? "bad" : "ok"}">${pct(x.prem)}</b>` : ""}${x.available ? "" : `<div class="muted">${T("out")}</div>`}</td></tr>`;
+        <td class="num">${x.prem != null ? `<b class="${x.prem > 0 ? "bad" : "ok"}">${pct(x.prem)}</b>` : ""}</td></tr>`;
     // newest first: sold date for completed sales, the check date for current listings
     const dated = resale.map((x) => ({ x, d: x.kind === "sold" && x.date ? x.date : (D.resaleUpdated || "").slice(0, 10) }))
       .sort((a, b) => b.d.localeCompare(a.d) || (a.x.kind === "sold") - (b.x.kind === "sold")).map((o) => o.x);
