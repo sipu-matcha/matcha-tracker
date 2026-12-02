@@ -1,6 +1,58 @@
 {
- "updated": "2026-12-02T03:49:59+00:00",
+ "updated": "2026-12-02T03:53:55+00:00",
  "events": [
+  {
+   "ts": "2026-12-02T03:52:37+00:00",
+   "type": "news",
+   "brand": "ippodo",
+   "brand_name": "Ippodo Tea",
+   "brand_ja": "一保堂茶舖",
+   "id": "ippodo:news:https://global.ippodo-tea.co.jp/blogs/news/kabokumenu_20261201",
+   "title": "Kyoto Main Store: Limited-Time Menu \"Special New Year's Matcha\" available for a limited time",
+   "url": "https://global.ippodo-tea.co.jp/blogs/news/kabokumenu_20261201",
+   "kind": "powder",
+   "shop_time": "2026-12-01T10:30:03+09:00",
+   "relevant": true
+  },
+  {
+   "ts": "2026-12-02T03:52:37+00:00",
+   "type": "news",
+   "brand": "ippodo",
+   "brand_name": "Ippodo Tea",
+   "brand_ja": "一保堂茶舖",
+   "id": "ippodo:news:https://global.ippodo-tea.co.jp/blogs/news/newyearmatcha2027",
+   "title": "Now Available: Special New Year's Matcha 2027",
+   "url": "https://global.ippodo-tea.co.jp/blogs/news/newyearmatcha2027",
+   "kind": "powder",
+   "shop_time": "2026-12-01T00:00:02+09:00",
+   "relevant": true
+  },
+  {
+   "ts": "2026-12-02T03:52:37+00:00",
+   "type": "news",
+   "brand": "ippodo",
+   "brand_name": "Ippodo Tea",
+   "brand_ja": "一保堂茶舖",
+   "id": "ippodo:news:https://global.ippodo-tea.co.jp/blogs/news/winter-holiday-2026-2027",
+   "title": "2026-2027 winter holiday hours: Kyoto Main Store, Tokyo Shin-Marunouchi Store and Tokyo Aoyama Store",
+   "url": "https://global.ippodo-tea.co.jp/blogs/news/winter-holiday-2026-2027",
+   "kind": "powder",
+   "shop_time": "2026-11-26T18:10:15+09:00",
+   "relevant": false
+  },
+  {
+   "ts": "2026-12-02T03:52:37+00:00",
+   "type": "news",
+   "brand": "tokichi",
+   "brand_name": "Nakamura Tokichi Honten",
+   "brand_ja": "中村藤吉本店",
+   "id": "tokichi:news:https://tokichi.jp/blogs/news/2026_2027",
+   "title": "年末年始の対応について",
+   "url": "https://tokichi.jp/blogs/news/2026_2027",
+   "kind": "powder",
+   "shop_time": "2026-11-27T08:57:42+09:00",
+   "relevant": false
+  },
   {
    "ts": "2026-12-02T03:46:13+00:00",
    "type": "soldout",
