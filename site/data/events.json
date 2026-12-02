@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T03:17:32+00:00",
+ "updated": "2026-12-02T03:21:15+00:00",
  "events": [
   {
    "ts": "2026-12-02T03:08:17+00:00",
@@ -66,28 +66,6 @@
   },
   {
    "ts": "2026-12-02T03:08:17+00:00",
-   "type": "price_drop",
-   "brand": "hatoya",
-   "brand_name": "Hatoya",
-   "brand_ja": "はとや",
-   "id": "hatoya:41526780067915",
-   "title": "Matcha Financier Trial Size – 2  (no box. Only individual wrappings)",
-   "url": "https://8108global.com/products/matcha-financier-trial-size?variant=41526780067915",
-   "price": 105,
-   "regular": null,
-   "kind": "other",
-   "image": "https://cdn.shopify.com/s/files/1/0600/6731/5787/files/D5727077-B0D8-4A4C-9F16-919A4F6B4149.jpg?v=1749648499",
-   "currency": "HKD",
-   "alt_prices": {
-    "TWD": {
-     "price": 430,
-     "regular": null
-    }
-   },
-   "old_price": 110
-  },
-  {
-   "ts": "2026-12-02T03:08:17+00:00",
    "type": "restock",
    "brand": "hatoya",
    "brand_name": "Hatoya",
@@ -130,28 +108,6 @@
   },
   {
    "ts": "2026-12-02T03:08:17+00:00",
-   "type": "price_drop",
-   "brand": "hatoya",
-   "brand_name": "Hatoya",
-   "brand_ja": "はとや",
-   "id": "hatoya:41420691472459",
-   "title": "Premium - Miyabi - – 20g (Refill Pack)",
-   "url": "https://8108global.com/products/premium-matcha-miyabi-1?variant=41420691472459",
-   "price": 1300,
-   "regular": null,
-   "kind": "powder",
-   "image": "https://cdn.shopify.com/s/files/1/0600/6731/5787/files/LINE_ALBUM_EC____251205_31.jpg?v=1766072778",
-   "currency": "HKD",
-   "alt_prices": {
-    "TWD": {
-     "price": 5308,
-     "regular": null
-    }
-   },
-   "old_price": 1350
-  },
-  {
-   "ts": "2026-12-02T03:08:17+00:00",
    "type": "restock",
    "brand": "hatoya",
    "brand_name": "Hatoya",
@@ -170,28 +126,6 @@
      "regular": null
     }
    }
-  },
-  {
-   "ts": "2026-12-02T03:08:17+00:00",
-   "type": "price_drop",
-   "brand": "hatoya",
-   "brand_name": "Hatoya",
-   "brand_ja": "はとや",
-   "id": "hatoya:41289723609163",
-   "title": "Matcha Ichi – 20g",
-   "url": "https://8108global.com/products/matcha-ichi-1?variant=41289723609163",
-   "price": 100,
-   "regular": null,
-   "kind": "powder",
-   "image": "https://cdn.shopify.com/s/files/1/0600/6731/5787/files/S__90611729.jpg?v=1766072008",
-   "currency": "HKD",
-   "alt_prices": {
-    "TWD": {
-     "price": 407,
-     "regular": null
-    }
-   },
-   "old_price": 105
   },
   {
    "ts": "2026-12-02T02:43:58+00:00",

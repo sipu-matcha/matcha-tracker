@@ -115,22 +115,28 @@ def diff_brand(brand, fresh, items, ts, first_run):
             cur["last_change"] = ts
             ev("soldout", cur)
 
-        # discounts
-        if f.get("regular") and not old.get("regular"):
+        # Discounts and price changes. For converted currencies (e.g. Hatoya's HK$) use the shop's own base
+        # price when we have it; with no base price, skip price events rather than report exchange-rate noise.
+        converted = (f.get("currency") or "JPY") != "JPY"
+        if converted:
+            nb, ob = f.get("base_price") or {}, old.get("base_price") or {}
+            f_reg, o_reg, np_, op = nb.get("regular"), ob.get("regular"), nb.get("price"), ob.get("price")
+        else:
+            f_reg, o_reg, np_, op = f.get("regular"), old.get("regular"), f.get("price"), old.get("price")
+        if f_reg and not o_reg:
             cur["sale_since"] = ts
             ev("sale", cur)
-        elif not f.get("regular"):
+        elif not f_reg:
             cur["sale_since"] = None
-            if old.get("regular"):
+            if o_reg:
                 ev("sale_end", cur)
-        op, np_ = old.get("price"), f.get("price")
-        # ignore tiny moves (< 3%): converted-currency prices (e.g. Hatoya's HK$) drift with exchange rates
+        # ignore tiny moves (< 3%)
         if op and np_ and abs(np_ - op) / op >= 0.03:
             cur["last_change"] = ts
-            if np_ < op and not (f.get("regular") and not old.get("regular")):
-                ev("price_drop", cur, old_price=op)
+            if np_ < op and not (f_reg and not o_reg):
+                ev("price_drop", cur, old_price=old.get("price") if converted else op)
             elif np_ > op:
-                ev("price_up", cur, old_price=op)
+                ev("price_up", cur, old_price=old.get("price") if converted else op)
         items[iid] = cur
 
     # items that vanished from the shop listing (delisted or hidden when sold out)

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T03:17:32+00:00",
+ "updated": "2026-12-02T03:21:15+00:00",
  "items": [
   {
    "key": "g0513820",
@@ -2950,11 +2950,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 12000,
+    "regular": null
+   },
    "id": "hatoya:41289725575243",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -2988,11 +2992,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 12000,
+    "regular": null
+   },
    "id": "hatoya:41289725608011",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -3030,11 +3038,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 12500,
+    "regular": null
+   },
    "id": "hatoya:41289725640779",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -3072,11 +3084,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 9500,
+    "regular": null
+   },
    "id": "hatoya:41920201490507",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -3115,11 +3131,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 2300,
+    "regular": null
+   },
    "id": "hatoya:41289725509707",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -3158,11 +3178,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 4600,
+    "regular": null
+   },
    "id": "hatoya:41289725542475",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -3198,11 +3222,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 5000,
+    "regular": null
+   },
    "id": "hatoya:41289725673547",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -3238,11 +3266,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 5000,
+    "regular": null
+   },
    "id": "hatoya:41307996225611",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -3280,11 +3312,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 4400,
+    "regular": null
+   },
    "id": "hatoya:41289725739083",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 1,
    "last_restock": "2026-12-02T02:43:58+00:00",
@@ -3323,11 +3359,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 4000,
+    "regular": null
+   },
    "id": "hatoya:41841559666763",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 1,
    "last_restock": "2026-12-02T02:43:58+00:00",
@@ -3366,11 +3406,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 10000,
+    "regular": null
+   },
    "id": "hatoya:41948501147723",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -3409,11 +3453,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 5340,
+    "regular": null
+   },
    "id": "hatoya:41948502425675",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -3452,11 +3500,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 13400,
+    "regular": null
+   },
    "id": "hatoya:41948502458443",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -3493,11 +3545,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 3400,
+    "regular": null
+   },
    "id": "hatoya:41841556193355",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -3534,11 +3590,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 8500,
+    "regular": null
+   },
    "id": "hatoya:41950788616267",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -3572,11 +3632,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 11000,
+    "regular": null
+   },
    "id": "hatoya:41571857891403",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -3610,11 +3674,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 5500,
+    "regular": null
+   },
    "id": "hatoya:41488687693899",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -3648,11 +3716,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 7500,
+    "regular": null
+   },
    "id": "hatoya:41488924213323",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -3686,11 +3758,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 7500,
+    "regular": null
+   },
    "id": "hatoya:41488924246091",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 1,
    "last_restock": "2026-12-02T02:43:58+00:00",
@@ -3724,11 +3800,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 7500,
+    "regular": null
+   },
    "id": "hatoya:41488924278859",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -3762,11 +3842,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 7500,
+    "regular": null
+   },
    "id": "hatoya:41488924311627",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -3802,11 +3886,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 4180,
+    "regular": null
+   },
    "id": "hatoya:41488956653643",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -3833,11 +3921,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 7500,
+    "regular": null
+   },
    "id": "hatoya:41715553435723",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -3864,11 +3956,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 7500,
+    "regular": null
+   },
    "id": "hatoya:41715553468491",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -3895,11 +3991,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 7500,
+    "regular": null
+   },
    "id": "hatoya:41715553501259",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -3926,11 +4026,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 7500,
+    "regular": null
+   },
    "id": "hatoya:41715553534027",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -3964,11 +4068,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 4000,
+    "regular": null
+   },
    "id": "hatoya:41920217645131",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -4004,11 +4112,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 3800,
+    "regular": null
+   },
    "id": "hatoya:41289725706315",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 1,
    "last_restock": "2026-12-02T03:08:17+00:00",
@@ -4041,11 +4153,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 950,
+    "regular": null
+   },
    "id": "hatoya:41526769942603",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 1,
    "last_restock": "2026-12-02T03:08:17+00:00",
@@ -4078,11 +4194,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 1900,
+    "regular": null
+   },
    "id": "hatoya:41526780067915",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 1,
    "last_restock": "2026-12-02T03:08:17+00:00",
@@ -4121,11 +4241,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 1800,
+    "regular": null
+   },
    "id": "hatoya:41289723609163",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -4164,11 +4288,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 4500,
+    "regular": null
+   },
    "id": "hatoya:41289723641931",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -4207,11 +4335,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 9000,
+    "regular": null
+   },
    "id": "hatoya:41437268115531",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -4250,11 +4382,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 3000,
+    "regular": null
+   },
    "id": "hatoya:43045710561355",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -4293,11 +4429,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 7500,
+    "regular": null
+   },
    "id": "hatoya:43045710594123",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -4336,11 +4476,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 15000,
+    "regular": null
+   },
    "id": "hatoya:43047833010251",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -4378,11 +4522,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 23300,
+    "regular": null
+   },
    "id": "hatoya:41289725247563",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -4420,11 +4568,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 22800,
+    "regular": null
+   },
    "id": "hatoya:41420682756171",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -4467,11 +4619,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 20000,
+    "regular": null
+   },
    "id": "hatoya:41289725116491",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -4514,11 +4670,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 19500,
+    "regular": null
+   },
    "id": "hatoya:41420679348299",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -4555,11 +4715,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 6400,
+    "regular": null
+   },
    "id": "hatoya:41289724035147",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -4596,11 +4760,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 5900,
+    "regular": null
+   },
    "id": "hatoya:41396181336139",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -4635,11 +4803,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 24000,
+    "regular": null
+   },
    "id": "hatoya:41289725378635",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -4674,11 +4846,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 23500,
+    "regular": null
+   },
    "id": "hatoya:41420691472459",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -4719,11 +4895,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 7200,
+    "regular": null
+   },
    "id": "hatoya:41841588502603",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 1,
    "last_restock": "2026-12-02T03:08:17+00:00",
@@ -4764,11 +4944,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 6700,
+    "regular": null
+   },
    "id": "hatoya:41841588535371",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 1,
    "last_restock": "2026-12-02T03:08:17+00:00",
@@ -4804,11 +4988,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 15300,
+    "regular": null
+   },
    "id": "hatoya:41289724985419",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -4844,11 +5032,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 14800,
+    "regular": null
+   },
    "id": "hatoya:41420676071499",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -4889,11 +5081,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 4100,
+    "regular": null
+   },
    "id": "hatoya:41289723871307",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -4934,11 +5130,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 10250,
+    "regular": null
+   },
    "id": "hatoya:41289723904075",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -4980,11 +5180,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 20500,
+    "regular": null
+   },
    "id": "hatoya:41437290594379",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -5026,11 +5230,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 2100,
+    "regular": null
+   },
    "id": "hatoya:41289723740235",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 1,
    "last_restock": "2026-12-02T03:08:17+00:00",
@@ -5072,11 +5280,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 5250,
+    "regular": null
+   },
    "id": "hatoya:41289723773003",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -5118,11 +5330,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 10500,
+    "regular": null
+   },
    "id": "hatoya:41437287809099",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -5160,11 +5376,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 5700,
+    "regular": null
+   },
    "id": "hatoya:41841536827467",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -5202,11 +5422,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 14300,
+    "regular": null
+   },
    "id": "hatoya:41948505276491",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -5243,11 +5467,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 7700,
+    "regular": null
+   },
    "id": "hatoya:43045733072971",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -5283,11 +5511,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 9400,
+    "regular": null
+   },
    "id": "hatoya:43045734678603",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,
@@ -5324,11 +5556,15 @@
      "regular": null
     }
    },
+   "base_price": {
+    "price": 6000,
+    "regular": null
+   },
    "id": "hatoya:43045721702475",
    "brand": "hatoya",
-   "last_seen": "2026-12-02T03:08:17+00:00",
+   "last_seen": "2026-12-02T03:21:15+00:00",
    "missing": false,
-   "checked_at": "2026-12-02T03:08:17+00:00",
+   "checked_at": "2026-12-02T03:21:15+00:00",
    "first_seen": "2026-12-02T02:19:50+00:00",
    "restock_count": 0,
    "last_restock": null,

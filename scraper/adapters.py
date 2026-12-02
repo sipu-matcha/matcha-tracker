@@ -200,7 +200,10 @@ def shopify(opts):
             page += 1
         for it in items:
             if it["key"] in prices:
-                it.setdefault("alt_prices", {})[cur2] = prices[it["key"]]
+                if cur2 == opts.get("base_currency"):
+                    it["base_price"] = prices[it["key"]]          # used only to detect real price changes
+                else:
+                    it.setdefault("alt_prices", {})[cur2] = prices[it["key"]]
     return items
 
 

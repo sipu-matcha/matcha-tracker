@@ -131,7 +131,9 @@ BRANDS = [
         # The shop's HTML pages sit behind a bot check; only the public products.json feed is used.
         # Its online shop doesn't sell into Japan (JP market shows everything unavailable), so we read
         # the Hong Kong market: real availability, prices in HKD. Taiwan (TWD) prices are shown alongside.
+        # HK$/NT$ are converted from yen at live exchange rates, so price changes/discounts are judged on the
+        # shop's own yen prices (base_currency) - otherwise every exchange-rate wobble looks like a discount.
         "options": {"base": "https://8108global.com", "country": "HK", "currency": "HKD",
-                    "extra_markets": [["TW", "TWD"]]},
+                    "extra_markets": [["TW", "TWD"], ["JP", "JPY"]], "base_currency": "JPY"},
     },
 ]
