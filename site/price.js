@@ -13,7 +13,7 @@
       cur_hkd: "Prices in HK$", cur_twd: "Prices in NT$", cur_usd: "Prices in US$", cur_none: "Yen only",
       ps_brand: "By brand", ps_rise: "Biggest official price rise", ps_premium: "Biggest resale markup", ps_pergram: "Price per gram",
       all_brands: "All brands",
-      how: "Sources — Official price: the shop's own product page for the reference size, at three kinds of time point: archived copies of the official page (Internet Archive, 2023+), archived pages of Sazen Tea, an Uji tea retailer (for 2019–2023, labelled separately), and this site's own check of the official shop (from Dec 2026). Resale: Yahoo! Auctions Japan (current listings and items sold in the last ~4 months), 露天 Ruten (Taiwan), and reseller shops Wafuu (HK/Macau), Japan With Love, Japanese Taste and Osara (Australia); each row shows its date. Markups compare price per gram. Instagram / Threads / Shopee can't be read automatically, so they aren't included.",
+      how: "Sources — Official price: the shop's own product page for the reference size, at three kinds of time point: archived copies of the official page (Internet Archive, 2023+), archived pages of Sazen Tea, an Uji tea retailer (for 2019–2023, labelled separately), and this site's own check of the official shop (from Dec 2026). Resale: Yahoo! Auctions Japan (current listings and items sold in the last ~4 months), 露天 Ruten (Taiwan), and reseller shops Wafuu (HK/Macau), Japan With Love, Japanese Taste and Osara (Australia); each row shows its date. Markups compare price per gram. Resale listings are not linked and no seller is recommended: they may be counterfeit. Instagram / Threads / Shopee can't be read automatically, so they aren't included.",
       footer: "Exchange rates are daily and approximate. Resale prices exclude shipping; listings can be outdated or sold out. Beware of counterfeits on resale platforms.",
       official: "Official", now: "now", per_g: "/g", since: "since {d}", no_hist: "No older official price found yet",
       resale: "Resale listings", no_resale: "No resale listings found today", markup: "markup", cheaper: "below official",
@@ -21,6 +21,7 @@
       summary: "<b>{n}</b> classic matcha · official prices up <b class=\"bad\">{r}</b> on average since the oldest record · resale averages <b class=\"bad\">{p}</b> above official",
       summary_nores: "<b>{n}</b> classic matcha · official prices up <b class=\"bad\">{r}</b> on average since the oldest record",
       updated: "Resale checked {d}", hist_pts: "{n} price points", show_sources: "show dates & sources", resale_all: "Show all {n} resale records", resale_latest: "Resale market · latest records", markup_basis: "Markup % = resale price per gram vs the latest official price (¥{p}/g)",
+      resale_warn: "For price comparison only - not a recommendation. Resale items may be fake, expired or badly stored. Buy from the official shop or its authorised stockists.",
       src_official: "Official shop page (archived)", src_sazen: "Sazen Tea retailer (archived)", src_own: "Official shop (this site's check)",
       sold_on: "sold {d}", seen_on: "listed, seen {d}",
     },
@@ -29,7 +30,7 @@
       cur_hkd: "價格顯示：港幣", cur_twd: "價格顯示：新台幣", cur_usd: "價格顯示：美元", cur_none: "只顯示日圓",
       ps_brand: "按品牌", ps_rise: "官方漲幅最大", ps_premium: "轉售溢價最高", ps_pergram: "每克價格",
       all_brands: "所有品牌",
-      how: "資料來源 — 官方價格：茶舖官網參考規格的售價，來自三類時間點：官網商品頁的網頁封存（Internet Archive，2023 年起）、宇治茶葉零售商 Sazen Tea 的網頁封存（2019–2023 年，另行標示）、本站對官網的檢查（2026 年 12 月起）。轉售價格：Yahoo!拍賣（日本，出售中及最近約 4 個月已售出）、露天拍賣（台灣），以及轉售網店 Wafuu（港澳）、Japan With Love、Japanese Taste、Osara（澳洲）；每項均標示日期。溢價以每克價格比較。Instagram／Threads／蝦皮無法自動讀取，故未包括在內。",
+      how: "資料來源 — 官方價格：茶舖官網參考規格的售價，來自三類時間點：官網商品頁的網頁封存（Internet Archive，2023 年起）、宇治茶葉零售商 Sazen Tea 的網頁封存（2019–2023 年，另行標示）、本站對官網的檢查（2026 年 12 月起）。轉售價格：Yahoo!拍賣（日本，出售中及最近約 4 個月已售出）、露天拍賣（台灣），以及轉售網店 Wafuu（港澳）、Japan With Love、Japanese Taste、Osara（澳洲）；每項均標示日期。溢價以每克價格比較。本站不提供轉售商品連結，亦不推薦任何賣家：轉售商品可能是假貨。Instagram／Threads／蝦皮無法自動讀取，故未包括在內。",
       footer: "匯率每日更新，換算僅供參考。轉售價格不含運費，商品資料可能過時或已售罄。轉售平台或有假貨，購買時請小心。",
       official: "官方價格", now: "現價", per_g: "／克", since: "自 {d}", no_hist: "暫未找到較舊的官方價格",
       resale: "轉售價格", no_resale: "今日未找到轉售商品", markup: "溢價", cheaper: "低於官方價",
@@ -37,6 +38,7 @@
       summary: "<b>{n}</b> 款經典抹茶・官方價格自最早記錄平均上升 <b class=\"bad\">{r}</b>・轉售價格平均高於官方 <b class=\"bad\">{p}</b>",
       summary_nores: "<b>{n}</b> 款經典抹茶・官方價格自最早記錄平均上升 <b class=\"bad\">{r}</b>",
       updated: "轉售價格更新於 {d}", hist_pts: "{n} 個價格記錄", show_sources: "顯示日期及來源", resale_all: "顯示全部 {n} 個轉售記錄", resale_latest: "轉售市場・最新價格記錄", markup_basis: "溢價％＝轉售每克價格 對比 最新官方價格（¥{p}／克）",
+      resale_warn: "僅供價格比較，並非推薦。轉售商品可能是假貨、過期或保存不當，請向官方或其授權店舖購買。",
       src_official: "官網商品頁（網頁封存）", src_sazen: "Sazen Tea 茶葉零售商（網頁封存）", src_own: "官網（本站檢查）",
       sold_on: "{d} 售出", seen_on: "出售中，{d} 所見",
     },
@@ -125,7 +127,7 @@
     const img = it && it.image ? `<img loading="lazy" src="${esc(it.image)}" alt="" referrerpolicy="no-referrer">` : "";
     const riseTxt = rise != null ? `<span class="rise ${rise > 0 ? "up" : "down"}">${pct(rise)}</span> <span class="muted">${T("since", { d: esc(series[0][0].slice(0, 7)) })} (${esc(T("src_" + r.firstSrc))})</span>` : `<span class="muted">${T("no_hist")}</span>`;
     const rowR = (x) => `<tr class="${x.available ? "" : "rs-out"}">
-        <td><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)}</a><div class="muted">${esc(x.region)} · ${x.kind === "sold" && x.date ? esc(T("sold_on", { d: x.date })) : esc(T("seen_on", { d: (D.resaleUpdated || "").slice(0, 10) }))}</div></td>
+        <td><span class="rs-src">${esc(x.source)}</span><div class="muted">${esc(x.region)} · ${x.kind === "sold" && x.date ? esc(T("sold_on", { d: x.date })) : esc(T("seen_on", { d: (D.resaleUpdated || "").slice(0, 10) }))}</div></td>
         <td class="num">${fmt(x.price, x.currency)}${x.currency !== "JPY" && x.price_jpy ? `<div class="muted">¥${x.price_jpy.toLocaleString()}</div>` : ""}</td>
         <td class="num">${x.grams ? x.grams + "g" : `<span class="muted">${T("size_unknown")}</span>`}${x.perg ? `<div class="muted">¥${Math.round(x.perg)}${T("per_g")}</div>` : ""}</td>
         <td class="num">${x.prem != null ? `<b class="${x.prem > 0 ? "bad" : "ok"}">${pct(x.prem)}</b>` : ""}${x.available ? "" : `<div class="muted">${T("out")}</div>`}</td></tr>`;
@@ -151,7 +153,7 @@
         const top = latest.slice(0, 3), rest = latest.slice(3);
         return `<details class="pts"><summary>${T("hist_pts", { n: series.length })} · ${T("show_sources")}</summary><table class="rs"><tbody>${latest.map(row).join("")}</tbody></table></details>`;
       })()}
-      ${res ? `<div class="pr-resale"><div class="muted">${T("resale_latest")}</div>${perg ? `<div class="muted small">${T("markup_basis", { p: Math.round(perg) })}</div>` : ""}${res}</div>` : ""}</article>`;
+      ${res ? `<div class="pr-resale"><div class="muted">${T("resale_latest")}</div><div class="rs-warn">⚠ ${T("resale_warn")}</div>${perg ? `<div class="muted small">${T("markup_basis", { p: Math.round(perg) })}</div>` : ""}${res}</div>` : ""}</article>`;
   }
 
   function render() {

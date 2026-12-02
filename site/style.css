@@ -296,3 +296,5 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
 .srcdot.src-sazen { background: #c27c0e; } .srcdot.src-own { background: #1f5f8b; }
 .pts { margin: 2px 0 8px; font-size: 12.5px; }
 .pts summary { cursor: pointer; color: var(--muted); }
+.rs-warn { margin: 4px 0 6px; padding: 6px 8px; border-radius: 8px; background: var(--sale-bg); color: var(--sale); font-size: 12px; font-weight: 600; line-height: 1.35; }
+.rs-src { font-weight: 600; }
