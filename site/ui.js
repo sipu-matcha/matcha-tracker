@@ -121,5 +121,66 @@
   document.addEventListener("click", (e) => { if (openDD && !e.target.closest(".dd.open")) openDD.close(); });
   window.addEventListener("resize", () => openDD && openDD.close());
   document.querySelectorAll("select.flt").forEach(enhance);
+
+  // ------------------------------------------------------------------ feedback button (bottom right, both pages)
+  // Reports go to the project's public GitHub issues as a pre-filled form; nothing is sent until the person submits it there.
+  const FB_REPO = "https://github.com/sipu-matcha/matcha-tracker/issues/new";
+  const FB = {
+    en: { btn: "Feedback", h: "Report an issue / feedback", sub: "Opens a pre-filled report on GitHub (needs a free GitHub account). Reports are public, so please don't include personal details.",
+      types: { stock: "Stock is wrong", price: "Price is wrong", missing: "A matcha is missing", idea: "Idea / suggestion", other: "Something else" },
+      ph: "What did you notice? e.g. Ippodo Sayaka 40g shows sold out but is in stock", send: "Continue on GitHub ↗", cancel: "Cancel", need: "Please write a short note first." },
+    zh: { btn: "意見回饋", h: "回報問題／意見", sub: "會在 GitHub 開啟已填好的回報（需要免費 GitHub 帳戶）。回報內容公開可見，請勿填寫個人資料。",
+      types: { stock: "庫存不正確", price: "價格不正確", missing: "缺少某款抹茶", idea: "建議", other: "其他" },
+      ph: "你發現了甚麼？例如：一保堂 清香 40g 顯示售罄，但官網有貨", send: "前往 GitHub 送出 ↗", cancel: "取消", need: "請先寫一句簡短說明。" },
+  };
+  const fbLang = () => { try { const v = JSON.parse(localStorage.getItem("mw.lang")); if (v) return v; } catch { /* ignore */ } return (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en"; };
+  const fbEsc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  let fbType = "stock";
+  const fab = document.createElement("button");
+  fab.type = "button"; fab.className = "fb-fab"; fab.setAttribute("aria-haspopup", "dialog");
+  const panel = document.createElement("div");
+  panel.className = "fb-panel"; panel.hidden = true;
+  panel.setAttribute("role", "dialog"); panel.setAttribute("aria-modal", "false");
+  document.body.append(fab, panel);
+  function fbRender() {
+    const L = FB[fbLang()] || FB.en;
+    fab.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke-linecap="round"/></svg><span>${fbEsc(L.btn)}</span>`;
+    fab.setAttribute("aria-label", L.h);
+    const note = panel.querySelector("textarea")?.value || "";
+    panel.setAttribute("aria-label", L.h);
+    panel.innerHTML = `<div class="fb-h">${fbEsc(L.h)}</div><p class="fb-sub">${fbEsc(L.sub)}</p>
+      <div class="fb-types" role="radiogroup">${Object.entries(L.types).map(([k, v]) =>
+        `<button type="button" class="flt" role="radio" data-fbtype="${k}" aria-checked="${k === fbType}" aria-pressed="${k === fbType}">${fbEsc(v)}</button>`).join("")}</div>
+      <textarea class="fb-text" rows="4" maxlength="1500" placeholder="${fbEsc(L.ph)}"></textarea>
+      <p class="fb-err" hidden>${fbEsc(L.need)}</p>
+      <div class="fb-foot"><button type="button" class="cta ghost" data-fbclose>${fbEsc(L.cancel)}</button><button type="button" class="cta" data-fbsend>${fbEsc(L.send)}</button></div>`;
+    panel.querySelector("textarea").value = note;
+  }
+  function fbOpen() { fbRender(); panel.hidden = false; fab.setAttribute("aria-expanded", "true"); panel.querySelector("textarea").focus(); }
+  function fbClose(focus) { panel.hidden = true; fab.setAttribute("aria-expanded", "false"); if (focus) fab.focus(); }
+  fab.addEventListener("click", () => (panel.hidden ? fbOpen() : fbClose()));
+  panel.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-fbtype]");
+    if (t) { fbType = t.dataset.fbtype; panel.querySelectorAll("[data-fbtype]").forEach((b) => { const on = b === t; b.setAttribute("aria-checked", on); b.setAttribute("aria-pressed", on); }); return; }
+    if (e.target.closest("[data-fbclose]")) return fbClose(true);
+    if (e.target.closest("[data-fbsend]")) {
+      const L = FB[fbLang()] || FB.en;
+      const text = panel.querySelector("textarea").value.trim();
+      if (!text) { panel.querySelector(".fb-err").hidden = false; panel.querySelector("textarea").focus(); return; }
+      const page = location.pathname.split("/").pop() || "index.html";
+      const title = `[${FB.en.types[fbType]}] ${text.replace(/\s+/g, " ").slice(0, 60)}`;
+      const body = `**Type:** ${FB.en.types[fbType]}\n\n**Details:**\n${text}\n\n---\nPage: ${page} · Language: ${fbLang()} · Screen: ${window.innerWidth}px wide`;
+      window.open(`${FB_REPO}?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`, "_blank", "noopener");
+      panel.querySelector("textarea").value = "";
+      fbClose(true);
+    }
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) fbClose(true); });
+  document.addEventListener("click", (e) => {
+    if (!panel.hidden && !e.target.closest(".fb-panel, .fb-fab")) fbClose();
+    if (e.target.closest("[data-setlang]")) setTimeout(() => { fbRender(); if (panel.hidden) return; }, 0);
+  });
+  fbRender();
+
   window.MW_UI = { enhance };
 })();
