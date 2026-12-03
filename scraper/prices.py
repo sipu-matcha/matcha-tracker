@@ -401,13 +401,16 @@ def update_resale(force=False):
                 print("  reseller failed", shop["id"], c["key"], ex)
             time.sleep(3)
 
-    for k in out:   # one entry per listing URL
+    for k in out:   # one entry per listing (by its URL, or source + title + price for rows kept from earlier days)
         seen, uniq = set(), []
         for x in out[k]:
-            if x["url"] not in seen:
-                seen.add(x["url"])
+            key = x.get("url") or (x.get("source"), x.get("title"), x.get("price"))
+            if key not in seen:
+                seen.add(key)
                 uniq.append(x)
-        out[k] = uniq
+        # Listing links are only used to remove duplicates. They are left out of the published file on purpose:
+        # the site never links to resellers (items may be fake), so the raw data shouldn't either.
+        out[k] = [{f: v for f, v in x.items() if f != "url"} for x in uniq]
     save("resale.json", {"updated": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "listings": out,
                          "sources": ["露天 Ruten (Taiwan)"] + [f"{s['name']} ({s['region']})" for s in RESELLERS]})
     print("  resale listings:", sum(len(v) for v in out.values()))

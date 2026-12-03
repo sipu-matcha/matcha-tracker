@@ -140,8 +140,10 @@
   const TYPE_GROUP = { restock: "restock", new: "new", sale: "sale", price_drop: "sale", scheduled: "sale", soldout: "soldout", news: "news" };
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // links / images from scraped data: only normal web addresses (or this site's own files), never javascript: etc.
+  const escUrl = (u) => { const s = String(u ?? "").trim(); return /^(https?:\/\/|\/\/)/i.test(s) || /^[\w][\w./?=&%-]*$/.test(s) ? esc(s) : "#"; };
   const SYMBOL = { JPY: "¥", HKD: "HK$", TWD: "NT$", USD: "US$" };   // used by money() and fmtMoney()
-  const money = (n, cur) => (n || n === 0) ? (SYMBOL[cur || "JPY"] || (cur + " ")) + Number(n).toLocaleString("en-US") : "";
+  const money = (n, cur) => (n || n === 0) ? (SYMBOL[cur || "JPY"] || esc(cur + " ")) + Number(n).toLocaleString("en-US") : "";
   const altMoney = (alt) => alt ? Object.entries(alt).map(([c, v]) => money(v.price, c)).join(" · ") : "";
   function ago(iso) {
     if (!iso) return "";
@@ -203,7 +205,7 @@
   function fmtMoney(n, cur) {
     if (n == null) return "";
     const dec = cur === "USD" ? (n < 100 ? 2 : 0) : 0;
-    return (SYMBOL[cur] || cur + " ") + Number(n).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    return (SYMBOL[cur] || esc(cur + " ")) + Number(n).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
   }
   // "≈ HK$185" in the viewer's chosen currency, unless the price is already in it
   function approx(n, from) {
@@ -346,7 +348,7 @@
       const pts = rv[state.lang] || rv.en || [];
       const wide = matchMedia("(min-width: 561px)").matches;   // folded on phones to keep cards short
       html += `<details class="rev" ${wide ? "open" : ""}><summary>${T("t_reviews")} (${pts.length})</summary><ul>${pts.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` +
-        `<div class="src">${(rv.sources || []).map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">[${i + 1}]</a>`).join("")}</div></details>`;
+        `<div class="src">${(rv.sources || []).map((u, i) => `<a href="${escUrl(u)}" target="_blank" rel="noopener">[${i + 1}]</a>`).join("")}</div></details>`;
     }
     return html;
   }
@@ -384,7 +386,7 @@
   const cityOf = (id) => { const c = CITY[id]; return c ? (state.lang === "zh" ? c[1] : c[0]) : ""; };
   const matchaItems = (brandId) => state.items.filter((i) => i.kind !== "other" && (!brandId || i.brand === brandId));
   const classicOrder = (a, b) => tierOf(a) - tierOf(b) || (tierOf(a) === 0 ? lineupIndex(a) - lineupIndex(b) : 0) || a.name.localeCompare(b.name, "ja");
-  const imgTag = (src, alt = "") => src ? `<img loading="lazy" src="${esc(src)}" alt="${esc(alt)}" referrerpolicy="no-referrer">` : "";
+  const imgTag = (src, alt = "") => src ? `<img loading="lazy" src="${escUrl(src)}" alt="${esc(alt)}" referrerpolicy="no-referrer">` : "";
 
   // Up to 3 distinct in-stock blends for the bar tooltip: the classics list first, then blends with reviews
   function popularIn(brandId, groups) {
@@ -497,7 +499,7 @@
       <span class="meta">${barHTML(tot.in, tot.out, allTip, true)}</span></button>`;
     state.brands.forEach((b, k) => {
       const kanji = esc((b.name_ja || b.name).slice(0, 1));
-      const mono = LOGO[b.id] ? `<span class="mono logo"><img loading="lazy" src="${esc(LOGO[b.id])}" alt="" referrerpolicy="no-referrer" data-k="${kanji}" onerror="this.parentNode.classList.remove('logo');this.parentNode.textContent=this.dataset.k"></span>`
+      const mono = LOGO[b.id] ? `<span class="mono logo"><img loading="lazy" src="${escUrl(LOGO[b.id])}" alt="" referrerpolicy="no-referrer" data-k="${kanji}" onerror="this.parentNode.classList.remove('logo');this.parentNode.textContent=this.dataset.k"></span>`
         : `<span class="mono">${kanji}</span>`;
       const tag = b.re_today ? `<span class="pill p-re">${esc(T("tag_re", { n: b.re_today }))}</span>`
         : b.new_n ? `<span class="pill p-new">${esc(T("tag_new", { n: b.new_n }))}</span>`
@@ -535,7 +537,7 @@
     const nxt = `<span id="next-sync" class="next-sync">${esc(nextSync())}</span>`;
     const upd = `<span id="updated" title="${esc(when)}">${esc(state.updated ? T("updated", { t: ago(state.updated) }) : T("no_data"))}</span>`;
     $("#headside").innerHTML = b
-      ? `<span>${esc([cityOf(b.id), when ? T("checked_at", { t: when }) : ""].filter(Boolean).join(" · "))}</span>${nxt}${b.shop_url ? `<a href="${esc(b.shop_url)}" target="_blank" rel="noopener">${esc(T("open_shop"))}</a>` : ""}`
+      ? `<span>${esc([cityOf(b.id), when ? T("checked_at", { t: when }) : ""].filter(Boolean).join(" · "))}</span>${nxt}${b.shop_url ? `<a href="${escUrl(b.shop_url)}" target="_blank" rel="noopener">${esc(T("open_shop"))}</a>` : ""}`
       : `<span>${esc(when)}</span>${upd}${nxt}`;
   }
   // Estimated time to the next shop check: the checker runs about every 30 minutes; this page then picks up
@@ -578,9 +580,9 @@
     const note = e.note === "back in the shop" ? T("back_in_shop") : e.note === "removed from the shop" ? T("removed") : e.note;
     const b = brandById(e.brand);
     const t = e.shop_time || e.ts;
-    return `<li class="ev"><a class="th" href="${esc(e.url)}" target="_blank" rel="noopener" tabindex="-1">${imgTag(e.image, "")}</a>
+    return `<li class="ev"><a class="th" href="${escUrl(e.url)}" target="_blank" rel="noopener" tabindex="-1">${imgTag(e.image, "")}</a>
       <div class="info"><span class="chip ${EV_CHIP[e.type] || "c-unk"}">${esc(T("ev")[e.type] || e.type)}</span>
-        <span class="nm"><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(zhTitleForEvent(e))}</a></span>
+        <span class="nm"><a href="${escUrl(e.url)}" target="_blank" rel="noopener">${esc(zhTitleForEvent(e))}</a></span>
         <span class="br">${esc(brandName(b))}${brandSub(b) ? ` <span>· ${esc(brandSub(b))}</span>` : ""}</span>${note ? `<span class="m">${esc(note)}</span>` : ""}</div>
       <div class="right" title="${esc(new Date(t).toLocaleString(locale()))}"><div class="wl">${esc(whenLabel(e))}</div><div class="tm">${esc(hm(t))}</div>
         <div class="ago">${esc(ago(t))}</div>${price ? `<div class="pr">${price}</div>` : ""}</div></li>`;
@@ -641,7 +643,7 @@
     }
     const on = state.watch.has(s.id);
     return `<li class="row ${s.available === false ? "o" : ""}">
-      <a class="s" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(T("open_size"))}">${esc(sizeLabel(s.size) || T("single"))}<i aria-hidden="true">↗</i></a>
+      <a class="s" href="${escUrl(s.url)}" target="_blank" rel="noopener" title="${esc(T("open_size"))}">${esc(sizeLabel(s.size) || T("single"))}<i aria-hidden="true">↗</i></a>
       <span class="p">${priceCell(s)}</span>${chip}
       <button class="star ${on ? "on" : ""}" data-watch="${esc(s.id)}" type="button" aria-pressed="${on}" aria-label="${esc((on ? T("unwatch") : T("watch")) + " " + s.product + " " + (s.size || ""))}">${on ? "★" : "☆"}</button>
       ${hist}</li>`;
@@ -692,9 +694,9 @@
     if (isNewRelease(g)) flags.push(`<span class="fl fl-new">${T("new_badge")}</span>`);
     const reToday = g.sizes.filter((s) => s.available === true && sameDay(s.last_restock)).map((s) => s.last_restock).sort().pop();
     if (reToday) flags.push(`<span class="fl fl-re">${esc(T("fl_re", { t: hm(reToday) }))}</span>`);
-    return `<article class="t ${cls}" style="--i:${Math.min(k || 0, 8)}"><a class="img" href="${esc(g.url)}" target="_blank" rel="noopener" tabindex="-1">${img}${tag}${flags.length ? `<span class="fls">${flags.join("")}</span>` : ""}</a>
+    return `<article class="t ${cls}" style="--i:${Math.min(k || 0, 8)}"><a class="img" href="${escUrl(g.url)}" target="_blank" rel="noopener" tabindex="-1">${img}${tag}${flags.length ? `<span class="fls">${flags.join("")}</span>` : ""}</a>
       <div class="cap"><span class="br">${esc(brandName(b))}${brandSub(b) ? ` <span>· ${esc(brandSub(b))}</span>` : ""}</span>
-      <h3 class="nm"><a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(zhName(g))}</a></h3>
+      <h3 class="nm"><a href="${escUrl(g.url)}" target="_blank" rel="noopener">${esc(zhName(g))}</a></h3>
       ${tasteBlock(g)}
       <ul class="rows">${g.sizes.map(sizeRow).join("")}</ul></div></article>`;
   }

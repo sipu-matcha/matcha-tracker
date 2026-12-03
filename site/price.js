@@ -6,6 +6,8 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } },
   };
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // links / images from scraped data: only normal web addresses (or this site's own files), never javascript: etc.
+  const escUrl = (u) => { const s = String(u ?? "").trim(); return /^(https?:\/\/|\/\/)/i.test(s) || /^[\w][\w./?=&%-]*$/.test(s) ? esc(s) : "#"; };
 
   const I18N = {
     en: {
@@ -56,7 +58,7 @@
   const locale = () => (state.lang === "zh" ? "zh-HK" : "en");
   const SYMBOL = { JPY: "¥", HKD: "HK$", TWD: "NT$", USD: "US$" };
   let RATES = { JPY: 1, HKD: 0.049, TWD: 0.21, USD: 0.0063 };
-  const fmt = (n, cur) => n == null ? "" : (SYMBOL[cur] || cur + " ") + Number(n).toLocaleString("en-US",
+  const fmt = (n, cur) => n == null ? "" : (SYMBOL[cur] || esc(cur + " ")) + Number(n).toLocaleString("en-US",
     { maximumFractionDigits: cur === "USD" && n < 100 ? 2 : 0, minimumFractionDigits: cur === "USD" && n < 100 ? 2 : 0 });
   const conv = (jpy) => (state.cur && jpy != null ? " ≈ " + fmt(jpy * RATES[state.cur], state.cur) : "");
   const pct = (x) => (x >= 0 ? "+" : "") + Math.round(x * 100) + "%";
@@ -144,7 +146,7 @@
     const bSub = state.lang === "zh" ? (brand.name_ja ? brand.name : "") : brand.name_ja;
     const tag = it && it.available === true ? `<span class="tag tg-in">${T("shop_in")}</span>`
       : it && it.available === false ? `<span class="tag tg-out">${T("shop_out")}</span>` : "";
-    const img = it && it.image ? `<a class="img" href="${esc(it.url)}" target="_blank" rel="noopener" tabindex="-1"><img loading="lazy" src="${esc(it.image)}" alt="" referrerpolicy="no-referrer">${tag}</a>` : "";
+    const img = it && it.image ? `<a class="img" href="${escUrl(it.url)}" target="_blank" rel="noopener" tabindex="-1"><img loading="lazy" src="${escUrl(it.image)}" alt="" referrerpolicy="no-referrer">${tag}</a>` : "";
     const riseBox = rise != null
       ? `<div class="rise ${rise > 0 ? "" : "down"}"><b>${rise > 0 ? "▲" : rise < 0 ? "▼" : ""} ${pct(rise)}</b></div>` : "";
     const riseSrc = rise != null ? `<div class="rise-src">${T("since", { d: esc(series[0][0].slice(0, 7)) })} · ${esc(T("src_" + r.firstSrc))}</div>`
@@ -167,7 +169,7 @@
       .map(([d, p, src]) => `<li><span>${esc(d)}</span><span>${esc(T("src_" + src))}</span><span>¥${p.toLocaleString()}</span></li>`).join("")}</ul></details>` : "";
     return `<article class="pr-card" style="--i:${Math.min(k || 0, 8)}">${img}
       <div class="cap"><span class="br">${esc(bName)}${bSub ? ` <span>· ${esc(bSub)}</span>` : ""}</span>
-        <h3 class="nm">${it ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(name)}</a>` : esc(name)}</h3>
+        <h3 class="nm">${it ? `<a href="${escUrl(it.url)}" target="_blank" rel="noopener">${esc(name)}</a>` : esc(name)}</h3>
         <span class="ref">${esc(sub)} · ${T("ref", { s: c.grams + "g" })}</span></div>
       <div class="pr-now"><div><div class="lbl">${T("official")} · ${T("now")}</div>
         <div class="big">${now ? "¥" + now.toLocaleString() : "—"}${now && state.cur ? `<small class="cv">${esc(T("approx_in", { p: conv(now).replace(/^\s*≈\s*/, "") }))}</small>` : ""}</div>
