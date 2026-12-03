@@ -132,7 +132,7 @@ BRANDS = [
         "id": "hatoya",
         "news": {"type": "atom", "url": "https://8108global.com/blogs/news.atom"},
         "name": "Hatoya",
-        "name_ja": "はとや",
+        "name_ja": "八十八良葉舎",
         "priority": 11,
         "watch": ["restock", "limited", "sale"],
         "adapter": "shopify",
