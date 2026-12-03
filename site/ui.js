@@ -267,23 +267,17 @@
     const SEL = ".t, .pr-card, .ev, .upd, .shop, .headrow, .ftabs, .fbar, .events .day, .rail-head";
     const t0 = performance.now();
     const inView = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
-    // Recurring: every time an element scrolls back into view it reveals again; once it has fully left the screen it
-    // quietly resets to the blurred state (off screen, so nobody sees that part).
+    // Plays once per element: it reveals the first time it scrolls into view, then stays put (no flicker on scroll back).
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
+        if (!e.isIntersecting) return;
         const el = e.target;
-        if (e.isIntersecting) {
-          if (!el.classList.contains("rv") || el.classList.contains("in")) return;
-          el.classList.add("in");
-          clearTimeout(el._rvT);
-          const done = () => { el.classList.remove("rv", "in"); el.removeEventListener("transitionend", done); };
-          el.addEventListener("transitionend", done);
-          el._rvT = setTimeout(done, 1200);
-        } else {
-          clearTimeout(el._rvT);
-          el.classList.remove("in");
-          el.classList.add("rv");
-        }
+        io.unobserve(el);
+        if (!el.classList.contains("rv")) return;
+        el.classList.add("in");
+        const done = () => { el.classList.remove("rv", "in"); el.removeEventListener("transitionend", done); };
+        el.addEventListener("transitionend", done);
+        setTimeout(done, 1000);
       });
     }, { rootMargin: "0px", threshold: 0 });
     function prep(root) {
