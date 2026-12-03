@@ -27,7 +27,7 @@ button { cursor: pointer; }
 .num { font-variant-numeric: tabular-nums; }
 
 /* ---------------------------------------------------------------- header */
-.hdr { display: flex; align-items: center; gap: 18px; padding: 14px 28px; border-bottom: 1px solid var(--line); max-width: 1440px; margin: 0 auto; }
+.hdr { position: relative; z-index: 50; display: flex; align-items: center; gap: 18px; padding: 14px 28px; border-bottom: 1px solid var(--line); max-width: 1440px; margin: 0 auto; }
 .home { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); flex: none; }
 .home img { width: 36px; height: auto; display: block; }
 .wm { font: 500 16px/1 var(--font-sans); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
@@ -304,6 +304,8 @@ dialog#alerts[open] { animation: mw-rise .35s cubic-bezier(.2, .7, .2, 1) both; 
 .pr-now { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 .pr-now .big { font: 300 34px/1 var(--font-sans); letter-spacing: -.04em; margin-top: 6px; }
 .pr-now .sub { font-size: 14.5px; color: var(--ink-muted); margin-top: 6px; }
+.pr-now .sub + .sub { margin-top: 2px; }
+.pr-now .sub.pg { color: var(--ink); }
 .rise { background: var(--clay-tint); color: var(--clay-ink); border-radius: 4px; padding: 10px 12px; text-align: right; min-width: 108px; }
 .rise b { display: block; font: 400 26px/1 var(--font-sans); letter-spacing: -.03em; }
 .rise.down { background: var(--matcha-100); color: var(--matcha-900); }

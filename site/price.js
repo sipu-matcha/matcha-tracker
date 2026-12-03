@@ -15,7 +15,7 @@
       all_brands: "All brands",
       how: "Sources: official prices come from the shops' own pages (Internet Archive copies from 2023, Sazen Tea retailer archives for 2019–2023, and this site's checks from Dec 2026). Resale prices come from BigGo (HK / Taiwan), Yahoo! Auctions Japan, Ruten and reseller shops, compared per gram. Resale listings are not linked or recommended and may be fake.",
       footer: "Exchange rates are daily and approximate. Resale prices exclude shipping; listings can be outdated or sold out. Beware of counterfeits on resale platforms.",
-      official: "Official", now: "now", per_g: "/g", since: "since {d}", no_hist: "No older official price found yet",
+      official: "Official", now: "now", approx_in: "≈ {p} (converted)", per_gram_line: "Per gram: ¥{p}", per_g: "/g", since: "since {d}", no_hist: "No older official price found yet",
       resale: "Resale listings", no_resale: "No resale listings found today", markup: "markup", cheaper: "below official",
       size_unknown: "size not stated", out: "sold out", ref: "Reference size: {s}",
       summary: "<b>{n}</b> classic matcha · official prices up <b class=\"bad\">{r}</b> on average since the oldest record · resale averages <b class=\"bad\">{p}</b> above official",
@@ -34,7 +34,7 @@
       all_brands: "所有品牌",
       how: "資料來源：官方價格來自茶舖官網（2023 年起的網頁封存、2019–2023 年 Sazen Tea 零售商網頁封存，及本站 2026 年 12 月起的檢查）；轉售價格來自 BigGo（港台）、Yahoo!拍賣（日本）、露天拍賣及轉售網店，以每克價格比較。本站不提供轉售連結亦不推薦賣家，轉售商品可能是假貨。",
       footer: "匯率每日更新，換算僅供參考。轉售價格不含運費，商品資料可能過時或已售罄。轉售平台或有假貨，購買時請小心。",
-      official: "官方價格", now: "現價", per_g: "／克", since: "自 {d}", no_hist: "暫未找到較舊的官方價格",
+      official: "官方價格", now: "現價", approx_in: "約 {p}（匯率換算）", per_gram_line: "每克：¥{p}", per_g: "／克", since: "自 {d}", no_hist: "暫未找到較舊的官方價格",
       resale: "轉售價格", no_resale: "今日未找到轉售商品", markup: "溢價", cheaper: "低於官方價",
       size_unknown: "未註明規格", out: "售罄", ref: "參考規格：{s}",
       summary: "<b>{n}</b> 款經典抹茶・官方價格自最早記錄平均上升 <b class=\"bad\">{r}</b>・轉售價格平均高於官方 <b class=\"bad\">{p}</b>",
@@ -171,7 +171,8 @@
         <span class="ref">${esc(sub)} · ${T("ref", { s: c.grams + "g" })}</span></div>
       <div class="pr-now"><div><div class="lbl">${T("official")} · ${T("now")}</div>
         <div class="big">${now ? "¥" + now.toLocaleString() : "—"}</div>
-        <div class="sub">${[conv(now).replace(/^ /, ""), perg ? "¥" + Math.round(perg) + T("per_g") : ""].filter(Boolean).join(" · ")}</div></div>${riseBox}</div>
+        ${now && state.cur ? `<div class="sub">${esc(T("approx_in", { p: conv(now).replace(/^\s*≈\s*/, "") }))}</div>` : ""}
+        ${perg ? `<div class="sub pg">${esc(T("per_gram_line", { p: Math.round(perg) }))}</div>` : ""}</div>${riseBox}</div>
       ${riseSrc}
       ${chart(series)}${series.length > 1 ? `<div class="date-note">${T("date_note")}</div>` : ""}
       ${pts}${res}</article>`;
