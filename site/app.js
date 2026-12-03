@@ -20,7 +20,7 @@
       se_all: "All series", se_classic: "Classic series", se_special: "Special series",
       so_default: "Classics first", so_stock: "Sort: in stock first",
       cur_hkd: "Prices in HK$", cur_twd: "Prices in NT$", cur_usd: "Prices in US$", cur_none: "Original prices only", rate_note: "≈ converted at {d} exchange rates (approximate)", so_price_asc: "Price: low → high", so_price_desc: "Price: high → low", so_new: "Newest first", so_old: "Oldest first",
-      special: "Special", t_flavour: "Flavour", t_bitter: "Bitterness", t_use: "Good for", t_reviews: "Reviews online", t_aroma: "Aroma", t_official: "from the shop's description", t_from_reviews: "(reviews)", t_from_official: "(official)",
+      special: "Special", t_flavour: "Flavour", t_bitter: "Bitterness", t_use: "Good for", t_reviews: "Reviews online", t_aroma: "Aroma", t_official: "from the shop's description", t_from_reviews: "(reviews)", src_rv: "Reviews", src_off: "Shop", t_from_official: "(official)",
       bitter_low: "low", bitter: "noticeable",
       tags: { umami: "umami", sweet: "sweet", mellow: "smooth & mellow", rich: "rich / full-bodied", light: "light", fresh: "fresh & bright",
         nutty: "nutty", seaweed: "seaweed / marine", grassy: "grassy / vegetal", floral: "floral", creamy: "creamy", roasted: "roasted",
@@ -73,7 +73,7 @@
       se_all: "所有系列", se_classic: "經典系列", se_special: "特別系列",
       so_default: "經典優先", so_stock: "排序：有貨優先",
       cur_hkd: "價格顯示：港幣", cur_twd: "價格顯示：新台幣", cur_usd: "價格顯示：美元", cur_none: "只顯示原價", rate_note: "≈ 按 {d} 匯率換算（約數）", so_price_asc: "價格：低至高", so_price_desc: "價格：高至低", so_new: "最新上架", so_old: "最早上架",
-      special: "特別", t_flavour: "風味", t_bitter: "苦澀味", t_use: "適合", t_reviews: "網上評價", t_aroma: "香氣", t_official: "根據官方商品介紹", t_from_reviews: "（評價）", t_from_official: "（官方）",
+      special: "特別", t_flavour: "風味", t_bitter: "苦澀味", t_use: "適合", t_reviews: "網上評價", t_aroma: "香氣", t_official: "根據官方商品介紹", t_from_reviews: "（評價）", src_rv: "評價", src_off: "官方", t_from_official: "（官方）",
       bitter_low: "低", bitter: "明顯",
       tags: { umami: "旨味", sweet: "甘甜", mellow: "圓潤順滑", rich: "濃郁醇厚", light: "清淡", fresh: "清新明亮",
         nutty: "堅果香", seaweed: "海苔／海藻味", grassy: "青草／蔬菜味", floral: "花香", creamy: "奶滑", roasted: "焙炒香",
@@ -318,6 +318,12 @@
   const tierOf = (g) => (isSpecial(g) ? 1 : lineupIndex(g) >= 0 ? 0 : 2);
   const reviewFor = (g) => REVIEWS.find((r) => r.brand === g.brand && g.name.toLowerCase().includes(r.match.toLowerCase()));
 
+  // one small card per taste note: label, where it comes from (reviews / the shop), and its values as chips
+  function noteCard(label, values, src) {
+    return `<li class="note"><div class="nl"><b>${esc(label)}</b><small>${esc(T(src === "rv" ? "src_rv" : "src_off"))}</small></div>` +
+      `<div class="nv">${values.map((v) => `<span>${esc(v)}</span>`).join("")}</div></li>`;
+  }
+
   function tasteBlock(g) {
     let t = g.sizes.find((s) => s.taste && (s.taste.tags?.length || s.taste.use?.length))?.taste;
     if (!t?.use?.length) {   // fall back to what the product name itself says
@@ -334,15 +340,15 @@
     const li = [];
     // Flavour: user reviews first; the shop's own description only when there are no reviews
     if (rv?.tags?.length) {
-      li.push(`<li><b>${T("t_flavour")}</b>${rv.tags.map((k) => esc(L.tags[k] || k)).join(sep)} <span class="srcnote">${T("t_from_reviews")}</span></li>`);
-      if (rv.aroma?.length) li.push(`<li><b>${T("t_aroma")}</b>${rv.aroma.map((k) => esc((L.aromas || {})[k] || L.tags[k] || k)).join(sep)} <span class="srcnote">${T("t_from_reviews")}</span></li>`);
+      li.push(noteCard(T("t_flavour"), rv.tags.map((k) => L.tags[k] || k), "rv"));
+      if (rv.aroma?.length) li.push(noteCard(T("t_aroma"), rv.aroma.map((k) => (L.aromas || {})[k] || L.tags[k] || k), "rv"));
     } else {
       const tags = (t?.tags || []).filter((k) => !k.startsWith("bitter"));
       const bitter = (t?.tags || []).find((k) => k.startsWith("bitter"));
-      if (tags.length) li.push(`<li><b>${T("t_flavour")}</b>${tags.map((k) => esc(L.tags[k] || k)).join(sep)} <span class="srcnote">${T("t_from_official")}</span></li>`);
-      if (bitter) li.push(`<li><b>${T("t_bitter")}</b>${esc(T(bitter))}</li>`);
+      if (tags.length) li.push(noteCard(T("t_flavour"), tags.map((k) => L.tags[k] || k), "off"));
+      if (bitter) li.push(noteCard(T("t_bitter"), [T(bitter)], "off"));
     }
-    if (t?.use?.length) li.push(`<li><b>${T("t_use")}</b>${t.use.map((k) => esc(L.uses[k] || k)).join(sep)}</li>`);
+    if (t?.use?.length) li.push(noteCard(T("t_use"), t.use.map((k) => L.uses[k] || k), "off"));
     let html = li.length ? `<ul class="notes">${li.join("")}</ul>` : "";
     if (rv) {
       const pts = rv[state.lang] || rv.en || [];
