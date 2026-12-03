@@ -209,15 +209,18 @@ button.flt[aria-pressed="false"] { color: var(--ink-muted); border-bottom-style:
 .notes { margin: 2px 0 0; padding: 0; list-style: none; font-size: 15.5px; line-height: 1.45; display: flex; flex-direction: column; gap: 3px; }
 .notes b { font-weight: 600; color: var(--matcha-700); margin-right: 6px; }
 .notes .srcnote { font-size: 13px; color: var(--ink-muted); }
-/* taste notes as three small cards inside the product card */
-.notes { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin: 4px 0 2px; padding: 0; list-style: none; }
-.note { background: var(--surface); border-radius: 4px; box-shadow: var(--shadow-card), inset 0 0 0 1px var(--line); padding: 8px 7px 9px;
-  display: flex; flex-direction: column; gap: 7px; min-width: 0; }
-.note .nl { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2px 4px; }
-.note .nl b { margin: 0; font: 700 11.5px/1 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--matcha-700); white-space: nowrap; }
-.note .nl small { font: 500 10px/1 var(--font-sans); letter-spacing: .02em; color: var(--ink-muted); white-space: nowrap; }
-.note .nv { display: flex; flex-wrap: wrap; gap: 4px; }
-.note .nv span { font: 400 12.5px/1.25 var(--font-sans); color: var(--ink); background: var(--matcha-100); padding: 3px 6px; border-radius: 3px; overflow-wrap: anywhere; }
+/* taste notes: icon trio (flavour / aroma / good for) */
+.notes { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; margin: 6px 0 0; padding: 12px 0 13px; list-style: none; text-align: center;
+  background: var(--surface); border-radius: 4px; box-shadow: inset 0 0 0 1px var(--line), 0 1px 2px rgba(31, 42, 23, .04); }
+.note + .note { border-left: 1px solid var(--line); }
+.note { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; padding: 2px 6px; }
+.note .ic { width: 38px; height: 38px; border-radius: 50%; background: var(--matcha-100); color: var(--matcha-900); display: flex; align-items: center; justify-content: center;
+  transition: transform .25s ease, background-color .25s ease; }
+.note .ic svg { width: 19px; height: 19px; }
+.note b { margin: 2px 0 0; font: 600 12px/1 var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--matcha-700); }
+.note .nv { display: flex; flex-direction: column; gap: 1px; font: 400 13.5px/1.4 var(--font-sans); color: var(--ink); word-break: keep-all; overflow-wrap: break-word; }
+.notes-src { margin: 0; font-size: 12px; line-height: 1.4; color: var(--ink-muted); }
+.t:hover .note .ic { transform: translateY(-2px); background: var(--matcha-300); }
 .rev { background: var(--matcha-100); border-radius: 4px; padding: 11px 13px; font-size: 15px; line-height: 1.45; }
 .rev summary { font: 600 14px/1 var(--font-sans); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; color: var(--matcha-900); }
 .rev ul { margin: 8px 0 6px; padding-left: 16px; }
@@ -444,7 +447,8 @@ html { scrollbar-color: var(--line-strong) transparent; }
   .rise b { font-size: 22px; }
 }
 @container (max-width: 230px) {
-  .notes { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .notes { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; }
+  .note:nth-child(odd) { border-left: 0; }
 }
 @container (max-width: 300px) {
   .row { grid-template-columns: minmax(0, 1fr) auto 26px; }

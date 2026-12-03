@@ -20,7 +20,7 @@
       se_all: "All series", se_classic: "Classic series", se_special: "Special series",
       so_default: "Classics first", so_stock: "Sort: in stock first",
       cur_hkd: "Prices in HK$", cur_twd: "Prices in NT$", cur_usd: "Prices in US$", cur_none: "Original prices only", rate_note: "≈ converted at {d} exchange rates (approximate)", so_price_asc: "Price: low → high", so_price_desc: "Price: high → low", so_new: "Newest first", so_old: "Oldest first",
-      special: "Special", t_flavour: "Flavour", t_bitter: "Bitterness", t_use: "Good for", t_reviews: "Reviews online", t_aroma: "Aroma", t_official: "from the shop's description", t_from_reviews: "(reviews)", src_rv: "Reviews", src_off: "Shop", t_from_official: "(official)",
+      special: "Special", t_flavour: "Flavour", t_bitter: "Bitterness", t_use: "Good for", t_reviews: "Reviews online", t_aroma: "Aroma", t_official: "from the shop's description", t_from_reviews: "(reviews)", src_rv: "Reviews", src_off: "Shop", notes_from_rv: "{a} from online reviews", notes_from_off: "{a} from the shop", t_from_official: "(official)",
       bitter_low: "low", bitter: "noticeable",
       tags: { umami: "umami", sweet: "sweet", mellow: "smooth & mellow", rich: "rich / full-bodied", light: "light", fresh: "fresh & bright",
         nutty: "nutty", seaweed: "seaweed / marine", grassy: "grassy / vegetal", floral: "floral", creamy: "creamy", roasted: "roasted",
@@ -73,7 +73,7 @@
       se_all: "所有系列", se_classic: "經典系列", se_special: "特別系列",
       so_default: "經典優先", so_stock: "排序：有貨優先",
       cur_hkd: "價格顯示：港幣", cur_twd: "價格顯示：新台幣", cur_usd: "價格顯示：美元", cur_none: "只顯示原價", rate_note: "≈ 按 {d} 匯率換算（約數）", so_price_asc: "價格：低至高", so_price_desc: "價格：高至低", so_new: "最新上架", so_old: "最早上架",
-      special: "特別", t_flavour: "風味", t_bitter: "苦澀味", t_use: "適合", t_reviews: "網上評價", t_aroma: "香氣", t_official: "根據官方商品介紹", t_from_reviews: "（評價）", src_rv: "評價", src_off: "官方", t_from_official: "（官方）",
+      special: "特別", t_flavour: "風味", t_bitter: "苦澀味", t_use: "適合", t_reviews: "網上評價", t_aroma: "香氣", t_official: "根據官方商品介紹", t_from_reviews: "（評價）", src_rv: "評價", src_off: "官方", notes_from_rv: "{a}來自網上評價", notes_from_off: "{a}來自官方", t_from_official: "（官方）",
       bitter_low: "低", bitter: "明顯",
       tags: { umami: "旨味", sweet: "甘甜", mellow: "圓潤順滑", rich: "濃郁醇厚", light: "清淡", fresh: "清新明亮",
         nutty: "堅果香", seaweed: "海苔／海藻味", grassy: "青草／蔬菜味", floral: "花香", creamy: "奶滑", roasted: "焙炒香",
@@ -318,10 +318,26 @@
   const tierOf = (g) => (isSpecial(g) ? 1 : lineupIndex(g) >= 0 ? 0 : 2);
   const reviewFor = (g) => REVIEWS.find((r) => r.brand === g.brand && g.name.toLowerCase().includes(r.match.toLowerCase()));
 
-  // one small card per taste note: label, where it comes from (reviews / the shop), and its values as chips
-  function noteCard(label, values, src) {
-    return `<li class="note"><div class="nl"><b>${esc(label)}</b><small>${esc(T(src === "rv" ? "src_rv" : "src_off"))}</small></div>` +
-      `<div class="nv">${values.map((v) => `<span>${esc(v)}</span>`).join("")}</div></li>`;
+  // taste notes as an icon trio: a small round icon, the label, then the values as plain text
+  const NOTE_ICON = {
+    flavour: '<path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/><path d="M5 19c3-4 6-7 9-9"/>',
+    aroma: '<path d="M3 9h10a3 3 0 1 0-3-3"/><path d="M3 14h14a3 3 0 1 1-3 3"/><path d="M3 19h6"/>',
+    use: '<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 3c0 1.5 1 1.5 1 3M12.5 3c0 1.5 1 1.5 1 3"/>',
+    bitter: '<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/>',
+  };
+  function noteCard(label, values, src, icon) {
+    return { label, src, html: `<li class="note"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${NOTE_ICON[icon]}</svg></span>` +
+      `<b>${esc(label)}</b><span class="nv">${values.map((v) => `<span>${esc(v)}</span>`).join("")}</span></li>` };
+  }
+  // one quiet line saying where the notes come from
+  function notesSource(items) {
+    const join = (a) => a.join(state.lang === "zh" ? "、" : ", ");
+    const rv = items.filter((x) => x.src === "rv").map((x) => x.label);
+    const off = items.filter((x) => x.src !== "rv").map((x) => x.label);
+    const parts = [];
+    if (rv.length) parts.push(T("notes_from_rv", { a: join(rv) }));
+    if (off.length) parts.push(T("notes_from_off", { a: join(off) }));
+    return parts.length ? `<p class="notes-src">${esc(parts.join(" · "))}</p>` : "";
   }
 
   function tasteBlock(g) {
@@ -340,16 +356,16 @@
     const li = [];
     // Flavour: user reviews first; the shop's own description only when there are no reviews
     if (rv?.tags?.length) {
-      li.push(noteCard(T("t_flavour"), rv.tags.map((k) => L.tags[k] || k), "rv"));
-      if (rv.aroma?.length) li.push(noteCard(T("t_aroma"), rv.aroma.map((k) => (L.aromas || {})[k] || L.tags[k] || k), "rv"));
+      li.push(noteCard(T("t_flavour"), rv.tags.map((k) => L.tags[k] || k), "rv", "flavour"));
+      if (rv.aroma?.length) li.push(noteCard(T("t_aroma"), rv.aroma.map((k) => (L.aromas || {})[k] || L.tags[k] || k), "rv", "aroma"));
     } else {
       const tags = (t?.tags || []).filter((k) => !k.startsWith("bitter"));
       const bitter = (t?.tags || []).find((k) => k.startsWith("bitter"));
-      if (tags.length) li.push(noteCard(T("t_flavour"), tags.map((k) => L.tags[k] || k), "off"));
-      if (bitter) li.push(noteCard(T("t_bitter"), [T(bitter)], "off"));
+      if (tags.length) li.push(noteCard(T("t_flavour"), tags.map((k) => L.tags[k] || k), "off", "flavour"));
+      if (bitter) li.push(noteCard(T("t_bitter"), [T(bitter)], "off", "bitter"));
     }
-    if (t?.use?.length) li.push(noteCard(T("t_use"), t.use.map((k) => L.uses[k] || k), "off"));
-    let html = li.length ? `<ul class="notes">${li.join("")}</ul>` : "";
+    if (t?.use?.length) li.push(noteCard(T("t_use"), t.use.map((k) => L.uses[k] || k), "off", "use"));
+    let html = li.length ? `<ul class="notes">${li.map((x) => x.html).join("")}</ul>${notesSource(li)}` : "";
     if (rv) {
       const pts = rv[state.lang] || rv.en || [];
       const wide = matchMedia("(min-width: 561px)").matches;   // folded on phones to keep cards short
