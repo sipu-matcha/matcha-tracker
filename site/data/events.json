@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-03T06:13:38+00:00",
+ "updated": "2026-12-03T06:43:54+00:00",
  "events": [
+  {
+   "ts": "2026-12-03T06:43:54+00:00",
+   "type": "soldout",
+   "brand": "morihan",
+   "brand_name": "Morihan",
+   "brand_ja": "森半",
+   "id": "morihan:000000000681",
+   "title": "森半 <業務用> 殺菌済み宇治抹茶 MOK-2 [500g]",
+   "url": "https://www.tea-and-coffee.shop/view/item/000000000681",
+   "price": 18003,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://makeshop-multi-images.akamaized.net/morihan1836/itemimages/0000000006812_ZQr3Cwd.jpg",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null,
+   "note": "removed from the shop"
+  },
   {
    "ts": "2026-12-03T06:13:38+00:00",
    "type": "soldout",
