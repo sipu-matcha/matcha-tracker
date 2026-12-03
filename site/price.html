@@ -5,49 +5,53 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>抹茶價格走勢 Matcha Prices</title>
 <meta name="description" content="Official prices of classic Japanese matcha over the years, compared with resale prices in Taiwan, Hong Kong and online. 經典抹茶官方價格走勢及轉售價格比較。">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%234f7a3a'/><circle cx='16' cy='16' r='8' fill='%23a6c77d'/></svg>">
-<link rel="stylesheet" href="style.css?v=20261202084327">
+<meta name="theme-color" content="#e8efdc">
+<link rel="icon" href="sipu-cup.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="style.css?v=20261203114737">
 </head>
-<body>
-<header class="top">
-  <div class="wrap top-inner">
-    <div class="brandmark">
-      <span class="dot" aria-hidden="true"></span>
-      <div>
-        <h1 data-i18n="title">Matcha prices</h1>
-        <p class="sub"><span data-i18n="subtitle" class="subtitle"></span></p>
-      </div>
-    </div>
-    <nav class="actions">
-      <a class="btn ghost" href="index.html" data-i18n="to_stock">Stock</a>
-      <button id="btn-lang" class="btn ghost" type="button" aria-label="Language / 語言">EN</button>
-      <button id="btn-theme" class="btn ghost" type="button" aria-label="Dark mode">◐</button>
-    </nav>
-  </div>
+<body data-page="prices">
+<header class="hdr">
+  <a class="home" href="index.html"><img src="sipu-cup.svg" alt="sipu"><span class="wm">Matcha Watch</span></a>
+  <div class="srch-wrap"></div>
+  <a class="lbl hlink" href="index.html" data-i18n="to_stock">Stock</a>
+  <a class="lbl hlink on" href="price.html" data-i18n="to_prices" aria-current="page">Prices</a>
+  <details class="lang">
+    <summary aria-label="Language / 語言"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9M12 3c-2.6 2.8-3.9 5.8-3.9 9s1.3 6.2 3.9 9"/></svg><span class="lc">EN</span></summary>
+    <div class="menu" role="menu"><div class="lbl" data-i18n="language">Language</div>
+      <button type="button" role="menuitemradio" data-setlang="zh"><span>繁體中文</span><span class="ck"></span></button>
+      <button type="button" role="menuitemradio" data-setlang="en"><span>English</span><span class="ck"></span></button></div>
+  </details>
+  <a class="cta hcta" href="index.html#alerts" data-i18n="get_alerts_link">Get alerts</a>
 </header>
 
-<main class="wrap">
-  <p id="pr-summary" class="summary"></p>
-  <div class="filters">
-    <select id="p-brand" aria-label="Brand"></select>
-    <select id="p-cur" aria-label="Currency">
-      <option value="HKD" data-i18n="cur_hkd">Prices in HK$</option>
-      <option value="TWD" data-i18n="cur_twd">Prices in NT$</option>
-      <option value="USD" data-i18n="cur_usd">Prices in US$</option>
-      <option value="" data-i18n="cur_none">Yen only</option>
-    </select>
-    <select id="p-sort" aria-label="Sort">
-      <option value="" data-i18n="ps_brand">By brand</option>
-      <option value="rise" data-i18n="ps_rise">Biggest official price rise</option>
-      <option value="premium" data-i18n="ps_premium">Biggest resale markup</option>
-      <option value="pergram" data-i18n="ps_pergram">Price per gram</option>
-    </select>
-  </div>
-  <p class="hint" data-i18n="how"></p>
-  <div id="classics" class="pr-list"></div>
-</main>
+<div class="layout">
+  <nav id="rail" class="rail" aria-label="Shops"></nav>
+  <section class="main">
+    <div class="headrow"><h2 class="h2" id="heading"></h2><div class="headside" id="headside"></div></div>
+    <div class="fbar" data-view="activity">
+      <select id="p-cur" class="flt" aria-label="Currency">
+        <option value="HKD" data-i18n="cur_hkd">Prices in HK$</option>
+        <option value="TWD" data-i18n="cur_twd">Prices in NT$</option>
+        <option value="USD" data-i18n="cur_usd">Prices in US$</option>
+        <option value="" data-i18n="cur_none">Yen only</option>
+      </select>
+      <select id="p-sort" class="flt" aria-label="Sort">
+        <option value="" data-i18n="ps_brand">By brand</option>
+        <option value="rise" data-i18n="ps_rise">Biggest official price rise</option>
+        <option value="premium" data-i18n="ps_premium">Biggest resale markup</option>
+        <option value="pergram" data-i18n="ps_pergram">Price per gram</option>
+      </select>
+    </div>
+    <p class="hint" data-i18n="how"></p>
+    <div id="classics" class="grid3"></div>
+  </section>
+</div>
 
-<footer class="wrap foot"><p data-i18n="footer"></p></footer>
-<script src="price.js?v=20261202084327"></script>
+<footer class="foot"><p data-i18n="footer"></p></footer>
+<script src="price.js?v=20261203114737"></script>
+<script src="app.js?v=20261203114737"></script>
 </body>
 </html>

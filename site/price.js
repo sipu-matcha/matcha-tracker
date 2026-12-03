@@ -25,6 +25,7 @@
       resale_warn: "For price comparison only - not a recommendation. Resale items may be fake, expired or badly stored.",
       src_official: "Official shop page (archived)", src_sazen: "Sazen Tea retailer (archived)", src_own: "Official shop (this site's check)",
       sold_on: "sold {d}", seen_on: "price seen {d}",
+      to_prices: "Prices", language: "Language", get_alerts_link: "Get alerts", shop_in: "In stock at shop", shop_out: "Sold out at shop", chart_label: "Official price history", no_classics: "No classic matcha tracked for this shop yet.",
     },
     zh: {
       title: "抹茶價格走勢", subtitle: "官方價格歷年變化 對比 轉售市場價格", to_stock: "庫存",
@@ -43,6 +44,7 @@
       resale_warn: "僅供價格比較，並非推薦。轉售商品可能是假貨、過期或保存不當。",
       src_official: "官網商品頁（網頁封存）", src_sazen: "Sazen Tea 茶葉零售商（網頁封存）", src_own: "官網（本站檢查）",
       sold_on: "{d} 成交", seen_on: "{d} 所見價格",
+      to_prices: "價格走勢", language: "語言", get_alerts_link: "接收通知", shop_in: "官網有貨", shop_out: "官網售罄", chart_label: "官方價格走勢", no_classics: "此茶舖暫未有追蹤的經典抹茶。",
     },
   };
   const state = {
@@ -103,96 +105,100 @@
 
   function chart(series) {
     if (series.length < 2) return "";
-    const W = 300, H = 92, P = 6;
+    const W = 320, H = 150, PL = 8, PR = 8, PT = 22, PB = 22;
     const xs = series.map(([d]) => Date.parse(d)), ys = series.map(([, p]) => p);
-    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys) * 0.92, y1 = Math.max(...ys) * 1.05;
-    const X = (x) => P + (x1 === x0 ? 0 : (x - x0) / (x1 - x0)) * (W - 2 * P);
-    const Y = (y) => H - 16 - (y1 === y0 ? 0 : (y - y0) / (y1 - y0)) * (H - 26);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs);
+    const lo = Math.min(...ys), hi = Math.max(...ys);
+    const y0 = lo - (hi - lo || lo) * 0.15, y1 = hi + (hi - lo || hi) * 0.1;
+    const X = (x) => PL + (x1 === x0 ? 0 : (x - x0) / (x1 - x0)) * (W - PL - PR);
+    const Y = (y) => H - PB - (y1 === y0 ? 0 : (y - y0) / (y1 - y0)) * (H - PT - PB);
     let path = "";
-    series.forEach(([d, p], k) => {   // step line: a price holds until the next change
+    series.forEach(([d, p], k) => {   // step line: a price holds until the next record
       const x = X(Date.parse(d)), y = Y(p);
       path += k === 0 ? `M${x},${y}` : `H${x}V${y}`;
     });
-    // one dot per price point; a larger invisible circle makes it easy to point at / tap. Details show in a pop-up.
+    const xa = X(xs[0]), xb = X(xs[xs.length - 1]), base = H - PB;
+    const fill = `${path}V${base}H${xa}Z`;
+    // uniform dots; a larger invisible circle makes each easy to point at / tap. Details show in a pop-up.
     const dots = series.map(([d, p, src]) => {
       const x = X(Date.parse(d)), y = Y(p);
       const data = `data-d="${esc(d)}" data-p="¥${p.toLocaleString()}" data-s="${esc(T("src_" + src))}"`;
-      return `<circle class="src-${src}" cx="${x}" cy="${y}" r="3"/><circle class="hit" cx="${x}" cy="${y}" r="9" ${data}/>`;
+      return `<circle class="dot" cx="${x}" cy="${y}" r="3.2"/><circle class="hit" cx="${x}" cy="${y}" r="9" ${data}/>`;
     }).join("");
-    const yr = (d) => d.slice(0, 7);
-    return `<svg class="pchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="price history">
-      <path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2"/>${dots}
-      <text x="${P}" y="${H - 3}" class="ax">${esc(yr(series[0][0]))}</text>
-      <text x="${W - P}" y="${H - 3}" class="ax" text-anchor="end">${esc(yr(series[series.length - 1][0]))}</text></svg>`;
+    const f = series[0], l = series[series.length - 1];
+    const lab = (x, y, p, end) => `<text class="lab" x="${end ? x - 6 : x + 6}" y="${y - 8}" text-anchor="${end ? "end" : "start"}">¥${p.toLocaleString()}</text>`;
+    const ym = (d) => d.slice(0, 7);
+    return `<svg class="pchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(T("chart_label"))}">
+      <path class="fill" d="${fill}"/><path class="ln" d="${path}"/>${dots}
+      ${lab(xa, Y(f[1]), f[1], false)}${lab(xb, Y(l[1]), l[1], true)}
+      <text x="${PL}" y="${H - 4}" class="ax">${esc(ym(f[0]))}</text>
+      <text x="${W - PR}" y="${H - 4}" class="ax" text-anchor="end">${esc(ym(l[0]))}</text></svg>`;
   }
 
-  function card(r) {
+  function card(r, k) {
     const { c, it, now, series, rise, perg, resale } = r;
     const brand = D.brands.find((b) => b.id === c.brand) || { name: c.brand, name_ja: "" };
     const name = state.lang === "zh" ? c.ja : c.en;
     const sub = state.lang === "zh" ? c.en : c.ja;
-    const img = it && it.image ? `<img loading="lazy" src="${esc(it.image)}" alt="" referrerpolicy="no-referrer">` : "";
-    const riseTxt = rise != null ? `<span class="rise ${rise > 0 ? "up" : "down"}">${pct(rise)}</span> <span class="muted">${T("since", { d: esc(series[0][0].slice(0, 7)) })} (${esc(T("src_" + r.firstSrc))})</span>` : `<span class="muted">${T("no_hist")}</span>`;
-    const rowR = (x) => `<tr>
-        <td><span class="rs-src">${esc(x.source)}</span><div class="muted">${esc(x.region)} · ${x.kind === "sold" && x.date ? esc(T("sold_on", { d: x.date })) : esc(T("seen_on", { d: (D.resaleUpdated || "").slice(0, 10) }))}</div></td>
-        <td class="num">${fmt(x.price, x.currency)}${x.currency !== "JPY" && x.price_jpy ? `<div class="muted">¥${x.price_jpy.toLocaleString()}</div>` : ""}</td>
-        <td class="num">${x.grams ? x.grams + "g" : `<span class="muted">${T("size_unknown")}</span>`}${x.perg ? `<div class="muted">¥${Math.round(x.perg)}${T("per_g")}</div>` : ""}</td>
-        <td class="num">${x.prem != null ? `<b class="${x.prem > 0 ? "bad" : "ok"}">${pct(x.prem)}</b>` : ""}</td></tr>`;
-    // newest first: sold date for completed sales, the check date for current listings
+    const bName = state.lang === "zh" ? brand.name_ja || brand.name : brand.name;
+    const bSub = state.lang === "zh" ? (brand.name_ja ? brand.name : "") : brand.name_ja;
+    const tag = it && it.available === true ? `<span class="tag tg-in">${T("shop_in")}</span>`
+      : it && it.available === false ? `<span class="tag tg-out">${T("shop_out")}</span>` : "";
+    const img = it && it.image ? `<a class="img" href="${esc(it.url)}" target="_blank" rel="noopener" tabindex="-1"><img loading="lazy" src="${esc(it.image)}" alt="" referrerpolicy="no-referrer">${tag}</a>` : "";
+    const riseBox = rise != null
+      ? `<div class="rise ${rise > 0 ? "" : "down"}"><b>${rise > 0 ? "▲" : rise < 0 ? "▼" : ""} ${pct(rise)}</b></div>` : "";
+    const riseSrc = rise != null ? `<div class="rise-src">${T("since", { d: esc(series[0][0].slice(0, 7)) })} · ${esc(T("src_" + r.firstSrc))}</div>`
+      : `<div class="rise-src">${T("no_hist")}</div>`;
     // Hong Kong first, then Taiwan, then other markets; newest first inside each
-    const regionRank = (r) => (/hong kong|macau/i.test(r || "") ? 0 : /taiwan/i.test(r || "") ? 1 : 2);
+    const regionRank = (x) => (/hong kong|macau/i.test(x || "") ? 0 : /taiwan/i.test(x || "") ? 1 : 2);
     const dated = resale.map((x) => ({ x, d: x.kind === "sold" && x.date ? x.date : (D.resaleUpdated || "").slice(0, 10) }))
       .sort((a, b) => regionRank(a.x.region) - regionRank(b.x.region) || b.d.localeCompare(a.d) ||
         (a.x.kind === "sold") - (b.x.kind === "sold")).map((o) => o.x);
-    const res = dated.length ? `<table class="rs"><tbody>${dated.slice(0, 3).map(rowR).join("")}</tbody></table>` +
-      (dated.length > 3 ? `<details class="pts"><summary>${T("resale_all", { n: dated.length })}</summary><table class="rs"><tbody>${dated.slice(3).map(rowR).join("")}</tbody></table></details>` : "")
-      : "";   // no resale listings -> no resale section at all
-    return `<article class="pr-card">
-      <div class="pr-head">${img}<div><div class="br">${esc(state.lang === "zh" ? brand.name_ja || brand.name : brand.name)}</div>
+    const rowR = (x) => `<div class="rsr">
+        <span class="src">${esc(x.source)}<small>${esc(x.region)} · ${x.kind === "sold" && x.date ? esc(T("sold_on", { d: x.date })) : esc(T("seen_on", { d: (D.resaleUpdated || "").slice(0, 10) }))}</small></span>
+        <span class="r">${fmt(x.price, x.currency)}${x.currency !== "JPY" && x.price_jpy ? `<small>¥${x.price_jpy.toLocaleString()}</small>` : ""}</span>
+        <span class="r">${x.grams ? x.grams + "g" : `<small>${T("size_unknown")}</small>`}${x.perg ? `<small>¥${Math.round(x.perg)}${T("per_g")}</small>` : ""}</span>
+        <span class="mk ${x.prem != null && x.prem <= 0 ? "lo" : ""}">${x.prem != null ? pct(x.prem) : ""}</span></div>`;
+    const res = dated.length ? `<div class="rs-box"><div class="lbl" style="color:var(--ink)">${T("resale_latest")}</div>
+        <div class="rs-warn">⚠ ${T("resale_warn")}</div>${perg ? `<div class="rs-basis">${T("markup_basis", { p: Math.round(perg) })}</div>` : ""}
+        <div>${dated.slice(0, 3).map(rowR).join("")}</div>
+        ${dated.length > 3 ? `<details class="more"><summary>${T("resale_all", { n: dated.length })}</summary>${dated.slice(3).map(rowR).join("")}</details>` : ""}</div>` : "";
+    const pts = series.length ? `<details class="pts"><summary>${T("hist_pts", { n: series.length })} · ${T("show_sources")}</summary><ul class="plist">${series.slice().reverse()
+      .map(([d, p, src]) => `<li><span>${esc(d)}</span><span>${esc(T("src_" + src))}</span><span>¥${p.toLocaleString()}</span></li>`).join("")}</ul></details>` : "";
+    return `<article class="pr-card" style="--i:${Math.min(k || 0, 8)}">${img}
+      <div class="cap"><span class="br">${esc(bName)}${bSub ? ` <span>· ${esc(bSub)}</span>` : ""}</span>
         <h3 class="nm">${it ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(name)}</a>` : esc(name)}</h3>
-        <div class="muted">${esc(sub)} · ${T("ref", { s: c.grams + "g" })}</div></div></div>
-      <div class="pr-official"><div><div class="muted">${T("official")} · ${T("now")}</div>
-        <div class="big">${now ? "¥" + now.toLocaleString() : "—"}<span class="muted">${conv(now)}</span></div>
-        <div class="muted">${perg ? "¥" + Math.round(perg) + T("per_g") : ""}</div><div>${riseTxt}</div></div>
-        <div>${chart(series)}${series.length > 1 ? `<div class="muted small date-note">${T("date_note")}</div>` : ""}</div></div>
-      ${(() => {   // latest 3 price records shown; the rest behind "show all"
-        if (!series.length) return "";
-        const row = ([d, p, src, link]) => `<tr><td>${esc(d)}</td><td class="num">¥${p.toLocaleString()}</td>
-          <td><span class="srcdot src-${src}"></span>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(T("src_" + src))}</a>` : esc(T("src_" + src))}</td></tr>`;
-        const latest = series.slice().reverse();
-        const top = latest.slice(0, 3), rest = latest.slice(3);
-        return `<details class="pts"><summary>${T("hist_pts", { n: series.length })} · ${T("show_sources")}</summary><table class="rs"><tbody>${latest.map(row).join("")}</tbody></table></details>`;
-      })()}
-      ${res ? `<div class="pr-resale"><div class="muted">${T("resale_latest")}</div><div class="rs-warn">⚠ ${T("resale_warn")}</div>${perg ? `<div class="muted small">${T("markup_basis", { p: Math.round(perg) })}</div>` : ""}${res}</div>` : ""}</article>`;
+        <span class="ref">${esc(sub)} · ${T("ref", { s: c.grams + "g" })}</span></div>
+      <div class="pr-now"><div><div class="lbl">${T("official")} · ${T("now")}</div>
+        <div class="big">${now ? "¥" + now.toLocaleString() : "—"}</div>
+        <div class="sub">${[conv(now).replace(/^ /, ""), perg ? "¥" + Math.round(perg) + T("per_g") : ""].filter(Boolean).join(" · ")}</div></div>${riseBox}</div>
+      ${riseSrc}
+      ${chart(series)}${series.length > 1 ? `<div class="date-note">${T("date_note")}</div>` : ""}
+      ${pts}${res}</article>`;
   }
 
   function render() {
     document.documentElement.lang = state.lang === "zh" ? "zh-Hant" : "en";
     document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = T(el.dataset.i18n)));
-    $("#btn-lang").textContent = state.lang === "zh" ? "EN" : "中文";
+    document.querySelector(".lang .lc").textContent = state.lang === "zh" ? "中文" : "EN";
+    document.querySelectorAll("[data-setlang]").forEach((b) => {
+      const on = b.dataset.setlang === state.lang;
+      b.setAttribute("aria-current", String(on));
+      b.querySelector(".ck").textContent = on ? "✓" : "";
+    });
     document.title = T("title") + " · Matcha Watch";
-    const sel = $("#p-brand");
-    const brands = [...new Set(D.classics.map((c) => c.brand))];
-    sel.innerHTML = `<option value="">${esc(T("all_brands"))}</option>` + brands.map((id) => {
-      const b = D.brands.find((x) => x.id === id) || { name: id };
-      return `<option value="${id}">${esc(state.lang === "zh" ? b.name_ja || b.name : b.name)}</option>`;
-    }).join("");
-    sel.value = state.brand;
     $("#p-cur").value = state.cur;
-
+    if (!D.classics) return;
+    const b = state.brand ? D.brands.find((x) => x.id === state.brand) : null;
+    const bName = b ? (state.lang === "zh" ? b.name_ja || b.name : b.name) : "";
+    $("#heading").innerHTML = `${esc(b ? bName : T("title"))}<span>${esc(T("subtitle"))}</span>`;
+    $("#headside").innerHTML = D.resaleUpdated ? `<span>${esc(T("updated", { d: new Date(D.resaleUpdated).toLocaleDateString(locale()) }))}</span>` : "";
     let rows = build();
-    const rises = rows.map((r) => r.rise).filter((x) => x != null);
-    const prems = rows.flatMap((r) => r.resale.map((x) => x.prem)).filter((x) => x != null);
-    const avg = (a) => a.reduce((s, x) => s + x, 0) / a.length;
-    $("#pr-summary").innerHTML = (prems.length ? T("summary", { n: rows.length, r: rises.length ? pct(avg(rises)) : "—", p: pct(avg(prems)) })
-      : T("summary_nores", { n: rows.length, r: rises.length ? pct(avg(rises)) : "—" })) +
-      (D.resaleUpdated ? ` · <span class="muted">${esc(T("updated", { d: new Date(D.resaleUpdated).toLocaleDateString(locale()) }))}</span>` : "");
-
     if (state.brand) rows = rows.filter((r) => r.c.brand === state.brand);
     const by = { rise: (r) => -(r.rise ?? -9), premium: (r) => -(r.avgPrem ?? -9), pergram: (r) => -(r.perg ?? 0) };
     if (by[state.sort]) rows.sort((a, b) => by[state.sort](a) - by[state.sort](b));
     else rows.sort((a, b) => a.prio - b.prio);
-    $("#classics").innerHTML = rows.map(card).join("");
+    $("#classics").innerHTML = rows.length ? rows.map(card).join("") : `<p class="empty">${esc(T("no_classics"))}</p>`;
   }
 
   // price pop-up for chart dots (hover on desktop, tap on phones)
@@ -210,20 +216,17 @@
   }
   document.addEventListener("mouseover", (e) => { const dot = e.target.closest && e.target.closest(".pchart .hit"); if (dot) showTip(dot); });
   document.addEventListener("mouseout", (e) => { if (e.target.closest && e.target.closest(".pchart .hit")) tip.hidden = true; });
-  document.addEventListener("click", (e) => { const dot = e.target.closest && e.target.closest(".pchart .hit"); if (dot) showTip(dot); else tip.hidden = true; });
-  window.addEventListener("scroll", () => { tip.hidden = true; }, { passive: true });
-
-  $("#btn-lang").addEventListener("click", () => { state.lang = state.lang === "zh" ? "en" : "zh"; store.set("mw.lang", state.lang); render(); });
-  $("#btn-theme").addEventListener("click", () => {
-    const root = document.documentElement;
-    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-    root.dataset.theme = dark ? "light" : "dark"; store.set("mw.theme", root.dataset.theme);
+  document.addEventListener("click", (e) => {
+    const dot = e.target.closest && e.target.closest(".pchart .hit"); if (dot) showTip(dot); else tip.hidden = true;
+    const lb = e.target.closest && e.target.closest("[data-setlang]");
+    if (lb) { state.lang = lb.dataset.setlang; store.set("mw.lang", state.lang); render(); }
   });
-  $("#p-brand").addEventListener("input", (e) => { state.brand = e.target.value; render(); });
+  window.addEventListener("scroll", () => { tip.hidden = true; }, { passive: true });
+  window.addEventListener("mw:brand", (e) => { state.brand = e.detail || ""; render(); });
+
   $("#p-cur").addEventListener("input", (e) => { state.cur = e.target.value; store.set("mw.cur", state.cur); render(); });
   $("#p-sort").addEventListener("input", (e) => { state.sort = e.target.value; render(); });
-  const theme = store.get("mw.theme", null);
-  if (theme) document.documentElement.dataset.theme = theme;
+  render();
 
   (async () => {
     const [items, classics, hist, log, resale, rates, brands] = await Promise.all([
