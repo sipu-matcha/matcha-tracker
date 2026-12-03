@@ -46,6 +46,10 @@ button { cursor: pointer; }
 .beta { display: inline-flex; align-items: center; margin-left: 4px; padding: 3px 7px; border-radius: 999px; font: 600 9.5px/1 var(--font-sans);
   letter-spacing: .08em; text-transform: uppercase; background: #fff; color: var(--matcha-900); vertical-align: 1px; }
 .h2 .beta { display: inline-flex; width: auto; color: var(--matcha-900); font-size: 11px; padding: 4px 9px; vertical-align: 7px; margin-left: 10px; box-shadow: inset 0 0 0 1px var(--line), 0 1px 2px rgba(31, 42, 23, .06); }
+.mob-warn { margin: 8px 0 0 !important; padding: 9px 12px; border-radius: 4px; background: var(--clay-tint); color: var(--clay-ink) !important; font-size: 13.5px; font-weight: 600; }
+.sw:has(input:disabled) { opacity: .45; }
+.sw input:disabled { cursor: not-allowed; }
+.dlg-foot .cta[disabled] { opacity: .45; cursor: not-allowed; filter: none; transform: none; }
 .beta-note { margin: 12px 0 0 !important; padding: 9px 12px; border-radius: 4px; background: #fff; box-shadow: inset 0 0 0 1px var(--line);
   color: var(--ink-muted) !important; font-size: 13.5px; }
 .cta.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
@@ -315,7 +319,7 @@ dialog#alerts[open] { animation: mw-rise .35s cubic-bezier(.2, .7, .2, 1) both; 
 .sw input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
 .sw i { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 2px; background: #fff; transition: left .2s ease, background-color .2s ease; pointer-events: none; }
 .sw:has(input:checked) { background: var(--matcha-900); }
-.sw:has(input:checked) i { left: 23px; background: var(--lilac-500); }
+.sw:has(input:checked) i { left: 23px; background: var(--matcha-300); }
 .sw:has(input:focus-visible) { outline: 2px solid var(--matcha-vivid); outline-offset: 2px; }
 .dlg-foot { display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
 .dlg-foot .sp { flex: 1; }

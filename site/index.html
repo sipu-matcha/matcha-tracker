@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261203161756">
+<link rel="stylesheet" href="style.css?v=20261203162024">
 </head>
 <body>
 <header class="hdr">
@@ -92,6 +92,7 @@
   <form method="dialog" class="dlg">
     <h2 class="h2"><span style="color:var(--ink);display:inline" data-i18n="get_alerts">Get alerts</span><span class="beta" data-i18n="beta">Beta</span><span data-i18n="alerts_sub">Hear about restocks first</span></h2>
     <p class="beta-note" data-i18n="beta_note"></p>
+    <p class="mob-warn" id="mob-warn" data-i18n="mobile_unsupported" hidden></p>
     <!-- phone push / calendar / RSS hidden for now; remove "hidden" on these three blocks to offer them again -->
     <div class="opt" hidden>
       <div class="lbl" data-i18n="push_h">Phone push</div>
@@ -125,8 +126,8 @@
   </form>
 </dialog>
 
-<script src="config.js?v=20261203161756"></script>
-<script src="ui.js?v=20261203161756"></script>
-<script src="app.js?v=20261203161756"></script>
+<script src="config.js?v=20261203162024"></script>
+<script src="ui.js?v=20261203162024"></script>
+<script src="app.js?v=20261203162024"></script>
 </body>
 </html>
