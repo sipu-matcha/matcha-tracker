@@ -47,6 +47,11 @@ button { cursor: pointer; }
   letter-spacing: .08em; text-transform: uppercase; background: #fff; color: var(--matcha-900); vertical-align: 1px; }
 .h2 .beta { display: inline-flex; width: auto; color: var(--matcha-900); font-size: 11px; padding: 4px 9px; vertical-align: 7px; margin-left: 10px; box-shadow: inset 0 0 0 1px var(--line), 0 1px 2px rgba(31, 42, 23, .06); }
 #alerts.is-phone .opt { opacity: .45; filter: grayscale(1); pointer-events: none; user-select: none; }
+.tgopt { margin: 14px 0 4px; padding: 14px 14px 16px; border-radius: 4px; background: var(--matcha-100); }
+.tgopt .lbl { margin-top: 0 !important; color: var(--matcha-900) !important; }
+.tgopt p { color: var(--ink) !important; margin: 6px 0 12px !important; }
+.tg-btn { gap: 8px; }
+.tg-btn svg { width: 16px; height: 16px; }
 .mob-warn { margin: 8px 0 0 !important; padding: 9px 12px; border-radius: 4px; background: var(--clay-tint); color: var(--clay-ink) !important; font-size: 13.5px; font-weight: 600; }
 .sw:has(input:disabled) { opacity: .45; }
 .sw input:disabled { cursor: not-allowed; }

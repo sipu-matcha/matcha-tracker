@@ -22,6 +22,7 @@ import json
 import os
 import re
 import sys
+import time
 import traceback
 from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
@@ -292,6 +293,31 @@ def write_feed(events):
     (DATA / "feed.xml").write_text(xml, encoding="utf-8")
 
 
+# Telegram channel message: Chinese label first (the audience is mostly HK / Taiwan), English beside it.
+TG_LABEL = {"restock": "🟢 補貨 Restock", "new": "🆕 新品 New", "sale": "🏷️ 優惠 Sale", "price_drop": "🏷️ 減價 Price drop",
+            "scheduled": "📅 優惠日 Sale day", "news": "📣 官方公告 Notice"}
+SITE_URL = "https://sipu-matcha.github.io/matcha-tracker/"
+
+
+def telegram_text(b, evs):
+    esc = lambda t: htmllib.escape(str(t or ""), quote=True)   # noqa: E731
+    lines = [f"<b>{esc(b.get('name_ja') or b['name'])} {esc(b['name'])}</b>"]
+    for e in evs[:12]:
+        cur = e.get("currency", "JPY")
+        price = f" · {esc(money(e['price'], cur))}" if e.get("price") else ""
+        if e.get("regular"):
+            price += f" <s>{esc(money(e['regular'], cur))}</s>"
+        name = esc(e.get("title") or "")
+        link = e.get("url") or ""
+        item = f'<a href="{esc(link)}">{name}</a>' if link.startswith("http") else name
+        lines.append(f"{TG_LABEL.get(e['type'], esc(TYPE_LABEL.get(e['type'], e['type'])))} · {item}{price}")
+    if len(evs) > 12:
+        lines.append(f"…還有 {len(evs) - 12} 項 / and {len(evs) - 12} more")
+    lines.append("")
+    lines.append(f'<a href="{SITE_URL}">Matcha Watch</a> · 非官方追蹤，請以官網為準 Unofficial, always check the shop')
+    return "\n".join(lines)
+
+
 def notify(new_events):
     want_all = os.environ.get("ALERT_KINDS", "powder").lower() == "all"
     alerts = [e for e in new_events if e["type"] in ALERT_TYPES
@@ -323,9 +349,14 @@ def notify(new_events):
                     "Priority": "high" if any(e["type"] == "restock" for e in evs) else "default"})
                 sent += 1
             if tg_token and tg_chat:
-                requests.post(f"https://api.telegram.org/bot{tg_token}/sendMessage", timeout=20, json={
-                    "chat_id": tg_chat, "text": f"{title}\n{body}\n{link}", "disable_web_page_preview": True})
-                sent += 1
+                r = requests.post(f"https://api.telegram.org/bot{tg_token}/sendMessage", timeout=20, json={
+                    "chat_id": tg_chat, "text": telegram_text(b, evs), "parse_mode": "HTML",
+                    "disable_web_page_preview": True})   # text only: no copied shop photos
+                if not r.ok:
+                    print("  telegram failed:", r.status_code, r.text[:200])
+                else:
+                    sent += 1
+                time.sleep(1.5)   # stay well inside Telegram's per-channel rate limit
         except Exception as ex:  # alerts must never break the run
             print("  notify failed:", ex)
     return sent
