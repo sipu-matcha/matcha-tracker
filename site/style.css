@@ -218,6 +218,14 @@ button.flt[aria-pressed="false"] { color: var(--ink-muted); border-bottom-style:
   transition: background-color .2s ease; }
 .row:hover { background: rgba(228, 237, 213, .55); }
 .row .s { font: 500 18.5px/1.2 var(--font-sans); min-width: 0; overflow-wrap: anywhere; }
+/* the whole size row opens that size on the official shop; the star stays its own button */
+.row { position: relative; cursor: pointer; }
+.row a.s { color: inherit; text-decoration: none; }
+.row a.s::after { content: ""; position: absolute; inset: 0; z-index: 0; }
+.row a.s i { font-style: normal; font-size: .75em; margin-left: 6px; color: var(--matcha-700); opacity: 0; transition: opacity .2s ease; }
+.row:hover a.s i, .row a.s:focus-visible i { opacity: 1; }
+.row a.s:focus-visible { outline: 2px solid var(--matcha-vivid); outline-offset: 3px; border-radius: 2px; }
+.row .star { position: relative; z-index: 1; }
 .row .p { text-align: right; font: 500 17px/1.15 var(--font-sans); }
 .row .p small { display: block; font: 400 14px/1.4 var(--font-sans); color: var(--ink-muted); }
 .row .p s { font-size: 14px; color: var(--ink-muted); font-weight: 400; margin-right: 4px; }
