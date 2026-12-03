@@ -51,7 +51,7 @@
       tab_watch_short: "Watchlist", language: "Language", alerts_sub: "Hear about restocks first", all_shops: "All shops", n_shops: "{n} shops",
       popular_in: "Most popular in stock", checked_every: "Checked {t} · every 30 min", tag_new: "+{n} new", tag_re: "+{n} restock", tag_sale: "{n} on sale",
       h_in: "{i} of {n} matcha in stock", tile_re: "Restocked today", tile_new: "New releases", tile_sale: "On sale", tile_watch: "My watchlist",
-      watch_of: " of {m} in stock", watch_in: "{x} is in stock →", watch_out: "Nothing in stock right now", watch_none: "Star a size to watch it →", rail_show: "Show all {n} shops", rail_hide: "Hide shop list", rail_more: "Scroll for more shops",
+      watch_of: " of {m} in stock", watch_in: "{x} is in stock →", watch_out: "Nothing in stock right now", watch_none: "Star a size to watch it →", rail_show: "Show all {n} shops", rail_hide: "Hide shop list", rail_more: "Scroll for more shops", next_in: "Next check in ~{n} min", next_soon: "Next check any moment",
       open_shop: "Open shop ↗", checked_at: "checked {t}", chip_in: "In", chip_out: "Sold out", chip_unk: "Unknown",
       tag_in: "In stock", tag_out: "Sold out", tag_unk: "Stock unknown", tag_some: "{n}/{m} sizes", fl_sale: "Sale", fl_re: "Restocked {t}",
       count: "{g} products · {s} sizes · {i} sizes in stock",
@@ -104,7 +104,7 @@
       tab_watch_short: "關注清單", language: "語言", alerts_sub: "第一時間知道補貨", all_shops: "所有茶舖", n_shops: "{n} 家茶舖",
       popular_in: "最受歡迎・現有貨", checked_every: "{t} 檢查・每 30 分鐘", tag_new: "+{n} 新品", tag_re: "+{n} 補貨", tag_sale: "{n} 款優惠",
       h_in: "{n} 款抹茶中 {i} 款有貨", tile_re: "今日補貨", tile_new: "新品", tile_sale: "優惠中", tile_watch: "我的關注",
-      watch_of: "／{m} 個有貨", watch_in: "{x} 有貨 →", watch_out: "暫時全部售罄", watch_none: "為規格加 ☆ 即可關注 →", rail_show: "顯示全部 {n} 家茶舖", rail_hide: "收起茶舖列表", rail_more: "向下捲動查看更多茶舖",
+      watch_of: "／{m} 個有貨", watch_in: "{x} 有貨 →", watch_out: "暫時全部售罄", watch_none: "為規格加 ☆ 即可關注 →", rail_show: "顯示全部 {n} 家茶舖", rail_hide: "收起茶舖列表", rail_more: "向下捲動查看更多茶舖", next_in: "下次更新：約 {n} 分鐘後", next_soon: "即將更新",
       open_shop: "前往官網 ↗", checked_at: "{t} 檢查", chip_in: "有貨", chip_out: "售罄", chip_unk: "不明",
       tag_in: "有貨", tag_out: "售罄", tag_unk: "庫存不明", tag_some: "{n}/{m} 規格", fl_sale: "優惠", fl_re: "{t} 補貨",
       count: "{g} 款・{s} 個規格・{i} 個規格有貨",
@@ -231,6 +231,7 @@
   let LINEUP = {};
   let NAMES_ZH = { names: {}, schools: [] };
   let CLASSICS = [];
+  const SYNC_MIN = 30;   // shops are checked about every 30 minutes (GitHub Actions)
   // shop logos for the rail, linked from each shop's own site (a shop without a clear small logo keeps its kanji tile)
   const LOGO = {
     marukyu: "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/themes/motoan-shop-en/images/favicon.png",
@@ -524,10 +525,18 @@
     const title = b ? `${esc(brandName(b))} ${esc(brandSub(b))}` : esc(T("all_shops"));
     $("#heading").innerHTML = `${title}<span>${esc(T("h_in", { i, n }))}</span>`;
     const when = state.updated ? new Date(state.updated).toLocaleString(locale(), { weekday: "short", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }) : "";
+    const nxt = `<span id="next-sync" class="next-sync">${esc(nextSync())}</span>`;
     const upd = `<span id="updated" title="${esc(when)}">${esc(state.updated ? T("updated", { t: ago(state.updated) }) : T("no_data"))}</span>`;
     $("#headside").innerHTML = b
-      ? `<span>${esc([cityOf(b.id), when ? T("checked_at", { t: when }) : ""].filter(Boolean).join(" · "))}</span>${b.shop_url ? `<a href="${esc(b.shop_url)}" target="_blank" rel="noopener">${esc(T("open_shop"))}</a>` : ""}`
-      : `<span>${esc(when)}</span>${upd}`;
+      ? `<span>${esc([cityOf(b.id), when ? T("checked_at", { t: when }) : ""].filter(Boolean).join(" · "))}</span>${nxt}${b.shop_url ? `<a href="${esc(b.shop_url)}" target="_blank" rel="noopener">${esc(T("open_shop"))}</a>` : ""}`
+      : `<span>${esc(when)}</span>${upd}${nxt}`;
+  }
+  // Estimated time to the next shop check: the checker runs about every 30 minutes; this page then picks up
+  // the new data on its next refresh (every few minutes).
+  function nextSync() {
+    if (!state.updated) return "";
+    const ms = Date.parse(state.updated) + SYNC_MIN * 60000 - Date.now();
+    return ms > 60000 ? T("next_in", { n: Math.ceil(ms / 60000) }) : T("next_soon");
   }
 
   function renderTiles() {
@@ -868,5 +877,8 @@
     $("#events").innerHTML = `<li class="empty">${esc(T("load_fail"))} (${esc(err.message)})</li>`;
   });
   setInterval(() => load().catch(() => {}), (CFG.refreshMinutes || 5) * 60 * 1000);
-  setInterval(() => { const u = $("#updated"); if (u && state.updated) u.textContent = T("updated", { t: ago(state.updated) }); }, 60 * 1000);
+  setInterval(() => {
+    const u = $("#updated"); if (u && state.updated) u.textContent = T("updated", { t: ago(state.updated) });
+    const n = $("#next-sync"); if (n) n.textContent = nextSync();
+  }, 20 * 1000);
 })();
