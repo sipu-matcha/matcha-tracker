@@ -369,8 +369,7 @@
     if (rv) {
       const pts = rv[state.lang] || rv.en || [];
       const wide = matchMedia("(min-width: 561px)").matches;   // folded on phones to keep cards short
-      html += `<details class="rev" ${wide ? "open" : ""}><summary>${T("t_reviews")} (${pts.length})</summary><ul>${pts.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` +
-        `<div class="src">${(rv.sources || []).map((u, i) => `<a href="${escUrl(u)}" target="_blank" rel="noopener">[${i + 1}]</a>`).join("")}</div></details>`;
+      html += `<details class="rev" ${wide ? "open" : ""}><summary>${T("t_reviews")} (${pts.length})</summary><ul>${pts.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></details>`;
     }
     return html;
   }
