@@ -1,6 +1,40 @@
 {
- "updated": "2026-12-03T09:25:28+00:00",
+ "updated": "2026-12-03T09:57:22+00:00",
  "events": [
+  {
+   "ts": "2026-12-03T09:57:22+00:00",
+   "type": "soldout",
+   "brand": "marukyu",
+   "brand_name": "Marukyu Koyamaen",
+   "brand_ja": "丸久小山園",
+   "id": "marukyu:1155020c1:1155020C1",
+   "title": "Matcha Obukucha (Limited Edition Teas) – 20g can",
+   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1155020c1",
+   "price": 3000,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/ofuku_matcha_silver-400x400.jpg",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null
+  },
+  {
+   "ts": "2026-12-03T09:57:22+00:00",
+   "type": "soldout",
+   "brand": "marukyu",
+   "brand_name": "Marukyu Koyamaen",
+   "brand_ja": "丸久小山園",
+   "id": "marukyu:1171020c1:1171100C6",
+   "title": "Yugen (Principal matcha) – 100g bag",
+   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1171020c1",
+   "price": 8340,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-07-yugen-400x400.jpg",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null
+  },
   {
    "ts": "2026-12-03T07:40:45+00:00",
    "type": "restock",
