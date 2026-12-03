@@ -51,7 +51,7 @@
       tab_watch_short: "Watchlist", language: "Language", alerts_sub: "Hear about restocks first", all_shops: "All shops", n_shops: "{n} shops",
       popular_in: "Most popular in stock", checked_every: "Checked {t} · every 30 min", tag_new: "+{n} new", tag_re: "+{n} restock", tag_sale: "{n} on sale",
       h_in: "{i} of {n} matcha in stock", tile_re: "Restocked today", tile_new: "New releases", tile_sale: "On sale", tile_watch: "My watchlist",
-      watch_of: " of {m} in stock", watch_in: "{x} is in stock →", watch_out: "Nothing in stock right now", watch_none: "Star a size to watch it →",
+      watch_of: " of {m} in stock", watch_in: "{x} is in stock →", watch_out: "Nothing in stock right now", watch_none: "Star a size to watch it →", rail_show: "Show all {n} shops", rail_hide: "Hide shop list", rail_more: "Scroll for more shops",
       open_shop: "Open shop ↗", checked_at: "checked {t}", chip_in: "In", chip_out: "Sold out", chip_unk: "Unknown",
       tag_in: "In stock", tag_out: "Sold out", tag_unk: "Stock unknown", tag_some: "{n}/{m} sizes", fl_sale: "Sale", fl_re: "Restocked {t}",
       count: "{g} products · {s} sizes · {i} sizes in stock",
@@ -104,7 +104,7 @@
       tab_watch_short: "關注清單", language: "語言", alerts_sub: "第一時間知道補貨", all_shops: "所有茶舖", n_shops: "{n} 家茶舖",
       popular_in: "最受歡迎・現有貨", checked_every: "{t} 檢查・每 30 分鐘", tag_new: "+{n} 新品", tag_re: "+{n} 補貨", tag_sale: "{n} 款優惠",
       h_in: "{n} 款抹茶中 {i} 款有貨", tile_re: "今日補貨", tile_new: "新品", tile_sale: "優惠中", tile_watch: "我的關注",
-      watch_of: "／{m} 個有貨", watch_in: "{x} 有貨 →", watch_out: "暫時全部售罄", watch_none: "為規格加 ☆ 即可關注 →",
+      watch_of: "／{m} 個有貨", watch_in: "{x} 有貨 →", watch_out: "暫時全部售罄", watch_none: "為規格加 ☆ 即可關注 →", rail_show: "顯示全部 {n} 家茶舖", rail_hide: "收起茶舖列表", rail_more: "向下捲動查看更多茶舖",
       open_shop: "前往官網 ↗", checked_at: "{t} 檢查", chip_in: "有貨", chip_out: "售罄", chip_unk: "不明",
       tag_in: "有貨", tag_out: "售罄", tag_unk: "庫存不明", tag_some: "{n}/{m} 規格", fl_sale: "優惠", fl_re: "{t} 補貨",
       count: "{g} 款・{s} 個規格・{i} 個規格有貨",
@@ -127,6 +127,7 @@
     watch: new Set(store.get("mw.watch", [])),
     brandFilter: "",
     tab: store.get("mw.tab", "activity"),
+    railOpen: store.get("mw.rail", false),   // phone view: shop list collapsed by default
     cur: store.get("mw.cur", "HKD"),
     types: new Set(store.get("mw.types2", ["restock", "new", "sale", "news"])),
   };
@@ -230,6 +231,21 @@
   let LINEUP = {};
   let NAMES_ZH = { names: {}, schools: [] };
   let CLASSICS = [];
+  // shop logos for the rail, linked from each shop's own site (a shop without a clear small logo keeps its kanji tile)
+  const LOGO = {
+    marukyu: "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/themes/motoan-shop-en/images/favicon.png",
+    ippodo: "https://global.ippodo-tea.co.jp/cdn/shop/files/favicon_ippodo.png?width=192",
+    yamamasa: "https://yamamasa-koyamaen.com/cdn/shop/files/logo_yoko_320x.png?v=1625548257",
+    hoshino: "https://www.hoshitea.com/assets/img/shared/logo.png",
+    horii: "https://horiishichimeien.com/cdn/shop/files/logo2022.png?v=2203885685821730293",
+    kanbayashi: "https://shop.shunsho.co.jp/Contents/ImagesPkg/touch-icon.png",
+    tokichi: "https://tokichi.jp/cdn/shop/files/symbol_inkblack_2127ee73-c64c-4f41-a084-bf2818b49409.svg",
+    giontsujiri: "https://shop.giontsujiri.co.jp/cdn/shop/files/android-icon-192x192.png?v=1656923668",
+    fukujuen: "https://www.fukujuen.com/img/usr/common/logos/logo_type_01.svg",
+    morihan: "https://gigaplus.makeshop.jp/morihan1836/assets/apple-touch-icon.png",
+    hatoya: "https://8108global.com/cdn/shop/files/09182E84-1F1F-4A46-8BAB-532959ED3D4D.jpg?v=1738678926&width=200",
+    ochamura: "https://www.ochamura.com/Contents/ImagesPkg/favicon/apple-touch-icon.png",
+  };
   // shop locations for the rail (EN, 中文); Hatoya is tracked through its international shop
   const CITY = { marukyu: ["Uji", "宇治"], ippodo: ["Kyoto", "京都"], yamamasa: ["Uji", "宇治"], hoshino: ["Yame", "八女"], horii: ["Uji", "宇治"],
     kanbayashi: ["Uji", "宇治"], tokichi: ["Uji", "宇治"], giontsujiri: ["Kyoto", "京都"], fukujuen: ["Kyoto", "京都"], morihan: ["Uji", "宇治"],
@@ -471,12 +487,16 @@
       if (p && allTip.length < 3) allTip.push(`${p} (${brandName(b)})`);
     }
     const checked = state.updated ? T("checked_every", { t: hm(state.updated) }) : T("no_data");
-    let html = `<div class="rail-head"><span class="lbl" style="color:var(--ink)">${esc(T("n_shops", { n: state.brands.length }))}</span></div>`;
+    $("#rail").classList.toggle("collapsed", !state.railOpen);
+    let html = `<div class="rail-head"><span class="lbl" style="color:var(--ink)">${esc(T("n_shops", { n: state.brands.length }))}</span>` +
+      `<button type="button" class="rail-toggle" data-railtoggle aria-expanded="${state.railOpen}" aria-controls="rail">${esc(state.railOpen ? T("rail_hide") : T("rail_show", { n: state.brands.length }))}<span aria-hidden="true">${state.railOpen ? "▴" : "▾"}</span></button></div>`;
     html += `<button type="button" class="shop all ${state.brandFilter ? "" : "on"}" data-brand="" style="--i:0" ${state.brandFilter ? "" : 'aria-current="true"'}>
       <span class="sn">${esc(T("all_shops"))}<small>${esc(checked)}</small></span><span class="tg"></span>
       <span class="meta">${barHTML(tot.in, tot.out, allTip, true)}</span></button>`;
     state.brands.forEach((b, k) => {
-      const mono = b.pic ? `<span class="mono">${imgTag(b.pic)}</span>` : `<span class="mono">${esc((b.name_ja || b.name).slice(0, 1))}</span>`;
+      const kanji = esc((b.name_ja || b.name).slice(0, 1));
+      const mono = LOGO[b.id] ? `<span class="mono logo"><img loading="lazy" src="${esc(LOGO[b.id])}" alt="" referrerpolicy="no-referrer" data-k="${kanji}" onerror="this.parentNode.classList.remove('logo');this.parentNode.textContent=this.dataset.k"></span>`
+        : `<span class="mono">${kanji}</span>`;
       const tag = b.re_today ? `<span class="pill p-re">${esc(T("tag_re", { n: b.re_today }))}</span>`
         : b.new_n ? `<span class="pill p-new">${esc(T("tag_new", { n: b.new_n }))}</span>`
         : b.on_sale ? `<span class="pill p-sale">${esc(T("tag_sale", { n: b.on_sale }))}</span>` : "";
@@ -488,7 +508,14 @@
         ${mono}<span class="sn">${esc(brandName(b))}<small>${esc(sub)}</small></span><span class="tg">${tag}<span class="go">›</span></span>
         <span class="meta">${meta}${brandNote(b)}</span></button>`;
     });
+    html += `<button type="button" class="rail-more" data-railmore tabindex="-1" aria-hidden="true"><span>${esc(T("rail_more"))}</span><b>↓</b></button>`;
     $("#rail").innerHTML = html;
+    railScrollHint();
+  }
+  // desktop rail: no scrollbar; a hint at the bottom shows there is more until the end is reached
+  function railScrollHint() {
+    const r = $("#rail");
+    if (r) r.classList.toggle("at-end", r.scrollHeight - r.scrollTop - r.clientHeight < 8);
   }
 
   function renderHead() {
@@ -759,9 +786,21 @@
       renderItems(); renderWatch(); renderTiles();
       return;
     }
+    if (ev.target.closest("[data-railmore]")) {
+      const r = $("#rail");
+      r.scrollBy({ top: r.clientHeight * 0.7, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      return;
+    }
+    if (ev.target.closest("[data-railtoggle]")) {
+      state.railOpen = !state.railOpen; store.set("mw.rail", state.railOpen);
+      renderBrands();
+      return;
+    }
     const bc = ev.target.closest("[data-brand]");
     if (bc) {
       const id = bc.dataset.brand;
+      // on phones, picking a shop folds the list away so the results show
+      if (matchMedia("(max-width: 900px)").matches && state.railOpen) { state.railOpen = false; store.set("mw.rail", false); }
       state.brandFilter = !id || state.brandFilter === id ? "" : id;
       if (PRICES) { renderBrands(); window.dispatchEvent(new CustomEvent("mw:brand", { detail: state.brandFilter })); return; }
       render();
@@ -795,6 +834,8 @@
     if (!ev.target.closest(".lang")) $(".lang").open = false;
   });
 
+  $("#rail").addEventListener("scroll", railScrollHint, { passive: true });
+  window.addEventListener("resize", railScrollHint, { passive: true });
   if (PRICES) { load().catch(() => {}); return; }
   $("#q").addEventListener("input", () => { if (state.tab === "activity") setTab("stock"); renderItems(); renderWatch(); });
   ["#f-status", "#f-series", "#f-sort"].forEach((s) => $(s).addEventListener("input", () => { renderItems(); renderWatch(); }));
