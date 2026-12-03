@@ -472,16 +472,11 @@ html { scrollbar-color: var(--line-strong) transparent; }
   .t .rows .row .p { grid-area: p; text-align: right; font-size: 14px; line-height: 1.3; }
   .t .rows .row .p small { font-size: 10.5px; line-height: 1.35; }
   .t .rows .row .p s { display: block; margin: 0; font-size: 10.5px; }
-  .t .rows .row .chip { grid-area: chip; justify-self: start; padding: 0; background: none; box-shadow: none;
-    font-size: 11px; letter-spacing: .04em; gap: 4px; }
-  .t .rows .row .chip.c-in { color: var(--matcha-700); }
+  .t .rows .row .chip { grid-area: chip; justify-self: start; margin-top: 3px; padding: 4px 6px; border-radius: 5px; font-size: 10.5px; letter-spacing: .04em; gap: 4px; }
   .t .rows .row .chip.c-in::before { width: 6px; height: 6px; }
-  .t .rows .row .chip.c-out { color: var(--clay-ink); }
   .t .rows .row .chip.c-out::before { font-size: 9.5px; }
-  .t .rows .row .chip.c-unk { color: var(--ink-muted); }
   .t .rows .row .star { grid-area: star; justify-self: end; font-size: 17px; padding-top: 1px; }
   .t .rows .row .hist { grid-area: h; font-size: 10.5px; margin-top: 2px; }
-  .t .rows .row.o .chip { opacity: .9; }
 }
 
 /* ---------------------------------------------------------------- motion */
