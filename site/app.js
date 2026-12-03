@@ -717,10 +717,19 @@
 
   function renderWatch() {
     $$(".watch-count").forEach((el) => (el.textContent = state.watch.size));
-    const list = state.items.filter((it) => state.watch.has(it.id));
+    const all = state.items.filter((it) => state.watch.has(it.id));
+    // shop filter: only shops you have starred something from, with how many starred sizes each
+    const sel = $("#f-wbrand");
+    const counts = new Map();
+    all.forEach((it) => counts.set(it.brand, (counts.get(it.brand) || 0) + 1));
+    if (state.wbrand && !counts.has(state.wbrand)) state.wbrand = "";
+    sel.innerHTML = `<option value="">${esc(T("all_brands"))} (${all.length})</option>` + state.brands.filter((b) => counts.has(b.id))
+      .map((b) => `<option value="${esc(b.id)}">${esc(brandName(b))} (${counts.get(b.id)})</option>`).join("");
+    sel.value = state.wbrand || "";
+    const list = all.filter((it) => !state.wbrand || it.brand === state.wbrand);
     const groups = list.length ? filterSort(list) : [];
     $("#watch-items").innerHTML = groups.length ? groups.map(groupCard).join("")
-      : `<p class="empty">${esc(list.length ? T("no_match") : T("no_watch"))}</p>`;
+      : `<p class="empty">${esc(all.length ? T("no_match") : T("no_watch"))}</p>`;
   }
 
   // ------------------------------------------------------------------ alerts for watched sizes
@@ -770,6 +779,7 @@
     $("#fbar").dataset.view = t;
     $("#type-chips").hidden = t !== "activity";
     $$(".fs").forEach((el) => (el.hidden = t === "activity"));
+    $$(".fw").forEach((el) => (el.hidden = t !== "watch"));
     const note = t === "watch" ? T("watch_hint_short") : "";
     $("#fnote").textContent = note; $("#fnote").hidden = !note;
     $$("#type-chips [data-type]").forEach((c) => c.setAttribute("aria-pressed", String(state.types.has(c.dataset.type))));
@@ -847,6 +857,7 @@
   window.addEventListener("resize", railScrollHint, { passive: true });
   if (PRICES) { load().catch(() => {}); return; }
   $("#q").addEventListener("input", () => { if (state.tab === "activity") setTab("stock"); renderItems(); renderWatch(); });
+  $("#f-wbrand").addEventListener("input", (e) => { state.wbrand = e.target.value; renderWatch(); });
   ["#f-status", "#f-series", "#f-sort"].forEach((s) => $(s).addEventListener("input", () => { renderItems(); renderWatch(); }));
   $("#f-cur").value = state.cur;
   $("#f-cur").addEventListener("input", (e) => { state.cur = e.target.value; store.set("mw.cur", state.cur); renderItems(); renderWatch(); renderEvents(); });
