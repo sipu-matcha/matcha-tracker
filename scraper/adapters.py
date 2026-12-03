@@ -149,7 +149,9 @@ def shopify(opts):
             img = (p.get("images") or [{}])[0].get("src", "")
             ptype = p.get("product_type") or ""
             tst = taste(clean_text(p.get("body_html")))
-            listed = p.get("created_at")
+            # when the shop (re)listed it for sale: seasonal items such as New Year matcha are re-published each year,
+            # so published_at reflects the current listing; created_at stays at the first year it was made
+            listed = p.get("published_at") or p.get("created_at")
             kind = "other" if re.search(r"Apparel|Clothing|Accessories|Food Items|Cooking & Baking|Candy|Snack", ptype)                 else kind_of(p["title"])
             for v in p.get("variants", []):
                 vt = v.get("title") or ""
