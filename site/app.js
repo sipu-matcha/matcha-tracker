@@ -15,7 +15,7 @@
     en: {
       title: "Matcha Watch",
       subtitle: "Restocks, new releases and discounts from {n} Japanese tea houses",
-      get_alerts: "Get alerts", beta: "Beta", beta_note: "Beta: works only in a computer browser (Chrome, Edge, Firefox or Safari) while this page is open. Phones are not supported. Notifications may arrive late or be missed.", mobile_unsupported: "Not available on phones: iPhone and Android browsers can't show these notifications. Open this site on a computer to use them.", tab_activity: "Activity", tab_stock: "Stock", tab_watch: "My watchlist",
+      get_alerts: "Get alerts", close_btn: "Close", beta: "Beta", beta_note: "Beta: works only in a computer browser (Chrome, Edge, Firefox or Safari) while this page is open. Phones are not supported. Notifications may arrive late or be missed.", mobile_unsupported: "Not available on phones: iPhone and Android browsers can't show these notifications. Open this site on a computer to use them.", tab_activity: "Activity", tab_stock: "Stock", tab_watch: "My watchlist",
       chip_restock: "Restocks", chip_new: "New releases", chip_sale: "Discounts", chip_soldout: "Sell-outs", chip_news: "Announcements",
       se_all: "All series", se_classic: "Classic series", se_special: "Special series",
       so_default: "Classics first", so_stock: "Sort: in stock first",
@@ -68,7 +68,7 @@
     zh: {
       title: "抹茶庫存追蹤",
       subtitle: "追蹤日本 {n} 家茶舖的補貨、新品及優惠",
-      get_alerts: "接收通知", beta: "測試版", beta_note: "測試版：只適用於電腦瀏覽器（Chrome、Edge、Firefox、Safari），並需保持網頁開啟；手機暫不支援。通知可能會延遲或遺漏。", mobile_unsupported: "手機暫不支援：iPhone 及 Android 瀏覽器無法顯示這類通知，請在電腦上開啟本網站使用。", tab_activity: "最新動態", tab_stock: "庫存", tab_watch: "我的關注",
+      get_alerts: "接收通知", close_btn: "關閉", beta: "測試版", beta_note: "測試版：只適用於電腦瀏覽器（Chrome、Edge、Firefox、Safari），並需保持網頁開啟；手機暫不支援。通知可能會延遲或遺漏。", mobile_unsupported: "手機暫不支援：iPhone 及 Android 瀏覽器無法顯示這類通知，請在電腦上開啟本網站使用。", tab_activity: "最新動態", tab_stock: "庫存", tab_watch: "我的關注",
       chip_restock: "補貨", chip_new: "新品", chip_sale: "優惠", chip_soldout: "售罄", chip_news: "官方公告",
       se_all: "所有系列", se_classic: "經典系列", se_special: "特別系列",
       so_default: "經典優先", so_stock: "排序：有貨優先",
@@ -941,6 +941,9 @@
 
   // ------------------------------------------------------------------ init
   if (IS_PHONE) {
+    $("#alerts").classList.add("is-phone");
+    const closeBtn = $('#alerts .dlg-foot [value="close"]');
+    if (closeBtn) closeBtn.dataset.i18n = "close_btn";   // nothing to set up on a phone, so "Close" instead of "Done"
     $("#mob-warn").hidden = false;
     $$("#alerts [data-npref], #btn-notify, #btn-test-notif").forEach((el) => (el.disabled = true));
   }
