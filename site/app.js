@@ -365,7 +365,7 @@
       if (bitter) li.push(noteCard(T("t_bitter"), [T(bitter)], "off", "bitter"));
     }
     if (t?.use?.length) li.push(noteCard(T("t_use"), t.use.map((k) => L.uses[k] || k), "off", "use"));
-    let html = li.length ? `<ul class="notes">${li.map((x) => x.html).join("")}</ul>${notesSource(li)}` : "";
+    let html = li.length ? `<ul class="notes">${li.map((x) => x.html).join("")}</ul>` : "";
     if (rv) {
       const pts = rv[state.lang] || rv.en || [];
       const wide = matchMedia("(min-width: 561px)").matches;   // folded on phones to keep cards short
