@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T04:00:49+00:00",
+ "updated": "2026-12-03T04:04:30+00:00",
  "events": [
   {
    "ts": "2026-12-03T01:06:54+00:00",
@@ -230,7 +230,7 @@
    "type": "restock",
    "brand": "hatoya",
    "brand_name": "Hatoya",
-   "brand_ja": "八十八良葉舎",
+   "brand_ja": "はとや",
    "id": "hatoya:41841588502603",
    "title": "Premium - Rin – 20g (Can)",
    "url": "https://8108global.com/products/premium-rin?variant=41841588502603",
@@ -251,7 +251,7 @@
    "type": "restock",
    "brand": "hatoya",
    "brand_name": "Hatoya",
-   "brand_ja": "八十八良葉舎",
+   "brand_ja": "はとや",
    "id": "hatoya:41841588535371",
    "title": "Premium - Rin – 20g (Refill Pack)",
    "url": "https://8108global.com/products/premium-rin?variant=41841588535371",
@@ -272,7 +272,7 @@
    "type": "restock",
    "brand": "hatoya",
    "brand_name": "Hatoya",
-   "brand_ja": "八十八良葉舎",
+   "brand_ja": "はとや",
    "id": "hatoya:41289723740235",
    "title": "Roasted Matcha Ichi – 20g",
    "url": "https://8108global.com/products/roasted-matcha-ichi-1?variant=41289723740235",
@@ -293,7 +293,7 @@
    "type": "restock",
    "brand": "hatoya",
    "brand_name": "Hatoya",
-   "brand_ja": "八十八良葉舎",
+   "brand_ja": "はとや",
    "id": "hatoya:41841559666763",
    "title": "Limited - Fermented – 20g",
    "url": "https://8108global.com/products/recommended-fermented-20g?variant=41841559666763",
