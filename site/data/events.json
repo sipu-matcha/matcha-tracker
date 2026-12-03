@@ -1,6 +1,23 @@
 {
- "updated": "2026-12-03T15:47:22+00:00",
+ "updated": "2026-12-03T16:19:17+00:00",
  "events": [
+  {
+   "ts": "2026-12-03T16:19:17+00:00",
+   "type": "soldout",
+   "brand": "marukyu",
+   "brand_name": "Marukyu Koyamaen",
+   "brand_ja": "丸久小山園",
+   "id": "marukyu:1151020c1:1151040C1",
+   "title": "Kinrin (Principal matcha) – 40g can",
+   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1151020c1",
+   "price": 5720,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-05-kinrin-400x400.jpg",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null
+  },
   {
    "ts": "2026-12-03T14:43:41+00:00",
    "type": "soldout",
