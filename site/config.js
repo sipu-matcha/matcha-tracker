@@ -2,5 +2,5 @@
 window.MATCHA_CONFIG = {
   ntfyTopic: "matcha-watch-4df787b8",   // pick something unique, e.g. "matcha-watch-7f3k2"
   refreshMinutes: 5,                      // how often an open page re-checks for new data
-  feedbackUrl: ""                         // Google Apps Script web app URL (see feedback/apps-script.gs)
+  feedbackUrl: "https://script.google.com/macros/s/AKfycbyaIlIntmZPtqeuhfD_OYBNVQTO9z0G6Mbfba3-xjDjl8FrTgR9Og3Y-XJYUzJ5FBQKGQ/exec"                         // Google Apps Script web app URL (see feedback/apps-script.gs)
 };
