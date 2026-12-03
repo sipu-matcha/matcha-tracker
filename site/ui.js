@@ -259,41 +259,17 @@
   });
   fbRender();
 
-  // ------------------------------------------------------------------ blur-and-reveal on scroll (both pages)
-  // Content starts slightly blurred, faded and lowered, then sharpens into place as it scrolls into view.
-  // Things re-drawn later while already on screen (data refresh every few minutes) are not animated again.
-  (function blurReveal() {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-    const SEL = ".t, .pr-card, .ev, .upd, .shop, .headrow, .ftabs, .fbar, .events .day, .rail-head";
-    const t0 = performance.now();
-    const inView = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
-    // Plays once per element: it reveals the first time it scrolls into view, then stays put (no flicker on scroll back).
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        const el = e.target;
-        io.unobserve(el);
-        if (!el.classList.contains("rv")) return;
-        el.classList.add("in");
-        const done = () => { el.classList.remove("rv", "in"); el.removeEventListener("transitionend", done); };
-        el.addEventListener("transitionend", done);
-        setTimeout(done, 1000);
-      });
-    }, { rootMargin: "0px", threshold: 0 });
-    function prep(root) {
-      const list = [];
-      if (root.matches && root.matches(SEL)) list.push(root);
-      if (root.querySelectorAll) list.push(...root.querySelectorAll(SEL));
-      for (const el of list) {
-        if (el.dataset.rv) continue;
-        el.dataset.rv = "1";
-        if (!(performance.now() - t0 > 3000 && inView(el))) el.classList.add("rv");   // a refresh re-drawing something already visible doesn't blur it
-        io.observe(el);
-      }
-    }
-    prep(document.body);
-    new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) prep(n); })))
-      .observe(document.body, { childList: true, subtree: true });
+  // ------------------------------------------------------------------ calm scrolling
+  // No reveal-on-scroll (it felt like constant flicker). While the page scrolls, hover effects are paused so cards
+  // passing under a still mouse pointer don't zoom / lift one after another.
+  (function calmScroll() {
+    const root = document.documentElement;
+    let t = 0;
+    window.addEventListener("scroll", () => {
+      if (!t) root.classList.add("is-scrolling");
+      clearTimeout(t);
+      t = setTimeout(() => { root.classList.remove("is-scrolling"); t = 0; }, 180);
+    }, { passive: true });
   })();
 
   // keep the sticky menu bar's real height in --hdr-h (it wraps to two rows on phones) so the shop list sits just below it
