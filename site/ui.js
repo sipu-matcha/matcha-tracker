@@ -267,17 +267,25 @@
     const SEL = ".t, .pr-card, .ev, .upd, .shop, .headrow, .ftabs, .fbar, .events .day, .rail-head";
     const t0 = performance.now();
     const inView = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+    // Recurring: every time an element scrolls back into view it reveals again; once it has fully left the screen it
+    // quietly resets to the blurred state (off screen, so nobody sees that part).
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
-        if (!e.isIntersecting) return;
         const el = e.target;
-        io.unobserve(el);
-        el.classList.add("in");
-        const done = () => { el.classList.remove("rv", "in"); el.removeEventListener("transitionend", done); };
-        el.addEventListener("transitionend", done);
-        setTimeout(done, 1800);
+        if (e.isIntersecting) {
+          if (!el.classList.contains("rv") || el.classList.contains("in")) return;
+          el.classList.add("in");
+          clearTimeout(el._rvT);
+          const done = () => { el.classList.remove("rv", "in"); el.removeEventListener("transitionend", done); };
+          el.addEventListener("transitionend", done);
+          el._rvT = setTimeout(done, 1200);
+        } else {
+          clearTimeout(el._rvT);
+          el.classList.remove("in");
+          el.classList.add("rv");
+        }
       });
-    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+    }, { rootMargin: "0px", threshold: 0 });
     function prep(root) {
       const list = [];
       if (root.matches && root.matches(SEL)) list.push(root);
@@ -285,8 +293,7 @@
       for (const el of list) {
         if (el.dataset.rv) continue;
         el.dataset.rv = "1";
-        if (performance.now() - t0 > 3000 && inView(el)) continue;   // a refresh re-drew something already visible
-        el.classList.add("rv");
+        if (!(performance.now() - t0 > 3000 && inView(el))) el.classList.add("rv");   // a refresh re-drawing something already visible doesn't blur it
         io.observe(el);
       }
     }
@@ -294,6 +301,14 @@
     new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) prep(n); })))
       .observe(document.body, { childList: true, subtree: true });
   })();
+
+  // keep the sticky menu bar's real height in --hdr-h (it wraps to two rows on phones) so the shop list sits just below it
+  const hdr = document.querySelector(".hdr");
+  if (hdr) {
+    const setH = () => document.documentElement.style.setProperty("--hdr-h", Math.round(hdr.getBoundingClientRect().height) + "px");
+    setH();
+    if ("ResizeObserver" in window) new ResizeObserver(setH).observe(hdr); else window.addEventListener("resize", setH);
+  }
 
   window.MW_UI = { enhance };
 })();
