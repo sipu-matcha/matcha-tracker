@@ -717,7 +717,7 @@
     const reToday = g.sizes.filter((s) => s.available === true && sameDay(s.last_restock)).map((s) => s.last_restock).sort().pop();
     if (reToday) flags.push(`<span class="fl fl-re">${esc(T("fl_re", { t: hm(reToday) }))}</span>`);
     return `<article class="t ${cls}" style="--i:${Math.min(k || 0, 8)}"><a class="img" href="${escUrl(g.url)}" target="_blank" rel="noopener" tabindex="-1">${img}${tag}${flags.length ? `<span class="fls">${flags.join("")}</span>` : ""}</a>
-      <div class="cap"><span class="br">${esc(brandName(b))}${brandSub(b) ? ` <span>· ${esc(brandSub(b))}</span>` : ""}</span>
+      <div class="cap"><span class="br">${esc(brandName(b))}${brandSub(b) ? ` <span><i class="dot">· </i>${esc(brandSub(b))}</span>` : ""}</span>
       <h3 class="nm"><a href="${escUrl(g.url)}" target="_blank" rel="noopener">${esc(zhName(g))}</a></h3>
       ${tasteBlock(g)}
       <ul class="rows">${g.sizes.map(sizeRow).join("")}</ul></div></article>`;
