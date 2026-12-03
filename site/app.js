@@ -246,6 +246,7 @@
     morihan: "https://gigaplus.makeshop.jp/morihan1836/assets/apple-touch-icon.png",
     hatoya: "https://8108global.com/cdn/shop/files/09182E84-1F1F-4A46-8BAB-532959ED3D4D.jpg?v=1738678926&width=200",
     ochamura: "https://www.ochamura.com/Contents/ImagesPkg/favicon/apple-touch-icon.png",
+    atami: "logos/atami.png",
   };
   // shop locations for the rail (EN, 中文); Hatoya is tracked through its international shop
   const CITY = { marukyu: ["Uji", "宇治"], ippodo: ["Kyoto", "京都"], yamamasa: ["Uji", "宇治"], hoshino: ["Yame", "八女"], horii: ["Uji", "宇治"],
