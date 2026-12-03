@@ -259,5 +259,41 @@
   });
   fbRender();
 
+  // ------------------------------------------------------------------ blur-and-reveal on scroll (both pages)
+  // Content starts slightly blurred, faded and lowered, then sharpens into place as it scrolls into view.
+  // Things re-drawn later while already on screen (data refresh every few minutes) are not animated again.
+  (function blurReveal() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    const SEL = ".t, .pr-card, .ev, .upd, .shop, .headrow, .ftabs, .fbar, .events .day, .rail-head";
+    const t0 = performance.now();
+    const inView = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        io.unobserve(el);
+        el.classList.add("in");
+        const done = () => { el.classList.remove("rv", "in"); el.removeEventListener("transitionend", done); };
+        el.addEventListener("transitionend", done);
+        setTimeout(done, 1800);
+      });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+    function prep(root) {
+      const list = [];
+      if (root.matches && root.matches(SEL)) list.push(root);
+      if (root.querySelectorAll) list.push(...root.querySelectorAll(SEL));
+      for (const el of list) {
+        if (el.dataset.rv) continue;
+        el.dataset.rv = "1";
+        if (performance.now() - t0 > 3000 && inView(el)) continue;   // a refresh re-drew something already visible
+        el.classList.add("rv");
+        io.observe(el);
+      }
+    }
+    prep(document.body);
+    new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) prep(n); })))
+      .observe(document.body, { childList: true, subtree: true });
+  })();
+
   window.MW_UI = { enhance };
 })();

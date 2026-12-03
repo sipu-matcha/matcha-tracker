@@ -15,7 +15,7 @@
     en: {
       title: "Matcha Watch",
       subtitle: "Restocks, new releases and discounts from {n} Japanese tea houses",
-      get_alerts: "Get alerts", tab_activity: "Activity", tab_stock: "Stock", tab_watch: "My watchlist",
+      get_alerts: "Get alerts", beta: "Beta", beta_note: "Beta: notifications are still being tested and may arrive late or be missed.", tab_activity: "Activity", tab_stock: "Stock", tab_watch: "My watchlist",
       chip_restock: "Restocks", chip_new: "New releases", chip_sale: "Discounts", chip_soldout: "Sell-outs", chip_news: "Announcements",
       se_all: "All series", se_classic: "Classic series", se_special: "Special series",
       so_default: "Classics first", so_stock: "Sort: in stock first",
@@ -68,7 +68,7 @@
     zh: {
       title: "抹茶庫存追蹤",
       subtitle: "追蹤日本 {n} 家茶舖的補貨、新品及優惠",
-      get_alerts: "接收通知", tab_activity: "最新動態", tab_stock: "庫存", tab_watch: "我的關注",
+      get_alerts: "接收通知", beta: "測試版", beta_note: "測試版：通知功能仍在測試中，可能會延遲或遺漏。", tab_activity: "最新動態", tab_stock: "庫存", tab_watch: "我的關注",
       chip_restock: "補貨", chip_new: "新品", chip_sale: "優惠", chip_soldout: "售罄", chip_news: "官方公告",
       se_all: "所有系列", se_classic: "經典系列", se_special: "特別系列",
       so_default: "經典優先", so_stock: "排序：有貨優先",

@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261203160353">
+<link rel="stylesheet" href="style.css?v=20261203160604">
 </head>
 <body>
 <header class="hdr">
@@ -23,7 +23,7 @@
       <button type="button" role="menuitemradio" data-setlang="zh"><span>繁體中文</span><span class="ck"></span></button>
       <button type="button" role="menuitemradio" data-setlang="en"><span>English</span><span class="ck"></span></button></div>
   </details>
-  <button id="btn-alerts" class="cta hcta" type="button" data-i18n="get_alerts">Get alerts</button>
+  <button id="btn-alerts" class="cta hcta" type="button"><span data-i18n="get_alerts">Get alerts</span><span class="beta" data-i18n="beta">Beta</span></button>
 </header>
 
 <div class="layout">
@@ -90,7 +90,8 @@
 
 <dialog id="alerts">
   <form method="dialog" class="dlg">
-    <h2 class="h2"><span style="color:var(--ink);display:inline" data-i18n="get_alerts">Get alerts</span><span data-i18n="alerts_sub">Hear about restocks first</span></h2>
+    <h2 class="h2"><span style="color:var(--ink);display:inline" data-i18n="get_alerts">Get alerts</span><span class="beta" data-i18n="beta">Beta</span><span data-i18n="alerts_sub">Hear about restocks first</span></h2>
+    <p class="beta-note" data-i18n="beta_note"></p>
     <!-- phone push / calendar / RSS hidden for now; remove "hidden" on these three blocks to offer them again -->
     <div class="opt" hidden>
       <div class="lbl" data-i18n="push_h">Phone push</div>
@@ -124,8 +125,8 @@
   </form>
 </dialog>
 
-<script src="config.js?v=20261203160353"></script>
-<script src="ui.js?v=20261203160353"></script>
-<script src="app.js?v=20261203160353"></script>
+<script src="config.js?v=20261203160604"></script>
+<script src="ui.js?v=20261203160604"></script>
+<script src="app.js?v=20261203160604"></script>
 </body>
 </html>

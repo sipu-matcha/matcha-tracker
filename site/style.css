@@ -43,6 +43,10 @@ button { cursor: pointer; }
 .hlink:hover, .hlink.on { color: var(--matcha-700); }
 .hlink.on { border-bottom: 1.5px solid var(--ink); padding-bottom: 3px; }
 .hcta { border-radius: 10px; }
+.beta { display: inline-block; margin-left: 2px; padding: 3px 5px 2px; border-radius: 3px; font: 600 9.5px/1 var(--font-sans); letter-spacing: .06em;
+  text-transform: uppercase; background: var(--lilac-tint); color: var(--lilac-ink); vertical-align: 1px; }
+.h2 .beta { font-size: 11px; vertical-align: 6px; margin-left: 8px; display: inline-block; color: var(--lilac-ink); }
+.beta-note { margin: 10px 0 0 !important; padding: 8px 10px; border-radius: 4px; background: var(--lilac-tint); color: var(--lilac-ink) !important; font-size: 13.5px; }
 .cta.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 .cta.ghost:hover { color: var(--ink); background: var(--matcha-100); }
 .lang { position: relative; }
@@ -429,12 +433,16 @@ html { scrollbar-color: var(--line-strong) transparent; }
 }
 
 /* ---------------------------------------------------------------- motion */
-@keyframes mw-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes mw-rise { from { opacity: 0; transform: translateY(16px); filter: blur(3px); } to { opacity: 1; transform: none; filter: blur(0); } }
 @keyframes mw-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes mw-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .hdr, .ftab, .fbar { animation: mw-fade .5s ease both; }
 .h2, .upd, .shop, .t, .pr-card { animation: mw-rise .6s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 60ms); }
 .shop, .upd, .t, .cta, .ftab, .flt, .pr-card { transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease; }
+/* blur-and-reveal (ui.js adds .rv, then .in when the element scrolls into view) */
+.rv.rv { animation: none !important; opacity: 0; transform: translateY(12px); filter: blur(5px);
+  transition: opacity .4s ease, transform .45s cubic-bezier(.2, .7, .2, 1), filter .45s ease; transition-delay: calc(min(var(--i, 0), 8) * 35ms); }
+.rv.rv.in { opacity: 1; transform: none; filter: blur(0); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
 /* ---------------------------------------------------------------- responsive */

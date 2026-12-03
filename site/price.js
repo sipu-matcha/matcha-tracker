@@ -27,7 +27,7 @@
       resale_warn: "For price comparison only - not a recommendation. Resale items may be fake, expired or badly stored.",
       src_official: "Official shop page (archived)", src_sazen: "Sazen Tea retailer (archived)", src_own: "Official shop (this site's check)",
       sold_on: "sold {d}", seen_on: "price seen {d}",
-      to_prices: "Prices", language: "Language", get_alerts_link: "Get alerts", shop_in: "In stock at shop", shop_out: "Sold out at shop", chart_label: "Official price history", no_classics: "No classic matcha tracked for this shop yet.",
+      to_prices: "Prices", language: "Language", get_alerts_link: "Get alerts", beta: "Beta", shop_in: "In stock at shop", shop_out: "Sold out at shop", chart_label: "Official price history", no_classics: "No classic matcha tracked for this shop yet.",
     },
     zh: {
       title: "抹茶價格走勢", subtitle: "官方價格歷年變化 對比 轉售市場價格", to_stock: "庫存",
@@ -46,7 +46,7 @@
       resale_warn: "僅供價格比較，並非推薦。轉售商品可能是假貨、過期或保存不當。",
       src_official: "官網商品頁（網頁封存）", src_sazen: "Sazen Tea 茶葉零售商（網頁封存）", src_own: "官網（本站檢查）",
       sold_on: "{d} 成交", seen_on: "{d} 所見價格",
-      to_prices: "價格走勢", language: "語言", get_alerts_link: "接收通知", shop_in: "官網有貨", shop_out: "官網售罄", chart_label: "官方價格走勢", no_classics: "此茶舖暫未有追蹤的經典抹茶。",
+      to_prices: "價格走勢", language: "語言", get_alerts_link: "接收通知", beta: "測試版", shop_in: "官網有貨", shop_out: "官網售罄", chart_label: "官方價格走勢", no_classics: "此茶舖暫未有追蹤的經典抹茶。",
     },
   };
   const state = {
