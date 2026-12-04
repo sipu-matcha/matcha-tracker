@@ -15,7 +15,7 @@
     en: {
       title: "Matcha Watch",
       subtitle: "Restocks, new releases and discounts from {n} Japanese tea houses",
-      a_tg_h: "Telegram alerts", a_tg_tag: "Mobile & desktop", a_tg_p: "Get free alerts for restocks, new arrivals and offers, even after closing this page. Requires the Telegram app.", a_tg_btn: "Join Telegram channel", a_mob: "Browser alerts aren’t available on mobile yet. Join our Telegram channel to receive alerts.", a_br_h: "Browser alerts", a_br_tag: "Beta · Desktop only", a_br_p: "Once alerts are enabled, keep this tab open. You can switch to another tab and still receive alerts. Alerts may be delayed or missed.", a_br_support: "Supports Chrome, Edge, Firefox and Safari on desktop.", a_o1: "Restocks & offers for saved variants", a_o2: "New arrivals from all tea shops", a_o3: "Offers & price drops from all tea shops", a_o4: "All matcha restocks", a_o5: "All matcha sell-outs", a_freq: "You may receive frequent alerts.", get_alerts: "Get alerts", close_btn: "Close", privacy_note: "We count anonymous page views with Cloudflare Web Analytics - no cookies and no personal data.", tg_h: "Telegram channel - phones and computers", tg_p: "Get restocks, new releases and sales on your phone, even with this page closed. Free - you only need the Telegram app. Other followers can't see you.", tg_btn: "Follow on Telegram", mobile_unsupported_tg: "Browser notifications don't work on phones - follow the Telegram channel below instead.", beta: "Beta", beta_note: "Beta: works only in a computer browser (Chrome, Edge, Firefox or Safari) while this page is open. Phones are not supported. Notifications may arrive late or be missed.", mobile_unsupported: "Not available on phones: iPhone and Android browsers can't show these notifications. Open this site on a computer to use them.", tab_activity: "Activity", tab_stock: "Stock", tab_watch: "My watchlist",
+      a_tg_h: "Telegram alerts", a_tg_tag: "Mobile & desktop", a_tg_p: "Get free alerts for restocks, new arrivals and offers, even after closing this page. Requires the Telegram app.", a_tg_btn: "Join Telegram channel", a_mob: "Browser alerts aren’t available on mobile yet. Join our Telegram channel to receive alerts.", a_br_h: "Browser alerts", a_br_tag: "Beta · Desktop only", a_br_p: "Once alerts are enabled, keep this tab open. You can switch to another tab and still receive alerts. Alerts may be delayed or missed.", a_br_support: "Supports Chrome, Edge, Firefox and Safari on desktop.", a_o1: "Restocks & offers for saved variants", a_o2: "New arrivals from all tea shops", a_o3: "Offers & price drops from all tea shops", a_o4: "All matcha restocks", a_o5: "All matcha sell-outs", a_freq: "You may receive frequent alerts.", get_alerts: "Get alerts", close_btn: "Close", rv_sources: "{n} sources", rv_rule: "Flavour notes are shown only when at least 2 reviews agree.", privacy_note: "We count anonymous page views with Cloudflare Web Analytics - no cookies and no personal data.", tg_h: "Telegram channel - phones and computers", tg_p: "Get restocks, new releases and sales on your phone, even with this page closed. Free - you only need the Telegram app. Other followers can't see you.", tg_btn: "Follow on Telegram", mobile_unsupported_tg: "Browser notifications don't work on phones - follow the Telegram channel below instead.", beta: "Beta", beta_note: "Beta: works only in a computer browser (Chrome, Edge, Firefox or Safari) while this page is open. Phones are not supported. Notifications may arrive late or be missed.", mobile_unsupported: "Not available on phones: iPhone and Android browsers can't show these notifications. Open this site on a computer to use them.", tab_activity: "Activity", tab_stock: "Stock", tab_watch: "My watchlist",
       chip_restock: "Restocks", chip_new: "New releases", chip_sale: "Discounts", chip_soldout: "Sell-outs", chip_news: "Announcements",
       se_all: "All series", se_classic: "Classic series", se_special: "Special series",
       so_default: "Classics first", so_stock: "Sort: in stock first",
@@ -24,7 +24,7 @@
       bitter_low: "low", bitter: "noticeable",
       tags: { umami: "umami", sweet: "sweet", mellow: "smooth & mellow", rich: "rich / full-bodied", light: "light", fresh: "fresh & bright",
         nutty: "nutty", seaweed: "seaweed / marine", grassy: "grassy / vegetal", floral: "floral", creamy: "creamy", roasted: "roasted",
-        fruity: "fruity", cocoa: "cocoa / chocolate", sesame: "sesame", tart: "slightly tart", caramel: "caramel / toffee", aromatic: "highly aromatic", lingering: "long finish", pine: "piney / woodsy" },
+        fruity: "fruity", cocoa: "cocoa / chocolate", sesame: "sesame", tart: "slightly tart", caramel: "caramel / toffee", astringent: "bitter / astringent", aromatic: "highly aromatic", lingering: "long finish", pine: "piney / woodsy" },
       aromas: { floral: "floral", seaweed: "seaweed / sea breeze", grassy: "fresh grass / spinach", nutty: "nutty", roasted: "toasty / roasted",
         sweet: "sweet", creamy: "creamy", aromatic: "strongly fragrant", pine: "pine" },
       uses: { koicha: "koicha (thick tea)", usucha: "usucha (thin tea)", latte: "lattes", cooking: "cooking & baking", cold: "cold / iced",
@@ -68,7 +68,7 @@
     zh: {
       title: "抹茶庫存追蹤",
       subtitle: "追蹤日本 {n} 家茶舖的補貨、新品及優惠",
-      a_tg_h: "Telegram 通知", a_tg_tag: "手機及電腦適用", a_tg_p: "免費接收補貨、新品及優惠通知，關閉此網頁後亦可收到。需使用 Telegram 應用程式。", a_tg_btn: "加入 Telegram 頻道", a_mob: "手機暫不支援瀏覽器通知，請加入 Telegram 頻道接收通知。", a_br_h: "瀏覽器通知", a_br_tag: "測試版 · 僅限電腦", a_br_p: "開啟通知後，請保持此網頁分頁開啟；切換至其他分頁亦可接收。通知可能延遲或遺漏。", a_br_support: "支援電腦版 Chrome、Edge、Firefox 及 Safari。", a_o1: "已收藏規格的補貨及優惠", a_o2: "所有茶舖的新品", a_o3: "所有茶舖的優惠及減價", a_o4: "所有抹茶補貨", a_o5: "所有抹茶售罄", a_freq: "通知可能較頻密。", get_alerts: "接收通知", close_btn: "關閉", privacy_note: "本網站使用 Cloudflare Web Analytics 統計匿名瀏覽次數，不使用 cookies，亦不收集個人資料。", tg_h: "Telegram 頻道・手機及電腦適用", tg_p: "即使關閉網頁，手機都會收到補貨、新品及優惠通知。免費，只需 Telegram 應用程式；其他追蹤者看不到你。", tg_btn: "在 Telegram 追蹤", mobile_unsupported_tg: "手機無法使用瀏覽器通知，請改用下面的 Telegram 頻道。", beta: "測試版", beta_note: "測試版：只適用於電腦瀏覽器（Chrome、Edge、Firefox、Safari），並需保持網頁開啟；手機暫不支援。通知可能會延遲或遺漏。", mobile_unsupported: "手機暫不支援：iPhone 及 Android 瀏覽器無法顯示這類通知，請在電腦上開啟本網站使用。", tab_activity: "最新動態", tab_stock: "庫存", tab_watch: "我的關注",
+      a_tg_h: "Telegram 通知", a_tg_tag: "手機及電腦適用", a_tg_p: "免費接收補貨、新品及優惠通知，關閉此網頁後亦可收到。需使用 Telegram 應用程式。", a_tg_btn: "加入 Telegram 頻道", a_mob: "手機暫不支援瀏覽器通知，請加入 Telegram 頻道接收通知。", a_br_h: "瀏覽器通知", a_br_tag: "測試版 · 僅限電腦", a_br_p: "開啟通知後，請保持此網頁分頁開啟；切換至其他分頁亦可接收。通知可能延遲或遺漏。", a_br_support: "支援電腦版 Chrome、Edge、Firefox 及 Safari。", a_o1: "已收藏規格的補貨及優惠", a_o2: "所有茶舖的新品", a_o3: "所有茶舖的優惠及減價", a_o4: "所有抹茶補貨", a_o5: "所有抹茶售罄", a_freq: "通知可能較頻密。", get_alerts: "接收通知", close_btn: "關閉", rv_sources: "{n} 個來源", rv_rule: "風味標籤只列出至少兩篇評價一致的描述。", privacy_note: "本網站使用 Cloudflare Web Analytics 統計匿名瀏覽次數，不使用 cookies，亦不收集個人資料。", tg_h: "Telegram 頻道・手機及電腦適用", tg_p: "即使關閉網頁，手機都會收到補貨、新品及優惠通知。免費，只需 Telegram 應用程式；其他追蹤者看不到你。", tg_btn: "在 Telegram 追蹤", mobile_unsupported_tg: "手機無法使用瀏覽器通知，請改用下面的 Telegram 頻道。", beta: "測試版", beta_note: "測試版：只適用於電腦瀏覽器（Chrome、Edge、Firefox、Safari），並需保持網頁開啟；手機暫不支援。通知可能會延遲或遺漏。", mobile_unsupported: "手機暫不支援：iPhone 及 Android 瀏覽器無法顯示這類通知，請在電腦上開啟本網站使用。", tab_activity: "最新動態", tab_stock: "庫存", tab_watch: "我的關注",
       chip_restock: "補貨", chip_new: "新品", chip_sale: "優惠", chip_soldout: "售罄", chip_news: "官方公告",
       se_all: "所有系列", se_classic: "經典系列", se_special: "特別系列",
       so_default: "經典優先", so_stock: "排序：有貨優先",
@@ -77,7 +77,7 @@
       bitter_low: "低", bitter: "明顯",
       tags: { umami: "旨味", sweet: "甘甜", mellow: "圓潤順滑", rich: "濃郁醇厚", light: "清淡", fresh: "清新明亮",
         nutty: "堅果香", seaweed: "海苔／海藻味", grassy: "青草／蔬菜味", floral: "花香", creamy: "奶滑", roasted: "焙炒香",
-        fruity: "果香", cocoa: "可可／朱古力", sesame: "芝麻香", tart: "微酸", caramel: "焦糖／太妃糖香", aromatic: "香氣濃郁", lingering: "餘韻悠長", pine: "松木香" },
+        fruity: "果香", cocoa: "可可／朱古力", sesame: "芝麻香", tart: "微酸", caramel: "焦糖／太妃糖香", astringent: "帶苦澀", aromatic: "香氣濃郁", lingering: "餘韻悠長", pine: "松木香" },
       aromas: { floral: "花香", seaweed: "海苔／海風香", grassy: "青草／菠菜香", nutty: "堅果香", roasted: "烘焙香",
         sweet: "甜香", creamy: "奶香", aromatic: "香氣濃郁", pine: "松木香" },
       uses: { koicha: "濃茶", usucha: "薄茶", latte: "抹茶拿鐵", cooking: "烹飪及烘焙", cold: "冷泡／冰飲",
@@ -386,7 +386,9 @@
     if (rv) {
       const pts = rv[state.lang] || rv.en || [];
       const wide = matchMedia("(min-width: 561px)").matches;   // folded on phones to keep cards short
-      html += `<details class="rev" ${wide ? "open" : ""}><summary>${T("t_reviews")} (${pts.length})</summary><ul>${pts.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></details>`;
+      const nSrc = (rv.sources || []).length;
+      html += `<details class="rev" ${wide ? "open" : ""}><summary>${T("t_reviews")}${nSrc ? ` · ${T("rv_sources", { n: nSrc })}` : ""}</summary>` +
+        `<ul>${pts.map((p) => `<li>${esc(p)}</li>`).join("")}</ul><p class="rv-rule">${esc(T("rv_rule"))}</p></details>`;
     }
     return html;
   }
