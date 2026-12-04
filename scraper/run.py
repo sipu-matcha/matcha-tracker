@@ -481,6 +481,52 @@ def telegram_test():
         save("telegram.json", state)
 
 
+TG_OWNER_TEST_FILE = Path(__file__).with_name("owner_test.txt")   # new request id -> one private test message
+
+
+def telegram_owner(api, tg_chat, state):
+    """The channel creator's Telegram user id (the person who gets private alerts); cached in telegram.json."""
+    if state.get("owner_id"):
+        return state["owner_id"]
+    r = requests.get(api + "getChatAdministrators", params={"chat_id": tg_chat}, timeout=20).json()
+    owner = next((a["user"]["id"] for a in r.get("result", []) if a.get("status") == "creator"), None)
+    if owner:
+        state["owner_id"] = owner
+    return owner
+
+
+def telegram_owner_test():
+    """Owner-requested: one private test message, so the owner sees what a login alert looks like.
+    Retries on later runs until it goes through (Telegram refuses it until the owner has pressed Start on the bot)."""
+    tg_token, tg_chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    req = TG_OWNER_TEST_FILE.read_text(encoding="utf-8").strip() if TG_OWNER_TEST_FILE.exists() else ""
+    if not (tg_token and tg_chat and req):
+        return
+    state = load("telegram.json", {})
+    if state.get("owner_test_req") == req:
+        return
+    api = f"https://api.telegram.org/bot{tg_token}/"
+    try:
+        owner = telegram_owner(api, tg_chat, state)
+        if not owner:
+            print("  owner test: channel creator not found")
+            return
+        text = ("🧪 <b>測試訊息 TEST</b>\n"
+                "這是丸久小山園登入提醒的測試。日後會員登入失效時，你會在這裏收到通知；恢復後亦會再通知一次。\n"
+                "This is a test of the Marukyu login alert. If the member login stops working you'll get a message "
+                "here, and another when it works again.")
+        r = requests.post(api + "sendMessage", timeout=20, json={"chat_id": owner, "text": text, "parse_mode": "HTML"})
+        if r.ok:
+            state.update({"owner_test_req": req, "owner_test_ok": True})
+            print("  owner test: private message sent")
+        else:
+            state["owner_test_ok"] = False
+            print("  owner test: Telegram refused (press Start on the bot first):", r.text[:120])
+    except Exception as ex:
+        print("  owner test failed:", ex)
+    save("telegram.json", state)
+
+
 def marukyu_login_watch():
     """Private Telegram message to the channel's creator when the Marukyu member login stops working, and once
     more when it works again. Uses the channel's creator as the recipient (they must have pressed Start on the bot)."""
@@ -507,13 +553,9 @@ def marukyu_login_watch():
         state["mk_status"] = "ok"; save("telegram.json", state); return
     api = f"https://api.telegram.org/bot{tg_token}/"
     try:
-        owner = state.get("owner_id")
+        owner = telegram_owner(api, tg_chat, state)
         if not owner:
-            r = requests.get(api + "getChatAdministrators", params={"chat_id": tg_chat}, timeout=20).json()
-            owner = next((a["user"]["id"] for a in r.get("result", []) if a.get("status") == "creator"), None)
-            if not owner:
-                print("  marukyu watch: channel creator not found"); return
-            state["owner_id"] = owner
+            print("  marukyu watch: channel creator not found"); return
         if status == "ok":
             text = "✅ 丸久小山園會員登入已恢復，庫存再次正常追蹤。\nMarukyu member login works again - stock is being tracked."
         else:
@@ -671,6 +713,7 @@ def main(only=None):
     sent = notify(new_events)
     telegram_welcome()
     marukyu_login_watch()
+    telegram_owner_test()
     telegram_test()
     print(f"Done: {len(new_events)} new events, {sent} alerts sent.")
 
