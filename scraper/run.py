@@ -40,7 +40,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "site" / "data"
 SITE_URL = os.environ.get("SITE_URL", "").rstrip("/")
 MAX_EVENTS = 1500
-ALERT_TYPES = {"restock", "new", "sale", "price_drop", "scheduled", "news"}
+ALERT_TYPES = {"restock", "new", "sale", "price_drop", "scheduled", "soldout"}   # no official announcements
 # official announcements worth a phone alert (releases, restocks, sales, limits)
 NEWS_ALERT_RE = re.compile(r"抹茶|matcha|販売|発売|再開|入荷|限定|新茶|release|restock|limited|sale|セール|割引|クーポン", re.I)
 
@@ -295,6 +295,7 @@ def write_feed(events):
 
 # Telegram channel message: Chinese label first (the audience is mostly HK / Taiwan), English beside it.
 TG_LABEL = {"restock": "🟢 補貨 Restock", "new": "🆕 新品 New", "sale": "🏷️ 優惠 Sale", "price_drop": "🏷️ 減價 Price drop",
+            "soldout": "🔴 售罄 Sold out",
             "scheduled": "📅 優惠日 Sale day", "news": "📣 官方公告 Notice"}
 SITE_URL = "https://sipu-matcha.github.io/matcha-tracker/"
 
@@ -330,11 +331,14 @@ def kanji_name(e):
 def telegram_text(b, evs):
     esc = lambda t: htmllib.escape(str(t or ""), quote=True)   # noqa: E731
     lines = [f"<b>{esc(b.get('name_ja') or b['name'])} {esc(b['name'])}</b>"]
+    order = {"restock": 0, "new": 1, "sale": 2, "price_drop": 2, "scheduled": 2, "soldout": 9}
+    evs = sorted(evs, key=lambda e: order.get(e["type"], 5))
     for e in evs[:12]:
         cur = e.get("currency", "JPY")
         price = f" · {esc(money(e['price'], cur))}" if e.get("price") else ""
-        if e.get("regular"):
-            price += f" <s>{esc(money(e['regular'], cur))}</s>"
+        was = e.get("regular") or (e.get("old_price") if e["type"] == "price_drop" else None)
+        if was:
+            price += f" <s>{esc(money(was, cur))}</s>"
         title = e.get("title") or ""
         kj = kanji_name(e)
         if kj:   # "Aoarashi – 40g can" -> "Aoarashi 青嵐 – 40g can"; "Hatsu-mukashi 20g Box" -> "Hatsu-mukashi 初昔 20g Box"
