@@ -397,6 +397,13 @@
     return r.json();
   }
 
+  let lastLoad = 0;
+  function rememberSeen() {
+    const watch = {};
+    for (const it of state.items) if (state.watch.has(it.id)) watch[it.id] = { available: it.available, price: it.price, regular: it.regular };
+    const lastTs = state.events.reduce((m, e) => ((e.ts || "") > m ? e.ts : m), "");
+    store.set("mw.nseen", { at: Date.now(), lastTs, watch });
+  }
   async function load() {
     const [b, i, e, r, l, nz, fx, cl] = await Promise.all([getJSON("data/brands.json"), getJSON("data/items.json"), getJSON("data/events.json"),
       getJSON("data/reviews.json").catch(() => ({ reviews: [] })), getJSON("data/lineup.json").catch(() => ({ lineup: {} })),
@@ -407,14 +414,25 @@
     NAMES_ZH = nz;
     CLASSICS = cl.classics || [];
     if (fx && fx.rates) { RATES = fx.rates; RATES_DATE = fx.updated || ""; }
-    const prevItems = new Map(state.items.map((x) => [x.id, x]));
-    const prevEventKeys = new Set(state.events.map((e) => e.id + "|" + e.ts + "|" + e.type));
     const first = !state.items.length;
+    let prevItems = new Map(state.items.map((x) => [x.id, x]));
+    const prevEventKeys = new Set(state.events.map((e) => e.id + "|" + e.ts + "|" + e.type));
+    let isFresh = (e) => !prevEventKeys.has(e.id + "|" + e.ts + "|" + e.type);
+    // A tab that Chrome put to sleep (or that was reloaded) starts empty: catch up from what this browser last saw,
+    // if that was within the past 6 hours.
+    const seen = first ? store.get("mw.nseen", null) : null;
+    const catchUp = !!(seen && Date.now() - seen.at < 6 * 3600000);
+    if (catchUp) {
+      prevItems = new Map(Object.entries(seen.watch || {}));
+      isFresh = (e) => (e.ts || "") > (seen.lastTs || "");
+    }
     state.brands = b.brands.sort((x, y) => x.priority - y.priority);
     state.items = i.items.filter((x) => !x.missing);
     state.events = e.events;
     state.updated = i.updated;
-    if (!first && !PRICES) { notifyWatched(prevItems); notifyEvents(prevEventKeys); }
+    lastLoad = Date.now();
+    if ((!first || catchUp) && !PRICES) { notifyWatched(prevItems); notifyEvents(isFresh); }
+    if (!PRICES) rememberSeen();
     render();
   }
 
@@ -823,7 +841,11 @@
   // changes that arrived since the page last looked - so nothing fires for old news when you first open it.
   const NPREF_DEFAULT = { watched: true, new: true, sale: true, restock: false, soldout: false };   // no official announcements
   const npref = () => ({ ...NPREF_DEFAULT, ...store.get("mw.npref", {}) });
+  // test hook: with ?mwfakenotify in the address, notifications are recorded in window.__n instead of shown
+  const FAKE_N = /[?&]mwfakenotify\b/.test(location.search);
+  const canNotify = () => FAKE_N || ("Notification" in window && Notification.permission === "granted");
   function show(title, body, url, icon, tag) {
+    if (FAKE_N) { (window.__n = window.__n || []).push({ title, body, tag }); return; }
     try {
       const n = new Notification(title, { body, icon: icon || undefined, tag });
       n.onclick = () => { window.focus(); if (url) window.open(url, "_blank", "noopener"); };
@@ -838,10 +860,10 @@
     return size ? `${name} – ${sizeLabel(size)}` : name;
   }
   const N_EMOJI = { restock: "🟢", new: "🆕", sale: "🏷️", price_drop: "⬇️", soldout: "🔴", scheduled: "📅" };
-  function notifyEvents(prevEventKeys) {
-    if (!("Notification" in window) || Notification.permission !== "granted") return;
+  function notifyEvents(isFresh) {
+    if (!canNotify()) return;
     const pref = npref();
-    const fresh = state.events.filter((e) => !prevEventKeys.has(e.id + "|" + e.ts + "|" + e.type));
+    const fresh = state.events.filter(isFresh);
     const pick = fresh.filter((e) =>
       (pref.new && e.type === "new") ||
       (pref.sale && (e.type === "sale" || e.type === "price_drop" || e.type === "scheduled") && !state.watch.has(e.id)) ||
@@ -852,24 +874,23 @@
       const it = state.items.find((x) => x.id === e.id);
       const price = it && it.price ? " · " + money(it.price, it.currency) : "";
       show(`${N_EMOJI[e.type] || "🍵"} ${T("ev")[e.type] || e.type}${T("colon")}${notifName(e, it)}`,
-        `${brandName(brandById(e.brand))} · ${(T("n_ev")[e.type]) || ""}${price}\n${T("n_tap")}`, e.url, e.image, e.id + e.type);
+        `${brandName(brandById(e.brand))} · ${(T("n_ev")[e.type]) || ""}${price}\n${T("n_tap")}`, e.url, e.image, `${e.id}|${e.type}|${e.ts}`);
     });
-    if (pick.length > 5) show("Matcha Watch", T("n_more", { n: pick.length - 5 }), location.href, null, "more");
+    if (pick.length > 5) show("Matcha Watch", T("n_more", { n: pick.length - 5 }), location.href, null, "more|" + state.updated);
   }
   function notifyWatched(prev) {
-    if (!("Notification" in window) || Notification.permission !== "granted" || !npref().watched) return;
+    if (!canNotify() || !npref().watched) return;
     for (const it of state.items) {
       if (!state.watch.has(it.id)) continue;
       const old = prev.get(it.id);
       if (!old) continue;
-      let msg = "";
-      if (old.available === false && it.available === true) msg = T("n_back");
-      else if (it.regular && !old.regular) msg = T("n_sale", { p: money(it.price, it.currency), r: money(it.regular, it.currency) });
-      else if (old.price && it.price && it.price < old.price) msg = T("n_drop", { o: money(old.price, it.currency), p: money(it.price, it.currency) });
+      let msg = "", type = "";
+      if (old.available === false && it.available === true) { msg = T("n_back"); type = "restock"; }
+      else if (it.regular && !old.regular) { msg = T("n_sale", { p: money(it.price, it.currency), r: money(it.regular, it.currency) }); type = "sale"; }
+      else if (old.price && it.price && it.price < old.price) { msg = T("n_drop", { o: money(old.price, it.currency), p: money(it.price, it.currency) }); type = "price_drop"; }
       if (!msg) continue;
-      const { base, size } = splitSize(it);   // same Chinese / English name and size label as the cards
-      const name = zhName({ brand: it.brand, name: base, sizes: [it] });
-      show(`${brandName(brandById(it.brand))}: ${name}`, `${msg}${size ? " · " + sizeLabel(size) : ""}`, it.url, it.image, it.id);
+      show(`⭐ ${T("ev")[type]}${T("colon")}${notifName({ title: it.product }, it)}`,
+        `${brandName(brandById(it.brand))} · ${msg}\n${T("n_tap")}`, it.url, it.image, `${it.id}|${type}|${state.updated}`);
     }
   }
 
@@ -1011,6 +1032,10 @@
     $("#events").innerHTML = `<li class="empty">${esc(T("load_fail"))} (${esc(err.message)})</li>`;
   });
   setInterval(() => load().catch(() => {}), (CFG.refreshMinutes || 5) * 60 * 1000);
+  // background tabs get their timers slowed down by the browser: catch up as soon as the tab is visible again
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && Date.now() - lastLoad > 2 * 60 * 1000) load().catch(() => {});
+  });
   // test hook: with ?mwtest in the address, window.__mwLoad() runs the 5-minute refresh immediately
   if (/[?&]mwtest\b/.test(location.search)) window.__mwLoad = () => load();
   setInterval(() => {
