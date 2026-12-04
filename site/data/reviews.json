@@ -1,162 +1,320 @@
 {
- "note": "Rebuilt 2026-12-04 from Chinese and Japanese personal reviews only (blogs, Threads / Dcard posts, independent tasting comparisons); shop and retailer descriptions are not counted. Each site counts as one source. A flavour / aroma tag is listed only when at least 2 sources agree; one-off opinions are paraphrased in the bullet points as 'some reviews mention'. Blends with fewer than 2 review sources are left out, so their cards use the notes from the shop's own description. 'evidence' records which source supports each tag.",
+ "note": "Hand-curated from user reviews and retailer tasting notes (paraphrased). 'tags' = flavour as described by reviewers (shown as the card's main Flavour line). Matched by brand + a substring of the product name; first match wins, so put more specific names first.",
  "reviews": [
+  {
+   "brand": "ippodo",
+   "match": "Kanza",
+   "tags": [
+    "umami",
+    "rich",
+    "mellow",
+    "lingering"
+   ],
+   "en": [
+    "Ippodo's top grade: very strong, deep umami",
+    "Silky texture, clean finish; likened to a full-bodied red wine"
+   ],
+   "zh": [
+    "一保堂最高級別：旨味非常濃郁深厚",
+    "口感絲滑、餘韻乾淨，有人形容如醇厚紅酒"
+   ],
+   "sources": [
+    "https://ippodotea.com/collections/matcha/products/kanza"
+   ]
+  },
+  {
+   "brand": "ippodo",
+   "match": "Kuon",
+   "tags": [
+    "sweet",
+    "umami",
+    "mellow",
+    "aromatic"
+   ],
+   "en": [
+    "Sweetness and umami lead; round flavour with a strong fragrance",
+    "Sits between Ummon and Kanza in Ippodo's line"
+   ],
+   "zh": [
+    "甘味與旨味為主，味道圓潤、香氣突出",
+    "級別介乎雲門之昔與勘座之間"
+   ],
+   "sources": [
+    "https://global.ippodo-tea.co.jp/products/matcha5030631"
+   ]
+  },
   {
    "brand": "ippodo",
    "match": "Ummon",
    "tags": [
+    "umami",
     "rich",
-    "sweet"
-   ],
-   "aroma": [],
-   "evidence": {
-    "rich": [
-     "ciao.kitchen",
-     "fanfan-select"
-    ],
-    "sweet": [
-     "ciao.kitchen",
-     "fanfan-select"
-    ]
-   },
-   "zh": [
-    "濃郁深厚，回甘明顯（兩篇評測一致）",
-    "有評測提到微苦及濃厚海苔味",
-    "有評測形容帶奶香、不苦，推薦作濃茶"
+    "aromatic"
    ],
    "en": [
-    "Rich and deep with a clear sweet aftertaste (both reviews agree)",
-    "One review notes slight bitterness and strong seaweed notes",
-    "Another finds it creamy and not bitter, and recommends it for koicha"
+    "Rich, bright umami with an abundant aroma",
+    "A gentle, pleasant astringency as you swallow"
+   ],
+   "zh": [
+    "旨味鮮明濃厚，香氣豐盈",
+    "入喉時帶溫和而不惱人的澀感"
    ],
    "sources": [
-    "https://ciao.kitchen/ultimate-matcha-review/",
-    "https://fanfan-select.pixnet.net/blog/posts/887021399544313428"
+    "https://global.ippodo-tea.co.jp/products/matcha5010131"
+   ]
+  },
+  {
+   "brand": "ippodo",
+   "match": "Shoin",
+   "tags": [
+    "umami",
+    "rich",
+    "sweet",
+    "lingering"
+   ],
+   "en": [
+    "Rich style with full umami and a long finish",
+    "Opinions differ on sweetness: some find it gently sweet, others not"
+   ],
+   "zh": [
+    "屬濃郁型，旨味飽滿、餘韻悠長",
+    "對甜味評價不一：有人覺得溫和帶甜，有人覺得不甜"
+   ],
+   "sources": [
+    "https://global.ippodo-tea.co.jp/products/matcha5018231"
    ]
   },
   {
    "brand": "ippodo",
    "match": "Ikuyo",
    "tags": [
-    "sweet",
-    "mellow"
-   ],
-   "aroma": [],
-   "evidence": {
-    "sweet": [
-     "ciao.kitchen",
-     "craftkoi",
-     "tokyoweekender (zh)"
-    ],
-    "mellow": [
-     "ciao.kitchen",
-     "tokyoweekender (zh)"
-    ]
-   },
-   "zh": [
-    "多篇評測提到回甘明顯、順口少苦澀",
-    "有評測認為鮮味突出、澀味乾淨，亦有人不喜歡其澀感",
-    "烘焙顯色好，亦適合拿鐵"
+    "umami",
+    "creamy",
+    "sweet"
    ],
    "en": [
-    "Several reviews note a clear sweet aftertaste and little bitterness",
-    "One finds strong umami with a clean astringency; some dislike the astringency",
-    "Colours well in baking and works in lattes"
+    "Medium strength: astringency, umami and sweetness in balance",
+    "Ippodo's usual pick for lattes; reviewers find it creamy"
+   ],
+   "zh": [
+    "中等濃度：澀味、旨味與甘味平衡",
+    "一保堂常推薦用於拿鐵；評價指口感奶滑"
    ],
    "sources": [
-    "https://ciao.kitchen/ultimate-matcha-review/",
-    "https://craftkoi.com/ippodo-gift-guide/",
-    "https://fanfan-select.pixnet.net/blog/posts/887021399544313428",
-    "https://www.tokyoweekender.com/tw/art-and-culture/best-matcha-powders/"
+    "https://ippodotea.com/products/ikuyo",
+    "https://japanwithlovestore.com/blogs/blogs/ippodo-matcha-review"
    ]
   },
   {
    "brand": "ippodo",
    "match": "Sayaka",
-   "tags": [],
-   "aroma": [],
-   "evidence": {},
-   "zh": [
-    "有評測形容口感圓潤順滑、旨味突出、回甘強",
-    "亦有評測形容苦甜平衡、帶花香，適合濃厚拿鐵",
-    "評價正面，但風味描述未有兩篇一致"
+   "tags": [
+    "mellow",
+    "light",
+    "sweet",
+    "nutty",
+    "fresh"
    ],
    "en": [
-    "One review finds it round and smooth with strong umami and aftertaste",
-    "Another calls it balanced between bitter and sweet with a floral aroma, good in lattes",
-    "Positive overall, but no flavour note is shared by two reviews"
+    "Smooth and light, sweetness and umami with a hint of bitterness",
+    "Some reviewers note subtle nutty, refreshing notes"
+   ],
+   "zh": [
+    "順滑輕盈，甘味與旨味中帶少許苦味",
+    "有評論提到淡淡堅果香及清爽感"
    ],
    "sources": [
-    "https://craftkoi.com/ippodo-gift-guide/",
-    "https://www.tokyoweekender.com/tw/art-and-culture/best-matcha-powders/",
-    "https://fanfan-select.pixnet.net/blog/posts/887021399544313428"
+    "https://global.ippodo-tea.co.jp/products/matcha173512",
+    "https://japanwithlovestore.com/blogs/blogs/ippodo-matcha-review"
+   ]
+  },
+  {
+   "brand": "ippodo",
+   "match": "Kan-no-shiro",
+   "tags": [
+    "mellow",
+    "light",
+    "fresh",
+    "umami"
+   ],
+   "en": [
+    "Airy and mellow, refreshing with a slightly bitter finish",
+    "Light enough for every day; good value"
+   ],
+   "zh": [
+    "輕盈圓潤，清爽並帶少許苦味",
+    "清淡適合日常飲用，性價比高"
+   ],
+   "sources": [
+    "https://global.ippodo-tea.co.jp/products/matcha104033",
+    "https://ippodotea.com/products/kan-20"
+   ]
+  },
+  {
+   "brand": "ippodo",
+   "match": "Wakaki",
+   "tags": [
+    "fresh",
+    "light",
+    "grassy"
+   ],
+   "en": [
+    "Light and refreshing, short finish with a pointed astringency",
+    "Some find it bitter and plant-like; best for lattes, smoothies and baking"
+   ],
+   "zh": [
+    "清淡爽口，餘韻短、澀味較明顯",
+    "有人覺得偏苦、帶植物味；較適合拿鐵、果昔及烘焙"
+   ],
+   "sources": [
+    "https://global.ippodo-tea.co.jp/products/matcha108643",
+    "https://ippodotea.com/products/wakaki-shiro"
    ]
   },
   {
    "brand": "ippodo",
    "match": "Hatsu",
    "tags": [
-    "light",
-    "astringent"
-   ],
-   "aroma": [],
-   "evidence": {
-    "light": [
-     "ciao.kitchen",
-     "fanfan-select"
-    ],
-    "astringent": [
-     "ciao.kitchen",
-     "craftkoi",
-     "fanfan-select",
-     "tokyoweekender (zh)"
-    ]
-   },
-   "zh": [
-    "多篇評測形容偏苦、茶味較淡、回甘弱",
-    "較適合做拿鐵或烘焙，單喝評價一般",
-    "系列中最平價的一款"
+    "fresh",
+    "light"
    ],
    "en": [
-    "Several reviews find it bitter-leaning and thin, with little aftertaste",
-    "Better in lattes or baking than drunk straight",
-    "The most affordable in the range"
+    "Ippodo's most affordable matcha, bittersweet and brisk",
+    "Reviewers find it less bitter than Wakaki; fine straight or in lattes and baking"
+   ],
+   "zh": [
+    "一保堂最平價的抹茶，甘中帶苦、爽口",
+    "評論指比若木苦味少；可直接飲用，亦適合拿鐵及烘焙"
    ],
    "sources": [
-    "https://ciao.kitchen/ultimate-matcha-review/",
-    "https://craftkoi.com/ippodo-gift-guide/",
-    "https://fanfan-select.pixnet.net/blog/posts/887021399544313428",
-    "https://www.tokyoweekender.com/tw/art-and-culture/best-matcha-powders/"
+    "https://www.tokyoweekender.com/food-and-drink/best-matcha-powders/",
+    "https://ippodotea.com/products/wakaki-shiro"
+   ]
+  },
+  {
+   "brand": "marukyu",
+   "match": "Kiwami Choan",
+   "tags": [
+    "sweet",
+    "rich",
+    "umami"
+   ],
+   "en": [
+    "Marukyu's top koicha grade: refined, sweet and deep"
+   ],
+   "zh": [
+    "丸久小山園頂級濃茶：細緻、甘甜而深厚"
+   ],
+   "sources": [
+    "https://narateacompany.com/collections/marukyu-koyamaen"
+   ]
+  },
+  {
+   "brand": "marukyu",
+   "match": "Choan",
+   "tags": [
+    "sweet",
+    "fresh",
+    "rich"
+   ],
+   "en": [
+    "Superior koicha grade: refined, bright and sweet (retailer notes)"
+   ],
+   "zh": [
+    "高級濃茶：細緻、明亮而甘甜（零售商描述）"
+   ],
+   "sources": [
+    "https://narateacompany.com/collections/marukyu-koyamaen"
+   ]
+  },
+  {
+   "brand": "marukyu",
+   "match": "Tenju",
+   "tags": [
+    "creamy",
+    "sweet",
+    "umami",
+    "lingering"
+   ],
+   "en": [
+    "Fans describe mildly sweet cream, then soft lingering umami",
+    "Reviews are split; one found it too close to Choan as koicha"
+   ],
+   "zh": [
+    "喜愛者形容先有淡甜奶香，再有柔和而持久的旨味",
+    "評價分歧；有人認為做濃茶時與長安太相似"
+   ],
+   "sources": [
+    "https://www.sazentea.com/en/products/p151-matcha-tenju.html"
+   ]
+  },
+  {
+   "brand": "marukyu",
+   "match": "Eiju",
+   "tags": [
+    "umami",
+    "creamy",
+    "mellow"
+   ],
+   "en": [
+    "Soft and creamy with plenty of umami"
+   ],
+   "zh": [
+    "柔和奶滑，旨味豐富"
+   ],
+   "sources": [
+    "https://www.sazentea.com/en/products/p153-matcha-eiju.html"
+   ]
+  },
+  {
+   "brand": "marukyu",
+   "match": "Chigi no Shiro",
+   "tags": [
+    "grassy",
+    "creamy",
+    "mellow",
+    "tart",
+    "floral"
+   ],
+   "en": [
+    "Soft and grassy with a creamy body and a touch of tartness",
+    "Light umami and delicate floral notes; well suited to usucha"
+   ],
+   "zh": [
+    "柔和帶青草香，口感奶滑並略帶酸",
+    "旨味輕盈、帶細緻花香；很適合做薄茶"
+   ],
+   "sources": [
+    "https://www.sazentea.com/en/products/p158-matcha-chigi-no-shiro.html",
+    "https://japanesetea.sg/prd/chigi-no-shiro-matcha-by-marukyu-koyamaen"
    ]
   },
   {
    "brand": "marukyu",
    "match": "Aoarashi",
    "tags": [
-    "astringent"
-   ],
-   "aroma": [],
-   "evidence": {
-    "astringent": [
-     "jeremyfoodie",
-     "ciao.kitchen",
-     "threads @senchamatcha"
-    ]
-   },
-   "zh": [
-    "評測一致提到帶苦澀感",
-    "有評測形容苦甜平衡、茶香清新，適合入門及日常",
-    "烘焙顯色好、性價比高"
+    "mellow",
+    "tart",
+    "floral"
    ],
    "en": [
-    "Reviews agree it has a bitter, astringent edge",
-    "One finds bitterness and sweetness balanced with a fresh aroma, good for daily use",
-    "Colours well in baking and is good value"
+    "Everyday grade: calm and mild, slightly tart and a little bitter",
+    "Popular for lattes; one review notes a floral aroma",
+    "Floral aroma (jasmine / hyacinth) noted by several reviewers; vegetal, nutty umami in the cup"
+   ],
+   "zh": [
+    "日常級別：溫和平順，略帶酸及少許苦味",
+    "常用於拿鐵；有評論提到花香",
+    "多位評論者提到花香（茉莉／風信子）；入口帶青菜香、堅果香及旨味"
    ],
    "sources": [
-    "https://jeremyfoodie.tw/marukyu-koyamaen-matcha/",
-    "https://ciao.kitchen/ultimate-matcha-review/",
-    "https://www.threads.com/@senchamatcha/post/DT1mV_slIab"
+    "https://sazentea.com/m/products/p160-matcha-aoarashi.html",
+    "https://japaneseselect.com/blogs/matcha/how-to-choose-marukyu-koyamaen-matcha",
+    "https://www.sazentea.com/en/products/p160-matcha-aoarashi.html"
+   ],
+   "aroma": [
+    "floral",
+    "aromatic"
    ]
   },
   {
@@ -164,39 +322,28 @@
    "match": "Isuzu",
    "tags": [
     "sweet",
-    "mellow",
-    "astringent"
-   ],
-   "aroma": [],
-   "evidence": {
-    "sweet": [
-     "jeremyfoodie",
-     "threads @senchamatcha"
-    ],
-    "mellow": [
-     "jeremyfoodie",
-     "threads @senchamatcha"
-    ],
-    "astringent": [
-     "jeremyfoodie",
-     "ciao.kitchen"
-    ]
-   },
-   "zh": [
-    "回甘、收尾溫和（兩篇一致）",
-    "帶輕微苦澀；有評測覺得偏淡並帶海苔香",
-    "常用於抹茶拿鐵及甜點"
+    "umami",
+    "rich",
+    "creamy"
    ],
    "en": [
-    "Sweet aftertaste and a gentle finish (two reviews agree)",
-    "A light bitterness; one review finds it thin with seaweed notes",
-    "Popular for lattes and desserts"
+    "Common choice for straight usucha / practice",
+    "Sweetness and umami with a slight bitter edge, bolder than Aoarashi",
+    "Creamy and sweet, a hint of vanilla; aroma described as sea breeze, spinach and wheatgrass"
+   ],
+   "zh": [
+    "常見的薄茶／茶道練習之選",
+    "甘味與旨味兼備，帶少許苦味，比青嵐更濃烈",
+    "奶滑帶甜、略有雲呢拿香；香氣被形容為海風、菠菜及小麥草"
    ],
    "sources": [
-    "https://jeremyfoodie.tw/marukyu-koyamaen-matcha/",
-    "https://ciao.kitchen/ultimate-matcha-review/",
-    "https://www.threads.com/@senchamatcha/post/DT1mV_slIab",
-    "https://www.threads.com/@matcha__rabbit/post/DXl5CdlH-ik"
+    "https://japaneseselect.com/blogs/matcha/how-to-choose-marukyu-koyamaen-matcha",
+    "https://narateacompany.com/blogs/news/which-matcha-should-i-buy-a-simple-guide-to-marukyu-koyamaen-matcha",
+    "https://www.sazentea.com/en/products/p159-matcha-isuzu.html"
+   ],
+   "aroma": [
+    "seaweed",
+    "grassy"
    ]
   },
   {
@@ -204,173 +351,783 @@
    "match": "Wako",
    "tags": [
     "sweet",
-    "astringent"
-   ],
-   "aroma": [],
-   "evidence": {
-    "sweet": [
-     "jeremyfoodie",
-     "sohu"
-    ],
-    "astringent": [
-     "jeremyfoodie",
-     "sohu"
-    ]
-   },
-   "zh": [
-    "評測一致：微苦之後回甘",
-    "有評測形容濃郁圓潤、茶香清雅、收尾乾淨",
-    "沖得太濃會偏苦並帶海苔味；適合入門"
+    "mellow",
+    "lingering",
+    "cocoa",
+    "nutty"
    ],
    "en": [
-    "Reviews agree: slight bitterness followed by a sweet aftertaste",
-    "One describes it as rich and round with an elegant aroma and clean finish",
-    "Too strong a mix turns bitter and seaweedy; beginner-friendly"
+    "A smoother upgrade: notable sweetness, very little bitterness",
+    "Long, lingering aftertaste",
+    "Dark chocolate and roasted-nut notes; reviewers mention a fragrant, seaweed-like aroma"
+   ],
+   "zh": [
+    "更順滑的進階選擇：甘味明顯、苦味極少",
+    "餘韻悠長",
+    "帶黑朱古力及烘焙堅果味；評論提到香氣濃郁、帶海苔香"
    ],
    "sources": [
-    "https://jeremyfoodie.tw/marukyu-koyamaen-matcha/",
-    "https://www.sohu.com/a/444432744_100007851"
+    "https://japaneseselect.com/blogs/matcha/how-to-choose-marukyu-koyamaen-matcha",
+    "https://www.sazentea.com/en/products/p156-matcha-wako.html"
+   ],
+   "aroma": [
+    "seaweed",
+    "aromatic"
    ]
   },
   {
    "brand": "marukyu",
    "match": "Yugen",
    "tags": [
-    "sweet"
-   ],
-   "aroma": [],
-   "evidence": {
-    "sweet": [
-     "jeremyfoodie",
-     "ciao.kitchen"
-    ]
-   },
-   "zh": [
-    "甘甜、回甘明顯（兩篇評測一致）",
-    "有評測形容順滑、幾乎不苦、香氣高雅；亦有評測提到輕微澀味及海苔香",
-    "抹茶拿鐵常見首選，烘焙顯色及吸水性佳"
+    "umami",
+    "rich",
+    "mellow",
+    "nutty",
+    "roasted"
    ],
    "en": [
-    "Sweet with a clear aftertaste (two reviews agree)",
-    "One finds it smooth, barely bitter and elegant; another notes slight astringency and seaweed",
-    "A common first pick for lattes; bakes well"
+    "A step up from Isuzu: rich umami, smooth mouthfeel",
+    "Peanut-like, toasted and nutty with light umami; holds up well in lattes"
+   ],
+   "zh": [
+    "比五十鈴高一級：旨味濃郁、口感順滑",
+    "似花生、帶烘焙堅果香及淡淡旨味；做拿鐵仍保留味道"
    ],
    "sources": [
-    "https://jeremyfoodie.tw/marukyu-koyamaen-matcha/",
-    "https://ciao.kitchen/ultimate-matcha-review/",
-    "https://www.threads.com/@matcha__rabbit/post/DXl5CdlH-ik"
+    "https://narateacompany.com/blogs/news/which-matcha-should-i-buy-a-simple-guide-to-marukyu-koyamaen-matcha",
+    "https://www.sazentea.com/en/products/p157-matcha-yugen.html"
+   ],
+   "aroma": [
+    "nutty",
+    "roasted"
    ]
   },
   {
    "brand": "marukyu",
-   "match": "Chigi no Shiro",
+   "match": "Kinrin",
    "tags": [
-    "sweet",
-    "umami"
-   ],
-   "aroma": [],
-   "evidence": {
-    "sweet": [
-     "jeremyfoodie",
-     "threads @senchamatcha"
-    ],
-    "umami": [
-     "jeremyfoodie",
-     "threads @senchamatcha"
-    ]
-   },
-   "zh": [
-    "甜味突出、帶旨味（兩篇一致）",
-    "有評測形容圓潤順滑；亦有人覺得入口略澀、層次豐富",
-    "做拿鐵更順口香甜"
+    "grassy",
+    "fruity",
+    "caramel",
+    "creamy",
+    "sweet"
    ],
    "en": [
-    "Sweetness stands out, with umami (two reviews agree)",
-    "One finds it round and smooth; another notes a slight initial astringency and layered taste",
-    "Smoother and sweeter as a latte"
+    "Retailer notes: edamame, citron and toffee-like sweetness",
+    "Smooth, silky and sweet; one reviewer describes a sweet, creamy scent"
+   ],
+   "zh": [
+    "零售商描述：毛豆、柚子及太妃糖般的甜香",
+    "順滑絲滑帶甜；有評論形容其香氣甜美奶香"
    ],
    "sources": [
-    "https://jeremyfoodie.tw/marukyu-koyamaen-matcha/",
-    "https://www.threads.com/@senchamatcha/post/DT1mV_slIab"
+    "https://narateacompany.com/collections/marukyu-koyamaen",
+    "https://www.sazentea.com/en/products/p155-matcha-kinrin.html"
+   ],
+   "aroma": [
+    "sweet",
+    "creamy"
+   ]
+  },
+  {
+   "brand": "marukyu",
+   "match": "Unkaku",
+   "tags": [
+    "rich",
+    "creamy",
+    "fresh",
+    "grassy",
+    "sweet"
+   ],
+   "en": [
+    "Rich, creamy and vibrant (retailer notes)",
+    "Creamy, grassy umami with a sweet finish; very fragrant when whisked, seaweed note at the end"
+   ],
+   "zh": [
+    "濃郁、奶滑而鮮明（零售商描述）",
+    "奶滑、帶青草旨味及回甘；刷茶時香氣濃郁，尾段帶海苔味"
+   ],
+   "sources": [
+    "https://japanesetea.sg/blog/tea-tasting-trying-out-the-unkaku-matcha-from-marukyu-koyamaen",
+    "https://www.sazentea.com/en/products/p154-matcha-unkaku.html"
+   ],
+   "aroma": [
+    "aromatic",
+    "seaweed"
    ]
   },
   {
    "brand": "marukyu",
    "match": "Wakatake",
-   "tags": [],
-   "aroma": [],
-   "evidence": {},
-   "zh": [
-    "有評測形容苦澀、帶海苔味",
-    "有網友覺得做拿鐵抹茶味太淡",
-    "多用於甜點、雪糕及刨冰等食品用途"
+   "tags": [
+    "fresh",
+    "creamy"
    ],
    "en": [
-    "One review finds it bitter and astringent with seaweed notes",
-    "One user found it too weak in a latte",
-    "Mostly used for desserts, ice cream and shaved ice"
+    "Latte / iced-drink grade: fresh, creamy, bittersweet",
+    "Bright green colour and strong flavour for the price"
+   ],
+   "zh": [
+    "拿鐵／冰飲級別：清新、奶滑、甘中帶苦",
+    "顏色翠綠，價錢相宜而味道濃"
    ],
    "sources": [
-    "https://ciao.kitchen/ultimate-matcha-review/",
-    "https://jeremyfoodie.tw/marukyu-koyamaen-matcha/",
-    "https://www.threads.com/@soul_of_mountain3/post/DXRgVpBj9mk"
+    "https://thingtesting.com/brands/marukyu-koyamaen-matcha/products",
+    "https://th.my-best.com/53937"
+   ]
+  },
+  {
+   "brand": "yamamasa",
+   "match": "さみどり",
+   "tags": [
+    "sweet",
+    "grassy",
+    "seaweed",
+    "floral",
+    "umami",
+    "creamy"
+   ],
+   "en": [
+    "Good value; balanced astringency with a nice sweetness",
+    "Some find deep vegetal notes, toasted-seaweed umami and a light floral touch",
+    "Roasted-seaweed (nori) aroma; rich umami, soft creaminess, muted bitterness"
+   ],
+   "zh": [
+    "性價比高；澀味平衡、帶甜味",
+    "有評論指有濃厚青菜香、烤海苔般旨味及淡淡花香",
+    "帶烤海苔香氣；旨味濃、口感柔滑、苦味低"
+   ],
+   "sources": [
+    "https://thesteepingroom.com/products/samidori-matcha-by-yamamasa-koyamaen",
+    "https://japanheartfulstore.com/blogs/matcha-guide/10-best-matcha-powder-brands-in-2026-tested-reviewed",
+    "https://www.sazentea.com/en/products/p825-matcha-samidori.html"
+   ],
+   "aroma": [
+    "seaweed"
    ]
   },
   {
    "brand": "yamamasa",
    "match": "小倉山",
    "tags": [
-    "rich"
-   ],
-   "aroma": [],
-   "evidence": {
-    "rich": [
-     "threads @soul_of_mountain3",
-     "threads @matcha__rabbit"
-    ]
-   },
-   "zh": [
-    "茶味濃、做拿鐵不易被奶壓過（兩則貼文一致）",
-    "有網友提到青草韻味較強",
-    "有食譜分享形容苦韻和海苔香與牛奶很搭"
+    "sweet",
+    "mellow",
+    "creamy",
+    "grassy",
+    "nutty"
    ],
    "en": [
-    "Strong matcha flavour that holds up in lattes (two posts agree)",
-    "One user notes a strong grassy character",
-    "A recipe post says its bitterness and seaweed notes pair well with milk"
+    "Mild and sweet, creamy full body, delicate",
+    "Light grassy note; opinions differ on bitterness",
+    "Mostly nutty / toasted, sweet and smooth; several notice a seaweed (oceanic) aroma"
+   ],
+   "zh": [
+    "溫和帶甜，奶滑飽滿而細緻",
+    "帶輕微青草味；對苦味的評價不一",
+    "多數評論指帶堅果／烘焙香、甜而順滑；數人提到海苔般香氣"
    ],
    "sources": [
-    "https://www.threads.com/@soul_of_mountain3/post/DXRgVpBj9mk",
-    "https://www.threads.com/@matcha__rabbit/post/DXl5CdlH-ik",
-    "https://www.dcard.tw/f/food/p/256962572"
+    "https://sazentea.com/en/products/p823-matcha-ogurayama.html",
+    "https://www.sazentea.com/en/products/p823-matcha-ogurayama.html"
+   ],
+   "aroma": [
+    "nutty",
+    "seaweed"
    ]
   },
   {
    "brand": "yamamasa",
    "match": "松風",
    "tags": [
-    "rich"
-   ],
-   "aroma": [],
-   "evidence": {
-    "rich": [
-     "threads @soul_of_mountain3",
-     "threads @matcha__rabbit"
-    ]
-   },
-   "zh": [
-    "茶味濃郁明顯（兩則貼文一致）",
-    "有網友推薦加糖拿鐵用，價錢接近若竹但風味更足",
-    "有網友提到青草韻味較強"
+    "cocoa",
+    "roasted",
+    "fruity",
+    "creamy"
    ],
    "en": [
-    "Strong, pronounced matcha flavour (two posts agree)",
-    "Recommended for sweetened lattes; priced like Wakatake but more flavourful",
-    "One user notes a strong grassy character"
+    "Entry grade, bold: dark chocolate, coffee and citrus-peel notes",
+    "Astringent, little umami; some find it roasty / bitter (best in lattes)"
+   ],
+   "zh": [
+    "入門級、味道濃烈：黑朱古力、咖啡及柑橘皮香",
+    "澀味較重、旨味少；有人覺得帶焙炒苦味（較適合拿鐵）"
    ],
    "sources": [
-    "https://www.threads.com/@soul_of_mountain3/post/DXRgVpBj9mk",
-    "https://www.threads.com/@matcha__rabbit/post/DXl5CdlH-ik"
+    "https://www.thesteepingroom.com/products/matsukaze-matcha-by-yamamasa-koyamaen-30-gram-tin-or-100-gram-bag",
+    "https://sazentea.com/en/products/p826-matcha-matsukaze.html"
+   ]
+  },
+  {
+   "brand": "yamamasa",
+   "match": "四方の薫",
+   "tags": [
+    "creamy",
+    "sweet",
+    "mellow"
+   ],
+   "en": [
+    "Well-rounded, creamy usucha with sweetness that builds",
+    "Mild; some reviewers find it underwhelming but good for beginners"
+   ],
+   "zh": [
+    "圓潤奶滑的薄茶，甜味愈飲愈明顯",
+    "味道溫和；有評論覺得平淡，但適合初學者"
+   ],
+   "sources": [
+    "https://www.sazentea.com/en/products/p824-matcha-yomo-no-kaori.html"
+   ]
+  },
+  {
+   "brand": "yamamasa",
+   "match": "式部の昔",
+   "tags": [
+    "creamy",
+    "sweet",
+    "umami",
+    "nutty"
+   ],
+   "en": [
+    "Full-bodied, very creamy and sweet with toasted-seed notes",
+    "Praised for umami; one reviewer felt the taste didn't match its looks"
+   ],
+   "zh": [
+    "醇厚、非常奶滑而甘甜，帶烤種籽香",
+    "旨味獲讚賞；亦有評論認為味道不及外觀出色"
+   ],
+   "sources": [
+    "https://sazentea.com/m/products/p822-matcha-shikibu-no-mukashi.html"
+   ]
+  },
+  {
+   "brand": "yamamasa",
+   "match": "天王山",
+   "tags": [
+    "rich",
+    "roasted",
+    "umami"
+   ],
+   "en": [
+    "Koicha grade: very flavourful and intense with toasty notes",
+    "One reviewer noted some bitterness"
+   ],
+   "zh": [
+    "濃茶級別：味道濃烈飽滿，帶烘焙香",
+    "有評論提到少許苦味"
+   ],
+   "sources": [
+    "https://sazentea.com/en/products/p820-matcha-tennouzan.html"
+   ]
+  },
+  {
+   "brand": "yamamasa",
+   "match": "星雲",
+   "tags": [
+    "creamy",
+    "sweet",
+    "rich"
+   ],
+   "en": [
+    "Intense yet velvety koicha, creamy and sweet",
+    "Lighter and sweeter than Tennouzan"
+   ],
+   "zh": [
+    "濃烈而絲滑的濃茶，奶滑甘甜",
+    "比天王山更輕盈、更甜"
+   ],
+   "sources": [
+    "https://www.sazentea.com/en/products/p819-matcha-seiun.html"
+   ]
+  },
+  {
+   "brand": "hatoya",
+   "match": "Roasted Matcha Ichi",
+   "tags": [
+    "roasted",
+    "umami"
+   ],
+   "en": [
+    "Roasted flavour, somewhat astringent, clear umami",
+    "Use a generous amount (6-8 g) to match Hatoya's café lattes"
+   ],
+   "zh": [
+    "焙炒香明顯，略帶澀味，旨味清晰",
+    "要做到店內拿鐵的味道，需用較多份量（6-8 克）"
+   ],
+   "sources": [
+    "https://shop.app/products/7296515047499/roasted-matcha-ichi"
+   ]
+  },
+  {
+   "brand": "hatoya",
+   "match": "Matcha Ichi",
+   "tags": [
+    "light",
+    "grassy",
+    "mellow"
+   ],
+   "en": [
+    "Okumidori + Samidori blend: light, airy and earthy",
+    "Pairs well with milk with no bitter aftertaste; some use extra powder"
+   ],
+   "zh": [
+    "奧綠與早綠拼配：輕盈、帶泥土香",
+    "與牛奶很搭、沒有苦澀餘韻；有人會加多些粉"
+   ],
+   "sources": [
+    "https://shop.app/products/7296515014731/matcha-ichi"
+   ]
+  },
+  {
+   "brand": "horii",
+   "match": "成里乃",
+   "tags": [
+    "creamy",
+    "umami",
+    "rich",
+    "mellow"
+   ],
+   "en": [
+    "Single-cultivar: smooth, creamy, full-bodied umami",
+    "Negligible bitterness or astringency; rich aroma"
+   ],
+   "zh": [
+    "單一品種：順滑奶滑、旨味飽滿",
+    "幾乎沒有苦澀味，香氣濃郁"
+   ],
+   "sources": [
+    "https://www.rockysmatcha.com/products/rockys-matcha-single-cultivar-narino-matcha-20g",
+    "https://imbibemagazine.com/?p=102896"
+   ]
+  },
+  {
+   "brand": "horii",
+   "match": "縣の白",
+   "tags": [
+    "light",
+    "umami",
+    "sweet",
+    "mellow"
+   ],
+   "en": [
+    "Refined and light with a sweetish aftertaste",
+    "Smooth umami, moderate astringency; richer when made as koicha"
+   ],
+   "zh": [
+    "細緻輕盈，回甘",
+    "旨味順滑、澀味適中；做濃茶時更濃郁"
+   ],
+   "sources": [
+    "https://sazentea.com/en/products/p336-matcha-agata-no-shiro.html",
+    "https://imbibemagazine.com/?p=102896"
+   ]
+  },
+  {
+   "brand": "horii",
+   "match": "宇治昔",
+   "tags": [
+    "rich",
+    "roasted",
+    "umami"
+   ],
+   "en": [
+    "Strong and full-bodied with toasted-grain notes",
+    "Retailer calls it bitterish; a customer found no bitterness"
+   ],
+   "zh": [
+    "濃烈飽滿，帶烤穀物香",
+    "零售商形容略苦，但有顧客覺得不苦"
+   ],
+   "sources": [
+    "https://sazentea.com/en/products/p337-matcha-uji-mukashi.html"
+   ]
+  },
+  {
+   "brand": "kanbayashi",
+   "match": "早摘昔",
+   "tags": [
+    "nutty",
+    "creamy",
+    "umami",
+    "cocoa",
+    "seaweed"
+   ],
+   "en": [
+    "Nutty and creamy (hazelnut), cocoa / dark chocolate",
+    "Oceanic, herbal umami; most find little bitterness"
+   ],
+   "zh": [
+    "堅果香（榛子）、奶滑，帶可可／黑朱古力味",
+    "帶海洋感及草本旨味；多數人覺得苦味很少"
+   ],
+   "sources": [
+    "https://www.sazentea.com/en/products/p1594-koicha-sazumimukashi.html"
+   ]
+  },
+  {
+   "brand": "kanbayashi",
+   "match": "祖母昔",
+   "tags": [
+    "creamy",
+    "sweet",
+    "nutty"
+   ],
+   "en": [
+    "Creamy, custard-like, with no bitterness",
+    "Recommended for koicha and lattes; froths poorly as usucha"
+   ],
+   "zh": [
+    "奶滑似吉士，沒有苦味",
+    "推薦做濃茶及拿鐵；做薄茶不易起泡"
+   ],
+   "sources": [
+    "https://www.sazentea.com/en/products/p1592-koicha-babamukashi.html"
+   ]
+  },
+  {
+   "brand": "kanbayashi",
+   "match": "松風昔",
+   "tags": [
+    "nutty",
+    "roasted",
+    "creamy",
+    "umami"
+   ],
+   "en": [
+    "Toasty-nutty and creamy; reviews mixed on bitterness",
+    "Several reviewers like it best in lattes"
+   ],
+   "zh": [
+    "帶烘焙堅果香、奶滑；對苦味評價不一",
+    "多位評論者認為做拿鐵最好"
+   ],
+   "sources": [
+    "https://www.sazentea.com/en/products/p1596-koicha-matsukazemukashi.html"
+   ]
+  },
+  {
+   "brand": "kanbayashi",
+   "match": "初昔",
+   "tags": [
+    "creamy",
+    "cocoa",
+    "rich",
+    "nutty"
+   ],
+   "en": [
+    "Very creamy (\"like double cream\") with dark chocolate / cacao notes",
+    "Best as koicha; loses intensity as usucha"
+   ],
+   "zh": [
+    "非常奶滑（「像重忌廉」），帶黑朱古力／可可味",
+    "最適合做濃茶；做薄茶味道較淡"
+   ],
+   "sources": [
+    "https://www.sazentea.com/en/products/p1590-koicha-hatsumukashi.html"
+   ]
+  },
+  {
+   "brand": "kanbayashi",
+   "match": "後昔",
+   "tags": [
+    "creamy",
+    "umami",
+    "cocoa"
+   ],
+   "en": [
+    "Milk-custard creaminess, savoury umami and dark-chocolate sweetness",
+    "Little bitterness; pleasant light astringency as usucha"
+   ],
+   "zh": [
+    "似牛奶吉士般奶滑，旨味鮮明並帶黑朱古力甜香",
+    "苦味少；做薄茶時帶宜人的輕微澀味"
+   ],
+   "sources": [
+    "https://www.sazentea.com/en/products/p1591-koicha-atomukashi.html"
+   ]
+  },
+  {
+   "brand": "kanbayashi",
+   "match": "琵琶の白",
+   "tags": [
+    "nutty",
+    "creamy",
+    "sweet",
+    "cocoa"
+   ],
+   "en": [
+    "Nutty (cashew), creamy and sweet with chocolate notes",
+    "Many find no bitterness; popular everyday usucha and latte"
+   ],
+   "zh": [
+    "堅果香（腰果）、奶滑甘甜，帶朱古力味",
+    "很多人覺得不苦；日常薄茶及拿鐵都受歡迎"
+   ],
+   "sources": [
+    "https://www.sazentea.com/en/products/p1600-usucha-biwa-no-shiro.html"
+   ]
+  },
+  {
+   "brand": "kanbayashi",
+   "match": "綾の森",
+   "tags": [
+    "nutty",
+    "creamy",
+    "cocoa",
+    "grassy"
+   ],
+   "en": [
+    "Nutty and creamy with cocoa and pistachio notes",
+    "Mild bitterness; affordable everyday latte matcha"
+   ],
+   "zh": [
+    "堅果香、奶滑，帶可可及開心果味",
+    "苦味輕微；平價日常拿鐵之選"
+   ],
+   "sources": [
+    "https://www.sazentea.com/en/products/p1602-usucha-aya-no-mori.html"
+   ]
+  },
+  {
+   "brand": "kanbayashi",
+   "match": "龍の影",
+   "tags": [
+    "grassy",
+    "nutty",
+    "light"
+   ],
+   "en": [
+    "Reviews mixed: smooth for some, bitter and astringent for others",
+    "Most suggest using it in lattes"
+   ],
+   "zh": [
+    "評價分歧：有人覺得順滑，有人覺得苦澀",
+    "多數人建議用來做拿鐵"
+   ],
+   "sources": [
+    "https://www.sazentea.com/en/products/p1603-usucha-ryo-no-kage.html"
+   ]
+  },
+  {
+   "brand": "giontsujiri",
+   "match": "京昔",
+   "tags": [
+    "umami",
+    "sweet",
+    "mellow"
+   ],
+   "en": [
+    "Not bitter, with noticeable umami and sweetness",
+    "Holds its flavour well in milk"
+   ],
+   "zh": [
+    "不苦，旨味及甘味明顯",
+    "加入牛奶後依然味道突出"
+   ],
+   "sources": [
+    "https://shop.app/products/8159294292140/kyo-mukashi"
+   ]
+  },
+  {
+   "brand": "giontsujiri",
+   "match": "清風",
+   "tags": [
+    "umami",
+    "rich"
+   ],
+   "en": [
+    "Mellow, rich umami and deep body; lovely deep green and good froth"
+   ],
+   "zh": [
+    "旨味醇厚、層次深，顏色濃綠、容易起泡"
+   ],
+   "sources": [
+    "https://aumo.jp/articles/3606572"
+   ]
+  },
+  {
+   "brand": "hoshino",
+   "match": "星の露",
+   "tags": [
+    "aromatic",
+    "sweet"
+   ],
+   "en": [
+    "Deep aroma and an elegant sweetness; often served at tea gatherings"
+   ],
+   "zh": [
+    "香氣深遠、甘味優雅；常見於茶會"
+   ],
+   "sources": [
+    "https://www.tsunagujapan.com/zh-hant/recommended-japanese-matcha-powder/"
+   ]
+  },
+  {
+   "brand": "yamamasa",
+   "match": "茶寿の昔",
+   "tags": [
+    "roasted",
+    "nutty",
+    "cocoa",
+    "rich"
+   ],
+   "aroma": [
+    "roasted",
+    "nutty"
+   ],
+   "en": [
+    "Koicha grade: pumpkin seed, coffee bean, roasted barley and cocoa notes",
+    "Opinions split - one reviewer found it very bitter"
+   ],
+   "zh": [
+    "濃茶級別：帶南瓜籽、咖啡豆、焙炒大麥及可可味",
+    "評價分歧，有人覺得非常苦"
+   ],
+   "sources": [
+    "https://www.sazentea.com/en/products/p816-matcha-chajyu-no-mukashi.html"
+   ]
+  },
+  {
+   "brand": "yamamasa",
+   "match": "香寿賀の昔",
+   "tags": [
+    "roasted",
+    "creamy",
+    "sweet",
+    "lingering"
+   ],
+   "aroma": [
+    "roasted"
+   ],
+   "en": [
+    "Toasted, coffee-like and toasted-rice notes with a long, mellow finish",
+    "Creamy and sweet as koicha"
+   ],
+   "zh": [
+    "帶烘焙、咖啡及炒米香，餘韻悠長圓潤",
+    "做濃茶時奶滑帶甜"
+   ],
+   "sources": [
+    "https://www.sazentea.com/en/products/p817-matcha-kasuga-no-mukashi.html"
+   ]
+  },
+  {
+   "brand": "yamamasa",
+   "match": "先陣の昔",
+   "tags": [
+    "nutty",
+    "roasted",
+    "rich"
+   ],
+   "aroma": [
+    "nutty"
+   ],
+   "en": [
+    "Entry koicha: full-bodied with toasted-seed, nutty notes",
+    "One reviewer found the nuttiness a little overwhelming"
+   ],
+   "zh": [
+    "入門濃茶：醇厚，帶烤種籽及堅果香",
+    "有評論覺得堅果味略為過強"
+   ],
+   "sources": [
+    "https://www.sazentea.com/en/products/p821-matcha-senjin-no-mukashi.html"
+   ]
+  },
+  {
+   "brand": "kanbayashi",
+   "match": "ゆずり葉昔",
+   "tags": [
+    "nutty",
+    "grassy",
+    "creamy",
+    "umami"
+   ],
+   "aroma": [
+    "floral",
+    "seaweed"
+   ],
+   "en": [
+    "Floral scent, with a marine note when whisked",
+    "Nutty, creamy, brothy umami; slight bitterness for some; liked in lattes"
+   ],
+   "zh": [
+    "帶花香，刷茶時有海洋氣息",
+    "堅果香、奶滑、似高湯的旨味；部分人覺得略苦；做拿鐵受歡迎"
+   ],
+   "sources": [
+    "https://www.sazentea.com/en/products/p1599-usucha-yuzuriha-mukashi.html"
+   ]
+  },
+  {
+   "brand": "kanbayashi",
+   "match": "極昔",
+   "tags": [
+    "creamy",
+    "grassy",
+    "sweet",
+    "lingering"
+   ],
+   "aroma": [
+    "pine",
+    "seaweed"
+   ],
+   "en": [
+    "Pine and sea aroma",
+    "Silky, earthy and woodsy with a long sweet finish and no bitterness"
+   ],
+   "zh": [
+    "帶松木及海洋香氣",
+    "絲滑、帶泥土及木質香，回甘悠長、不苦"
+   ],
+   "sources": [
+    "https://www.sazentea.com/en/products/p1597-usucha-gokumukashi.html"
+   ]
+  },
+  {
+   "brand": "kanbayashi",
+   "match": "好の白",
+   "tags": [
+    "sweet",
+    "creamy",
+    "nutty",
+    "mellow"
+   ],
+   "aroma": [
+    "floral",
+    "sweet"
+   ],
+   "en": [
+    "Sweet, lightly floral, creamy scent when whisked",
+    "Sweet cream / vanilla flavour; some find a toasted-cashew nuttiness"
+   ],
+   "zh": [
+    "刷茶後香氣甜美、帶淡淡花香及奶香",
+    "味道似甜忌廉／雲呢拿；有人嚐到烤腰果香"
+   ],
+   "sources": [
+    "https://www.sazentea.com/en/products/p1598-usucha-konomi-no-shiro.html"
+   ]
+  },
+  {
+   "brand": "kanbayashi",
+   "match": "万代昔",
+   "tags": [
+    "sweet",
+    "nutty",
+    "mellow",
+    "light"
+   ],
+   "aroma": [],
+   "en": [
+    "Light, sweet and nutty with no bitterness",
+    "Delicate - one reviewer prefers it iced with honey rather than in milk"
+   ],
+   "zh": [
+    "清淡、帶甜及堅果香，不苦",
+    "味道細緻，有人建議加蜜糖做冰飲而非加奶"
+   ],
+   "sources": [
+    "https://www.sazentea.com/en/products/p1601-usucha-mozumukashi.html"
    ]
   }
  ]
