@@ -825,7 +825,9 @@
       else if (it.regular && !old.regular) msg = T("n_sale", { p: money(it.price, it.currency), r: money(it.regular, it.currency) });
       else if (old.price && it.price && it.price < old.price) msg = T("n_drop", { o: money(old.price, it.currency), p: money(it.price, it.currency) });
       if (!msg) continue;
-      show(`${brandName(brandById(it.brand))}: ${it.product}`, `${msg}${it.variant ? " · " + it.variant : ""}`, it.url, it.image, it.id);
+      const { base, size } = splitSize(it);   // same Chinese / English name and size label as the cards
+      const name = zhName({ brand: it.brand, name: base, sizes: [it] });
+      show(`${brandName(brandById(it.brand))}: ${name}`, `${msg}${size ? " · " + sizeLabel(size) : ""}`, it.url, it.image, it.id);
     }
   }
 
@@ -961,6 +963,8 @@
     $("#events").innerHTML = `<li class="empty">${esc(T("load_fail"))} (${esc(err.message)})</li>`;
   });
   setInterval(() => load().catch(() => {}), (CFG.refreshMinutes || 5) * 60 * 1000);
+  // test hook: with ?mwtest in the address, window.__mwLoad() runs the 5-minute refresh immediately
+  if (/[?&]mwtest\b/.test(location.search)) window.__mwLoad = () => load();
   setInterval(() => {
     const u = $("#updated"); if (u && state.updated) u.textContent = T("updated", { t: ago(state.updated) });
     const n = $("#next-sync"); if (n) n.textContent = nextSync();
