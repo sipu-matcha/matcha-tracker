@@ -355,28 +355,74 @@ def telegram_text(b, evs):
     return "\n".join(lines)
 
 
+TG_WELCOME_VERSION = 2
+TG_OLD_WELCOME_MARK = "Matcha Watch 抹茶補貨通知"   # text of the first auto-generated welcome (replaced by version 2)
+TG_WELCOME = (
+    "歡迎來到 Sipu Matcha！🍵\n"
+    "這裡為你整理各大茶舖官網的抹茶補貨、新品及優惠資訊。\n\n"
+    "本帳號獨立營運，與任何茶舖無關聯。價格及庫存請以官網資訊為準。如發現資訊有誤，歡迎留言或私訊告訴我！\n\n"
+    "歡迎追蹤 @sipu.matcha，掌握最新抹茶資訊及欣賞我的藝術創作。🎨\n\n"
+    "Welcome to Sipu Matcha! 🍵\n"
+    "Find matcha restocks, new releases and deals gathered from tea shops’ official websites.\n\n"
+    "Independently run and not affiliated with any shop. Please check official websites for current prices and availability. "
+    "Spot an error? Let me know in a comment or DM!\n\n"
+    "Follow @sipu.matcha for the latest matcha updates and my art. 🎨\n\n"
+    '🌐 <a href="https://sipu-matcha.github.io/matcha-tracker/">抹茶情報網站 · Matcha Tracker</a>\n'
+    '📸 <a href="https://www.instagram.com/sipu.matcha/">Instagram · @sipu.matcha</a>\n'
+    '💬 <a href="https://www.threads.net/@sipu.matcha">Threads · @sipu.matcha</a>'
+)
+
+
 def telegram_welcome():
-    """Post one intro message the first time the Telegram secrets work; proves the setup without waiting for a restock."""
+    """Channel intro: post the welcome once, pin it, and remove the older auto-generated welcome.
+    Pinning / deleting need the bot's admin rights; until they work this retries on each run (cheap), then stops."""
     tg_token, tg_chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
-    state = load("telegram.json", {})
-    if not (tg_token and tg_chat) or state.get("welcomed_chat") == tg_chat:
+    if not (tg_token and tg_chat):
         return
-    text = ("<b>Matcha Watch 抹茶補貨通知</b>\n"
-            "日本人氣抹茶茶舖的補貨、新品及優惠，約每 30 分鐘檢查一次，有變動即在此發佈。\n"
-            "Restocks, new releases and sales from popular Japanese matcha shops, checked about every 30 minutes.\n\n"
-            "非官方追蹤，與任何茶舖無關；價格及庫存或有出錯，購買前請以官網為準。\n"
-            "Unofficial, not affiliated with any shop. Always check the official site before buying.\n\n"
-            f'<a href="{SITE_URL}">Matcha Watch</a>')
+    api = f"https://api.telegram.org/bot{tg_token}/"
+    state = load("telegram.json", {})
+    if state.get("chat") not in (None, tg_chat) or state.get("welcomed_chat") not in (None, tg_chat):
+        state = {}                                    # a different channel: start over
+    changed = False
     try:
-        r = requests.post(f"https://api.telegram.org/bot{tg_token}/sendMessage", timeout=20, json={
-            "chat_id": tg_chat, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True})
-        if r.ok:
-            save("telegram.json", {"welcomed_chat": tg_chat, "welcomed_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat()})
-            print("  telegram: welcome message posted")
-        else:
-            print("  telegram welcome failed:", r.status_code, r.json().get("description", "")[:120] if r.headers.get("content-type", "").startswith("application/json") else "")
+        if state.get("welcome_v", 1 if state.get("welcomed_chat") else 0) < TG_WELCOME_VERSION or not state.get("welcome_id"):
+            r = requests.post(api + "sendMessage", timeout=20, json={"chat_id": tg_chat, "text": TG_WELCOME, "parse_mode": "HTML",
+                                                                   "disable_web_page_preview": True})
+            if not r.ok:
+                print("  telegram welcome failed:", r.status_code, r.text[:160])
+                return
+            state.update({"chat": tg_chat, "welcome_v": TG_WELCOME_VERSION, "welcome_id": r.json()["result"]["message_id"],
+                          "pinned": False, "old_deleted": False,
+                          "welcomed_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat()})
+            changed = True
+            print("  telegram: welcome posted")
+        if not state.get("pinned"):
+            r = requests.post(api + "pinChatMessage", timeout=20, json={"chat_id": tg_chat, "message_id": state["welcome_id"],
+                                                                      "disable_notification": True})
+            if r.ok:
+                state["pinned"] = True; changed = True
+                print("  telegram: welcome pinned")
+            else:
+                print("  telegram pin not allowed yet (give the bot 'Edit messages' / 'Pin messages'):", r.text[:120])
+        if not state.get("old_deleted") and tg_chat.startswith("@"):
+            # find the old auto-generated welcome on the channel's public page (t.me/s/<name>) and delete it
+            page = requests.get(f"https://t.me/s/{tg_chat[1:]}", timeout=20, headers={"User-Agent": "Mozilla/5.0"}).text
+            old_ids = [int(m.group(1)) for m in re.finditer(r'data-post="[^/"]+/(\d+)"(.{0,6000}?)</div>\s*</div>', page, re.S)
+                       if TG_OLD_WELCOME_MARK in m.group(2) and int(m.group(1)) != state.get("welcome_id")]
+            ok = True
+            for mid in old_ids:
+                r = requests.post(api + "deleteMessage", timeout=20, json={"chat_id": tg_chat, "message_id": mid})
+                if r.ok:
+                    print("  telegram: old welcome removed", mid)
+                else:
+                    ok = False
+                    print("  telegram delete not allowed yet (give the bot 'Delete messages'):", r.text[:120])
+            if ok:
+                state["old_deleted"] = True; changed = True
     except Exception as ex:
         print("  telegram welcome failed:", ex)
+    if changed:
+        save("telegram.json", state)
 
 
 def notify(new_events):
