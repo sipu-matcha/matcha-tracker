@@ -11,15 +11,15 @@ TASTE = [
     ("umami", r"umami|旨味|旨み|うま味|うまみ|savou?ry|出汁|だし"),
     ("sweet", r"sweet(?!ened)|甘味|甘み|甘い|甘さ|甘香"),
     ("mellow", r"mellow|smooth|mild|soft|gentle|まろやか|円やか|柔らか|やわらか|穏やか|口当たり"),
-    ("rich", r"rich|full[- ]bodied|deep|bold|intense|濃厚|コク|こく|深み|ふくよか|重厚|しっかり"),
-    ("light", r"\blight\b|delicate|軽やか|あっさり|すっきり|清涼"),
-    ("fresh", r"refreshing|fresh|crisp|bright|vibrant|爽やか|さわやか|清々し|清らか|すがすがし"),
+    ("rich", r"\brich\b|full[- ]bodied|deep (flavou?r|taste|umami)|\bbold\b|intense|濃厚|コク|こく|深み|ふくよか|重厚|しっかり"),
+    ("light", r"light[- ]bodied|light (taste|flavou?r)|\bdelicate\b|軽やか|あっさり|清涼"),
+    ("fresh", r"refreshing|fresh (taste|flavou?r|aroma|finish)|\bcrisp\b|爽やか|さわやか|清々し|清らか|すがすがし"),
     ("nutty", r"nutty|\bnuts?\b|ナッツ|香ばし|chestnut|栗|almond|cashew"),
     ("seaweed", r"seaweed|nori|marine|ocean|海苔|青のり|磯"),
     ("grassy", r"grass|vegetal|herb|spinach|green bean|spring vegetables|若葉|青葉|新緑|青々|草"),
     ("floral", r"floral|flower|blossom|華やか|花のよう|花の香"),
     ("creamy", r"cream|milky|velvet|buttery|クリーミー|とろり|とろみ"),
-    ("roasted", r"roast|toast|焙|火入れ|ほうじ"),
+    ("roasted", r"roast(ed|y)? (flavou?r|aroma|note|taste)|toast|ほうじ|焙煎|焙じ|香ばし"),
     ("fruity", r"fruit|berry|フルーティ|果実"),
     ("cocoa", r"cocoa|chocolate|カカオ|ココア"),
     ("sesame", r"sesame|ごま|胡麻"),
@@ -41,11 +41,32 @@ USE = [
 ]
 
 
+# colour and production words that look like taste words ("deep green", "bright colour", 火入れ firing, 焙炉 drying)
+NOT_TASTE = (r"(bright|deep|vivid|vibrant|brilliant|rich|dark|light)\s+(jade\s+|emerald\s+|vivid\s+)?(green|colou?r|hue)"
+             r"|鮮やかな(緑|色|翠)|色鮮やか|深い(緑|色)|濃い(緑|色)|濃緑|緑色|火入れ|焙炉|仕上げ焙")
+# opposite pairs: keep the one the description mentions more; on a tie keep neither
+OPPOSITES = [("rich", "light"), ("fresh", "roasted")]
+MAX_FLAVOUR = 4
+
+
 def taste(text):
     t = (text or "").lower()
     if not t.strip():
         return {}
-    tags = [k for k, p in TASTE if re.search(p, t)]
+    t = re.sub(NOT_TASTE, " ", t)
+    score = {k: len(re.findall(p, t)) for k, p in TASTE}
+    for a, b in OPPOSITES:
+        if score[a] and score[b]:
+            if score[a] > score[b]:
+                score[b] = 0
+            elif score[b] > score[a]:
+                score[a] = 0
+            else:
+                score[a] = score[b] = 0
+    order = [k for k, _ in TASTE]
+    flavour = [k for k in order if score[k] and k != "aromatic"]
+    flavour = sorted(sorted(flavour, key=lambda k: -score[k])[:MAX_FLAVOUR], key=order.index)   # top 4, display order
+    tags = flavour + (["aromatic"] if score["aromatic"] else [])
     if re.search(LOW_BITTER, t):
         tags.append("bitter_low")
     elif re.search(BITTER, t):

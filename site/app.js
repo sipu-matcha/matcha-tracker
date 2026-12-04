@@ -340,6 +340,17 @@
     return parts.length ? `<p class="notes-src">${esc(parts.join(" · "))}</p>` : "";
   }
 
+  // Keep taste notes consistent: fragrance is an aroma, opposites can't both be true, and at most 4 flavours
+  function tidyTaste(tags, aroma) {
+    let flavour = tags.filter((k) => !k.startsWith("bitter") && k !== "aromatic");
+    for (const [x, y] of [["rich", "light"], ["fresh", "roasted"]]) {
+      if (flavour.includes(x) && flavour.includes(y)) flavour = flavour.filter((k) => k !== x && k !== y);
+    }
+    const ar = [...aroma];
+    if (tags.includes("aromatic") && !ar.includes("aromatic")) ar.push("aromatic");
+    return { flavour: flavour.slice(0, 4), aroma: ar.slice(0, 4) };
+  }
+
   function tasteBlock(g) {
     let t = g.sizes.find((s) => s.taste && (s.taste.tags?.length || s.taste.use?.length))?.taste;
     if (!t?.use?.length) {   // fall back to what the product name itself says
@@ -356,12 +367,19 @@
     const li = [];
     // Flavour: user reviews first; the shop's own description only when there are no reviews
     if (rv?.tags?.length) {
-      li.push(noteCard(T("t_flavour"), rv.tags.map((k) => L.tags[k] || k), "rv", "flavour"));
-      if (rv.aroma?.length) li.push(noteCard(T("t_aroma"), rv.aroma.map((k) => (L.aromas || {})[k] || L.tags[k] || k), "rv", "aroma"));
+      const { flavour, aroma } = tidyTaste(rv.tags, rv.aroma || []);
+      if (flavour.length) li.push(noteCard(T("t_flavour"), flavour.map((k) => L.tags[k] || k), "rv", "flavour"));
+      if (aroma.length) li.push(noteCard(T("t_aroma"), aroma.map((k) => (L.aromas || {})[k] || L.tags[k] || k), "rv", "aroma"));
     } else {
-      const tags = (t?.tags || []).filter((k) => !k.startsWith("bitter"));
+      // shop-description tags: opposites can't both be true, keep at most 4, and fragrance belongs under aroma
+      let tags = (t?.tags || []).filter((k) => !k.startsWith("bitter") && k !== "aromatic");
+      for (const [x, y] of [["rich", "light"], ["fresh", "roasted"]]) {
+        if (tags.includes(x) && tags.includes(y)) tags = tags.filter((k) => k !== x && k !== y);
+      }
+      tags = tags.slice(0, 4);
       const bitter = (t?.tags || []).find((k) => k.startsWith("bitter"));
       if (tags.length) li.push(noteCard(T("t_flavour"), tags.map((k) => L.tags[k] || k), "off", "flavour"));
+      if ((t?.tags || []).includes("aromatic")) li.push(noteCard(T("t_aroma"), [(L.aromas || {}).aromatic || L.tags.aromatic], "off", "aroma"));
       if (bitter) li.push(noteCard(T("t_bitter"), [T(bitter)], "off", "bitter"));
     }
     if (t?.use?.length) li.push(noteCard(T("t_use"), t.use.map((k) => L.uses[k] || k), "off", "use"));
