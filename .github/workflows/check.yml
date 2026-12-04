@@ -79,6 +79,8 @@ jobs:
           rm -rf _public && cp -r site _public
           rm -f _public/price.html _public/price.js
           rm -f _public/data/price_history.json _public/data/price_log.json _public/data/resale.json
+      - name: Search-engine and AI-readable pages (stock.html, sitemap.xml, llms.txt)
+        run: python scraper/seo.py _public
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
