@@ -649,3 +649,4 @@ html { scrollbar-color: var(--line-strong) transparent; }
   .rail { grid-template-columns: minmax(0, 1fr); }
   .tiles { grid-template-columns: minmax(0, 1fr); }
 }
+.foot .unofficial { font-weight: 600; }
