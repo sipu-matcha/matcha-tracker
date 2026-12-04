@@ -650,4 +650,8 @@ html { scrollbar-color: var(--line-strong) transparent; }
   .tiles { grid-template-columns: minmax(0, 1fr); }
 }
 .foot .unofficial { font-weight: 600; }
-.foot .social a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.foot .social { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.foot .social > span { display: none; }
+.foot .social a { display: inline-flex; align-items: center; gap: 6px; color: inherit; font-weight: 600; text-decoration: none; }
+.foot .social a:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.foot .social .ico { width: 18px; height: 18px; flex: none; }
