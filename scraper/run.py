@@ -722,6 +722,7 @@ def main(only=None):
             "unknown": sum(1 for i in mine if i.get("available") is None),
             "on_sale": sum(1 for i in mine if i.get("regular")),
             "last_check": st.get("last_check"), "last_ok": st.get("last_ok"), "error": st.get("error"),
+            "last_full": st.get("last_full"),
             "access": st.get("access"),
             "diag": st.get("diag"),
             "news_seen": st.get("news_seen") or [],
