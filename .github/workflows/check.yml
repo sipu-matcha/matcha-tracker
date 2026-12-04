@@ -3,7 +3,7 @@ name: Check matcha stock
 
 on:
   schedule:
-    - cron: "7,37 * * * *"   # backup timer; GitHub's scheduler is unreliable, so runs also chain themselves (job "next")
+    - cron: "*/15 * * * *"   # backup timer; GitHub's scheduler is unreliable, so runs also chain themselves (job "next")
   workflow_dispatch: {}
   push:                      # deploy + check right away when the code changes (the bot's data commits don't trigger this)
     branches: [main]
@@ -86,7 +86,8 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
 
-  # Self-chaining timer: after each check (even a failed one), wait ~28 minutes and start the next check.
+  # Self-chaining timer: after each check (even a failed one), wait ~3 minutes and start the next check (a run itself
+  # takes 1-2 minutes, so checks come about every 5 minutes; run.py decides which shops are due).
   # Only one waiter exists at a time - a newer run replaces an older waiter.
   next:
     needs: check
@@ -96,7 +97,7 @@ jobs:
       group: next-run
       cancel-in-progress: true
     steps:
-      - run: sleep 1680
+      - run: sleep 180
       - name: Start the next check
         env:
           GH_TOKEN: ${{ github.token }}

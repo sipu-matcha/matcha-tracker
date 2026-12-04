@@ -633,17 +633,33 @@ def notify(new_events):
 def update_rates():
     """Daily exchange rates (1 JPY = x HKD/TWD/USD) for the site's currency converter. Keeps the old file on failure."""
     try:
+        old = load("rates.json", {})
+        if old.get("fetched") and datetime.now(timezone.utc) - datetime.fromisoformat(old["fetched"]) < timedelta(hours=6):
+            return
         d = requests.get("https://open.er-api.com/v6/latest/JPY", timeout=20).json()
         if d.get("result") == "success":
             rates = {k: d["rates"][k] for k in ("JPY", "HKD", "TWD", "USD", "AUD") if k in d["rates"]}
             save("rates.json", {"base": "JPY", "rates": rates, "updated": d.get("time_last_update_utc"),
+                                "fetched": datetime.now(timezone.utc).isoformat(),
                                 "source": "https://www.exchangerate-api.com (open.er-api.com)"})
     except Exception as ex:
         print("  exchange rates unavailable:", ex)
 
 
+FULL_EVERY = timedelta(minutes=27)   # every shop gets a full check about every 30 minutes
+QUICK_BRANDS = {"marukyu"}           # ...and these also get a light pulse on every run (about every 5 minutes)
+
+
+def full_due(st, now):
+    try:
+        return now - datetime.fromisoformat(st["last_full"].replace("Z", "+00:00")) >= FULL_EVERY
+    except Exception:
+        return True
+
+
 def main(only=None):
     ts = now_iso()
+    now = datetime.now(timezone.utc)
     # Matcha only: anything classified as non-matcha (sweets, tools, other teas, mixes...) is not tracked at all
     items = {i["id"]: i for i in load("items.json", {"items": []})["items"] if i.get("kind") != "other"}
     events_log = [e for e in load("events.json", {"events": []})["events"] if e.get("kind") != "other"]
@@ -654,15 +670,21 @@ def main(only=None):
         if only and b["id"] not in only:
             continue
         st = brand_state.get(b["id"], {})
+        full = bool(only) or full_due(st, now)
+        if not full and b["id"] not in QUICK_BRANDS:
+            continue                      # checked fully a few minutes ago - leave this shop alone this run
+        if full:
+            st["last_full"] = ts
         first_run = not any(i.get("brand") == b["id"] for i in items.values())
-        print(f"- {b['name']:28}", end=" ", flush=True)
+        print(f"- {b['name']:28}" + ("" if full else " (quick)"), end=" ", flush=True)
         try:
-            only = b["options"].get("only_title")
-            if only:   # products excluded by a title filter were never really "removed from the shop": forget them silently
-                for iid in [k for k, v in items.items() if v.get("brand") == b["id"] and not re.search(only, v.get("product", ""))]:
+            title_only = b["options"].get("only_title")
+            if title_only:   # products excluded by a title filter were never really "removed from the shop": forget them silently
+                for iid in [k for k, v in items.items() if v.get("brand") == b["id"] and not re.search(title_only, v.get("product", ""))]:
                     del items[iid]
             prev = [i for i in items.values() if i.get("brand") == b["id"] and not i.get("missing")]
-            fresh = [f for f in ADAPTERS[b["adapter"]]({**b["options"], "_prev": prev}) if f.get("kind") != "other"]
+            fresh = [f for f in ADAPTERS[b["adapter"]]({**b["options"], "_prev": prev, "_quick": not full})
+                     if f.get("kind") != "other"]
             if not fresh:
                 raise RuntimeError("no products found (shop layout may have changed)")
             evs = diff_brand(b, fresh, items, ts, first_run)
@@ -679,7 +701,8 @@ def main(only=None):
                 print("::warning::Marukyu session expired - copy a fresh cookie into the MARUKYU_COOKIE secret")
             traceback.print_exc(limit=1)
         evs += scheduled_events(b, ts, events_log)
-        evs += check_news(b, st, ts)
+        if full:
+            evs += check_news(b, st, ts)
         new_events += evs
         st["last_check"] = ts
         brand_state[b["id"]] = st

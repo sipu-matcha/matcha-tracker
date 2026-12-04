@@ -312,12 +312,17 @@ def marukyu(opts):
     for it in prev:
         prev_by_url.setdefault(it["url"], []).append(it)
     batch = int(opts.get("pages_per_run", 24))  # the shop blocks fast bursts (~30 pages), so rotate, slowly
+    # Quick pulse (every few minutes between full checks): read only the catalogue pages - as a member they already
+    # show which products are in stock - and open a product page only when a product is new or just came back.
+    quick = bool(opts.get("_quick"))
+    if quick:
+        batch = int(opts.get("quick_pages", 6))
     member = marukyu_login(session)
     STATUS["marukyu"] = "member" if member else "guest"
     if not member:
         msg = "Marukyu member login not active: MARUKYU_COOKIE is empty, so stock can't be read (guest mode)"
         print(("::warning::" if os.environ.get("GITHUB_ACTIONS") else "  ") + msg)
-    if member:
+    if member and not quick:
         # Diagnostics (no account data): can members see stock for ALL products on one page?
         # 1) stock classes on the logged-in catalogue page, 2) the WooCommerce product feed (403 for guests).
         diag = {}
@@ -375,7 +380,16 @@ def marukyu(opts):
             return (1, "")
         unknown = member and any(o.get("available") is None for o in olds)
         return (2 if unknown else 3, min((o.get("checked_at") or "") for o in olds))
-    to_fetch = {c[0] for c in sorted(cards, key=visit_key)[:batch]}
+    if quick:
+        def wanted(card):
+            olds = prev_by_url.get(card[0])
+            if not olds:
+                return True                                   # new product
+            return member and card[5] and not any(o.get("available") for o in olds)   # just came back in stock
+        to_fetch = {c[0] for c in cards if wanted(c)}
+        to_fetch = {c[0] for c in sorted((c for c in cards if c[0] in to_fetch), key=visit_key)[:batch]}
+    else:
+        to_fetch = {c[0] for c in sorted(cards, key=visit_key)[:batch]}
 
     items, debug_saved, blocked = [], False, False
     for url, name, img, listing_out, seq, _listing_in in cards:
