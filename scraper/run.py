@@ -425,6 +425,58 @@ def telegram_welcome():
         save("telegram.json", state)
 
 
+TG_TEST_FILE = Path(__file__).with_name("telegram_test.txt")   # put a new request id in this file to send one test alert
+
+
+def telegram_test():
+    """Owner-requested preview: send one clearly labelled sample restock alert built from real items, then delete it
+    on a later run (about 30 minutes later) so followers aren't misled."""
+    tg_token, tg_chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    if not (tg_token and tg_chat):
+        return
+    api = f"https://api.telegram.org/bot{tg_token}/"
+    state = load("telegram.json", {})
+    now = datetime.now(timezone.utc)
+    changed = False
+    try:
+        # remove an earlier test message once it has been up for 20+ minutes
+        if state.get("test_msg_id") and not state.get("test_deleted"):
+            sent_at = datetime.fromisoformat(state.get("test_sent_at", now.isoformat()))
+            if now - sent_at > timedelta(minutes=20):
+                r = requests.post(api + "deleteMessage", timeout=20, json={"chat_id": tg_chat, "message_id": state["test_msg_id"]})
+                state["test_deleted"] = True; changed = True
+                print("  telegram: test alert removed" if r.ok else f"  telegram: could not remove test alert: {r.text[:120]}")
+        req = TG_TEST_FILE.read_text(encoding="utf-8").strip() if TG_TEST_FILE.exists() else ""
+        if req and state.get("test_req") != req:
+            pool = [x for x in load("items.json", {"items": []})["items"]
+                    if x.get("available") and x.get("kind") != "other" and not x.get("missing")]
+            # a shop with English titles first (shows the kanji names), else any shop with something in stock
+            pick_brand = next((bid for bid in ("marukyu", "ippodo", "hatoya") if any(x["brand"] == bid for x in pool)),
+                              pool[0]["brand"] if pool else None)
+            items = [x for x in pool if x["brand"] == pick_brand][:2]
+            evs = [{"type": "restock", "id": x["id"], "brand": x["brand"], "url": x["url"], "price": x.get("price"),
+                    "currency": x.get("currency", "JPY"),
+                    "title": x["product"] + (f" – {x['variant']}" if x.get("variant") else "")} for x in items]
+            if not evs:
+                print("  telegram test: nothing in stock to use as a sample")
+            if evs:
+                b = next(x for x in BRANDS if x["id"] == pick_brand)
+                text = "🧪 <b>測試訊息 TEST</b> · 非真實補貨，只供預覽 Not a real restock (preview)\n\n" + telegram_text(b, evs)
+                r = requests.post(api + "sendMessage", timeout=20, json={"chat_id": tg_chat, "text": text, "parse_mode": "HTML",
+                                                                       "disable_web_page_preview": True})
+                if r.ok:
+                    state.update({"test_req": req, "test_msg_id": r.json()["result"]["message_id"],
+                                  "test_sent_at": now.replace(microsecond=0).isoformat(), "test_deleted": False})
+                    changed = True
+                    print("  telegram: test alert sent")
+                else:
+                    print("  telegram test failed:", r.status_code, r.text[:160])
+    except Exception as ex:
+        print("  telegram test failed:", ex)
+    if changed:
+        save("telegram.json", state)
+
+
 def notify(new_events):
     want_all = os.environ.get("ALERT_KINDS", "powder").lower() == "all"
     alerts = [e for e in new_events if e["type"] in ALERT_TYPES
@@ -556,6 +608,7 @@ def main(only=None):
     write_ics()
     sent = notify(new_events)
     telegram_welcome()
+    telegram_test()
     print(f"Done: {len(new_events)} new events, {sent} alerts sent.")
 
 
