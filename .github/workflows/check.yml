@@ -86,8 +86,8 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
 
-  # Self-chaining timer: after each check (even a failed one), wait ~3 minutes and start the next check (a run itself
-  # takes 1-2 minutes, so checks come about every 5 minutes; run.py decides which shops are due).
+  # Self-chaining timer: after each check (even a failed one), wait ~13 minutes and start the next check (a run itself
+  # takes 1-3 minutes, so checks come about every 15 minutes; run.py decides which shops are due).
   # Only one waiter exists at a time - a newer run replaces an older waiter.
   next:
     needs: check
@@ -97,7 +97,7 @@ jobs:
       group: next-run
       cancel-in-progress: true
     steps:
-      - run: sleep 180
+      - run: sleep 780
       - name: Start the next check
         env:
           GH_TOKEN: ${{ github.token }}

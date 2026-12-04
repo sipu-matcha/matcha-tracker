@@ -647,7 +647,7 @@ def update_rates():
 
 
 FULL_EVERY = timedelta(minutes=27)   # every shop gets a full check about every 30 minutes
-QUICK_BRANDS = {"marukyu"}           # ...and these also get a light pulse on every run (about every 5 minutes)
+QUICK_BRANDS = {"marukyu"}           # ...and these also get a light pulse on every run (about every 15 minutes)
 
 
 def full_due(st, now):
