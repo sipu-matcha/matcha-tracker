@@ -388,7 +388,7 @@
       const wide = matchMedia("(min-width: 561px)").matches;   // folded on phones to keep cards short
       const nSrc = (rv.sources || []).length;
       html += `<details class="rev" ${wide ? "open" : ""}><summary>${T("t_reviews")}${nSrc ? ` · ${T("rv_sources", { n: nSrc })}` : ""}</summary>` +
-        `<ul>${pts.map((p) => `<li>${esc(p)}</li>`).join("")}</ul><p class="rv-rule">${esc(T("rv_rule"))}</p></details>`;
+        `<ul>${pts.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></details>`;
     }
     return html;
   }
