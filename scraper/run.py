@@ -488,7 +488,8 @@ MK_SECRET_URL = "https://github.com/sipu-matcha/matcha-tracker/settings/secrets/
 def marukyu_expired_text():
     return ("⚠️ <b>丸久小山園會員登入已失效</b>\n"
             "Marukyu member login stopped working, so its stock can't be read.\n\n"
-            "需用電腦 Needs a computer (phone browsers can't show the cookie):\n"
+            "需用電腦 Needs a computer (phone browsers can't show the cookie)\n"
+            "📱 iPhone：用 Chrome Remote Desktop 連到電腦再做 Use Chrome Remote Desktop to reach your computer\n\n"
             f'1. 🔑 <a href="{MK_LOGIN_URL}">重新登入丸久小山園 Log in to Marukyu</a>（需輸入驗證碼 enter the email code）\n'
             "2. F12 → Network → F5 → 第一項 first entry → 複製 Cookie 值 copy the Cookie value\n"
             "3. 電腦上 On a computer: 雙擊 double-click <code>update_marukyu_cookie.cmd</code> 並貼上 and paste\n"
