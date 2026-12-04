@@ -481,6 +481,21 @@ def telegram_test():
         save("telegram.json", state)
 
 
+MK_LOGIN_URL = "https://www.marukyu-koyamaen.co.jp/english/shop/account"
+MK_SECRET_URL = "https://github.com/sipu-matcha/matcha-tracker/settings/secrets/actions/MARUKYU_COOKIE"
+
+
+def marukyu_expired_text():
+    return ("⚠️ <b>丸久小山園會員登入已失效</b>\n"
+            "Marukyu member login stopped working, so its stock can't be read.\n\n"
+            "需用電腦 Needs a computer (phone browsers can't show the cookie):\n"
+            f'1. 🔑 <a href="{MK_LOGIN_URL}">重新登入丸久小山園 Log in to Marukyu</a>（需輸入驗證碼 enter the email code）\n'
+            "2. F12 → Network → F5 → 第一項 first entry → 複製 Cookie 值 copy the Cookie value\n"
+            "3. 電腦上 On a computer: 雙擊 double-click <code>update_marukyu_cookie.cmd</code> 並貼上 and paste\n"
+            f'   或 or: 🔐 <a href="{MK_SECRET_URL}">在 GitHub 更新 MARUKYU_COOKIE Update the secret on GitHub</a>\n\n'
+            "其他茶舖照常運作 Other shops are unaffected.")
+
+
 TG_OWNER_TEST_FILE = Path(__file__).with_name("owner_test.txt")   # new request id -> one private test message
 
 
@@ -511,11 +526,10 @@ def telegram_owner_test():
         if not owner:
             print("  owner test: channel creator not found")
             return
-        text = ("🧪 <b>測試訊息 TEST</b>\n"
-                "這是丸久小山園登入提醒的測試。日後會員登入失效時，你會在這裏收到通知；恢復後亦會再通知一次。\n"
-                "This is a test of the Marukyu login alert. If the member login stops working you'll get a message "
-                "here, and another when it works again.")
-        r = requests.post(api + "sendMessage", timeout=20, json={"chat_id": owner, "text": text, "parse_mode": "HTML"})
+        text = ("🧪 <b>測試訊息 TEST</b> · 登入仍然正常，以下只是預覽 Login is fine - this is only a preview\n\n"
+                + marukyu_expired_text())
+        r = requests.post(api + "sendMessage", timeout=20, json={"chat_id": owner, "text": text, "parse_mode": "HTML",
+                                                               "disable_web_page_preview": True})
         if r.ok:
             state.update({"owner_test_req": req, "owner_test_ok": True})
             print("  owner test: private message sent")
@@ -559,13 +573,7 @@ def marukyu_login_watch():
         if status == "ok":
             text = "✅ 丸久小山園會員登入已恢復，庫存再次正常追蹤。\nMarukyu member login works again - stock is being tracked."
         else:
-            text = ("⚠️ <b>丸久小山園會員登入已失效</b>\n"
-                    "Marukyu member login stopped working, so its stock can't be read.\n\n"
-                    "更新方法 How to fix:\n"
-                    "1. 在瀏覽器重新登入丸久小山園 Log in to Marukyu in your browser\n"
-                    "2. F12 → Network → F5 → 第一項 → 複製 Cookie 值 Copy the Cookie value\n"
-                    "3. 雙擊 Double-click <code>update_marukyu_cookie.cmd</code>（在 matcha_tracker 資料夾）並貼上 and paste\n\n"
-                    "其他茶舖照常運作 Other shops are unaffected.")
+            text = marukyu_expired_text()
         r = requests.post(api + "sendMessage", timeout=20, json={"chat_id": owner, "text": text, "parse_mode": "HTML"})
         if r.ok:
             state["mk_status"] = status
