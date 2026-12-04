@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261204103208">
+<link rel="stylesheet" href="style.css?v=20261204103540">
 </head>
 <body>
 <header class="hdr">
@@ -90,13 +90,12 @@
 
 <dialog id="alerts">
   <form method="dialog" class="dlg">
-    <h2 class="h2"><span style="color:var(--ink);display:inline" data-i18n="get_alerts">Get alerts</span><span class="beta" data-i18n="beta">Beta</span><span data-i18n="alerts_sub">Hear about restocks first</span></h2>
-    <p class="beta-note" data-i18n="beta_note"></p>
-    <p class="mob-warn" id="mob-warn" data-i18n="mobile_unsupported" hidden></p>
+    <h2 class="h2"><span style="color:var(--ink);display:inline" data-i18n="get_alerts">Get alerts</span><span data-i18n="alerts_sub">Hear about restocks first</span></h2>
+    <p class="mob-warn" id="mob-warn" data-i18n="a_mob" hidden></p>
     <div class="tgopt" id="tg-opt" hidden>
-      <div class="lbl" data-i18n="tg_h">Telegram channel</div>
-      <p data-i18n="tg_p"></p>
-      <a class="cta tg-btn" id="tg-link" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/></svg><span data-i18n="tg_btn">Follow on Telegram</span></a>
+      <div class="sec-h"><span class="lbl" data-i18n="a_tg_h">Telegram alerts</span><span class="beta" data-i18n="a_tg_tag">Mobile &amp; desktop</span></div>
+      <p data-i18n="a_tg_p"></p>
+      <a class="cta tg-btn" id="tg-link" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/></svg><span data-i18n="a_tg_btn">Join Telegram channel</span></a>
     </div>
     <!-- phone push / calendar / RSS hidden for now; remove "hidden" on these three blocks to offer them again -->
     <div class="opt" hidden>
@@ -105,13 +104,14 @@
       <p class="code"><code id="ntfy-topic">—</code> <button type="button" class="cta ghost" data-copy="ntfy-topic" data-i18n="copy">Copy</button></p>
     </div>
     <div class="opt">
-      <div class="lbl" data-i18n="browser_h">Browser notifications</div>
-      <p data-i18n="browser_how"></p>
-      <label class="tgl"><span data-i18n="np_watched">Sizes I starred: restock, sale or price drop</span><span class="sw"><input type="checkbox" data-npref="watched" checked><i></i></span></label>
-      <label class="tgl"><span data-i18n="np_new">New matcha releases (any shop)</span><span class="sw"><input type="checkbox" data-npref="new" checked><i></i></span></label>
-      <label class="tgl"><span data-i18n="np_sale">Discounts and price drops (any shop)</span><span class="sw"><input type="checkbox" data-npref="sale" checked><i></i></span></label>
-      <label class="tgl"><span data-i18n="np_restock">Every restock (any matcha, can be many)</span><span class="sw"><input type="checkbox" data-npref="restock"><i></i></span></label>
-      <label class="tgl"><span data-i18n="np_soldout">Every sell-out (any matcha - can be many)</span><span class="sw"><input type="checkbox" data-npref="soldout"><i></i></span></label>
+      <div class="sec-h"><span class="lbl" data-i18n="a_br_h">Browser alerts</span><span class="beta" data-i18n="a_br_tag">Beta · Desktop only</span></div>
+      <p data-i18n="a_br_p"></p>
+      <p class="support" data-i18n="a_br_support"></p>
+      <label class="tgl"><span data-i18n="a_o1">Restocks &amp; offers for saved variants</span><span class="sw"><input type="checkbox" data-npref="watched" checked><i></i></span></label>
+      <label class="tgl"><span data-i18n="a_o2">New arrivals from all tea shops</span><span class="sw"><input type="checkbox" data-npref="new" checked><i></i></span></label>
+      <label class="tgl"><span data-i18n="a_o3">Offers &amp; price drops from all tea shops</span><span class="sw"><input type="checkbox" data-npref="sale" checked><i></i></span></label>
+      <label class="tgl"><span><span data-i18n="a_o4">All matcha restocks</span><small class="hint-s" data-i18n="a_freq">You may receive frequent alerts.</small></span><span class="sw"><input type="checkbox" data-npref="restock"><i></i></span></label>
+      <label class="tgl"><span><span data-i18n="a_o5">All matcha sell-outs</span><small class="hint-s" data-i18n="a_freq">You may receive frequent alerts.</small></span><span class="sw"><input type="checkbox" data-npref="soldout"><i></i></span></label>
     </div>
     <div class="opt" hidden>
       <div class="lbl" data-i18n="cal_h">Sale calendar</div>
@@ -124,16 +124,16 @@
       <p class="code"><code id="rss-url">data/feed.xml</code> <button type="button" class="cta ghost" data-copy="rss-url" data-i18n="copy">Copy</button></p>
     </div>
     <div class="dlg-foot">
-      <button type="button" class="cta" id="btn-notify" data-i18n="allow_notif">Allow notifications</button>
-      <button type="button" class="cta ghost" id="btn-test-notif" data-i18n="test_notif">Send a test</button>
+      <button type="button" class="cta" id="btn-notify" data-i18n="allow_notif">Enable browser alerts</button>
+      <button type="button" class="cta ghost" id="btn-test-notif" data-i18n="test_notif">Test notification</button>
       <span class="sp"></span>
       <button class="cta ghost" value="close" data-i18n="done">Close</button>
     </div>
   </form>
 </dialog>
 
-<script src="config.js?v=20261204103208"></script>
-<script src="ui.js?v=20261204103208"></script>
-<script src="app.js?v=20261204103208"></script>
+<script src="config.js?v=20261204103540"></script>
+<script src="ui.js?v=20261204103540"></script>
+<script src="app.js?v=20261204103540"></script>
 </body>
 </html>
