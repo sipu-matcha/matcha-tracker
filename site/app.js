@@ -61,7 +61,7 @@
       updated: "updated {t}", no_data: "no data yet", load_fail: "could not load data",
       just_now: "just now", min_ago: "{n} min ago", h_ago: "{n} h ago", d_ago: "{n} d ago",
       watch: "Watch", unwatch: "Stop watching", single: "—",
-      ev: { news: "Announcement", restock: "Restocked", new: "New", sale: "On sale", price_drop: "Price drop", soldout: "Sold out", sale_end: "Sale ended", price_up: "Price up", scheduled: "Sale day" },
+      n_ev: { restock: "Back in stock now", new: "Newly listed", sale: "On sale", price_drop: "Price dropped", soldout: "Just sold out", scheduled: "Sale day today" }, n_tap: "Click to open the official shop", colon: ": ", ev: { news: "Announcement", restock: "Restocked", new: "New", sale: "On sale", price_drop: "Price drop", soldout: "Sold out", sale_end: "Sale ended", price_up: "Price up", scheduled: "Sale day" },
       n_back: "Back in stock", n_sale: "On sale {p} (was {r})", n_drop: "Price drop {o} → {p}",
       back_in_shop: "back in the shop", removed: "removed from the shop",
     },
@@ -114,7 +114,7 @@
       updated: "更新於{t}", no_data: "暫無資料", load_fail: "無法載入資料",
       just_now: "剛剛", min_ago: "{n} 分鐘前", h_ago: "{n} 小時前", d_ago: "{n} 日前",
       watch: "關注", unwatch: "取消關注", single: "—",
-      ev: { news: "官方公告", restock: "補貨", new: "新品", sale: "優惠", price_drop: "減價", soldout: "售罄", sale_end: "優惠結束", price_up: "加價", scheduled: "優惠日" },
+      n_ev: { restock: "已補貨，現在有貨", new: "剛剛上架", sale: "優惠中", price_drop: "已減價", soldout: "剛剛售罄", scheduled: "今天是優惠日" }, n_tap: "點擊前往官方網店", colon: "：", ev: { news: "官方公告", restock: "補貨", new: "新品", sale: "優惠", price_drop: "減價", soldout: "售罄", sale_end: "優惠結束", price_up: "加價", scheduled: "優惠日" },
       n_back: "已補貨", n_sale: "優惠 {p}（原價 {r}）", n_drop: "減價 {o} → {p}",
       back_in_shop: "重新上架", removed: "已下架",
     },
@@ -819,6 +819,7 @@
       n.onclick = () => { window.focus(); if (url) window.open(url, "_blank", "noopener"); };
     } catch { /* some mobile browsers only allow notifications from an installed app */ }
   }
+  const N_EMOJI = { restock: "🟢", new: "🆕", sale: "🏷️", price_drop: "⬇️", soldout: "🔴", scheduled: "📅" };
   function notifyEvents(prevEventKeys) {
     if (!("Notification" in window) || Notification.permission !== "granted") return;
     const pref = npref();
@@ -828,8 +829,13 @@
       (pref.sale && (e.type === "sale" || e.type === "price_drop" || e.type === "scheduled") && !state.watch.has(e.id)) ||
       (pref.restock && e.type === "restock" && !state.watch.has(e.id)) ||
       (pref.soldout && e.type === "soldout"));
-    pick.slice(0, 5).forEach((e) => show(`${T("ev")[e.type] || e.type} · ${brandName(brandById(e.brand))}`,
-      zhTitleForEvent(e), e.url, e.image, e.id + e.type));
+    // Lead with what happened, then the product; the body says it again as a sentence with shop and price.
+    pick.slice(0, 5).forEach((e) => {
+      const it = state.items.find((x) => x.id === e.id);
+      const price = it && it.price ? " · " + money(it.price, it.currency) : "";
+      show(`${N_EMOJI[e.type] || "🍵"} ${T("ev")[e.type] || e.type}${T("colon")}${zhTitleForEvent(e)}`,
+        `${brandName(brandById(e.brand))} · ${(T("n_ev")[e.type]) || ""}${price}\n${T("n_tap")}`, e.url, e.image, e.id + e.type);
+    });
     if (pick.length > 5) show("Matcha Watch", T("n_more", { n: pick.length - 5 }), location.href, null, "more");
   }
   function notifyWatched(prev) {
