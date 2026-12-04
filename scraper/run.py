@@ -299,6 +299,34 @@ TG_LABEL = {"restock": "🟢 補貨 Restock", "new": "🆕 新品 New", "sale": 
 SITE_URL = "https://sipu-matcha.github.io/matcha-tracker/"
 
 
+_KANJI_CACHE = {}
+
+
+def kanji_name(e):
+    """Japanese / Chinese name for shops whose product titles are in English (Marukyu, Ippodo, Hatoya)."""
+    title = e.get("title") or ""
+    if re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", title):
+        return ""                                   # title already has kanji
+    if not _KANJI_CACHE:
+        _KANJI_CACHE["items"] = {x["id"]: x for x in load("items.json", {"items": []})["items"]}
+        _KANJI_CACHE["names"] = load("names_zh.json", {"names": {}}).get("names", {})
+    it = _KANJI_CACHE["items"].get(e.get("id")) or {}
+    ja = it.get("product_ja") or ""
+    if ja:
+        ja = re.sub(r"【[^】]*】", "", ja)                                   # 【12月1日発売】 etc.
+        ja = re.sub(r"[(（][^)）]*\d+\s*[gｇ][^)）]*[)）]", "", ja)           # (20g箱)
+        ja = re.sub(r"[(（][ぁ-んァ-ヶー・\s]+[)）]", "", ja)                 # reading in kana
+        ja = re.sub(r"\s*\d+(?:\.\d+)?\s*[gｇ].*$", "", ja)               # trailing size
+        ja = re.sub(r"^抹茶[\s　]+", "", ja)                                  # "抹茶 初昔" -> "初昔"
+        return re.sub(r"\s+", " ", ja).strip()
+    best, best_len = "", 0
+    low = title.lower()
+    for m, zh in _KANJI_CACHE["names"].get(e.get("brand"), []):
+        if m.lower() in low and len(m) > best_len:
+            best, best_len = zh, len(m)
+    return best
+
+
 def telegram_text(b, evs):
     esc = lambda t: htmllib.escape(str(t or ""), quote=True)   # noqa: E731
     lines = [f"<b>{esc(b.get('name_ja') or b['name'])} {esc(b['name'])}</b>"]
@@ -307,7 +335,16 @@ def telegram_text(b, evs):
         price = f" · {esc(money(e['price'], cur))}" if e.get("price") else ""
         if e.get("regular"):
             price += f" <s>{esc(money(e['regular'], cur))}</s>"
-        name = esc(e.get("title") or "")
+        title = e.get("title") or ""
+        kj = kanji_name(e)
+        if kj:   # "Aoarashi – 40g can" -> "Aoarashi 青嵐 – 40g can"; "Hatsu-mukashi 20g Box" -> "Hatsu-mukashi 初昔 20g Box"
+            head, sep, rest = title.partition(" – ")
+            m = None if sep else re.search(r"\s\d+(?:\.\d+)?\s*g\b", title, re.I)
+            if m:
+                title = f"{title[:m.start()]} {kj}{title[m.start():]}"
+            else:
+                title = f"{head} {kj}{sep}{rest}"
+        name = esc(title)
         link = e.get("url") or ""
         item = f'<a href="{esc(link)}">{name}</a>' if link.startswith("http") else name
         lines.append(f"{TG_LABEL.get(e['type'], esc(TYPE_LABEL.get(e['type'], e['type'])))} · {item}{price}")
