@@ -280,5 +280,19 @@
     if ("ResizeObserver" in window) new ResizeObserver(setH).observe(hdr); else window.addEventListener("resize", setH);
   }
 
+  // Cloudflare Web Analytics: cookieless, anonymous page-view counts. Only on the public site (not local previews)
+  // and not on the private prices page.
+  (function analytics() {
+    const token = (window.MATCHA_CONFIG || {}).cfAnalyticsToken;
+    const note = document.getElementById("privacy-note");
+    if (token && note) note.hidden = false;   // only say we count visits when we actually do
+    if (!token || !/\.github\.io$/.test(location.hostname) || document.body.dataset.page === "prices") return;
+    const s = document.createElement("script");
+    s.defer = true;
+    s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    s.setAttribute("data-cf-beacon", JSON.stringify({ token }));
+    document.head.appendChild(s);
+  })();
+
   window.MW_UI = { enhance };
 })();
