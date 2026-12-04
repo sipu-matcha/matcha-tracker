@@ -318,6 +318,30 @@ def telegram_text(b, evs):
     return "\n".join(lines)
 
 
+def telegram_welcome():
+    """Post one intro message the first time the Telegram secrets work; proves the setup without waiting for a restock."""
+    tg_token, tg_chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    state = load("telegram.json", {})
+    if not (tg_token and tg_chat) or state.get("welcomed_chat") == tg_chat:
+        return
+    text = ("<b>Matcha Watch 抹茶補貨通知</b>\n"
+            "日本人氣抹茶茶舖的補貨、新品及優惠，約每 30 分鐘檢查一次，有變動即在此發佈。\n"
+            "Restocks, new releases and sales from popular Japanese matcha shops, checked about every 30 minutes.\n\n"
+            "非官方追蹤，與任何茶舖無關；價格及庫存或有出錯，購買前請以官網為準。\n"
+            "Unofficial, not affiliated with any shop. Always check the official site before buying.\n\n"
+            f'<a href="{SITE_URL}">Matcha Watch</a>')
+    try:
+        r = requests.post(f"https://api.telegram.org/bot{tg_token}/sendMessage", timeout=20, json={
+            "chat_id": tg_chat, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True})
+        if r.ok:
+            save("telegram.json", {"welcomed_chat": tg_chat, "welcomed_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat()})
+            print("  telegram: welcome message posted")
+        else:
+            print("  telegram welcome failed:", r.status_code, r.json().get("description", "")[:120] if r.headers.get("content-type", "").startswith("application/json") else "")
+    except Exception as ex:
+        print("  telegram welcome failed:", ex)
+
+
 def notify(new_events):
     want_all = os.environ.get("ALERT_KINDS", "powder").lower() == "all"
     alerts = [e for e in new_events if e["type"] in ALERT_TYPES
@@ -448,6 +472,7 @@ def main(only=None):
         print("  price data failed:", ex)
     write_ics()
     sent = notify(new_events)
+    telegram_welcome()
     print(f"Done: {len(new_events)} new events, {sent} alerts sent.")
 
 
