@@ -481,6 +481,60 @@ def telegram_test():
         save("telegram.json", state)
 
 
+def marukyu_login_watch():
+    """Private Telegram message to the channel's creator when the Marukyu member login stops working, and once
+    more when it works again. Uses the channel's creator as the recipient (they must have pressed Start on the bot)."""
+    tg_token, tg_chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    if not (tg_token and tg_chat):
+        return
+    mk = next((b for b in load("brands.json", {"brands": []})["brands"] if b.get("id") == "marukyu"), None)
+    if not mk:
+        return
+    err = str(mk.get("error") or "")
+    if "session expired" in err:
+        status = "expired"
+    elif mk.get("access") == "guest":
+        status = "missing"
+    elif mk.get("access") == "member" and not err:
+        status = "ok"
+    else:
+        return                                   # other errors (network etc.): don't alarm
+    state = load("telegram.json", {})
+    last = state.get("mk_status", "ok")
+    if status == last:
+        return
+    if status == "ok" and last not in ("expired", "missing"):
+        state["mk_status"] = "ok"; save("telegram.json", state); return
+    api = f"https://api.telegram.org/bot{tg_token}/"
+    try:
+        owner = state.get("owner_id")
+        if not owner:
+            r = requests.get(api + "getChatAdministrators", params={"chat_id": tg_chat}, timeout=20).json()
+            owner = next((a["user"]["id"] for a in r.get("result", []) if a.get("status") == "creator"), None)
+            if not owner:
+                print("  marukyu watch: channel creator not found"); return
+            state["owner_id"] = owner
+        if status == "ok":
+            text = "✅ 丸久小山園會員登入已恢復，庫存再次正常追蹤。\nMarukyu member login works again - stock is being tracked."
+        else:
+            text = ("⚠️ <b>丸久小山園會員登入已失效</b>\n"
+                    "Marukyu member login stopped working, so its stock can't be read.\n\n"
+                    "更新方法 How to fix:\n"
+                    "1. 在瀏覽器重新登入丸久小山園 Log in to Marukyu in your browser\n"
+                    "2. F12 → Network → F5 → 第一項 → 複製 Cookie 值 Copy the Cookie value\n"
+                    "3. 雙擊 Double-click <code>update_marukyu_cookie.cmd</code>（在 matcha_tracker 資料夾）並貼上 and paste\n\n"
+                    "其他茶舖照常運作 Other shops are unaffected.")
+        r = requests.post(api + "sendMessage", timeout=20, json={"chat_id": owner, "text": text, "parse_mode": "HTML"})
+        if r.ok:
+            state["mk_status"] = status
+            print("  marukyu watch: owner notified (" + status + ")")
+        else:
+            print("  marukyu watch: can't message the owner yet (press Start on the bot):", r.text[:120])
+    except Exception as ex:
+        print("  marukyu watch failed:", ex)
+    save("telegram.json", state)
+
+
 def notify(new_events):
     want_all = os.environ.get("ALERT_KINDS", "powder").lower() == "all"
     alerts = [e for e in new_events if e["type"] in ALERT_TYPES
@@ -616,6 +670,7 @@ def main(only=None):
     write_ics()
     sent = notify(new_events)
     telegram_welcome()
+    marukyu_login_watch()
     telegram_test()
     print(f"Done: {len(new_events)} new events, {sent} alerts sent.")
 
