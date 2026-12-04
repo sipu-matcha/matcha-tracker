@@ -727,7 +727,8 @@ def main(only=None):
             "news_seen": st.get("news_seen") or [],
         })
 
-    events_log = (new_events + events_log)[:MAX_EVENTS]
+    week_ago = (datetime.now(timezone.utc) - timedelta(days=7)).isoformat()
+    events_log = [e for e in new_events + events_log if (e.get("ts") or "") >= week_ago][:MAX_EVENTS]
     save("items.json", {"updated": ts, "items": sorted(items.values(), key=lambda i: (i["brand"], i["product"]))})
     save("events.json", {"updated": ts, "events": events_log})
     save("brands.json", {"updated": ts, "brands": brands_out})
