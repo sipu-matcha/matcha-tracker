@@ -40,7 +40,7 @@
       allow_notif: "Allow notifications", notif_on: "Notifications on ✓", notif_blocked: "Blocked – allow in browser settings", notif_unsupported: "Not supported in this browser",
       cal_h: "Sale calendar", cal_p: "Adds Morihan's monthly sale (every 20th) with a reminder the evening before.", cal_btn: "Add to calendar (.ics)",
       rss_h: "RSS feed", rss_p: "Every restock, release and discount as a feed.", copy: "Copy", copied: "Copied", done: "Close",
-      in_stock: "in stock", sold_out: "sold out", unknown: "unknown", intl_shop: "international shop", browser_how: "Works while this page is open in a browser tab (it can stay in the background). The page fetches the latest data every 5 minutes; the shops are checked about every 30 minutes. You're notified only about changes that happen after you open the page.", np_watched: "Sizes I starred (☆): restock, sale or price drop", np_new: "New matcha releases (any shop)", np_news: "Official announcements about matcha, releases or sales", np_restock: "Every restock (any matcha - can be many)", test_notif: "Send a test", n_test: "Notifications are working.", n_more: "…and {n} more changes", watch_hint_short: "Tap ☆ next to any size to watch it. While this page is open, your browser will notify you when a watched size restocks or goes on sale.", p_in: "in stock", p_out: "sold out", p_unk: "unknown", p_count: "products", sizes_line: "{i} of {s} sizes in stock", to_prices: "Prices", posted_at: "Posted by the shop", member_expired: "Member login expired - update the MARUKYU_COOKIE secret", new_badge: "NEW", st_new: "New (listed in the last month)", summary: "<b>{b}</b> shops · <b>{s}</b> matcha products · <b class=\"ok\">{i}</b> in stock · <b class=\"bad\">{o}</b> sold out", summary_unk: "{u} unknown", summary_sale: "{n} on sale", member_off: "Member login not active - stock can't be read", shop_updated_at: "Shop data updated", detected_at: "Spotted by our check",
+      in_stock: "in stock", sold_out: "sold out", unknown: "unknown", intl_shop: "international shop", browser_how: "Works while this page is open in a browser tab (it can stay in the background). The page fetches the latest data every 5 minutes; the shops are checked about every 30 minutes. You're notified only about changes that happen after you open the page.", np_watched: "Sizes I starred (☆): restock, sale or price drop", np_new: "New matcha releases (any shop)", np_news: "Official announcements about matcha, releases or sales", np_restock: "Every restock (any matcha - can be many)", test_notif: "Send a test", n_sent: "Sent ✓", n_test_no: "test {n}", n_test: "Notifications are working.", n_more: "…and {n} more changes", watch_hint_short: "Tap ☆ next to any size to watch it. While this page is open, your browser will notify you when a watched size restocks or goes on sale.", p_in: "in stock", p_out: "sold out", p_unk: "unknown", p_count: "products", sizes_line: "{i} of {s} sizes in stock", to_prices: "Prices", posted_at: "Posted by the shop", member_expired: "Member login expired - update the MARUKYU_COOKIE secret", new_badge: "NEW", st_new: "New (listed in the last month)", summary: "<b>{b}</b> shops · <b>{s}</b> matcha products · <b class=\"ok\">{i}</b> in stock · <b class=\"bad\">{o}</b> sold out", summary_unk: "{u} unknown", summary_sale: "{n} on sale", member_off: "Member login not active - stock can't be read", shop_updated_at: "Shop data updated", detected_at: "Spotted by our check",
       time_note: "Times show when our automatic check (about every 30 min) spotted the change - not a restock or sale time announced by the shop. The actual change may have happened up to one check earlier.", on_sale: "on sale", listed: "listed", sizes: "sizes",
       next_sale: "Next sale: {d}", stock_hidden: "Stock needs member login · tracking sizes & prices", check_failed: "Last updated: {t}", never_updated: "Not updated yet",
       b_in: "In stock", b_out: "Sold out", b_unk: "Stock n/a", from: "from ",
@@ -93,7 +93,7 @@
       allow_notif: "允許通知", notif_on: "已開啟通知 ✓", notif_blocked: "已封鎖，請在瀏覽器設定中允許", notif_unsupported: "此瀏覽器不支援通知",
       cal_h: "優惠日曆", cal_p: "加入森半每月 20 日的優惠日，並於前一晚提醒。", cal_btn: "加入日曆（.ics）",
       rss_h: "RSS 訂閱", rss_p: "所有補貨、新品及優惠消息。", copy: "複製", copied: "已複製", done: "關閉",
-      in_stock: "有貨", sold_out: "售罄", unknown: "不明", intl_shop: "國際網店", browser_how: "網頁在瀏覽器分頁開啟期間有效（分頁可在背景）。網頁每 5 分鐘讀取一次最新資料，本站約每 30 分鐘檢查各茶舖一次。只會通知你開啟網頁之後出現的新變動。", np_watched: "我加了 ☆ 的規格：補貨、優惠或減價", np_new: "新品上架（所有茶舖）", np_news: "與抹茶、新品或優惠有關的官方公告", np_restock: "所有補貨（任何抹茶，數量可能很多）", test_notif: "發送測試通知", n_test: "通知功能正常運作。", n_more: "……另有 {n} 項變動", watch_hint_short: "按任何規格旁的 ☆ 即可關注。網頁開啟期間，關注的規格補貨或減價時，瀏覽器會通知你。", p_in: "款有貨", p_out: "款售罄", p_unk: "款不明", p_count: "款", sizes_line: "{s} 個規格中 {i} 個有貨", to_prices: "價格走勢", posted_at: "官網發佈於", member_expired: "會員登入已過期，請更新 MARUKYU_COOKIE", new_badge: "NEW 新品", st_new: "新品（近 1 個月上架）", summary: "<b>{b}</b> 家茶舖・<b>{s}</b> 款抹茶・<b class=\"ok\">{i}</b> 款有貨・<b class=\"bad\">{o}</b> 款售罄", summary_unk: "{u} 款不明", summary_sale: "{n} 款優惠中", member_off: "會員登入未生效，暫時無法讀取庫存", shop_updated_at: "官網資料更新", detected_at: "本站偵測到",
+      in_stock: "有貨", sold_out: "售罄", unknown: "不明", intl_shop: "國際網店", browser_how: "網頁在瀏覽器分頁開啟期間有效（分頁可在背景）。網頁每 5 分鐘讀取一次最新資料，本站約每 30 分鐘檢查各茶舖一次。只會通知你開啟網頁之後出現的新變動。", np_watched: "我加了 ☆ 的規格：補貨、優惠或減價", np_new: "新品上架（所有茶舖）", np_news: "與抹茶、新品或優惠有關的官方公告", np_restock: "所有補貨（任何抹茶，數量可能很多）", test_notif: "發送測試通知", n_sent: "已發送 ✓", n_test_no: "測試 {n}", n_test: "通知功能正常運作。", n_more: "……另有 {n} 項變動", watch_hint_short: "按任何規格旁的 ☆ 即可關注。網頁開啟期間，關注的規格補貨或減價時，瀏覽器會通知你。", p_in: "款有貨", p_out: "款售罄", p_unk: "款不明", p_count: "款", sizes_line: "{s} 個規格中 {i} 個有貨", to_prices: "價格走勢", posted_at: "官網發佈於", member_expired: "會員登入已過期，請更新 MARUKYU_COOKIE", new_badge: "NEW 新品", st_new: "新品（近 1 個月上架）", summary: "<b>{b}</b> 家茶舖・<b>{s}</b> 款抹茶・<b class=\"ok\">{i}</b> 款有貨・<b class=\"bad\">{o}</b> 款售罄", summary_unk: "{u} 款不明", summary_sale: "{n} 款優惠中", member_off: "會員登入未生效，暫時無法讀取庫存", shop_updated_at: "官網資料更新", detected_at: "本站偵測到",
       time_note: "時間為本站自動檢查（約每 30 分鐘一次）偵測到變動的時間，並非官方公佈的補貨或優惠時間；實際變動可能早於此時間（最多約一次檢查的間隔）。", on_sale: "優惠中", listed: "已上架", sizes: "個規格",
       next_sale: "下次優惠：{d}", stock_hidden: "庫存需會員登入・追蹤規格及價格", check_failed: "最後更新：{t}", never_updated: "尚未更新",
       b_in: "有貨", b_out: "售罄", b_unk: "庫存不明", from: "",
@@ -929,10 +929,17 @@
     cb.checked = npref()[cb.dataset.npref];
     cb.addEventListener("change", () => { const p = npref(); p[cb.dataset.npref] = cb.checked; store.set("mw.npref", p); });
   });
-  $("#btn-test-notif").addEventListener("click", async () => {
-    if (!("Notification" in window)) return;
+  // Each press is its own numbered notification (a shared tag would silently replace the previous one).
+  let testCount = 0;
+  $("#btn-test-notif").addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
+    const flash = (text) => { clearTimeout(btn._t); btn.textContent = text; btn._t = setTimeout(() => (btn.textContent = T("test_notif")), 1800); };
+    if (!("Notification" in window)) return flash(T("notif_unsupported"));
     if (Notification.permission !== "granted") await Notification.requestPermission();
-    if (Notification.permission === "granted") show("Matcha Watch", T("n_test"), null, null, "test");
+    if (Notification.permission !== "granted") return flash(T("notif_blocked"));
+    testCount += 1;
+    show("Matcha Watch", `${T("n_test")} (${T("n_test_no", { n: testCount })})`, null, null, "test-" + Date.now());
+    flash(`${T("n_sent")} #${testCount}`);
   });
   $("#btn-notify").addEventListener("click", async (e) => {
     const btn = e.currentTarget;
