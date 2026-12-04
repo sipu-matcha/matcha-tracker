@@ -4,5 +4,5 @@ window.MATCHA_CONFIG = {
   refreshMinutes: 5,                      // how often an open page re-checks for new data
   feedbackUrl: "https://script.google.com/macros/s/AKfycbyaIlIntmZPtqeuhfD_OYBNVQTO9z0G6Mbfba3-xjDjl8FrTgR9Og3Y-XJYUzJ5FBQKGQ/exec",                         // Google Apps Script web app URL (see feedback/apps-script.gs)
   telegramUrl: "https://t.me/sipumatchawatch",                         // public Telegram channel link, e.g. https://t.me/yourchannel
-  cfAnalyticsToken: ""                    // Cloudflare Web Analytics token (cookieless visit counts)
+  cfAnalyticsToken: "00e84b55d10c4e6bae566c32b11ef5e1"                    // Cloudflare Web Analytics token (cookieless visit counts)
 };
