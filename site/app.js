@@ -499,7 +499,7 @@
       b.sizes_in = mine.filter((i) => i.available === true).length;
       b.on_sale = groups.filter((g) => g.anySale).length;
       b.new_n = groups.filter(isNewRelease).length;
-      b.re_today = new Set(restockedToday().filter((e) => e.brand === b.id).map((e) => e.id)).size;
+      b.re_today = restockedToday().filter((e) => e.brand === b.id).length;
       b.stock_visible = mine.some((i) => i.available != null);
       const pic = groups.slice().sort(classicOrder).find((g) => g.image);
       b.pic = pic ? pic.image : "";
@@ -586,13 +586,16 @@
     return ms > 60000 ? T("next_in", { n: Math.ceil(ms / 60000) }) : T("next_soon");
   }
 
-  // Restocked today AND still in stock after the latest check: an item that restocked and then sold out again
-  // today no longer counts (one entry per item, newest first).
+  // Products restocked today that are still in stock after the latest check: a size that restocked and then sold
+  // out again today no longer counts. Counted per product (like the in-stock bars), newest event first.
   function restockedToday() {
-    const inStock = new Set(state.items.filter((it) => it.available === true).map((it) => it.id));
+    const inStock = new Map(state.items.filter((it) => it.available === true)
+      .map((it) => [it.id, it.brand + "|" + splitSize(it).base]));
     const seen = new Set();
-    return state.events.filter((e) => e.type === "restock" && e.kind !== "other" && sameDay(e.ts) &&
-      inStock.has(e.id) && !seen.has(e.id) && seen.add(e.id));
+    return state.events.filter((e) => {
+      const product = inStock.get(e.id);
+      return e.type === "restock" && e.kind !== "other" && sameDay(e.ts) && product && !seen.has(product) && seen.add(product);
+    });
   }
   function renderTiles() {
     const bf = state.brandFilter;
