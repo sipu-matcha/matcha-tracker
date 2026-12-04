@@ -1,6 +1,41 @@
 {
- "updated": "2026-12-04T08:27:31+00:00",
+ "updated": "2026-12-04T08:41:22+00:00",
  "events": [
+  {
+   "ts": "2026-12-04T08:41:22+00:00",
+   "type": "soldout",
+   "brand": "marukyu",
+   "brand_name": "Marukyu Koyamaen",
+   "brand_ja": "丸久小山園",
+   "id": "marukyu:1141020c1:1141020C1",
+   "title": "Unkaku (Principal matcha) – 20g can",
+   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1141020c1",
+   "price": 3700,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-04-unkaku-400x400.jpg",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null
+  },
+  {
+   "ts": "2026-12-04T08:41:22+00:00",
+   "type": "restock",
+   "brand": "morihan",
+   "brand_name": "Morihan",
+   "brand_ja": "森半",
+   "id": "morihan:000000000687",
+   "title": "森半 <業務用> 抹茶 あおい [500g]",
+   "url": "https://www.tea-and-coffee.shop/view/item/000000000687",
+   "price": 6296,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://makeshop-multi-images.akamaized.net/morihan1836/itemimages/0000000006872_6RmiXJA.jpg",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null,
+   "note": "back in the shop"
+  },
   {
    "ts": "2026-12-04T08:10:45+00:00",
    "type": "soldout",
