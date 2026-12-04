@@ -3,7 +3,7 @@ name: Check matcha stock
 
 on:
   schedule:
-    - cron: "*/15 * * * *"   # backup timer; GitHub's scheduler is unreliable, so runs also chain themselves (job "next")
+    - cron: "17 * * * *"     # hourly backup timer; GitHub's scheduler is unreliable, so runs also chain themselves (job "next")
   workflow_dispatch: {}
   push:                      # deploy + check right away when the code changes (the bot's data commits don't trigger this)
     branches: [main]
