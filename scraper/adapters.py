@@ -146,6 +146,8 @@ def shopify(opts):
             tags = tags if isinstance(tags, list) else str(tags).split(",")
             if not is_matcha(p["title"], p.get("handle"), p.get("product_type"), " ".join(tags)):
                 continue
+            if opts.get("only_title") and not re.search(opts["only_title"], p["title"]):
+                continue   # e.g. Horii lists every matcha twice (Japanese + international); keep one version
             img = (p.get("images") or [{}])[0].get("src", "")
             ptype = p.get("product_type") or ""
             tst = taste(clean_text(p.get("body_html")))

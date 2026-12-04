@@ -552,6 +552,10 @@ def main(only=None):
         first_run = not any(i.get("brand") == b["id"] for i in items.values())
         print(f"- {b['name']:28}", end=" ", flush=True)
         try:
+            only = b["options"].get("only_title")
+            if only:   # products excluded by a title filter were never really "removed from the shop": forget them silently
+                for iid in [k for k, v in items.items() if v.get("brand") == b["id"] and not re.search(only, v.get("product", ""))]:
+                    del items[iid]
             prev = [i for i in items.values() if i.get("brand") == b["id"] and not i.get("missing")]
             fresh = [f for f in ADAPTERS[b["adapter"]]({**b["options"], "_prev": prev}) if f.get("kind") != "other"]
             if not fresh:

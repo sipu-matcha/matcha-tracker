@@ -66,7 +66,7 @@ BRANDS = [
         "adapter": "shopify",
         "shop_url": "https://horiishichimeien.com/",
         "notes_url": "https://horiishichimeien.com/blogs/topics/matcha-sales-resumption",
-        "options": {"base": "https://horiishichimeien.com", "currency": "JPY"},
+        "options": {"only_title": "^【EN】", "base": "https://horiishichimeien.com", "currency": "JPY"},
     },
     {
         "id": "kanbayashi",

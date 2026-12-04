@@ -268,8 +268,7 @@
       .replace(SIZE_RE, " ").replace(/[(（]\s*[)）]/g, "").replace(/^\d{4,}\s+/, "").replace(/\s+/g, " ").trim();
   }
   function zhName(g) {
-    const intl = /【EN】/.test(g.name) ? " · " + T("intl_shop") : "";
-    return zhNameBase(g) + intl;
+    return zhNameBase(g);
   }
   function zhNameBase(g) {
     let name = g.name.replace(/【EN】/g, "").replace(/_n(?=[\s　【]|$)/g, "").replace(/^\d{4,}\s+/, "").trim();   // drop leading shop product codes
