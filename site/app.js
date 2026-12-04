@@ -819,6 +819,14 @@
       n.onclick = () => { window.focus(); if (url) window.open(url, "_blank", "noopener"); };
     } catch { /* some mobile browsers only allow notifications from an installed app */ }
   }
+  // Same name + size as the cards (both languages), without the shop's category tag such as "(Limited Edition Teas)"
+  function notifName(e, it) {
+    if (!it) return e.title;
+    const { base, size } = splitSize(it);
+    const name = state.lang === "zh" ? zhName({ brand: it.brand, name: base, sizes: [it] })
+      : base.replace(/\s*\((?:limited|seasonal|special|new)[^)]*\)\s*$/i, "");
+    return size ? `${name} – ${sizeLabel(size)}` : name;
+  }
   const N_EMOJI = { restock: "🟢", new: "🆕", sale: "🏷️", price_drop: "⬇️", soldout: "🔴", scheduled: "📅" };
   function notifyEvents(prevEventKeys) {
     if (!("Notification" in window) || Notification.permission !== "granted") return;
@@ -833,7 +841,7 @@
     pick.slice(0, 5).forEach((e) => {
       const it = state.items.find((x) => x.id === e.id);
       const price = it && it.price ? " · " + money(it.price, it.currency) : "";
-      show(`${N_EMOJI[e.type] || "🍵"} ${T("ev")[e.type] || e.type}${T("colon")}${zhTitleForEvent(e)}`,
+      show(`${N_EMOJI[e.type] || "🍵"} ${T("ev")[e.type] || e.type}${T("colon")}${notifName(e, it)}`,
         `${brandName(brandById(e.brand))} · ${(T("n_ev")[e.type]) || ""}${price}\n${T("n_tap")}`, e.url, e.image, e.id + e.type);
     });
     if (pick.length > 5) show("Matcha Watch", T("n_more", { n: pick.length - 5 }), location.href, null, "more");
