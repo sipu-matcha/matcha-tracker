@@ -221,17 +221,46 @@ def marukyu_login(session):
                        the shop asks for an emailed verification code at login. Lasts until the session ends.
       MARUKYU_EMAIL + MARUKYU_PASSWORD   plain login, only for accounts without a verification code.
     Returns True when logged in."""
+    import marukyu_auto as auto   # unattended login for a dedicated account (see marukyu_auto.py)
     account = "https://www.marukyu-koyamaen.co.jp/english/shop/account"
-    cookie = (os.environ.get("MARUKYU_COOKIE") or "").strip()
-    if cookie:
-        if cookie.lower().startswith("cookie:"):
-            cookie = cookie[7:].strip()
-        session.headers["Cookie"] = cookie
-        r = session.get(account, timeout=40)
-        if "customer-logout" not in r.text.lower():
-            raise RuntimeError("Marukyu session expired or invalid - log in again in your browser and update "
-                               "MARUKYU_COOKIE")
+
+    def works(cookie_header):
+        session.headers["Cookie"] = cookie_header
+        if "customer-logout" in session.get(account, timeout=40).text.lower():
+            return True
+        session.headers.pop("Cookie", None)
+        return False
+
+    # 1) the session saved by an earlier automatic login (private, encrypted Actions cache)
+    saved = auto.load_session()
+    if saved and works(saved):
+        STATUS["marukyu_login"] = "saved session"
         return True
+    # 2) the cookie copied by hand from the owner's browser
+    cookie = (os.environ.get("MARUKYU_COOKIE") or "").strip()
+    if cookie.lower().startswith("cookie:"):
+        cookie = cookie[7:].strip()
+    if cookie and works(cookie):
+        STATUS["marukyu_login"] = "cookie secret"
+        return True
+    # 3) automatic login with the dedicated account (email code read from its Gmail inbox)
+    if auto.configured():
+        if not auto.may_attempt():
+            raise RuntimeError("Marukyu session expired - automatic login is resting (one try every 6 hours)")
+        auto.mark_attempt()
+        session.cookies.clear()
+        try:
+            header = auto.login(session)
+        except auto.AutoLoginError as ex:
+            STATUS["marukyu_diag"] = {"autologin": ex.stage, **ex.diag}
+            raise RuntimeError(f"Marukyu session expired - automatic login failed ({ex.stage})")
+        auto.save_session(header)
+        STATUS["marukyu_login"] = "automatic login"
+        print("  marukyu: logged in automatically")
+        return True
+    if cookie:
+        raise RuntimeError("Marukyu session expired or invalid - log in again in your browser and update "
+                           "MARUKYU_COOKIE")
     email, pw = os.environ.get("MARUKYU_EMAIL"), os.environ.get("MARUKYU_PASSWORD")
     if not (email and pw):
         return False
