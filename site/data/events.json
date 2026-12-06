@@ -1,6 +1,23 @@
 {
- "updated": "2026-12-06T23:41:12+00:00",
+ "updated": "2026-12-06T23:57:58+00:00",
  "events": [
+  {
+   "ts": "2026-12-06T23:57:58+00:00",
+   "type": "soldout",
+   "brand": "marukyu",
+   "brand_name": "Marukyu Koyamaen",
+   "brand_ja": "丸久小山園",
+   "id": "marukyu:1111020c1:1111040C1",
+   "title": "Tenju (Principal matcha) – 40g can",
+   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1111020c1",
+   "price": 40120,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-01-tenju-400x400.jpg",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null
+  },
   {
    "ts": "2026-12-06T17:45:34+00:00",
    "type": "soldout",
