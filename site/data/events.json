@@ -1,6 +1,23 @@
 {
- "updated": "2026-12-06T12:38:41+00:00",
+ "updated": "2026-12-06T12:52:37+00:00",
  "events": [
+  {
+   "ts": "2026-12-06T12:52:37+00:00",
+   "type": "soldout",
+   "brand": "ochamura",
+   "brand_name": "Ochamura",
+   "brand_ja": "お茶村",
+   "id": "ochamura:60324",
+   "title": "八女抹茶　焙月　30g（缶入）【BAIGETSU】",
+   "url": "https://www.ochamura.com/Form/Product/ProductDetail.aspx?shop=0&pid=60324&cat=200001",
+   "price": 1980,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://www.ochamura.com/Contents/ProductImages/0/60324_LL.jpg",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null
+  },
   {
    "ts": "2026-12-06T11:20:41+00:00",
    "type": "restock",
