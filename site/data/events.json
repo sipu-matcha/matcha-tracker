@@ -1,6 +1,23 @@
 {
- "updated": "2026-12-06T06:28:39+00:00",
+ "updated": "2026-12-06T06:42:34+00:00",
  "events": [
+  {
+   "ts": "2026-12-06T06:42:34+00:00",
+   "type": "soldout",
+   "brand": "marukyu",
+   "brand_name": "Marukyu Koyamaen",
+   "brand_ja": "丸久小山園",
+   "id": "marukyu:1g36020c1:1G36040C1",
+   "title": "Kiwami Choan (Principal matcha) – 40g can",
+   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1g36020c1",
+   "price": 24720,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2024/02/085bfe745034039159d6794fa04b8e9f-400x400.webp",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null
+  },
   {
    "ts": "2026-12-05T04:00:27+00:00",
    "type": "soldout",
