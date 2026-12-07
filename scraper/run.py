@@ -646,7 +646,7 @@ def update_rates():
         print("  exchange rates unavailable:", ex)
 
 
-FULL_EVERY = timedelta(minutes=27)   # every shop gets a full check about every 30 minutes
+FULL_EVERY = timedelta(minutes=22)   # due on every 2nd run (runs ~14 min apart) -> a full check about every 30 minutes
 QUICK_BRANDS = {"marukyu"}           # ...and these also get a light pulse on every run (about every 15 minutes)
 
 
