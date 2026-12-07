@@ -302,6 +302,9 @@ def _marukyu_row_stock(row):
     return None
 
 
+ACCOUNT_EDIT_SHIPPING = "https://www.marukyu-koyamaen.co.jp/english/shop/account/edit-address/shipping/"
+
+
 def marukyu(opts):
     """Every size of every matcha. Sizes and prices are public; stock per size is only shown to
     logged-in members, so `available` stays None unless MARUKYU_EMAIL / MARUKYU_PASSWORD are set."""
@@ -338,8 +341,21 @@ def marukyu(opts):
             diag["store_api_has_stock"] = "is_in_stock" in api.text or "stock_status" in api.text
         except Exception as ex:
             diag["error"] = str(ex)[:120]
+        # Shipping destinations: Marukyu drops a country from its shipping-country list when it can't ship there
+        # (Taiwan sometimes). The member's shipping-address form carries the same list - one page, no cart involved.
+        try:
+            time.sleep(POLITE_DELAY * 3.5)
+            sp = BeautifulSoup(session.get(ACCOUNT_EDIT_SHIPPING, timeout=40).text, "html.parser")
+            sel = sp.select_one("select[name=shipping_country]")
+            if sel is not None:
+                codes = {o.get("value") for o in sel.select("option") if o.get("value")}
+                STATUS["marukyu_ship"] = {"HK": "HK" in codes, "TW": "TW" in codes}
+            else:
+                diag["ship"] = "country list not found"
+        except Exception as ex:
+            diag["ship"] = str(ex)[:80]
         STATUS["marukyu_diag"] = diag
-        print("  marukyu diagnostics:", diag)
+        print("  marukyu diagnostics:", diag, "| ships to:", STATUS.get("marukyu_ship"))
     cards, seen_urls = [], set()
     lis = []
     for n, list_url in enumerate([opts["list_url"]] + list(opts.get("extra_list_urls", []))):

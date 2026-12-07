@@ -351,7 +351,10 @@ def telegram_text(b, evs):
         name = esc(title)
         link = e.get("url") or ""
         item = f'<a href="{esc(link)}">{name}</a>' if link.startswith("http") else name
-        lines.append(f"{TG_LABEL.get(e['type'], esc(TYPE_LABEL.get(e['type'], e['type'])))} · {item}{price}")
+        ship = e.get("ship")
+        ship_txt = (f"\n　🚚 寄香港 {'✅' if ship.get('HK') else '❌'} · 寄台灣 {'✅' if ship.get('TW') else '❌'}"
+                    if ship else "")
+        lines.append(f"{TG_LABEL.get(e['type'], esc(TYPE_LABEL.get(e['type'], e['type'])))} · {item}{price}{ship_txt}")
     if len(evs) > 12:
         lines.append(f"…還有 {len(evs) - 12} 項 / and {len(evs) - 12} more")
     lines.append("")
@@ -692,6 +695,13 @@ def main(only=None):
             from adapters import STATUS
             st["access"] = STATUS.get(b["id"])
             st["diag"] = STATUS.get(b["id"] + "_diag")
+            ship = STATUS.get(b["id"] + "_ship")      # shipping to HK / TW (Marukyu; read on full checks)
+            if ship is not None:
+                st["ship"] = {**ship, "checked": ts}
+            if st.get("ship"):
+                for e in evs:
+                    if e.get("type") in ("restock", "new"):
+                        e["ship"] = {"HK": st["ship"].get("HK"), "TW": st["ship"].get("TW")}
             print(f"{len(fresh):4} items, {len(evs)} changes" + (" (baseline)" if first_run else ""))
         except Exception as ex:
             evs = []
@@ -723,6 +733,7 @@ def main(only=None):
             "on_sale": sum(1 for i in mine if i.get("regular")),
             "last_check": st.get("last_check"), "last_ok": st.get("last_ok"), "error": st.get("error"),
             "last_full": st.get("last_full"),
+            "ship": st.get("ship"),
             "access": st.get("access"),
             "diag": st.get("diag"),
             "news_seen": st.get("news_seen") or [],

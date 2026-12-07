@@ -655,3 +655,7 @@ html { scrollbar-color: var(--line-strong) transparent; }
 .foot .social a { display: inline-flex; align-items: center; gap: 6px; color: inherit; font-weight: 600; text-decoration: none; }
 .foot .social a:hover span { text-decoration: underline; text-underline-offset: 3px; }
 .foot .social .ico { width: 18px; height: 18px; flex: none; }
+.ev .ship { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.ev .ship span { font-size: 12px; line-height: 1.5; padding: 0 8px; border-radius: 999px; border: 1px solid currentColor; }
+.ev .ship .ok { color: var(--matcha-900, #2f5b22); }
+.ev .ship .no { color: #9a3b2c; }
