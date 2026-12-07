@@ -329,15 +329,17 @@
         if (budgetJPY) budget = p.per30 == null ? 0.7 : p.per30 <= budgetJPY ? 1 : Math.exp(-((p.per30 - budgetJPY) / budgetJPY) * 3);
         // the size that suits how much they drink (finished within about a month of opening)
         const sizes = p.sizes.filter((s) => s.g && (includeSoldOut || s.available === true));
-        let pack = 0.6, bestSize = null;
-        for (const s of sizes) { const f = Math.exp(-Math.abs(Math.log(s.g / clamp(want, 20, 200))) * 0.8); if (f > pack || !bestSize) { pack = Math.max(pack, f); bestSize = s; } }
+        // pick the size closest to a month's use; only call it "the right amount" when it really fits
+        let packFit = 0, bestSize = null;
+        for (const s of sizes) { const f = Math.exp(-Math.abs(Math.log(s.g / clamp(want, 20, 200))) * 0.8); if (f > packFit) { packFit = f; bestSize = s; } }
+        const pack = sizes.length ? packFit : 0.6;
         let score = 0.45 * taste + 0.22 * use + 0.15 * budget + 0.08 * pack + (p.reviewed ? 0.04 : 0) + (p.restocked ? 0.02 : 0);
         if (A.time === "night") score += p.lowCaf ? 0.08 : 0;
         if (p.minG > 300 && p.minG !== Infinity && A.use1 !== "cooking") score -= 0.12;
         const dis = disliked.length ? Math.max(...disliked.map((d) => sim(d.v, p.v))) : 0;
         if (dis > 0.75) score -= (dis - 0.75) * 0.8;
         const like = loved.length ? loved.map((l) => [l, sim(l.v, p.v)]).sort((a, b) => b[1] - a[1])[0] : null;
-        return { p, score, taste, use, budget, like, bestSize };
+        return { p, score, taste, use, budget, like, bestSize, packFit };
       })
       .sort((a, b) => b.score - a.score);
   }
@@ -358,7 +360,7 @@
     const u = A.use1 && useFit(p, A.use1) >= 0.75 ? A.use1 : A.use2 && useFit(p, A.use2) >= 0.75 ? A.use2 : null;
     if (u) out.push(T("why_use", { u: T("uses." + u) }));
     if (A.time === "night" && p.lowCaf) out.push(T("why_caf"));
-    if (r.bestSize?.g) out.push(T("why_pack", { s: (r.bestSize.g >= 1000 ? r.bestSize.g / 1000 + "kg" : r.bestSize.g + "g") }));
+    if (r.bestSize?.g && r.packFit >= 0.6) out.push(T("why_pack", { s: (r.bestSize.g >= 1000 ? r.bestSize.g / 1000 + "kg" : r.bestSize.g + "g") }));
     if (p.per30 != null) out.push(T("why_price", { p: money(toCur(p.per30)) }) + (A.budget && r.budget === 1 ? " · " + T("why_budget") : ""));
     return out;
   }
@@ -555,7 +557,6 @@
           <span class="tea-arrow" aria-hidden="true">↗</span></a></section>` : "";
     const receipt = `<div class="receipt-shot" id="poster"><div class="receipt-stage">
       <div class="collage-decor" aria-hidden="true"><div class="kraft-backer"></div>
-        <img class="matcha-cup-photo" src="receipt/materials/matcha-cup-photo.webp" alt="">
         <img class="receipt-tape" src="receipt/materials/tape-green-long.webp" alt=""></div>
       <article class="receipt">
         <header class="receipt-header"><p class="wordmark">MATCHA WATCH</p><p class="receipt-kicker">PERSONALITY RECEIPT</p><div class="receipt-rule"></div></header>
@@ -593,8 +594,7 @@
     };
     app.innerHTML = `<div class="rc pop">${toolbar}${receipt}
       <div class="result-actions">
-        <a class="action primary" href="receipt/stickers/${cid}-sticker.png" download="${cid}-paper-sticker.png">${esc(T("dl_sticker"))} <span aria-hidden="true">↓</span></a>
-        <button type="button" class="action" data-act="save">${esc(T("save_receipt"))}</button>
+        <button type="button" class="action primary" data-act="save">${esc(T("save_receipt"))} <span aria-hidden="true">↓</span></button>
         <button type="button" class="action" data-act="print">${esc(T("print"))}</button>
         <button type="button" class="action" data-act="share">${esc(T("share"))}</button>
         <button type="button" class="action" data-act="again">↺ ${esc(T("again"))}</button></div>
