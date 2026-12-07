@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T08:40:15+00:00",
+ "updated": "2026-12-07T08:53:09+00:00",
  "brands": [
   {
    "id": "marukyu",
@@ -19,21 +19,25 @@
    "sold_out": 119,
    "unknown": 0,
    "on_sale": 0,
-   "last_check": "2026-12-07T08:40:15+00:00",
-   "last_ok": "2026-12-07T08:40:15+00:00",
+   "last_check": "2026-12-07T08:53:09+00:00",
+   "last_ok": "2026-12-07T08:53:09+00:00",
    "error": null,
    "last_full": "2026-12-07T08:40:15+00:00",
    "ship": null,
-   "access": "member",
-   "diag": {
-    "list_classes": {
-     "instock": 13,
-     "outofstock": 40
-    },
-    "list_text_sold_out": 0,
-    "store_api_status": 403,
-    "store_api_has_stock": false
+   "ship_diag": {
+    "status": 200,
+    "path": "/english/shop/account/edit-address/shipping",
+    "title": "Registered addresses | Marukyu Koyamaen Online Shop",
+    "logged_in": false,
+    "countries": 0,
+    "selects": [],
+    "forms": [
+     "search-form",
+     "woocommerce-form"
+    ]
    },
+   "access": "member",
+   "diag": null,
    "news_seen": []
   },
   {
@@ -60,6 +64,7 @@
    "error": null,
    "last_full": "2026-12-07T08:40:15+00:00",
    "ship": null,
+   "ship_diag": null,
    "access": null,
    "diag": null,
    "news_seen": [
@@ -118,6 +123,7 @@
    "error": null,
    "last_full": "2026-12-07T08:40:15+00:00",
    "ship": null,
+   "ship_diag": null,
    "access": null,
    "diag": null,
    "news_seen": [
@@ -148,6 +154,7 @@
    "error": null,
    "last_full": "2026-12-07T08:40:15+00:00",
    "ship": null,
+   "ship_diag": null,
    "access": null,
    "diag": null,
    "news_seen": []
@@ -176,6 +183,7 @@
    "error": null,
    "last_full": "2026-12-07T08:40:15+00:00",
    "ship": null,
+   "ship_diag": null,
    "access": null,
    "diag": null,
    "news_seen": [
@@ -219,6 +227,7 @@
    "error": null,
    "last_full": "2026-12-07T08:40:15+00:00",
    "ship": null,
+   "ship_diag": null,
    "access": null,
    "diag": null,
    "news_seen": [
@@ -252,6 +261,7 @@
    "error": null,
    "last_full": "2026-12-07T08:40:15+00:00",
    "ship": null,
+   "ship_diag": null,
    "access": null,
    "diag": null,
    "news_seen": [
@@ -309,6 +319,7 @@
    "error": null,
    "last_full": "2026-12-07T08:40:15+00:00",
    "ship": null,
+   "ship_diag": null,
    "access": null,
    "diag": null,
    "news_seen": [
@@ -340,6 +351,7 @@
    "error": null,
    "last_full": "2026-12-07T08:40:15+00:00",
    "ship": null,
+   "ship_diag": null,
    "access": null,
    "diag": null,
    "news_seen": []
@@ -376,6 +388,7 @@
    "error": null,
    "last_full": "2026-12-07T08:40:15+00:00",
    "ship": null,
+   "ship_diag": null,
    "access": null,
    "diag": null,
    "news_seen": []
@@ -405,6 +418,7 @@
    "error": null,
    "last_full": "2026-12-07T08:40:15+00:00",
    "ship": null,
+   "ship_diag": null,
    "access": null,
    "diag": null,
    "news_seen": [
@@ -442,6 +456,7 @@
    "error": null,
    "last_full": "2026-12-07T08:40:15+00:00",
    "ship": null,
+   "ship_diag": null,
    "access": null,
    "diag": null,
    "news_seen": []
@@ -469,6 +484,7 @@
    "error": null,
    "last_full": "2026-12-07T08:40:15+00:00",
    "ship": null,
+   "ship_diag": null,
    "access": null,
    "diag": null,
    "news_seen": []
