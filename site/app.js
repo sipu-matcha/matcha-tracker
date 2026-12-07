@@ -1034,6 +1034,7 @@
   $("#rss-url").textContent = new URL("data/feed.xml", location.href).href;
   applyStatic();
   if (location.hash === "#alerts") $("#alerts").showModal();
+  if (location.hash === "#watch") { state.tab = "watch"; setTab("watch"); }   // e.g. from the matcha quiz (kept when data loads)
   load().catch((err) => {
     $("#headside").textContent = T("load_fail");
     $("#events").innerHTML = `<li class="empty">${esc(T("load_fail"))} (${esc(err.message)})</li>`;

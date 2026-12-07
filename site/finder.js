@@ -1,5 +1,6 @@
-/* Matcha Match - a small taste-matching quiz on top of Matcha Watch's live data.
-   Everything runs in the browser: the "tried" list is stored only on this device (localStorage). */
+/* 你是哪一種抹茶人？ What kind of matcha person are you?
+   A personality quiz on top of Matcha Watch's live stock data. Everything runs in the browser;
+   the "tried" list and answers stay on this device (localStorage). */
 (() => {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s);
@@ -9,68 +10,144 @@
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } },
   };
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-  // ------------------------------------------------------------------ text
+  // ================================================================== characters
+  // Artwork by Sipu Matcha (site/chars/*.png). wash = soft watercolour behind the poster, accent = type colour.
+  const CHARS = {
+    chasen:  { wash: "#f1e4c4", accent: "#9b7a3e", buddies: ["tin", "koicha"] },
+    latte:   { wash: "#e8f3d2", accent: "#5e9a2e", buddies: ["dango", "kakigori"] },
+    koicha:  { wash: "#d7e8c0", accent: "#3f7426", buddies: ["chasen", "tin"] },
+    dango:   { wash: "#f8dde2", accent: "#c26a7c", buddies: ["latte", "pudding"] },
+    kakigori:{ wash: "#e0f0ea", accent: "#4f9a86", buddies: ["latte", "mochi"] },
+    tin:     { wash: "#e1eecb", accent: "#4f8a2a", buddies: ["chasen", "koicha"] },
+    mochi:   { wash: "#ecf6d4", accent: "#6ea83a", buddies: ["pudding", "kakigori"] },
+    pudding: { wash: "#eef5cf", accent: "#7aa232", buddies: ["mochi", "dango"] },
+  };
+  const ORDER = ["chasen", "latte", "koicha", "dango", "kakigori", "tin", "mochi", "pudding"];
+  const charImg = (id, cls = "") => `<img class="${cls}" src="chars/${id}.png" alt="" draggable="false">`;
+  // the taste-map drop, drawn to match the watercolour characters
+  const dropSVG = `<svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg"><path d="M29 4 C19 19 9 27 9 38 a20 20 0 0 0 40 0 C49 27 39 19 29 4 z" fill="#8cc63f" stroke="#5e9a2e" stroke-width="2"/>` +
+    `<path d="M15 40 a14 14 0 0 0 14 13" fill="none" stroke="#6fae35" stroke-width="5" stroke-linecap="round" opacity=".5"/>` +
+    `<circle cx="22" cy="37" r="2.4" fill="#4a3828"/><circle cx="36" cy="37" r="2.4" fill="#4a3828"/><path d="M25.5 43 q3.5 3 7 0" fill="none" stroke="#4a3828" stroke-width="2" stroke-linecap="round"/>` +
+    `<ellipse cx="21" cy="26" rx="3" ry="5" fill="#fff" opacity=".6"/></svg>`;
+
+  // ================================================================== text (written Chinese + English)
   const I18N = {
     zh: {
-      loading: "載入中…", load_fail: "暫時未能載入資料，請稍後再試。",
-      s0_h: "搵你的命定抹茶", s0_p: "回答幾條簡單問題，我哋會由 13 間日本茶舖現有貨嘅抹茶入面，配對最啱你口味、飲法同預算嘅幾款。",
-      s0_new: "第一次揀", s0_new_d: "未肯定自己鍾意咩口味", s0_more: "試過啲，想搵新口味", s0_more_d: "標記試過嘅，我哋會避開並參考你的喜好",
-      s1_h: "你試過邊啲？", s1_p: "撳一下 = 💚 鍾意　兩下 = 😐 一般　三下 = 👎 唔啱　再撳 = 取消。只會儲存喺你部機。",
-      s1_search: "搜尋，例如 青嵐、Sayaka、一保堂…", s1_count: "已標記 {n} 款", s1_more: "顯示更多", s1_skip: "略過",
-      s2_h: "你通常點飲？", s2_p: "揀一個最常見嘅飲法。",
-      u_latte: "抹茶拿鐵", u_latte_d: "加奶都夠味", u_usucha: "薄茶", u_usucha_d: "清飲、日常點茶", u_koicha: "濃茶", u_koicha_d: "濃稠、要夠甘醇",
-      u_cold: "冷泡／冰飲", u_cold_d: "夏天清爽", u_cooking: "烘焙甜品", u_cooking_d: "做蛋糕、雪糕",
-      s3_h: "拖動抹茶滴，畫出你的口味", s3_p: "上下左右都可以，放喺最似你鍾意嘅位置。",
-      ax_t: "甘甜順滑", ax_b: "甘苦焙香", ax_l: "輕盈清新", ax_r: "濃郁醇厚",
-      s3_extra: "仲想要（可多選）", c_nutty: "🌰 堅果", c_cocoa: "🍫 可可", c_floral: "🌸 花香", c_seaweed: "🌊 海苔香", c_grassy: "🌿 青草",
+      loading: "載入中…", load_fail: "暫時未能載入資料，請稍後再試。", next: "下一步", back: "返回", skip: "略過", see: "看看我是哪一種抹茶人",
+      intro_h: "你是哪一種抹茶人？", intro_p: "回答幾個小問題，看看你的抹茶人格，再從 13 間日本茶舖的現貨中，找出最適合你的一款。", fact1: "8 種抹茶人格", fact2: "約 1–2 分鐘", start: "開始",
+      q: "問題 {n}",
+      level_h: "你和抹茶的關係是…", level: { new: ["剛開始接觸", "還在摸索自己喜歡甚麼"], regular: ["已經常常喝", "想發掘未試過的新口味"] },
+      freq_h: "你多久喝一次抹茶？", freq: { occ: ["偶爾想起才喝", "一個月幾次"], weekly: ["每週兩三杯", "有空就來一杯"], daily: ["每天一杯", "生活的一部分"], multi: ["每天兩杯以上", "沒有抹茶不行"] },
+      use1_h: "你最常怎樣喝？", use2_h: "還會怎樣喝？", use2_p: "可以再選一個，或直接略過。",
+      use: { latte: ["抹茶拿鐵", "加奶也要夠味"], usucha: ["薄茶", "清飲，每天點一碗"], koicha: ["濃茶", "濃稠、旨味十足"], cold: ["冰飲／冷泡", "清爽解暑"], cooking: ["甜點烘焙", "蛋糕、雪糕、曲奇"] },
+      milk_h: "你通常配哪種奶？", milk: { dairy: ["牛奶", "鮮奶、全脂或低脂"], oat: ["燕麥奶", "帶穀物香"], soy: ["豆奶", "豆香明顯"], other: ["其他／不一定", "看心情"] },
+      sweet_h: "你的抹茶通常…", sweet: { none: ["完全不加糖", "要喝出茶本身的味道"], little: ["微甜就好", "一點點糖漿或蜜"], very: ["越甜越好", "甜才是快樂"] },
+      taste_h: "拖動抹茶滴，畫出你喜歡的味道", taste_p: "點一下或拖動到最接近你理想一杯的位置。",
+      ax: { t: "甘甜順口", b: "甘苦焙香", l: "清爽輕盈", r: "濃郁醇厚" },
       read: { sweet_light: "清甜輕盈", sweet_rich: "甘甜濃郁", bold_light: "清爽帶甘苦", bold_rich: "濃厚帶焙香", mid: "均衡圓潤" },
-      s4_h: "預算幾多？", s4_p: "以每 40g 計（約 20 杯）。", s4_any: "唔介意", s4_stock: "只顯示而家有貨", per40: "／40g",
-      next: "下一步", back: "返回", see: "睇配對結果",
-      r_h: "你的抹茶配對", r_p: "按你的口味、飲法同預算排序。", r_more: "再嚟三款", r_again: "重新配對", r_share: "分享結果", r_nope: "唔啱",
-      r_none: "暫時搵唔到合適又有貨嘅抹茶，試吓放寬預算或者取消「只顯示有貨」。",
-      r_note: "配對按網上評價及官方描述的口味標籤計算，只供參考；價錢及庫存以官方網店為準。",
-      copied: "已複製連結", open: "去官方網店 →", in_stock: "有貨", sold_out: "售罄", restocked: "今日補貨",
-      why_like: "似你鍾意嘅「{n}」", why_taste: "{t}", why_use: "啱{u}", why_price: "40g 約 {p}", why_budget: "預算之內",
-      tags: { umami: "旨味", sweet: "甘甜", mellow: "圓潤順滑", rich: "濃郁醇厚", light: "清淡", fresh: "清新", creamy: "綿滑",
-        nutty: "堅果香", roasted: "烘焙香", grassy: "青草香", floral: "花香", cocoa: "可可", seaweed: "海苔香", lingering: "餘韻長",
-        caramel: "焦糖", fruity: "果香", tart: "微酸", aromatic: "香氣足", bitter_low: "苦味輕" },
-      uses: { latte: "抹茶拿鐵", usucha: "薄茶", koicha: "濃茶", cold: "冷泡", cooking: "烘焙" },
+      near: "口味接近：{n}",
+      time_h: "抹茶通常在甚麼時候出場？", time: { morning: ["起床後", "一天的開機鍵"], afternoon: ["午後", "下午茶時間"], work: ["工作或讀書時", "專注提神"], night: ["夜晚", "放鬆時刻"], weekend: ["週末", "慢慢享受"] },
+      wk_h: "一個理想的週末，你會…", wk: { cafe: ["到處探索咖啡店", "順便打卡"], home: ["在家慢慢點一碗茶", "享受安靜時光"], bake: ["動手做甜點", "廚房就是遊樂場"], outdoor: ["出門走走", "手上一杯冰飲"], stay: ["躲在家追劇", "配一點甜品"] },
+      bud_h: "一罐 30g 的抹茶，你的預算是？", bud_p: "大部分茶舖一罐約 20–40g。", bud_any: "不限", bud_max: "最多 {p}", per30: "／30g",
+      tried_h: "你試過哪些抹茶？", tried_p: "點一下 = 💚 喜歡　兩下 = 😐 一般　三下 = 👎 不合口味　再點 = 取消。只會儲存在你的裝置。", tried_q: "搜尋，例如 青嵐、Sayaka、一保堂…", tried_n: "已標記 {n} 款",
+      you_are: "你是…", conc: "抹茶濃度指數", month: "每月用量", month_v: "約 {g}g", pack: "建議買 {p}", lucky: "幸運茶具", radar: "口味雷達", persona: "抹茶人格",
+      your_matcha: "你的命定抹茶", buddies: "最佳茶友", foot: "你是哪一種抹茶人？",
+      r_h: "為你推薦的抹茶", r_p: "按你的口味、喝法、用量和預算排序，現貨優先。", r_more: "再推薦三款", r_nope: "不合口味", r_open: "官方網店 →",
+      ideal_h: "你的理想抹茶", ideal_p: "最合你口味，但暫時售罄。加入關注，補貨時通知你。", star: "☆ 加入關注", starred: "★ 已加入關注", tg: "Telegram 補貨通知", my_watch: "查看我的關注清單 →", watch_n: "已關注 {n} 款",
+      save: "儲存圖片", save_receipt: "儲存小票圖片", print: "列印小票", dl_sticker: "下載我的角色貼紙", tab_receipt: "人格小票", tab_stickers: "角色貼紙",
+      g_h: "把抹茶日常，貼起來。", g_p: "八款角色・紙感邊框・透明背景 PNG", g_all: "下載全部 8 款", g_png: "下載 PNG", credits: "素材來源", share: "分享連結", again: "再玩一次", saving: "正在產生圖片…", saved: "圖片已儲存", save_fail: "未能產生圖片，請直接截圖保存。", copied: "已複製連結",
+      in_stock: "有貨", sold_out: "售罄", restocked: "今日補貨",
+      why_like: "和你喜歡的「{n}」相似", why_use: "適合{u}", why_price: "30g 約 {p}", why_budget: "預算之內", why_pack: "{s} 裝，份量剛好", why_caf: "低咖啡因，晚上也適合",
+      none: "暫時找不到合適又有貨的抹茶，試試放寬預算。",
+      note: "人格結果只供娛樂。推薦按網上評價及官方描述的口味標籤計算；價錢及庫存以官方網店為準。",
+      tags: { umami: "旨味", sweet: "甘甜", mellow: "圓潤順滑", rich: "濃郁醇厚", light: "清淡", fresh: "清新", creamy: "綿滑", nutty: "堅果香", roasted: "焙香",
+        grassy: "青草香", floral: "花香", cocoa: "可可", seaweed: "海苔香", lingering: "餘韻悠長", caramel: "焦糖", fruity: "果香", tart: "微酸", aromatic: "香氣足", bitter_low: "苦味輕" },
+      uses: { latte: "抹茶拿鐵", usucha: "薄茶", koicha: "濃茶", cold: "冰飲", cooking: "烘焙" },
+      rd: ["甘甜", "濃郁", "苦韻", "焙香", "清新", "花香"],
+      packs: { s: "20g 小罐", m: "30–40g 罐", l: "100g 袋", xl: "100g 以上大包裝" },
+      chars: {
+        chasen: { name: "茶筅", type: "晨間儀式派", tags: ["#一日之計在於茶", "#刷刷刷", "#儀式感滿分"], lucky: "茶杓",
+          desc: "你和茶筅一樣，每天都要先把自己「刷」醒。比起結果，你更享受點茶的過程，一碗細緻的薄茶就是你的開機鍵。" },
+        latte: { name: "抹茶拿鐵", type: "奶泡社交派", tags: ["#下午茶主持人", "#拉花控", "#打卡必備"], lucky: "奶泡器",
+          desc: "你喜歡抹茶，也喜歡和人分享抹茶。奶香、甜度和顏值缺一不可，一杯好看的拿鐵就能讓整個下午亮起來。" },
+        koicha: { name: "濃茶碗", type: "濃度狂熱派", tags: ["#越濃越好", "#苦也是一種甜", "#抹茶原教旨主義"], lucky: "樂燒茶碗",
+          desc: "你對抹茶的要求只有一個字：濃。稀稀的抹茶滿足不了你，要像濃湯一樣稠、旨味在口中久久不散才算合格。" },
+        dango: { name: "三色糰子", type: "甜點至上派", tags: ["#抹茶甜點雷達", "#甜度不能少", "#烘焙小能手"], lucky: "篩粉器",
+          desc: "對你來說，抹茶最好的歸宿是蛋糕、雪糕和糰子。一看到「抹茶限定」就走不動，廚房裡永遠有一罐料理用抹茶。" },
+        kakigori: { name: "抹茶刨冰", type: "清涼派", tags: ["#加冰才是正義", "#夏天限定靈魂", "#冷泡也可以"], lucky: "雪克杯",
+          desc: "你相信抹茶加冰才是王道。冷泡、冰拿鐵還是刨冰都難不倒你，那份清爽微苦是你對抗炎熱的秘密武器。" },
+        tin: { name: "茶罐", type: "囤貨派", tags: ["#一天不只一杯", "#補貨通知常駐", "#冰箱有抹茶專區"], lucky: "密封茶罐",
+          desc: "抹茶不是你的興趣，而是日常必需品。冰箱裡有專屬的抹茶區，補貨通知一響，你總是第一個下單。" },
+        mochi: { name: "麻糬", type: "隨緣新手派", tags: ["#想起才喝", "#慢慢入門", "#軟軟的也很好"], lucky: "小罐裝",
+          desc: "你和抹茶的關係輕鬆自在，偶爾來一杯就很滿足。從溫和帶甜的抹茶開始，慢慢就會找到最喜歡的味道。" },
+        pudding: { name: "抹茶布丁", type: "深夜療癒派", tags: ["#夜貓子", "#一天的獎勵", "#慢慢喝"], lucky: "暖手茶杯",
+          desc: "對你來說，抹茶是一天結束時的療癒時光。你喜歡溫和順口、不太刺激的味道，配一點甜，然後好好休息。" },
+      },
     },
     en: {
-      loading: "Loading…", load_fail: "Couldn't load the data right now. Please try again later.",
-      s0_h: "Find your matcha match", s0_p: "Answer a few quick questions and we'll match you with matcha in stock now at 13 Japanese tea shops - by taste, how you drink it and budget.",
-      s0_new: "I'm new to this", s0_new_d: "Not sure what I like yet", s0_more: "I've tried some - show me new ones", s0_more_d: "Mark what you've tried; we'll skip those and learn from them",
-      s1_h: "Which have you tried?", s1_p: "Tap once = 💚 loved · twice = 😐 okay · three times = 👎 not for me · again = clear. Saved only on this device.",
-      s1_search: "Search, e.g. Aoarashi, Sayaka, Ippodo…", s1_count: "{n} marked", s1_more: "Show more", s1_skip: "Skip",
-      s2_h: "How do you usually drink it?", s2_p: "Pick the one you make most.",
-      u_latte: "Matcha latte", u_latte_d: "Still bold with milk", u_usucha: "Usucha", u_usucha_d: "Thin tea, everyday", u_koicha: "Koicha", u_koicha_d: "Thick tea, needs depth",
-      u_cold: "Iced / cold brew", u_cold_d: "Fresh for summer", u_cooking: "Baking & desserts", u_cooking_d: "Cakes, ice cream",
-      s3_h: "Drag the drop to draw your taste", s3_p: "Move it anywhere - put it where your ideal cup would be.",
-      ax_t: "Sweet & smooth", ax_b: "Bold & roasty", ax_l: "Light & fresh", ax_r: "Rich & deep",
-      s3_extra: "Extra notes you like (optional)", c_nutty: "🌰 Nutty", c_cocoa: "🍫 Cocoa", c_floral: "🌸 Floral", c_seaweed: "🌊 Seaweed", c_grassy: "🌿 Grassy",
+      loading: "Loading…", load_fail: "Couldn't load the data right now. Please try again later.", next: "Next", back: "Back", skip: "Skip", see: "Reveal my matcha type",
+      intro_h: "What kind of matcha person are you?", fact1: "8 matcha personalities", fact2: "1-2 minutes", intro_p: "Answer a few quick questions to find your matcha personality - and the matcha in stock now at 13 Japanese tea shops that suits you best. Takes 1-2 minutes.", start: "Start",
+      q: "Question {n}",
+      level_h: "You and matcha are…", level: { new: ["Just getting started", "Still finding what I like"], regular: ["Old friends", "I want to discover something new"] },
+      freq_h: "How often do you drink matcha?", freq: { occ: ["Now and then", "A few times a month"], weekly: ["2-3 cups a week", "Whenever I have time"], daily: ["One a day", "Part of my routine"], multi: ["Two or more a day", "Can't live without it"] },
+      use1_h: "How do you usually drink it?", use2_h: "Any other way you drink it?", use2_p: "Pick one more, or skip.",
+      use: { latte: ["Matcha latte", "Still bold with milk"], usucha: ["Usucha", "Thin tea, whisked daily"], koicha: ["Koicha", "Thick, deep umami"], cold: ["Iced / cold brew", "Fresh and cooling"], cooking: ["Baking & desserts", "Cakes, ice cream, cookies"] },
+      milk_h: "Which milk do you use?", milk: { dairy: ["Dairy", "Whole or skim"], oat: ["Oat", "Toasty, grainy"], soy: ["Soy", "Noticeably beany"], other: ["Other / it varies", "Depends on my mood"] },
+      sweet_h: "Your matcha is usually…", sweet: { none: ["Unsweetened", "I want to taste the tea"], little: ["Lightly sweet", "A little syrup or honey"], very: ["The sweeter the better", "Sweet = happy"] },
+      taste_h: "Drag the drop to draw your taste", taste_p: "Tap or drag to where your ideal cup would be.",
+      ax: { t: "Sweet & smooth", b: "Bold & roasty", l: "Light & fresh", r: "Rich & deep" },
       read: { sweet_light: "Light and sweet", sweet_rich: "Rich and sweet", bold_light: "Crisp with a bitter edge", bold_rich: "Deep and roasty", mid: "Balanced and smooth" },
-      s4_h: "What's your budget?", s4_p: "Per 40g (about 20 cups).", s4_any: "Any", s4_stock: "Only show what's in stock now", per40: " / 40g",
-      next: "Next", back: "Back", see: "See my matches",
-      r_h: "Your matcha matches", r_p: "Ranked by your taste, how you drink it and budget.", r_more: "Show 3 more", r_again: "Start over", r_share: "Share", r_nope: "Not for me",
-      r_none: "No in-stock matcha fits yet - try a higher budget or turn off \"in stock only\".",
-      r_note: "Matches use taste tags from online reviews and the shops' own descriptions - a guide, not a promise. Always check price and stock on the official shop.",
-      copied: "Link copied", open: "Official shop →", in_stock: "In stock", sold_out: "Sold out", restocked: "Restocked today",
-      why_like: "Like the {n} you loved", why_taste: "{t}", why_use: "Good for {u}", why_price: "≈ {p} per 40g", why_budget: "Within budget",
-      tags: { umami: "umami", sweet: "sweet", mellow: "smooth", rich: "rich", light: "light", fresh: "fresh", creamy: "creamy",
-        nutty: "nutty", roasted: "roasty", grassy: "grassy", floral: "floral", cocoa: "cocoa", seaweed: "seaweed", lingering: "long finish",
-        caramel: "caramel", fruity: "fruity", tart: "tart", aromatic: "fragrant", bitter_low: "low bitterness" },
+      near: "Tastes like: {n}",
+      time_h: "When does matcha usually happen?", time: { morning: ["After waking up", "My start button"], afternoon: ["Afternoon", "Tea-break time"], work: ["Working or studying", "Focus fuel"], night: ["Evening", "Wind-down time"], weekend: ["Weekends", "Taking it slow"] },
+      wk_h: "Your ideal weekend is…", wk: { cafe: ["Café hopping", "And a photo or two"], home: ["Whisking a bowl at home", "Quiet me-time"], bake: ["Baking something", "The kitchen is my playground"], outdoor: ["Out and about", "Iced drink in hand"], stay: ["Bingeing shows at home", "With something sweet"] },
+      bud_h: "Your budget for a 30g tin?", bud_p: "Most shops sell tins of about 20-40g.", bud_any: "No limit", bud_max: "Up to {p}", per30: " / 30g",
+      tried_h: "Which have you tried?", tried_p: "Tap once = 💚 loved · twice = 😐 okay · three times = 👎 not for me · again = clear. Saved only on this device.", tried_q: "Search, e.g. Aoarashi, Sayaka, Ippodo…", tried_n: "{n} marked",
+      you_are: "You are…", conc: "Matcha intensity", month: "Monthly use", month_v: "≈ {g}g", pack: "Best in {p}", lucky: "Lucky tea tool", radar: "Taste radar", persona: "Matcha persona",
+      your_matcha: "Your matcha", buddies: "Matcha buddies", foot: "What kind of matcha person are you?",
+      r_h: "Matcha picked for you", r_p: "Ranked by taste, how you drink it, how much and budget - in stock first.", r_more: "3 more picks", r_nope: "Not for me", r_open: "Official shop →",
+      ideal_h: "Your ideal matcha", ideal_p: "Your best taste match, but sold out right now. Watch it to get a restock alert.", star: "☆ Watch it", starred: "★ Watching", tg: "Telegram restock alerts", my_watch: "See my watchlist →", watch_n: "{n} watched",
+      save: "Save image", save_receipt: "Save receipt image", print: "Print receipt", dl_sticker: "Download my sticker", tab_receipt: "Receipt", tab_stickers: "Stickers",
+      g_h: "Stick your matcha days on.", g_p: "Eight characters · paper border · transparent PNG", g_all: "Download all 8", g_png: "Download PNG", credits: "Material credits", share: "Share link", again: "Play again", saving: "Making your image…", saved: "Image saved", save_fail: "Couldn't make the image - take a screenshot instead.", copied: "Link copied",
+      in_stock: "In stock", sold_out: "Sold out", restocked: "Restocked today",
+      why_like: "Like the {n} you loved", why_use: "Good for {u}", why_price: "≈ {p} per 30g", why_budget: "Within budget", why_pack: "{s} - right amount for you", why_caf: "Low caffeine - fine for evenings",
+      none: "No in-stock matcha fits yet - try a higher budget.",
+      note: "The personality is just for fun. Picks use taste tags from online reviews and the shops' own descriptions; always check price and stock on the official shop.",
+      tags: { umami: "umami", sweet: "sweet", mellow: "smooth", rich: "rich", light: "light", fresh: "fresh", creamy: "creamy", nutty: "nutty", roasted: "roasty",
+        grassy: "grassy", floral: "floral", cocoa: "cocoa", seaweed: "seaweed", lingering: "long finish", caramel: "caramel", fruity: "fruity", tart: "tart", aromatic: "fragrant", bitter_low: "low bitterness" },
       uses: { latte: "lattes", usucha: "usucha", koicha: "koicha", cold: "iced drinks", cooking: "baking" },
+      rd: ["Sweet", "Rich", "Bitter", "Roasty", "Fresh", "Floral"],
+      packs: { s: "a 20g tin", m: "a 30-40g tin", l: "a 100g bag", xl: "100g+ packs" },
+      chars: {
+        chasen: { name: "Chasen", type: "The Morning Ritualist", tags: ["#TeaFirstThing", "#WhiskWhiskWhisk", "#RitualMode"], lucky: "Bamboo scoop",
+          desc: "Like a bamboo whisk, you need a good whisk to wake up. You enjoy the making as much as the drinking - a careful bowl of usucha is your power button." },
+        latte: { name: "Matcha Latte", type: "The Social Butterfly", tags: ["#TeaBreakHost", "#LatteArtFan", "#PicsOrItDidntHappen"], lucky: "Milk frother",
+          desc: "You love matcha and love sharing it. Creamy, sweet and pretty - one good-looking latte lights up your whole afternoon." },
+        koicha: { name: "Koicha Bowl", type: "The Intensity Addict", tags: ["#StrongerIsBetter", "#BitterIsSweet", "#MatchaPurist"], lucky: "Raku tea bowl",
+          desc: "Your one rule for matcha: strong. Thin tea won't do - it should be thick as soup, with umami that lingers." },
+        dango: { name: "Dango", type: "Dessert First", tags: ["#MatchaDessertRadar", "#SweetEnough", "#HomeBaker"], lucky: "Flour sifter",
+          desc: "For you, matcha's true home is cake, ice cream and dango. 'Matcha limited edition' stops you in your tracks, and there's always a tin of cooking matcha in your kitchen." },
+        kakigori: { name: "Matcha Kakigori", type: "The Cool One", tags: ["#IceIsRight", "#SummerSoul", "#ColdBrewToo"], lucky: "Shaker",
+          desc: "Matcha over ice is your way. Cold brew, iced latte or shaved ice - that crisp, gentle bitterness is your secret weapon against the heat." },
+        tin: { name: "Tea Tin", type: "The Stockpiler", tags: ["#MoreThanOneCup", "#RestockAlertsOn", "#MatchaShelfInTheFridge"], lucky: "Airtight canister",
+          desc: "Matcha isn't a hobby, it's a daily essential. There's a matcha shelf in your fridge, and when a restock alert pings you're first to order." },
+        mochi: { name: "Mochi", type: "The Easy-going Beginner", tags: ["#WhenIFeelLikeIt", "#LearningSlowly", "#SoftIsFine"], lucky: "A small tin",
+          desc: "You and matcha keep it relaxed - a cup now and then is plenty. Start with something gentle and a little sweet, and your favourite will find you." },
+        pudding: { name: "Matcha Pudding", type: "The Night-time Comfort", tags: ["#NightOwl", "#TodaysReward", "#SlowSips"], lucky: "Warm mug",
+          desc: "Matcha is how you unwind at the end of the day. You like it smooth and gentle, with a little sweetness - then a good rest." },
+      },
     },
   };
   let lang = store.get("mw.lang", null) || ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en");
   const T = (k, v) => {
-    let s = k.split(".").reduce((o, p) => (o || {})[p], I18N[lang]) ?? k;
-    if (v) for (const [a, b] of Object.entries(v)) s = String(s).replaceAll("{" + a + "}", b);
+    let s = k.split(".").reduce((o, p) => (o == null ? o : o[p]), I18N[lang]);
+    if (s == null) s = k;
+    if (v && typeof s === "string") for (const [a, b] of Object.entries(v)) s = s.replaceAll("{" + a + "}", b);
     return s;
   };
 
-  // ------------------------------------------------------------------ data helpers (same rules as the main site)
+  // ================================================================== data (same rules as the main site)
   const SIZE_PAREN = /\s*[(（][^()（）]*?(\d+(?:\.\d+)?\s*[gｇ])[^()（）]*[)）]/;
   const SIZE_RE = /[\s　]*[\[［／/]?\s*(\d+(?:\.\d+)?\s*[gｇ](?:\s*[×x]\s*\d+\S*?)?\s*(?:チャック袋入|缶入り?|袋入り?|箱入り?|缶|袋|箱|Box|Bag|Can|box|bag|can)?(?:\s*[（(][^)）]*[)）])?)\s*[\]］]?/;
   function splitSize(it) {
@@ -97,21 +174,18 @@
     for (const [m, zh] of list || []) if (name.toLowerCase().includes(m.toLowerCase()) && m.length > len) { best = zh; len = m.length; }
     return best;
   }
-  function cleanJa(t) {
-    return t.replace(/【[^】]*】/g, "").replace(/[(（][ぁ-んァ-ヶー・\s]+[)）]/g, "").replace(SIZE_RE, " ").replace(/[(（]\s*[)）]/g, "")
-      .replace(/^\d{4,}\s+/, "").replace(/\s+/g, " ").trim();
-  }
-  const SYMBOL = { JPY: "¥", HKD: "HK$", TWD: "NT$", USD: "US$" };
-  let RATES = { JPY: 1, HKD: 0.049, TWD: 0.21, USD: 0.0063 };
+  const cleanJa = (t) => t.replace(/【[^】]*】/g, "").replace(/[(（][ぁ-んァ-ヶー・\s]+[)）]/g, "").replace(SIZE_RE, " ").replace(/[(（]\s*[)）]/g, "")
+    .replace(/^\d{4,}\s+/, "").replace(/\s+/g, " ").trim();
+  const SYMBOL = { JPY: "¥", HKD: "HK$", TWD: "NT$" };
+  let RATES = { JPY: 1, HKD: 0.049, TWD: 0.21 };
   let cur = store.get("mw.cur", "HKD");
-  if (!["HKD", "TWD", "JPY"].includes(cur)) cur = "HKD";
+  if (!SYMBOL[cur]) cur = "HKD";
   const toCur = (jpy) => jpy * (RATES[cur] || 1);
   const money = (n) => SYMBOL[cur] + Math.round(n).toLocaleString("en-US");
 
-  // ------------------------------------------------------------------ taste profiles
-  // dimensions: body (light -> rich), sweet, bitter, roast, fresh, floral, seaweed
+  // taste profile: body (light->rich), sweet, bitter, roast, fresh, floral, seaweed
   const DIMS = ["body", "sweet", "bitter", "roast", "fresh", "floral", "seaweed"];
-  const W = { body: 1.2, sweet: 1.2, bitter: 1.1, roast: 0.9, fresh: 0.8, floral: 0.6, seaweed: 0.6 };
+  const WT = { body: 1.2, sweet: 1.2, bitter: 1.1, roast: 0.9, fresh: 0.8, floral: 0.6, seaweed: 0.6 };
   const TAG_VEC = {
     rich: { body: 1 }, umami: { body: 0.5, sweet: 0.4, seaweed: 0.2 }, creamy: { body: 0.5, sweet: 0.4 }, lingering: { body: 0.3 },
     light: { body: -1, fresh: 0.3 }, fresh: { body: -0.4, fresh: 1 }, grassy: { fresh: 0.8, bitter: 0.3 },
@@ -123,23 +197,14 @@
   function vec(tags) {
     const v = Object.fromEntries(DIMS.map((d) => [d, 0]));
     for (const t of tags) for (const [d, x] of Object.entries(TAG_VEC[t] || {})) v[d] += x;
-    for (const d of DIMS) v[d] = Math.max(-1.2, Math.min(1.2, v[d]));
+    for (const d of DIMS) v[d] = clamp(v[d], -1.2, 1.2);
     return v;
   }
-  function dist(a, b) { return Math.sqrt(DIMS.reduce((s, d) => s + W[d] * (a[d] - b[d]) ** 2, 0)); }
+  const dist = (a, b) => Math.sqrt(DIMS.reduce((s, d) => s + WT[d] * (a[d] - b[d]) ** 2, 0));
   const sim = (a, b) => Math.exp(-(dist(a, b) ** 2) / 3.2);
 
-  // ------------------------------------------------------------------ state
-  let PRODUCTS = [];        // one entry per product (sizes grouped), with taste vector, uses, price per 40g
-  let BRANDS = {};
-  const S = {
-    step: 0, mode: null, use: null, x: 0, y: 0, moved: false, chips: new Set(), budget: 0, inStock: true,
-    tasted: store.get("mw.tasted", {}), nope: new Set(), shown: 0,
-  };
-  const saveTasted = () => store.set("mw.tasted", S.tasted);
-
+  let PRODUCTS = [], BRANDS = {};
   async function getJSON(p) { const r = await fetch(p + "?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw new Error(p); return r.json(); }
-
   async function load() {
     const [items, reviews, names, rates, brands] = await Promise.all([getJSON("data/items.json"), getJSON("data/reviews.json"),
       getJSON("data/names_zh.json").catch(() => ({ names: {} })), getJSON("data/rates.json").catch(() => null), getJSON("data/brands.json")]);
@@ -152,45 +217,95 @@
       const { base, size } = splitSize(it);
       const key = it.brand + "|" + base;
       if (!groups.has(key)) groups.set(key, { key, brand: it.brand, name: base, sizes: [] });
-      groups.get(key).sizes.push({ ...it, size });
+      groups.get(key).sizes.push({ ...it, size, g: grams(size || it.product) });
     }
     PRODUCTS = [...groups.values()].map((g) => {
       const rv = reviews.reviews.find((r) => r.brand === g.brand && g.name.toLowerCase().includes(r.match.toLowerCase()));
       const desc = g.sizes.find((s) => s.taste?.tags?.length)?.taste?.tags || [];
       const tags = rv ? [...rv.tags, ...(rv.aroma || [])] : desc;
-      const useRaw = new Set(g.sizes.flatMap((s) => s.taste?.use || []));
-      if (/濃茶|koicha/i.test(g.name)) useRaw.add("koicha");
-      if (/薄茶|usucha/i.test(g.name)) useRaw.add("usucha");
-      if (/食品用|加工用|cooking|culinary|業務用|製菓/i.test(g.name)) useRaw.add("cooking");
-      if (/latte|ラテ/i.test(g.name)) useRaw.add("latte");
-      // cheapest price per 40g (in yen) among sizes with a known weight
-      let per40 = null;
-      for (const s of g.sizes) {
-        const gr = grams(s.size || s.product);
-        if (s.price && gr) { const jpy = s.price / (RATES[s.currency || "JPY"] || 1) * (40 / gr); if (per40 == null || jpy < per40) per40 = jpy; }
-      }
+      const use = new Set(g.sizes.flatMap((s) => s.taste?.use || []));
+      if (/濃茶|koicha/i.test(g.name)) use.add("koicha");
+      if (/薄茶|usucha/i.test(g.name)) use.add("usucha");
+      if (/食品用|加工用|cooking|culinary|業務用|製菓/i.test(g.name)) use.add("cooking");
+      if (/latte|ラテ/i.test(g.name)) use.add("latte");
+      let per30 = null;
+      for (const s of g.sizes) if (s.price && s.g) { const jpy = s.price / (RATES[s.currency || "JPY"] || 1) * (30 / s.g); if (per30 == null || jpy < per30) per30 = jpy; }
       const ja = g.sizes.find((s) => s.product_ja)?.product_ja;
       const zh = ja ? cleanJa(ja).replace(/^抹茶[\s　]+/, "") : longestMatch(names.names?.[g.brand], g.name);
-      const inStock = g.sizes.some((s) => s.available === true);
-      const best = g.sizes.find((s) => s.available === true) || g.sizes[0];
+      const en = g.name.replace(/【[^】]*】/g, "").replace(/[(（][ぁ-んァ-ヶー・\s]+[)）]/g, "").replace(/\s*\((Principal matcha|Limited Edition Teas)\)/i, "")
+        .replace(/_n(?=[\s　【]|$)/g, "").replace(/^\d{4,}\s+/, "").replace(SIZE_RE, " ").replace(/[\s　／/]+$/, "").replace(/\s+/g, " ").trim() || g.name;
+      const inSizes = g.sizes.filter((s) => s.available === true);
       return {
-        key: g.key, brand: g.brand,
-        en: g.name.replace(/【[^】]*】/g, "").replace(/[(（][ぁ-んァ-ヶー・\s]+[)）]/g, "").replace(/\s*\((Principal matcha|Limited Edition Teas)\)/i, "")
-          .replace(/_n(?=[\s　【]|$)/g, "").replace(/^\d{4,}\s+/, "").replace(SIZE_RE, " ").replace(/[\s　／/]+$/, "").replace(/\s+/g, " ").trim() || g.name,
-        minG: Math.min(...g.sizes.map((s) => grams(s.size || s.product) || Infinity)),
-        zh: zh || null, img: g.sizes.find((s) => s.image)?.image || "", url: best.url, tags, hasTaste: tags.length > 0, reviewed: !!rv,
-        v: vec(tags), use: useRaw, per40, inStock, restocked: g.sizes.some((s) => s.available === true && s.last_restock && new Date(s.last_restock).toDateString() === today),
+        key: g.key, brand: g.brand, en, zh: zh || null, img: g.sizes.find((s) => s.image)?.image || "",
+        url: (inSizes[0] || g.sizes[0]).url, sizes: g.sizes, tags, hasTaste: tags.length > 0, reviewed: !!rv, v: vec(tags), use, per30,
+        minG: Math.min(...g.sizes.map((s) => s.g || Infinity)), inStock: inSizes.length > 0,
+        lowCaf: /low caffeine|caffeine[- ]?less|decaf|低カフェ|カフェインレス|低咖啡因/i.test(g.name + " " + (ja || "")),
+        restocked: inSizes.some((s) => s.last_restock && new Date(s.last_restock).toDateString() === today),
       };
     });
   }
   const pname = (p) => (lang === "zh" && p.zh ? p.zh : p.en);
   const shopName = (p) => { const b = BRANDS[p.brand] || {}; return lang === "zh" ? (b.name_ja || b.name) : b.name; };
 
-  // ------------------------------------------------------------------ matching
+  // ================================================================== answers + scoring
+  const A = { level: null, freq: null, use1: null, use2: null, milk: null, sweet: null, x: 0, y: 0, moved: false, time: null, wk: null, budget: 0,
+    tasted: store.get("mw.tasted", {}), nope: new Set(), shown: 0 };
+  const saveTasted = () => store.set("mw.tasted", A.tasted);
+
+  // points each answer gives each character (every character can be reached from 3+ questions)
+  const PTS = {
+    freq: { occ: { mochi: 3, pudding: 1 }, weekly: { latte: 1, mochi: 1, kakigori: 1 }, daily: { chasen: 1, tin: 2, koicha: 1 }, multi: { tin: 3, koicha: 1 } },
+    use: { latte: { latte: 3 }, usucha: { chasen: 3 }, koicha: { koicha: 3 }, cold: { kakigori: 3 }, cooking: { dango: 3 } },
+    sweet: { none: { koicha: 1, chasen: 1, tin: 1 }, little: { mochi: 2, pudding: 1 }, very: { dango: 2, latte: 1, pudding: 1 } },
+    time: { morning: { chasen: 2, tin: 1 }, afternoon: { latte: 1, dango: 2 }, work: { tin: 3 }, night: { pudding: 3 }, weekend: { mochi: 1, koicha: 1 } },
+    wk: { cafe: { latte: 3 }, home: { chasen: 2 }, bake: { dango: 2, mochi: 1 }, outdoor: { kakigori: 3 }, stay: { pudding: 3, mochi: 1 } },
+  };
+  // ties go to the types that are rarer by design, so the common ones don't win every draw
+  const TIE = ["pudding", "mochi", "kakigori", "tin", "latte", "dango", "koicha", "chasen"];
+  function character() {
+    const s = Object.fromEntries(ORDER.map((c) => [c, 0]));
+    const add = (o, k = 1) => { for (const [c, p] of Object.entries(o || {})) s[c] += p * k; };
+    add(PTS.freq[A.freq]); add(PTS.use[A.use1]); add(PTS.use[A.use2], 0.5); add(PTS.sweet[A.sweet]); add(PTS.time[A.time]); add(PTS.wk[A.wk]);
+    if (A.y < -0.35) add(A.x > 0 ? { dango: 1, pudding: 1 } : { pudding: 1, mochi: 1 });
+    if (A.y > 0.35) add({ koicha: 2 });
+    if (A.x > 0.35) add({ koicha: 1, tin: 1 });
+    if (A.x < -0.35) add({ kakigori: 2, mochi: 1 });
+    if (Math.abs(A.x) < 0.3 && Math.abs(A.y) < 0.3) add({ mochi: 2 });
+    // tie-break: the most "identity" answers (how you drink it, when, ideal weekend), then the rarer types
+    const core = Object.fromEntries(ORDER.map((c) => [c, 0]));
+    for (const o of [PTS.use[A.use1], PTS.time[A.time], PTS.wk[A.wk]]) for (const [c, p] of Object.entries(o || {})) core[c] += p;
+    return TIE.reduce((best, c) => (s[c] > s[best] || (s[c] === s[best] && core[c] > core[best]) ? c : best), TIE[0]);
+  }
+  const MONTH_G = { occ: 8, weekly: 15, daily: 60, multi: 130 };
+  // opened matcha is best within about a month: a monthly 60g suits 30-40g tins, not a 100g bag
+  const packKey = (g) => (g <= 12 ? "s" : g <= 70 ? "m" : g <= 140 ? "l" : "xl");
+  function intensity() {
+    const u = { koicha: 20, usucha: 6, latte: -4, cold: -8, cooking: -6 }[A.use1] || 0;
+    const sw = { none: 8, little: 0, very: -10 }[A.sweet] || 0;
+    return Math.round(clamp(52 + A.x * 18 + A.y * 14 + u + sw + (A.freq === "multi" ? 6 : 0), 8, 99));
+  }
+
+  // what the user's ideal cup tastes like
+  function padVec() {
+    return { body: A.x, sweet: -A.y * 0.9 + 0.2, bitter: Math.max(0, A.y) * 0.9 - Math.max(0, -A.y) * 0.4, roast: Math.max(0, A.y) * 0.7,
+      fresh: Math.max(0, -A.x) * 0.6, floral: 0, seaweed: 0 };
+  }
+  function target() {
+    const t = padVec();
+    if (A.sweet === "very") { t.sweet += 0.35; t.bitter -= 0.3; }
+    if (A.sweet === "none") t.bitter += 0.1;
+    if ((A.use1 === "latte" || A.use2 === "latte") && (A.milk === "oat" || A.milk === "soy")) { t.body += 0.3; t.bitter += 0.2; t.roast += 0.2; }
+    const loved = PRODUCTS.filter((p) => A.tasted[p.key] === "love" && p.hasTaste);
+    if (!loved.length) return t;
+    const avg = Object.fromEntries(DIMS.map((d) => [d, loved.reduce((s, p) => s + p.v[d], 0) / loved.length]));
+    const k = A.moved ? 0.45 : 0.75;
+    return Object.fromEntries(DIMS.map((d) => [d, avg[d] * k + t[d] * (1 - k)]));
+  }
   function useFit(p, u) {
+    if (!u) return 0.7;
     const has = (k) => p.use.has(k);
     const bold = p.v.bitter + p.v.roast + Math.max(0, p.v.body) * 0.5;
-    const cheap = p.per40 != null && p.per40 < 2500;
+    const cheap = p.per30 != null && p.per30 < 1900;
     switch (u) {
       case "latte": return has("latte") || has("cooking") || has("daily") ? 1 : (bold > 0.6 || cheap ? 0.75 : has("koicha") ? 0.35 : 0.55);
       case "usucha": return has("usucha") || has("ceremony") || has("daily") ? 1 : has("koicha") ? 0.85 : has("cooking") ? 0.3 : 0.6;
@@ -200,54 +315,37 @@
       default: return 0.7;
     }
   }
-  function target() {
-    // pad: x = body (left light, right rich); y: top sweet & smooth, bottom bold, bitter & roasty
-    const pad = { body: S.x, sweet: -S.y * 0.9 + 0.2, bitter: Math.max(0, S.y) * 0.9 - Math.max(0, -S.y) * 0.4, roast: Math.max(0, S.y) * 0.7,
-      fresh: Math.max(0, -S.x) * 0.6, floral: 0, seaweed: 0 };
-    for (const c of S.chips) {
-      if (c === "nutty" || c === "cocoa") pad.roast = Math.max(pad.roast, 0.8);
-      if (c === "floral") pad.floral = 1;
-      if (c === "seaweed") pad.seaweed = 1;
-      if (c === "grassy") pad.fresh = Math.max(pad.fresh, 0.9);
-    }
-    const loved = PRODUCTS.filter((p) => S.tasted[p.key] === "love" && p.hasTaste);
-    if (!loved.length) return pad;
-    const avg = Object.fromEntries(DIMS.map((d) => [d, loved.reduce((s, p) => s + p.v[d], 0) / loved.length]));
-    const k = S.moved ? 0.5 : 0.8;     // if the drop wasn't moved, lean mostly on what they loved
-    const out = Object.fromEntries(DIMS.map((d) => [d, avg[d] * k + pad[d] * (1 - k)]));
-    // extra notes the user asked for always count in full, even when blended with what they loved
-    const CHIP_DIM = { nutty: "roast", cocoa: "roast", grassy: "fresh", floral: "floral", seaweed: "seaweed" };
-    for (const c of S.chips) { const d = CHIP_DIM[c]; if (d) out[d] = Math.max(out[d], pad[d]); }
-    return out;
-  }
-  function rank() {
+  function rank(includeSoldOut) {
     const tgt = target();
-    const loved = PRODUCTS.filter((p) => S.tasted[p.key] === "love" && p.hasTaste);
-    const disliked = PRODUCTS.filter((p) => S.tasted[p.key] === "no" && p.hasTaste);
-    const budgetJPY = S.budget ? S.budget / (RATES[cur] || 1) : null;
-    return PRODUCTS.filter((p) => p.hasTaste && !S.tasted[p.key] && !S.nope.has(p.key) && (!S.inStock || p.inStock))
+    const loved = PRODUCTS.filter((p) => A.tasted[p.key] === "love" && p.hasTaste);
+    const disliked = PRODUCTS.filter((p) => A.tasted[p.key] === "no" && p.hasTaste);
+    const budgetJPY = A.budget ? A.budget / (RATES[cur] || 1) : null;
+    const want = MONTH_G[A.freq] || 30;
+    return PRODUCTS.filter((p) => p.hasTaste && !A.tasted[p.key] && !A.nope.has(p.key) && (includeSoldOut || p.inStock))
       .map((p) => {
         const taste = sim(tgt, p.v);
-        const use = useFit(p, S.use);
-        let budget = 0.7;
-        if (budgetJPY && p.per40 != null) budget = p.per40 <= budgetJPY ? 1 : Math.exp(-((p.per40 - budgetJPY) / budgetJPY) * 3);
-        else if (!budgetJPY) budget = 1;
-        let score = 0.52 * taste + 0.26 * use + 0.17 * budget + (p.reviewed ? 0.03 : 0) + (p.restocked ? 0.02 : 0);
-        // bulk-only products (smallest pack over 300g) suit baking, not drinking at home
-        if (p.minG > 300 && p.minG !== Infinity && S.use !== "cooking") score -= 0.12;
+        const use = A.use2 ? (useFit(p, A.use1) + 0.5 * useFit(p, A.use2)) / 1.5 : useFit(p, A.use1);
+        let budget = 1;
+        if (budgetJPY) budget = p.per30 == null ? 0.7 : p.per30 <= budgetJPY ? 1 : Math.exp(-((p.per30 - budgetJPY) / budgetJPY) * 3);
+        // the size that suits how much they drink (finished within about a month of opening)
+        const sizes = p.sizes.filter((s) => s.g && (includeSoldOut || s.available === true));
+        let pack = 0.6, bestSize = null;
+        for (const s of sizes) { const f = Math.exp(-Math.abs(Math.log(s.g / clamp(want, 20, 200))) * 0.8); if (f > pack || !bestSize) { pack = Math.max(pack, f); bestSize = s; } }
+        let score = 0.45 * taste + 0.22 * use + 0.15 * budget + 0.08 * pack + (p.reviewed ? 0.04 : 0) + (p.restocked ? 0.02 : 0);
+        if (A.time === "night") score += p.lowCaf ? 0.08 : 0;
+        if (p.minG > 300 && p.minG !== Infinity && A.use1 !== "cooking") score -= 0.12;
         const dis = disliked.length ? Math.max(...disliked.map((d) => sim(d.v, p.v))) : 0;
         if (dis > 0.75) score -= (dis - 0.75) * 0.8;
         const like = loved.length ? loved.map((l) => [l, sim(l.v, p.v)]).sort((a, b) => b[1] - a[1])[0] : null;
-        return { p, score, taste, use, budget, like };
+        return { p, score, taste, use, budget, like, bestSize };
       })
       .sort((a, b) => b.score - a.score);
   }
   function pickSet(ranked, from) {
-    // 3 at a time, preferring different shops so the set feels varied
-    const out = [], used = new Set();
-    for (const r of ranked.slice(from)) {
+    const out = [], used = new Set(), rest = ranked.slice(from);
+    for (const r of rest) {
       if (out.length >= 3) break;
-      if (used.has(r.p.brand) && ranked.slice(from).filter((x) => !used.has(x.p.brand)).length > 3 - out.length) continue;
+      if (used.has(r.p.brand) && rest.filter((x) => !used.has(x.p.brand) && !out.includes(x)).length >= 3 - out.length) continue;
       out.push(r); used.add(r.p.brand);
     }
     return out;
@@ -256,205 +354,406 @@
     const p = r.p, out = [];
     if (r.like && r.like[1] > 0.6) out.push(T("why_like", { n: pname(r.like[0]) }));
     const top = p.tags.filter((t) => I18N[lang].tags[t]).slice(0, 3).map((t) => T("tags." + t));
-    if (top.length) out.push(T("why_taste", { t: top.join(lang === "zh" ? "、" : ", ") }));
-    if (S.use && r.use >= 0.75) out.push(T("why_use", { u: T("uses." + S.use) }));
-    if (p.per40 != null) out.push(T("why_price", { p: money(toCur(p.per40)) }) + (S.budget && r.budget === 1 ? " · " + T("why_budget") : ""));
+    if (top.length) out.push(top.join(lang === "zh" ? "、" : ", "));
+    const u = A.use1 && useFit(p, A.use1) >= 0.75 ? A.use1 : A.use2 && useFit(p, A.use2) >= 0.75 ? A.use2 : null;
+    if (u) out.push(T("why_use", { u: T("uses." + u) }));
+    if (A.time === "night" && p.lowCaf) out.push(T("why_caf"));
+    if (r.bestSize?.g) out.push(T("why_pack", { s: (r.bestSize.g >= 1000 ? r.bestSize.g / 1000 + "kg" : r.bestSize.g + "g") }));
+    if (p.per30 != null) out.push(T("why_price", { p: money(toCur(p.per30)) }) + (A.budget && r.budget === 1 ? " · " + T("why_budget") : ""));
     return out;
   }
 
-  // ------------------------------------------------------------------ rendering
-  const STEPS = ["start", "tried", "use", "taste", "budget", "result"];
-  function dots() {
-    const seq = S.mode === "more" ? STEPS : STEPS.filter((s) => s !== "tried");
-    const at = seq.indexOf(STEPS[S.step]);
-    $("#dots").innerHTML = seq.map((_, i) => `<i class="${i === at ? "on" : i < at ? "done" : ""}"></i>`).join("");
+  // ================================================================== screens
+  const SCREENS = () => {
+    const s = ["intro", "level", "freq", "use1", "use2"];
+    if (["latte", "cold"].includes(A.use1) || ["latte", "cold"].includes(A.use2)) s.push("milk");
+    s.push("sweet", "taste", "time", "wk", "budget");
+    if (A.level === "regular") s.push("tried");
+    s.push("result");
+    return s;
+  };
+  let at = "intro";
+  const app = $("#app");
+  function go(name) { at = name; render(); window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
+  function step(d) { const s = SCREENS(); go(s[clamp(s.indexOf(at) + d, 0, s.length - 1)]); }
+
+  // little pictures on the answer cards: the owner's characters (milk answers keep simple emoji)
+  const ICONS = {
+    level: { new: "mochi", regular: "tin" }, freq: { occ: "mochi", weekly: "latte", daily: "chasen", multi: "tin" },
+    use: { latte: "latte", usucha: "chasen", koicha: "koicha", cold: "kakigori", cooking: "dango" }, milk: { dairy: "🥛", oat: "🌾", soy: "🫘", other: "🎲" },
+    sweet: { none: "koicha", little: "mochi", very: "dango" }, time: { morning: "chasen", afternoon: "latte", work: "tin", night: "pudding", weekend: "mochi" },
+    wk: { cafe: "latte", home: "chasen", bake: "dango", outdoor: "kakigori", stay: "pudding" },
+  };
+  const icon = (v) => (CHARS[v] ? charImg(v) : v);
+  function shell(inner, opts = {}) {
+    const s = SCREENS().filter((x) => x !== "intro" && x !== "result");
+    const i = s.indexOf(at);
+    const bar = i >= 0 ? `<div class="bar"><i style="width:${Math.round(((i + 1) / s.length) * 100)}%"></i></div>` : "";
+    const num = i >= 0 ? `<div class="qnum">${esc(T("q", { n: i + 1 }))} / ${s.length}</div>` : "";
+    const nav = opts.nav === false ? "" : `<div class="row"><button type="button" class="back" data-act="back">← ${esc(T("back"))}</button>` +
+      (opts.next ? `<button type="button" class="btn" data-act="next" ${opts.disabled ? "disabled" : ""}>${esc(opts.next)}</button>` : "") + `</div>`;
+    return `<div class="q">${bar}<section class="qcard pop">${num}${inner}${nav}</section></div>`;
   }
-  function curPills() {
-    $("#curs").innerHTML = ["HKD", "TWD", "JPY"].map((c) => `<button type="button" class="pill-btn ${c === cur ? "on" : ""}" data-cur="${c}">${SYMBOL[c]}</button>`).join("");
+  function optsHTML(group, field, keys, iconGroup) {
+    return `<div class="opts">${keys.map((k, i) => {
+      const [t, d] = T(`${group}.${k}`);
+      const wide = keys.length % 2 === 1 && i === keys.length - 1 ? " wide" : "";
+      return `<button type="button" class="opt${A[field] === k ? " on" : ""}${wide}" data-set="${field}" data-val="${k}"><span class="rd" aria-hidden="true"></span><span><b>${esc(t)}</b><small>${esc(d)}</small></span></button>`;
+    }).join("")}</div>`;
   }
-  function go(step) { S.step = step; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
-  function next() { go(S.step === 0 && S.mode !== "more" ? 2 : S.step + 1); }
-  function back() { go(S.step === 2 && S.mode !== "more" ? 0 : Math.max(0, S.step - 1)); }
-  const navRow = (nextLabel, disabled) => `<div class="nav-row"><button type="button" class="ghost" data-act="back">← ${esc(T("back"))}</button>` +
-    `<button type="button" class="fgo" data-act="next" ${disabled ? "disabled" : ""}>${esc(nextLabel || T("next"))}</button></div>`;
 
   function render() {
     document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
     document.querySelectorAll("[data-lang]").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
-    dots(); curPills();
-    const app = $("#app");
-    const name = STEPS[S.step];
-    if (name === "start") {
-      app.innerHTML = `<section class="step"><img class="hero-cup" src="sipu-cup.svg" alt=""><h1>${esc(T("s0_h"))}</h1><p class="fsub">${esc(T("s0_p"))}</p>
-        <div class="big-choices">
-          <button type="button" class="choice" data-mode="new"><span class="em">🌱</span><b>${esc(T("s0_new"))}</b><span class="d">${esc(T("s0_new_d"))}</span></button>
-          <button type="button" class="choice" data-mode="more"><span class="em">🍵</span><b>${esc(T("s0_more"))}</b><span class="d">${esc(T("s0_more_d"))}</span></button>
-        </div></section>`;
-    } else if (name === "tried") {
-      app.innerHTML = `<section class="step"><h2>${esc(T("s1_h"))}</h2><p class="fsub">${esc(T("s1_p"))}</p>
-        <input class="t-search" id="tq" type="search" placeholder="${esc(T("s1_search"))}" value="${esc(S.q || "")}">
-        <div class="t-grid" id="tgrid"></div>
-        <div class="nav-row"><button type="button" class="ghost" data-act="back">← ${esc(T("back"))}</button><span class="t-count" id="tcount"></span>
-        <button type="button" class="fgo" data-act="next">${esc(T("next"))}</button></div></section>`;
-      renderTried();
-      $("#tq").addEventListener("input", (e) => { S.q = e.target.value; renderTried(); });
-    } else if (name === "use") {
-      const U = [["latte", "🥛"], ["usucha", "🍵"], ["koicha", "🫖"], ["cold", "🧊"], ["cooking", "🍰"]];
-      app.innerHTML = `<section class="step"><h2>${esc(T("s2_h"))}</h2><p class="fsub">${esc(T("s2_p"))}</p>
-        <div class="big-choices uses">${U.map(([k, e]) => `<button type="button" class="choice ${S.use === k ? "on" : ""}" data-use="${k}"><span class="em">${e}</span><b>${esc(T("u_" + k))}</b><span class="d">${esc(T("u_" + k + "_d"))}</span></button>`).join("")}</div>
-        ${navRow(null, !S.use)}</section>`;
-    } else if (name === "taste") {
-      const C = ["nutty", "cocoa", "floral", "seaweed", "grassy"];
-      app.innerHTML = `<section class="step"><h2>${esc(T("s3_h"))}</h2><p class="fsub">${esc(T("s3_p"))}</p>
-        <div class="map-wrap"><div class="pad" id="pad" role="slider" aria-label="${esc(T("s3_h"))}" tabindex="0">
-          <span class="fax t">${esc(T("ax_t"))}</span><span class="fax b">${esc(T("ax_b"))}</span><span class="fax l">${esc(T("ax_l"))}</span><span class="fax r">${esc(T("ax_r"))}</span>
-          <span class="drop ${S.moved ? "" : "idle"}" id="drop"></span></div>
-          <div><div class="taste-read" id="read"></div><span class="lbl2">${esc(T("s3_extra"))}</span>
-          <div class="chips">${C.map((c) => `<button type="button" class="fchip ${S.chips.has(c) ? "on" : ""}" data-chip="${c}">${esc(T("c_" + c))}</button>`).join("")}</div></div></div>
-        ${navRow()}</section>`;
-      setupPad();
-    } else if (name === "budget") {
-      const max = Math.round(toCur(12000) / 10) * 10, min = Math.round(toCur(1000) / 10) * 10, stepV = cur === "JPY" ? 100 : cur === "TWD" ? 50 : 10;
-      const val = S.budget || 0;
-      app.innerHTML = `<section class="step"><h2>${esc(T("s4_h"))}</h2><p class="fsub">${esc(T("s4_p"))}</p>
-        <div class="budget-val" id="bv"></div>
-        <input type="range" id="br" min="${min - stepV}" max="${max}" step="${stepV}" value="${val || min - stepV}" aria-label="${esc(T("s4_h"))}">
-        <div class="scale"><span>${esc(T("s4_any"))}</span><span>${money(toCur(12000))}</span></div>
-        <label class="switch"><input type="checkbox" id="stk" ${S.inStock ? "checked" : ""}> ${esc(T("s4_stock"))}</label>
-        ${navRow(T("see"))}</section>`;
-      const br = $("#br");
-      const show = () => { const v = +br.value; S.budget = v < min ? 0 : v; $("#bv").innerHTML = S.budget ? `${esc(money(S.budget))}<small>${esc(T("per40"))}</small>` : esc(T("s4_any")); };
-      br.addEventListener("input", show); show();
-      $("#stk").addEventListener("change", (e) => { S.inStock = e.target.checked; });
-    } else {
-      renderResults();
+    document.body.classList.toggle("receipt-bg", at === "result");
+    switch (at) {
+      case "intro":
+        app.innerHTML = `<div class="q"><section class="qcard intro pop">
+          <p class="kicker">Matcha Personality Quiz</p>
+          <h1>${lang === "zh" ? esc(T("intro_h")).replace("哪一種", "哪一種<br>") : esc(T("intro_h"))}</h1><p class="hint">${esc(T("intro_p"))}</p>
+          <div class="stage" aria-hidden="true">${["chasen", "dango", "latte", "tin", "koicha", "kakigori", "pudding", "mochi"].map((c) => charImg(c, "s-" + c)).join("")}</div>
+          <div class="facts"><span>${esc(T("fact1"))}</span><span>${esc(T("fact2"))}</span></div>
+          <div class="row"><button type="button" class="btn wide-btn" data-act="next">${esc(T("start"))} →</button></div></section></div>`;
+        break;
+      case "level": app.innerHTML = shell(`<h2>${esc(T("level_h"))}</h2>` + optsHTML("level", "level", ["new", "regular"])); break;
+      case "freq": app.innerHTML = shell(`<h2>${esc(T("freq_h"))}</h2>` + optsHTML("freq", "freq", ["occ", "weekly", "daily", "multi"])); break;
+      case "use1": app.innerHTML = shell(`<h2>${esc(T("use1_h"))}</h2>` + optsHTML("use", "use1", ["latte", "usucha", "koicha", "cold", "cooking"])); break;
+      case "use2": {
+        const keys = ["latte", "usucha", "koicha", "cold", "cooking"].filter((k) => k !== A.use1);
+        app.innerHTML = shell(`<h2>${esc(T("use2_h"))}</h2><p class="hint">${esc(T("use2_p"))}</p>` + optsHTML("use", "use2", keys), { next: A.use2 ? T("next") : T("skip") });
+        break;
+      }
+      case "milk": app.innerHTML = shell(`<h2>${esc(T("milk_h"))}</h2>` + optsHTML("milk", "milk", ["dairy", "oat", "soy", "other"])); break;
+      case "sweet": app.innerHTML = shell(`<h2>${esc(T("sweet_h"))}</h2>` + optsHTML("sweet", "sweet", ["none", "little", "very"])); break;
+      case "taste":
+        app.innerHTML = shell(`<h2>${esc(T("taste_h"))}</h2><p class="hint">${esc(T("taste_p"))}</p>
+          <div class="tw"><div class="pad" id="pad" role="slider" tabindex="0" aria-label="${esc(T("taste_h"))}">
+            <span class="ln lv"></span><span class="ln lh"></span>
+            <span class="ax t">${esc(T("ax.t"))}</span><span class="ax b">${esc(T("ax.b"))}</span><span class="ax l">${esc(T("ax.l"))}</span><span class="ax r">${esc(T("ax.r"))}</span>
+            <span class="drop ${A.moved ? "" : "idle"}" id="drop">${dropSVG}</span></div>
+            <div><p class="read" id="read"></p><p class="read-s" id="near"></p></div></div>`, { next: T("next") });
+        setupPad();
+        break;
+      case "time": app.innerHTML = shell(`<h2>${esc(T("time_h"))}</h2>` + optsHTML("time", "time", ["morning", "afternoon", "work", "night", "weekend"])); break;
+      case "wk": app.innerHTML = shell(`<h2>${esc(T("wk_h"))}</h2>` + optsHTML("wk", "wk", ["cafe", "home", "bake", "outdoor", "stay"])); break;
+      case "budget": {
+        const stepV = cur === "JPY" ? 100 : cur === "TWD" ? 20 : 5;
+        const min = Math.round(toCur(700) / stepV) * stepV, max = Math.round(toCur(6000) / stepV) * stepV;
+        app.innerHTML = shell(`<h2>${esc(T("bud_h"))}</h2><p class="hint">${esc(T("bud_p"))}</p>
+          <div class="cur">${Object.keys(SYMBOL).map((c) => `<button type="button" class="${c === cur ? "on" : ""}" data-cur="${c}">${SYMBOL[c]}</button>`).join("")}</div>
+          <div class="bud" id="bv"></div><input type="range" id="br" min="${min}" max="${max + stepV}" step="${stepV}" value="${A.budget ? clamp(A.budget, min, max) : max + stepV}" aria-label="${esc(T("bud_h"))}">
+          <div class="scale"><span>${money(toCur(700))}</span><span>${esc(T("bud_any"))}</span></div>`,
+        { next: A.level === "regular" ? T("next") : T("see") });
+        const br = $("#br");
+        // upper limit: slide left to cap the price; the far right means no limit
+        const show = () => { const v = +br.value; A.budget = v > max ? 0 : v; $("#bv").innerHTML = A.budget ? `${esc(T("bud_max", { p: money(A.budget) }))}<small>${esc(T("per30"))}</small>` : esc(T("bud_any")); };
+        br.addEventListener("input", show); show();
+        break;
+      }
+      case "tried":
+        app.innerHTML = shell(`<h2>${esc(T("tried_h"))}</h2><p class="hint">${esc(T("tried_p"))}</p>
+          <input class="tq" id="tq" type="search" placeholder="${esc(T("tried_q"))}" value="${esc(A.q || "")}"><div class="tg" id="tg"></div>
+          <p class="hint" id="tn" style="margin:8px 0 0"></p>`, { next: T("see") });
+        renderTried();
+        $("#tq").addEventListener("input", (e) => { A.q = e.target.value; renderTried(); });
+        break;
+      case "result": renderResult(); break;
     }
   }
 
   function renderTried() {
-    const q = (S.q || "").trim().toLowerCase();
+    const q = (A.q || "").trim().toLowerCase();
     let list = PRODUCTS.filter((p) => p.hasTaste);
-    if (q) list = list.filter((p) => (p.en + " " + (p.zh || "") + " " + shopName(p) + " " + (BRANDS[p.brand]?.name || "")).toLowerCase().includes(q));
-    else list = list.filter((p) => p.reviewed || S.tasted[p.key]);   // popular blends first; search shows everything
-    // marked ones first, then by shop popularity (the site's shop order), then reviewed classics before others
+    list = q ? list.filter((p) => (p.en + " " + (p.zh || "") + " " + shopName(p) + " " + (BRANDS[p.brand]?.name || "")).toLowerCase().includes(q))
+      : list.filter((p) => p.reviewed || A.tasted[p.key]);
     const pri = (p) => BRANDS[p.brand]?.priority ?? 99;
-    list.sort((a, b) => (S.tasted[b.key] ? 1 : 0) - (S.tasted[a.key] ? 1 : 0) || pri(a) - pri(b) || (b.reviewed - a.reviewed));
-    const BADGE = { love: "💚", ok: "😐", no: "👎" };
-    $("#tgrid").innerHTML = list.slice(0, 90).map((p) => {
-      const st = S.tasted[p.key] || "";
-      return `<button type="button" class="t-card ${st}" data-tk="${esc(p.key)}" aria-pressed="${!!st}">${st ? `<span class="badge">${BADGE[st]}</span>` : ""}` +
-        `<img loading="lazy" src="${escUrl(p.img)}" alt="" referrerpolicy="no-referrer"><span class="fnm">${esc(pname(p))}</span><span class="sh">${esc(shopName(p))}</span></button>`;
+    list.sort((a, b) => (A.tasted[b.key] ? 1 : 0) - (A.tasted[a.key] ? 1 : 0) || pri(a) - pri(b) || (b.reviewed - a.reviewed));
+    const BD = { love: "💚", ok: "😐", no: "👎" };
+    $("#tg").innerHTML = list.slice(0, 90).map((p) => {
+      const st = A.tasted[p.key] || "";
+      return `<button type="button" class="tc ${st}" data-tk="${esc(p.key)}" aria-pressed="${!!st}">${st ? `<span class="bd">${BD[st]}</span>` : ""}` +
+        `<img loading="lazy" src="${escUrl(p.img)}" alt="" referrerpolicy="no-referrer"><span class="n">${esc(pname(p))}</span><span class="s">${esc(shopName(p))}</span></button>`;
     }).join("");
-    $("#tcount").textContent = T("s1_count", { n: Object.keys(S.tasted).length });
+    $("#tn").textContent = T("tried_n", { n: Object.keys(A.tasted).length });
   }
 
   function setupPad() {
     const pad = $("#pad"), drop = $("#drop");
+    const named = PRODUCTS.filter((p) => p.reviewed);
     const place = () => {
-      drop.style.left = ((S.x + 1) / 2) * 100 + "%"; drop.style.top = ((S.y + 1) / 2) * 100 + "%";
-      const R = T("read");
-      const k = Math.abs(S.x) < 0.25 && Math.abs(S.y) < 0.25 ? "mid" : (S.y <= 0 ? "sweet" : "bold") + "_" + (S.x <= 0 ? "light" : "rich");
-      $("#read").textContent = R[k];
+      drop.style.left = ((A.x + 1) / 2) * 100 + "%"; drop.style.top = ((A.y + 1) / 2) * 100 + "%";
+      const k = Math.abs(A.x) < 0.25 && Math.abs(A.y) < 0.25 ? "mid" : (A.y <= 0 ? "sweet" : "bold") + "_" + (A.x <= 0 ? "light" : "rich");
+      $("#read").textContent = T("read." + k);
+      const pv = padVec();
+      const near = named.map((p) => [p, sim(pv, p.v)]).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([p]) => `${shopName(p)} ${pname(p)}`);
+      $("#near").textContent = near.length ? T("near", { n: near.join(lang === "zh" ? "、" : ", ") }) : "";
     };
     const setFrom = (e) => {
       const r = pad.getBoundingClientRect();
-      S.x = Math.max(-0.92, Math.min(0.92, ((e.clientX - r.left) / r.width) * 2 - 1));
-      S.y = Math.max(-0.92, Math.min(0.92, ((e.clientY - r.top) / r.height) * 2 - 1));
-      S.moved = true; drop.classList.remove("idle"); place();
+      A.x = clamp(((e.clientX - r.left) / r.width) * 2 - 1, -0.88, 0.88);
+      A.y = clamp(((e.clientY - r.top) / r.height) * 2 - 1, -0.88, 0.88);
+      A.moved = true; drop.classList.remove("idle"); place();
     };
-    pad.addEventListener("pointerdown", (e) => { pad.setPointerCapture(e.pointerId); setFrom(e); });
-    pad.addEventListener("pointermove", (e) => { if (e.buttons || e.pointerType === "touch") { if (pad.hasPointerCapture(e.pointerId)) setFrom(e); } });
+    pad.addEventListener("pointerdown", (e) => { pad.setPointerCapture(e.pointerId); pad.style.cursor = "grabbing"; setFrom(e); });
+    pad.addEventListener("pointermove", (e) => { if (pad.hasPointerCapture(e.pointerId)) setFrom(e); });
+    pad.addEventListener("pointerup", () => { pad.style.cursor = ""; });
     pad.addEventListener("keydown", (e) => {
       const d = { ArrowLeft: [-0.1, 0], ArrowRight: [0.1, 0], ArrowUp: [0, -0.1], ArrowDown: [0, 0.1] }[e.key];
       if (!d) return; e.preventDefault();
-      S.x = Math.max(-0.92, Math.min(0.92, S.x + d[0])); S.y = Math.max(-0.92, Math.min(0.92, S.y + d[1])); S.moved = true; drop.classList.remove("idle"); place();
+      A.x = clamp(A.x + d[0], -0.88, 0.88); A.y = clamp(A.y + d[1], -0.88, 0.88); A.moved = true; drop.classList.remove("idle"); place();
     });
     place();
   }
 
-  function renderResults() {
-    const ranked = rank();
-    const set = pickSet(ranked, S.shown);
-    const app = $("#app");
-    const cards = set.map((r) => {
-      const p = r.p, pct = Math.max(55, Math.min(98, Math.round(55 + 45 * r.score)));
-      const stock = p.inStock ? `<span class="stock-in">${esc(p.restocked ? T("restocked") : T("in_stock"))}</span>` : `<span class="stock-out">${esc(T("sold_out"))}</span>`;
-      return `<article class="res-card"><img loading="lazy" src="${escUrl(p.img)}" alt="" referrerpolicy="no-referrer">
-        <div><h3>${esc(pname(p))}</h3><div class="fshop">${esc(shopName(p))} · ${stock}</div>
-        <ul class="why">${reasons(r).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
-        <div class="res-side"><div class="ring" style="--p:${pct}"><span>${pct}%</span></div>
-          <a href="${escUrl(p.url)}" target="_blank" rel="noopener">${esc(T("open"))}</a>
-          <button type="button" class="nope" data-nope="${esc(p.key)}">👎 ${esc(T("r_nope"))}</button></div></article>`;
-    }).join("");
-    app.innerHTML = `<section class="step"><div class="res-head"><div><h2>${esc(T("r_h"))}</h2><p class="fsub" style="margin:0">${esc(T("r_p"))}</p></div></div>
-      <div class="res-grid">${cards || `<div class="empty-r">${esc(T("r_none"))}</div>`}</div>
-      <div class="res-actions">
-        ${ranked.length > S.shown + 3 ? `<button type="button" class="fgo" data-act="more">${esc(T("r_more"))}</button>` : ""}
-        <button type="button" class="sec" data-act="share">🔗 ${esc(T("r_share"))}</button>
-        <button type="button" class="sec" data-act="again">↺ ${esc(T("r_again"))}</button>
-        <a class="sec" href="index.html" style="text-decoration:none">Matcha Watch →</a>
-      </div><p class="note-s">${esc(T("r_note"))}</p></section>`;
+  // ================================================================== result: café receipt / stationery collage
+  // (design from the Sipu "editable handoff": real paper, tape and cup photos, characters as paper stickers;
+  //  all text, numbers and the radar stay live HTML/SVG)
+  const sticker = (id, cls = "") => `<img class="paper-sticker ${cls}" src="receipt/stickers/${id}.webp" alt="" draggable="false">`;
+  function radarSVG() {
+    const t = target();
+    const vals = [t.sweet, t.body, t.bitter, t.roast, t.fresh, t.floral].map((v) => clamp((v + 0.6) / 1.6, 0.08, 1));
+    const C0 = 120, R = 73;
+    const pt = (i, sc = 1) => { const a = -Math.PI / 2 + i * Math.PI / 3; return [C0 + Math.cos(a) * R * sc, C0 + Math.sin(a) * R * sc]; };
+    const poly = (sc) => Array.from({ length: 6 }, (_, i) => pt(i, sc).map((n) => n.toFixed(1)).join(",")).join(" ");
+    return `<svg viewBox="0 0 240 240" role="img" aria-label="${esc(T("radar"))}">` +
+      [1, 2 / 3, 1 / 3].map((sc) => `<polygon points="${poly(sc)}" class="radar-grid"/>`).join("") +
+      Array.from({ length: 6 }, (_, i) => `<line x1="${C0}" y1="${C0}" x2="${pt(i)[0].toFixed(1)}" y2="${pt(i)[1].toFixed(1)}" class="radar-spoke"/>`).join("") +
+      `<polygon points="${vals.map((v, i) => pt(i, v).map((n) => n.toFixed(1)).join(",")).join(" ")}" class="radar-value"/>` +
+      T("rd").map((l, i) => { const [x, y] = pt(i, 1.29); return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle">${esc(l)}</text>`; }).join("") +
+      `</svg>`;
+  }
+  const BARS = [2, 1, 3, 1, 2, 4, 1, 2, 2, 1, 3, 1, 4, 2, 1, 2, 3, 1, 2, 1, 4, 1, 2, 3, 1, 2, 4, 1];
+  let view = "receipt";
+
+  function renderResult() {
+    const cid = character(), C = CHARS[cid], ct = T("chars." + cid);
+    const inStock = rank(false), all = rank(true);
+    const picks = pickSet(inStock, A.shown);
+    const ideal = all[0] && !all[0].p.inStock ? all[0] : null;
+    const top = picks[0] || inStock[0];
+    const g = MONTH_G[A.freq] || 30;
+    const toolbar = `<nav class="app-toolbar" aria-label="${esc(T("tab_receipt"))}">
+      <button type="button" data-view="receipt" aria-pressed="${view === "receipt"}">${esc(T("tab_receipt"))}</button>
+      <button type="button" data-view="stickers" aria-pressed="${view === "stickers"}">${esc(T("tab_stickers"))} <span>08</span></button></nav>`;
+    if (view === "stickers") {
+      app.innerHTML = `<div class="rc pop">${toolbar}<section class="sticker-gallery">
+        <header><p class="receipt-kicker">THE MATCHA FAMILY</p><h1>${esc(T("g_h"))}</h1><p>${esc(T("g_p"))}</p></header>
+        <a class="action primary download-all" href="receipt/matcha-paper-stickers.zip" download>${esc(T("g_all"))} <span aria-hidden="true">↓</span></a>
+        <div class="sticker-grid">${ORDER.map((c) => `<article class="sticker-card">${sticker(c)}<h2>${esc(T("chars." + c).name)}</h2><p>${esc(T("chars." + c).type)}</p>
+          <a href="receipt/stickers/${c}-sticker.png" download="${c}-paper-sticker.png">${esc(T("g_png"))} <span aria-hidden="true">↘</span></a></article>`).join("")}</div>
+      </section><p class="materials-credit"><a href="receipt/credits.html">${esc(T("credits"))}</a></p></div>`;
+      return;
+    }
+    const best = top && (top.bestSize || top.p.sizes.find((x) => x.available) || top.p.sizes[0]);
+    const tea = top ? `<section class="tea-ticket">
+        <img class="tape ticket-tape" src="receipt/materials/tape-green-short.webp" alt="" aria-hidden="true">
+        <a class="tea-ticket-content" href="${escUrl(top.p.url)}" target="_blank" rel="noopener">
+          <div class="tea-illustration">${top.p.img ? `<img class="product-image p-tin" src="${escUrl(top.p.img)}" alt="" referrerpolicy="no-referrer">` : sticker("tin")}</div>
+          <div class="tea-details"><h2>${esc(T("your_matcha"))}</h2><h3>${esc(pname(top.p))}</h3>
+            <p class="tea-origin">${esc([best?.g ? best.g + "g" : "", top.p.per30 != null ? T("why_price", { p: money(toCur(top.p.per30)) }) : ""].filter(Boolean).join(" · "))}</p>
+            <p class="tea-brand">${esc(shopName(top.p))}</p></div>
+          <span class="tea-arrow" aria-hidden="true">↗</span></a></section>` : "";
+    const receipt = `<div class="receipt-shot" id="poster"><div class="receipt-stage">
+      <div class="collage-decor" aria-hidden="true"><div class="kraft-backer"></div>
+        <img class="matcha-cup-photo" src="receipt/materials/matcha-cup-photo.webp" alt="">
+        <img class="receipt-tape" src="receipt/materials/tape-green-long.webp" alt=""></div>
+      <article class="receipt">
+        <header class="receipt-header"><p class="wordmark">MATCHA WATCH</p><p class="receipt-kicker">PERSONALITY RECEIPT</p><div class="receipt-rule"></div></header>
+        <section class="result-hero"><div class="hero-copy"><p class="eyebrow">${esc(T("you_are"))}</p><h1 class="${[...ct.name].length > 3 || lang === "en" ? "long" : ""}">${esc(ct.name)}</h1>
+          <p class="personality-name">${esc(ct.type)}</p><ul class="result-tags">${ct.tags.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+          ${sticker(cid, "hero-sticker")}</section>
+        <div class="receipt-rule"></div>
+        <div class="flavour-and-metrics"><section class="taste-radar"><h2>${esc(T("radar"))}</h2>${radarSVG()}</section>
+          <dl class="result-metrics">
+            <div><dt>${esc(T("conc"))}</dt><dd class="metric-percent">${intensity()}<span>%</span></dd></div>
+            <div><dt>${esc(T("month"))}</dt><dd class="metric-grams">${lang === "zh" ? "約 " : "≈ "}${g}<span>g</span></dd><p>${esc(T("pack", { p: T("packs." + packKey(g)) }))}</p></div>
+            <div><dt>${esc(T("lucky"))}</dt><dd class="metric-teaware">${esc(ct.lucky)}</dd></div></dl></div>
+        <div class="receipt-rule"></div>
+        <section class="personality-note"><h2>${esc(T("persona"))}</h2><p>${esc(ct.desc)}</p></section>
+        ${tea}
+        <section class="tea-friends"><h2>${esc(T("buddies"))}</h2><div class="friends-row">
+          ${C.buddies.map((b) => `<figure>${sticker(b)}<figcaption>${esc(T("chars." + b).name)}</figcaption></figure>`).join("")}</div></section>
+        <footer class="receipt-footer"><div class="receipt-rule"></div>
+          <div class="receipt-bars" aria-hidden="true">${BARS.map((w) => `<i style="width:${w}px"></i>`).join("")}</div>
+          <p>THANK YOU FOR BEING YOU</p><span>SIPU-MATCHA.GITHUB.IO · @SIPU.MATCHA</span></footer>
+      </article></div></div>`;
+
+    const recCard = (r, isIdeal) => {
+      const p = r.p, pct = clamp(Math.round(55 + 45 * r.score), 55, 98);
+      const stock = p.inStock ? `<span class="instock">${esc(p.restocked ? T("restocked") : T("in_stock"))}</span>` : `<span class="soldout">${esc(T("sold_out"))}</span>`;
+      const watchId = (r.bestSize || p.sizes[0]).id;
+      const watching = (store.get("mw.watch", []) || []).includes(watchId);
+      return `<article class="rec"><img loading="lazy" src="${escUrl(p.img)}" alt="" referrerpolicy="no-referrer"><div>
+        <h3>${esc(pname(p))}</h3><div class="shop">${esc(shopName(p))} · ${stock} · <span class="pct">${pct}%</span></div>
+        <ul>${reasons(r).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        <div class="ra"><a href="${escUrl(p.url)}" target="_blank" rel="noopener">${esc(T("r_open"))}</a>
+        <button type="button" class="tiny${watching ? " on" : ""}" data-star="${esc(watchId)}">${esc(watching ? T("starred") : T("star"))}</button>
+        ${isIdeal ? `<a href="https://t.me/sipumatchawatch" target="_blank" rel="noopener">${esc(T("tg"))}</a>`
+          : `<button type="button" class="tiny" data-nope="${esc(p.key)}">👎 ${esc(T("r_nope"))}</button>`}</div></div></article>`;
+    };
+    app.innerHTML = `<div class="rc pop">${toolbar}${receipt}
+      <div class="result-actions">
+        <a class="action primary" href="receipt/stickers/${cid}-sticker.png" download="${cid}-paper-sticker.png">${esc(T("dl_sticker"))} <span aria-hidden="true">↓</span></a>
+        <button type="button" class="action" data-act="save">${esc(T("save_receipt"))}</button>
+        <button type="button" class="action" data-act="print">${esc(T("print"))}</button>
+        <button type="button" class="action" data-act="share">${esc(T("share"))}</button>
+        <button type="button" class="action" data-act="again">↺ ${esc(T("again"))}</button></div>
+      <section class="recs"><div class="receipt-rule"></div>
+        <h2>${esc(T("r_h"))}</h2><p class="hint">${esc(T("r_p"))}</p>
+        ${picks.length ? picks.map((r) => recCard(r, false)).join("") : `<p class="hint">${esc(T("none"))}</p>`}
+        ${inStock.length > A.shown + 3 ? `<button type="button" class="action" data-act="more">${esc(T("r_more"))}</button>` : ""}
+        ${ideal ? `<h2 style="margin-top:24px">${esc(T("ideal_h"))}</h2><p class="hint">${esc(T("ideal_p"))}</p>${recCard(ideal, true)}` : ""}
+        ${watchLink()}
+        <p class="note">${esc(T("note"))}</p></section>
+      <p class="materials-credit"><a href="receipt/credits.html">${esc(T("credits"))}</a></p></div>`;
   }
 
-  // share link: answers only (never the tried list)
+  // link to the main site's watchlist tab (shows each watched tin with its photo and shop link)
+  function watchLink() {
+    const n = (store.get("mw.watch", []) || []).length;
+    return `<a class="action watch-link" id="watch-link" href="index.html#watch" ${n ? "" : "hidden"}>★ ${esc(T("watch_n", { n }))} · ${esc(T("my_watch"))}</a>`;
+  }
+
+  // ================================================================== save / share
+  // The Chinese font comes from Google Fonts in ~100 small pieces (by character range). For the saved
+  // image, fetch only the pieces the poster's own characters need and embed them, so the picture keeps the font.
+  const FONT_CSS = "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap";
+  async function fontEmbedCSS(el) {
+    const css = await (await fetch(FONT_CSS)).text();
+    const codes = new Set([...(el.innerText + "0123456789%/．。，、～~·…→").replace(/\s/g, "")].map((c) => c.codePointAt(0)));
+    const inRange = (range) => range.split(",").some((part) => {
+      const m = part.trim().replace(/^U\+/i, "").split("-");
+      if (m[0].includes("?")) { const lo = parseInt(m[0].replace(/\?/g, "0"), 16), hi = parseInt(m[0].replace(/\?/g, "F"), 16); return [...codes].some((c) => c >= lo && c <= hi); }
+      const lo = parseInt(m[0], 16), hi = m[1] ? parseInt(m[1], 16) : lo;
+      return [...codes].some((c) => c >= lo && c <= hi);
+    });
+    const blocks = css.match(/@font-face\s*{[^}]*}/g) || [];
+    const used = blocks.filter((b) => { const r = b.match(/unicode-range:\s*([^;]+);/); return !r || inRange(r[1]); });
+    const out = await Promise.all(used.map(async (b) => {
+      const u = b.match(/url\((https:[^)]+)\)/);
+      if (!u) return "";
+      const blob = await (await fetch(u[1])).blob();
+      const data = await new Promise((res) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(blob); });
+      return b.replace(u[1], data);
+    }));
+    return out.join("\n");
+  }
+  async function saveImage() {
+    const el = $("#poster");
+    if (!el || !window.htmlToImage) return toast(T("save_fail"));
+    toast(T("saving"));
+    // shop photos can't be copied into an image directly (no cross-site permission), so for saving only,
+    // load the tin photo through the public image relay wsrv.nl, which allows it; restored afterwards
+    const tin = el.querySelector(".p-tin"), orig = tin && tin.getAttribute("src");
+    if (tin && /^https?:\/\//.test(orig)) {
+      tin.crossOrigin = "anonymous";
+      tin.src = "https://wsrv.nl/?url=" + encodeURIComponent(orig.replace(/^https?:\/\//, "")) + "&w=240&h=240&fit=contain&bg=white&output=png";
+      await Promise.race([tin.decode().catch(() => {}), new Promise((r) => setTimeout(r, 4000))]);
+    }
+    el.classList.add("shooting");
+    try {
+      let url, fonts = "";
+      try { fonts = await fontEmbedCSS(el); } catch { /* falls back to the default font */ }
+      const base = fonts ? { pixelRatio: 3, fontEmbedCSS: fonts } : { pixelRatio: 3 };
+      try { url = await window.htmlToImage.toPng(el, { ...base, cacheBust: true }); }
+      catch {
+        try { url = await window.htmlToImage.toPng(el, { ...base, filter: (n) => !(n.classList && n.classList.contains("p-tin")) }); }
+        catch { url = await window.htmlToImage.toPng(el, { pixelRatio: 3, skipFonts: true, filter: (n) => !(n.classList && n.classList.contains("p-tin")) }); }
+      }
+      const name = `matcha-type-${character()}.png`;
+      const blob = await (await fetch(url)).blob();
+      const file = new File([blob], name, { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] }) && matchMedia("(pointer: coarse)").matches) {
+        await navigator.share({ files: [file], title: T("foot") });
+      } else {
+        const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+        toast(T("saved"));
+      }
+    } catch { toast(T("save_fail")); }
+    finally { el.classList.remove("shooting"); if (tin && orig) { tin.removeAttribute("crossorigin"); tin.src = orig; } }
+  }
   function shareUrl() {
-    const q = new URLSearchParams({ u: S.use || "", x: S.x.toFixed(2), y: S.y.toFixed(2), c: [...S.chips].join(","), b: S.budget ? Math.round(S.budget / (RATES[cur] || 1)) : 0, s: S.inStock ? 1 : 0 });
+    const q = new URLSearchParams({ lv: A.level || "", f: A.freq || "", u1: A.use1 || "", u2: A.use2 || "", m: A.milk || "", s: A.sweet || "",
+      x: A.x.toFixed(2), y: A.y.toFixed(2), t: A.time || "", w: A.wk || "", b: A.budget ? Math.round(A.budget / (RATES[cur] || 1)) : 0 });
     return location.origin + location.pathname + "#" + q.toString();
   }
   function fromHash() {
-    if (!location.hash.includes("u=")) return false;
+    if (!location.hash.includes("f=")) return false;
     const q = new URLSearchParams(location.hash.slice(1));
-    S.use = q.get("u") || null; S.x = +q.get("x") || 0; S.y = +q.get("y") || 0; S.moved = true;
-    S.chips = new Set((q.get("c") || "").split(",").filter(Boolean)); S.budget = +q.get("b") ? toCur(+q.get("b")) : 0; S.inStock = q.get("s") !== "0";
-    S.mode = "new"; S.step = STEPS.indexOf("result");
+    Object.assign(A, { level: q.get("lv") || "new", freq: q.get("f") || null, use1: q.get("u1") || null, use2: q.get("u2") || null, milk: q.get("m") || null,
+      sweet: q.get("s") || null, x: +q.get("x") || 0, y: +q.get("y") || 0, moved: true, time: q.get("t") || null, wk: q.get("w") || null,
+      budget: +q.get("b") ? toCur(+q.get("b")) : 0 });
+    at = "result";
     return true;
   }
   function toast(msg) {
+    document.querySelectorAll(".toast").forEach((t) => t.remove());
     const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t);
-    setTimeout(() => t.remove(), 1800);
+    setTimeout(() => t.remove(), 2200);
   }
 
-  // ------------------------------------------------------------------ events
+  // ================================================================== events
   document.addEventListener("click", async (e) => {
-    const t = e.target.closest("button, [data-act]");
+    const t = e.target.closest("button");
     if (!t) return;
     if (t.dataset.lang) { lang = t.dataset.lang; store.set("mw.lang", lang); render(); return; }
-    if (t.dataset.cur) { cur = t.dataset.cur; store.set("mw.cur", cur); render(); return; }
-    if (t.dataset.mode) { S.mode = t.dataset.mode; next(); return; }
-    if (t.dataset.use) { S.use = t.dataset.use; render(); setTimeout(next, 180); return; }
-    if (t.dataset.chip) { const c = t.dataset.chip; S.chips.has(c) ? S.chips.delete(c) : S.chips.add(c); t.classList.toggle("on"); return; }
-    if (t.dataset.tk) {
-      const order = ["", "love", "ok", "no"], k = t.dataset.tk;
-      const n = order[(order.indexOf(S.tasted[k] || "") + 1) % order.length];
-      if (n) S.tasted[k] = n; else delete S.tasted[k];
-      saveTasted();
-      const BADGE = { love: "💚", ok: "😐", no: "👎" };
-      t.className = "t-card " + n; t.setAttribute("aria-pressed", String(!!n));
-      t.querySelector(".badge")?.remove();
-      if (n) t.insertAdjacentHTML("afterbegin", `<span class="badge">${BADGE[n]}</span>`);
-      $("#tcount").textContent = T("s1_count", { n: Object.keys(S.tasted).length });
+    if (t.dataset.cur) { const jpy = A.budget ? A.budget / (RATES[cur] || 1) : 0; cur = t.dataset.cur; store.set("mw.cur", cur); A.budget = jpy ? toCur(jpy) : 0; render(); return; }
+    if (t.dataset.set) {
+      const f = t.dataset.set, v = t.dataset.val;
+      A[f] = f === "use2" && A.use2 === v ? null : v;
+      if (f === "use1" && A.use2 === v) A.use2 = null;
+      t.closest(".opts").querySelectorAll(".opt").forEach((b) => b.classList.toggle("on", b === t && A[f] === v));
+      if (f === "use2") { const nb = $("[data-act=next]"); if (nb) nb.textContent = A.use2 ? T("next") : T("skip"); return; }
+      setTimeout(() => step(1), 220);
       return;
     }
-    if (t.dataset.nope) { S.nope.add(t.dataset.nope); renderResults(); return; }
+    if (t.dataset.tk) {
+      const order = ["", "love", "ok", "no"], k = t.dataset.tk;
+      const n = order[(order.indexOf(A.tasted[k] || "") + 1) % order.length];
+      if (n) A.tasted[k] = n; else delete A.tasted[k];
+      saveTasted();
+      const BD = { love: "💚", ok: "😐", no: "👎" };
+      t.className = "tc " + n; t.setAttribute("aria-pressed", String(!!n));
+      t.querySelector(".bd")?.remove();
+      if (n) t.insertAdjacentHTML("afterbegin", `<span class="bd">${BD[n]}</span>`);
+      $("#tn").textContent = T("tried_n", { n: Object.keys(A.tasted).length });
+      return;
+    }
+    if (t.dataset.nope) { A.nope.add(t.dataset.nope); renderResult(); return; }
+    if (t.dataset.view) { view = t.dataset.view; renderResult(); return; }
+    if (t.dataset.star) {
+      const w = new Set(store.get("mw.watch", []) || []), id = t.dataset.star;
+      w.has(id) ? w.delete(id) : w.add(id);
+      store.set("mw.watch", [...w]);
+      t.textContent = w.has(id) ? T("starred") : T("star");
+      t.classList.toggle("on", w.has(id));
+      const wl = $("#watch-link");
+      if (wl) wl.outerHTML = watchLink();
+      return;
+    }
     const act = t.dataset.act;
-    if (act === "next") next();
-    else if (act === "back") back();
-    else if (act === "more") { S.shown += 3; renderResults(); window.scrollTo({ top: 0, behavior: "smooth" }); }
-    else if (act === "again") { Object.assign(S, { use: null, x: 0, y: 0, moved: false, chips: new Set(), budget: 0, inStock: true, nope: new Set(), shown: 0, mode: null }); history.replaceState(null, "", location.pathname); go(0); }
+    if (act === "next") step(1);
+    else if (act === "back") step(-1);
+    else if (act === "more") { A.shown += 3; renderResult(); }
+    else if (act === "save") saveImage();
+    else if (act === "print") window.print();
     else if (act === "share") {
       const url = shareUrl();
       history.replaceState(null, "", url);
       try {
-        if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ title: T("r_h"), url });
+        if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ title: T("foot"), url });
         else { await navigator.clipboard.writeText(url); toast(T("copied")); }
       } catch { /* cancelled */ }
+    } else if (act === "again") {
+      Object.assign(A, { level: null, freq: null, use1: null, use2: null, milk: null, sweet: null, x: 0, y: 0, moved: false, time: null, wk: null, budget: 0, nope: new Set(), shown: 0 });
+      view = "receipt"; history.replaceState(null, "", location.pathname); go("intro");
     }
   });
 
-  // ------------------------------------------------------------------ start
-  $("#app").innerHTML = `<section class="step"><p class="fsub">${esc(T("loading"))}</p></section>`;
+  // ================================================================== start
+  app.innerHTML = `<div class="q"><section class="qcard"><p class="hint">${esc(T("loading"))}</p></section></div>`;
   load().then(() => { fromHash(); render(); })
-    .catch(() => { $("#app").innerHTML = `<section class="step"><p class="fsub">${esc(T("load_fail"))}</p></section>`; });
-  // test hook: ?mwtest exposes the ranking for automated checks
-  if (/[?&]mwtest\b/.test(location.search)) window.__mm = { S, rank, PRODUCTS: () => PRODUCTS, target };
+    .catch(() => { app.innerHTML = `<div class="q"><section class="qcard"><p class="hint">${esc(T("load_fail"))}</p></section></div>`; });
+  // test hook: ?mwtest exposes internals for automated checks
+  if (/[?&]mwtest\b/.test(location.search)) window.__mq = { A, character, rank, go, PRODUCTS: () => PRODUCTS, ORDER };
 })();
