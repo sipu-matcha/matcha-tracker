@@ -1,6 +1,42 @@
 {
- "updated": "2026-12-07T00:59:18+00:00",
+ "updated": "2026-12-07T01:13:22+00:00",
  "events": [
+  {
+   "ts": "2026-12-07T01:13:22+00:00",
+   "type": "restock",
+   "brand": "morihan",
+   "brand_name": "Morihan",
+   "brand_ja": "森半",
+   "id": "morihan:000000000687",
+   "title": "森半 ＜業務用＞ 抹茶 あおい [500g]",
+   "url": "https://www.tea-and-coffee.shop/view/item/000000000687",
+   "price": 6296,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://makeshop-multi-images.akamaized.net/morihan1836/itemimages/0000000006872_6RmiXJA.jpg",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null,
+   "note": "back in the shop"
+  },
+  {
+   "ts": "2026-12-07T01:13:22+00:00",
+   "type": "soldout",
+   "brand": "morihan",
+   "brand_name": "Morihan",
+   "brand_ja": "森半",
+   "id": "morihan:000000000008",
+   "title": "森半 宇治抹茶ぷりんの素 [60g]",
+   "url": "https://www.tea-and-coffee.shop/view/item/000000000008",
+   "price": 378,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://makeshop-multi-images.akamaized.net/morihan1836/itemimages/0000000000082_Gd1CmdV.webp",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null,
+   "note": "removed from the shop"
+  },
   {
    "ts": "2026-12-07T00:11:57+00:00",
    "type": "restock",
