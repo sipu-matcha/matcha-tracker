@@ -1,6 +1,23 @@
 {
- "updated": "2026-12-06T23:57:58+00:00",
+ "updated": "2026-12-07T00:11:57+00:00",
  "events": [
+  {
+   "ts": "2026-12-07T00:11:57+00:00",
+   "type": "restock",
+   "brand": "atami",
+   "brand_name": "Atami Seiyousha",
+   "brand_ja": "熱海青葉舎",
+   "id": "atami:45172972060866",
+   "title": "熱海青葉舎オリジナル抹茶〈缶〉",
+   "url": "https://atamiseiyousha.myshopify.com/products/熱海青葉舎オリジナル抹茶?variant=45172972060866",
+   "price": 3000,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://cdn.shopify.com/s/files/1/0676/5815/4178/files/DSC_2350.jpg?v=1749628937",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null
+  },
   {
    "ts": "2026-12-06T23:57:58+00:00",
    "type": "soldout",
