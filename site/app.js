@@ -647,6 +647,13 @@
       `<span class="${e.ship[k] ? "ok" : "no"}">${esc(T(lbl))} ${e.ship[k] ? "✓" : "✗"}</span>`;
     return `<span class="ship" title="${esc(T(tip))}">${tag("HK", "ship_hk")}${tag("TW", "ship_tw")}</span>`;
   }
+  // Restock / new rows: the status saved when the change was spotted, else (older rows, e.g. earlier today) the
+  // shop's current status, so every Marukyu restock shows whether it can be shipped to HK / Taiwan.
+  function eventShip(e) {
+    if (e.ship) return shipTags(e);
+    const b = brandById(e.brand);
+    return (e.type === "restock" || e.type === "new") && b && b.ship ? shipTags({ ship: b.ship }, "ship_now") : "";
+  }
   const shipText = (e) => !e.ship ? "" :
     ` · ${T("ship_hk")} ${e.ship.HK ? "✓" : "✗"} · ${T("ship_tw")} ${e.ship.TW ? "✓" : "✗"}`;
   function eventRow(e) {
@@ -660,7 +667,7 @@
     return `<li class="ev"><a class="th" href="${escUrl(e.url)}" target="_blank" rel="noopener" tabindex="-1">${imgTag(e.image, "")}</a>
       <div class="info"><span class="chip ${EV_CHIP[e.type] || "c-unk"}">${esc(T("ev")[e.type] || e.type)}</span>
         <span class="nm"><a href="${escUrl(e.url)}" target="_blank" rel="noopener">${esc(zhTitleForEvent(e))}</a></span>
-        <span class="br">${esc(brandName(b))}${brandSub(b) ? ` <span>· ${esc(brandSub(b))}</span>` : ""}</span>${note ? `<span class="m">${esc(note)}</span>` : ""}${shipTags(e)}</div>
+        <span class="br">${esc(brandName(b))}${brandSub(b) ? ` <span>· ${esc(brandSub(b))}</span>` : ""}</span>${note ? `<span class="m">${esc(note)}</span>` : ""}${eventShip(e)}</div>
       <div class="right" title="${esc(new Date(t).toLocaleString(locale()))}"><div class="wl">${esc(whenLabel(e))}</div><div class="tm">${esc(hm(t))}</div>
         <div class="ago">${esc(ago(t))}</div>${price ? `<div class="pr">${price}</div>` : ""}</div></li>`;
   }
