@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T08:01:22+00:00",
+ "updated": "2026-12-07T08:05:35+00:00",
  "brands": [
   {
    "id": "marukyu",
@@ -19,10 +19,11 @@
    "sold_out": 119,
    "unknown": 0,
    "on_sale": 0,
-   "last_check": "2026-12-07T08:01:22+00:00",
-   "last_ok": "2026-12-07T08:01:22+00:00",
+   "last_check": "2026-12-07T08:05:35+00:00",
+   "last_ok": "2026-12-07T08:05:35+00:00",
    "error": null,
    "last_full": "2026-12-07T07:44:27+00:00",
+   "ship": null,
    "access": "member",
    "diag": null,
    "news_seen": []
@@ -50,6 +51,7 @@
    "last_ok": "2026-12-07T07:44:27+00:00",
    "error": null,
    "last_full": "2026-12-07T07:44:27+00:00",
+   "ship": null,
    "access": null,
    "diag": null,
    "news_seen": [
@@ -107,6 +109,7 @@
    "last_ok": "2026-12-07T07:44:27+00:00",
    "error": null,
    "last_full": "2026-12-07T07:44:27+00:00",
+   "ship": null,
    "access": null,
    "diag": null,
    "news_seen": [
@@ -136,6 +139,7 @@
    "last_ok": "2026-12-07T07:44:27+00:00",
    "error": null,
    "last_full": "2026-12-07T07:44:27+00:00",
+   "ship": null,
    "access": null,
    "diag": null,
    "news_seen": []
@@ -163,6 +167,7 @@
    "last_ok": "2026-12-07T07:44:27+00:00",
    "error": null,
    "last_full": "2026-12-07T07:44:27+00:00",
+   "ship": null,
    "access": null,
    "diag": null,
    "news_seen": [
@@ -205,6 +210,7 @@
    "last_ok": "2026-12-07T07:44:27+00:00",
    "error": null,
    "last_full": "2026-12-07T07:44:27+00:00",
+   "ship": null,
    "access": null,
    "diag": null,
    "news_seen": [
@@ -237,6 +243,7 @@
    "last_ok": "2026-12-07T07:44:27+00:00",
    "error": null,
    "last_full": "2026-12-07T07:44:27+00:00",
+   "ship": null,
    "access": null,
    "diag": null,
    "news_seen": [
@@ -293,6 +300,7 @@
    "last_ok": "2026-12-07T07:44:27+00:00",
    "error": null,
    "last_full": "2026-12-07T07:44:27+00:00",
+   "ship": null,
    "access": null,
    "diag": null,
    "news_seen": [
@@ -323,6 +331,7 @@
    "last_ok": "2026-12-07T07:44:27+00:00",
    "error": null,
    "last_full": "2026-12-07T07:44:27+00:00",
+   "ship": null,
    "access": null,
    "diag": null,
    "news_seen": []
@@ -358,6 +367,7 @@
    "last_ok": "2026-12-07T07:44:27+00:00",
    "error": null,
    "last_full": "2026-12-07T07:44:27+00:00",
+   "ship": null,
    "access": null,
    "diag": null,
    "news_seen": []
@@ -386,6 +396,7 @@
    "last_ok": "2026-12-07T07:44:27+00:00",
    "error": null,
    "last_full": "2026-12-07T07:44:27+00:00",
+   "ship": null,
    "access": null,
    "diag": null,
    "news_seen": [
@@ -422,6 +433,7 @@
    "last_ok": "2026-12-07T07:44:27+00:00",
    "error": null,
    "last_full": "2026-12-07T07:44:27+00:00",
+   "ship": null,
    "access": null,
    "diag": null,
    "news_seen": []
@@ -448,6 +460,7 @@
    "last_ok": "2026-12-07T07:44:27+00:00",
    "error": null,
    "last_full": "2026-12-07T07:44:27+00:00",
+   "ship": null,
    "access": null,
    "diag": null,
    "news_seen": []
