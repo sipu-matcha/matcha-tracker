@@ -1,25 +1,8 @@
 {
- "updated": "2026-12-07T04:35:30+00:00",
+ "updated": "2026-12-07T04:39:04+00:00",
  "events": [
   {
-   "ts": "2026-12-07T04:35:30+00:00",
-   "type": "soldout",
-   "brand": "marukyu",
-   "brand_name": "Marukyu Koyamaen",
-   "brand_ja": "丸久小山園",
-   "id": "marukyu:1181040c1:1181100C6",
-   "title": "Chigi no Shiro (Principal matcha) – 100g bag",
-   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1181040c1",
-   "price": 6340,
-   "regular": null,
-   "kind": "powder",
-   "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-08-chiginoshiro-40g-7398-400x400.jpg",
-   "currency": "JPY",
-   "alt_prices": null,
-   "shop_time": null
-  },
-  {
-   "ts": "2026-12-07T04:35:30+00:00",
+   "ts": "2026-12-07T04:39:04+00:00",
    "type": "soldout",
    "brand": "marukyu",
    "brand_name": "Marukyu Koyamaen",
@@ -31,6 +14,23 @@
    "regular": null,
    "kind": "powder",
    "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-09-isuzu-40g-7400-400x400.jpg",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null
+  },
+  {
+   "ts": "2026-12-07T04:39:04+00:00",
+   "type": "soldout",
+   "brand": "marukyu",
+   "brand_name": "Marukyu Koyamaen",
+   "brand_ja": "丸久小山園",
+   "id": "marukyu:1181040c1:1181100C6",
+   "title": "Chigi no Shiro (Principal matcha) – 100g bag",
+   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1181040c1",
+   "price": 6340,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-08-chiginoshiro-40g-7398-400x400.jpg",
    "currency": "JPY",
    "alt_prices": null,
    "shop_time": null
