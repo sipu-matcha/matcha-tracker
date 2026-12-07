@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T12:44:14+00:00",
+ "updated": "2026-12-07T13:00:59+00:00",
  "brands": [
   {
    "id": "marukyu",
@@ -19,14 +19,14 @@
    "sold_out": 119,
    "unknown": 0,
    "on_sale": 0,
-   "last_check": "2026-12-07T12:44:14+00:00",
-   "last_ok": "2026-12-07T12:44:14+00:00",
+   "last_check": "2026-12-07T13:00:59+00:00",
+   "last_ok": "2026-12-07T13:00:59+00:00",
    "error": null,
    "last_full": "2026-12-07T12:44:14+00:00",
    "ship": {
     "HK": true,
     "TW": false,
-    "checked": "2026-12-07T12:44:14+00:00"
+    "checked": "2026-12-07T13:00:59+00:00"
    },
    "ship_diag": {
     "status": 200,
@@ -44,15 +44,7 @@
     ]
    },
    "access": "member",
-   "diag": {
-    "list_classes": {
-     "instock": 13,
-     "outofstock": 40
-    },
-    "list_text_sold_out": 0,
-    "store_api_status": 403,
-    "store_api_has_stock": false
-   },
+   "diag": null,
    "news_seen": []
   },
   {
