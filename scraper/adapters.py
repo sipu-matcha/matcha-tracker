@@ -341,21 +341,22 @@ def marukyu(opts):
             diag["store_api_has_stock"] = "is_in_stock" in api.text or "stock_status" in api.text
         except Exception as ex:
             diag["error"] = str(ex)[:120]
-        # Shipping destinations: Marukyu drops a country from its shipping-country list when it can't ship there
-        # (Taiwan sometimes). The member's shipping-address form carries the same list - one page, no cart involved.
+        STATUS["marukyu_diag"] = diag
+        print("  marukyu diagnostics:", diag)
+    if member:
+        # Shipping destinations, on every check (quick ones too): Marukyu drops a country from its shipping-country
+        # list when it can't ship there (Taiwan sometimes). The member's shipping-address form carries the same
+        # list - one page, no cart involved. A short or missing list is ignored rather than reported as a change.
         try:
             time.sleep(POLITE_DELAY * 3.5)
             sp = BeautifulSoup(session.get(ACCOUNT_EDIT_SHIPPING, timeout=40).text, "html.parser")
             sel = sp.select_one("select[name=shipping_country]")
-            if sel is not None:
-                codes = {o.get("value") for o in sel.select("option") if o.get("value")}
+            codes = {o.get("value") for o in sel.select("option") if o.get("value")} if sel is not None else set()
+            if len(codes) >= 10:
                 STATUS["marukyu_ship"] = {"HK": "HK" in codes, "TW": "TW" in codes}
-            else:
-                diag["ship"] = "country list not found"
+            print("  marukyu ships to:", STATUS.get("marukyu_ship") or f"unknown ({len(codes)} countries listed)")
         except Exception as ex:
-            diag["ship"] = str(ex)[:80]
-        STATUS["marukyu_diag"] = diag
-        print("  marukyu diagnostics:", diag, "| ships to:", STATUS.get("marukyu_ship"))
+            print("  marukyu shipping list unavailable:", str(ex)[:80])
     cards, seen_urls = [], set()
     lis = []
     for n, list_url in enumerate([opts["list_url"]] + list(opts.get("extra_list_urls", []))):

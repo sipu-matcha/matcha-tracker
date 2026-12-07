@@ -40,7 +40,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "site" / "data"
 SITE_URL = os.environ.get("SITE_URL", "").rstrip("/")
 MAX_EVENTS = 1500
-ALERT_TYPES = {"restock", "new", "sale", "price_drop", "scheduled", "soldout"}   # no official announcements
+ALERT_TYPES = {"restock", "new", "sale", "price_drop", "scheduled", "soldout", "ship"}   # no official announcements
 # official announcements worth a phone alert (releases, restocks, sales, limits)
 NEWS_ALERT_RE = re.compile(r"抹茶|matcha|販売|発売|再開|入荷|限定|新茶|release|restock|limited|sale|セール|割引|クーポン", re.I)
 
@@ -257,7 +257,8 @@ def write_ics():
 
 
 TYPE_LABEL = {"restock": "Restocked", "new": "New", "sale": "On sale", "price_drop": "Price drop", "news": "Announcement",
-              "soldout": "Sold out", "sale_end": "Sale ended", "price_up": "Price up", "scheduled": "Sale day"}
+              "soldout": "Sold out", "sale_end": "Sale ended", "price_up": "Price up", "scheduled": "Sale day",
+              "ship": "Shipping"}
 
 
 SYMBOL = {"JPY": "¥", "HKD": "HK$", "USD": "US$"}
@@ -296,7 +297,7 @@ def write_feed(events):
 # Telegram channel message: Chinese label first (the audience is mostly HK / Taiwan), English beside it.
 TG_LABEL = {"restock": "🟢 補貨 Restock", "new": "🆕 新品 New", "sale": "🏷️ 優惠 Sale", "price_drop": "🏷️ 減價 Price drop",
             "soldout": "🔴 售罄 Sold out",
-            "scheduled": "📅 優惠日 Sale day", "news": "📣 官方公告 Notice"}
+            "scheduled": "📅 優惠日 Sale day", "news": "📣 官方公告 Notice", "ship": "🚚 寄送 Shipping"}
 SITE_URL = "https://sipu-matcha.github.io/matcha-tracker/"
 
 
@@ -331,7 +332,7 @@ def kanji_name(e):
 def telegram_text(b, evs):
     esc = lambda t: htmllib.escape(str(t or ""), quote=True)   # noqa: E731
     lines = [f"<b>{esc(b.get('name_ja') or b['name'])} {esc(b['name'])}</b>"]
-    order = {"restock": 0, "new": 1, "sale": 2, "price_drop": 2, "scheduled": 2, "soldout": 9}
+    order = {"ship": -1, "restock": 0, "new": 1, "sale": 2, "price_drop": 2, "scheduled": 2, "soldout": 9}
     evs = sorted(evs, key=lambda e: order.get(e["type"], 5))
     for e in evs[:12]:
         cur = e.get("currency", "JPY")
@@ -695,8 +696,19 @@ def main(only=None):
             from adapters import STATUS
             st["access"] = STATUS.get(b["id"])
             st["diag"] = STATUS.get(b["id"] + "_diag")
-            ship = STATUS.get(b["id"] + "_ship")      # shipping to HK / TW (Marukyu; read on full checks)
+            ship = STATUS.get(b["id"] + "_ship")      # shipping to HK / TW (Marukyu; read on every check)
             if ship is not None:
+                old = st.get("ship") or {}
+                for c, zh, en in (("TW", "台灣", "Taiwan"), ("HK", "香港", "Hong Kong")):
+                    if old.get(c) is not None and ship.get(c) != old.get(c):
+                        on = bool(ship.get(c))
+                        t_zh = f"現可寄{zh}" if on else f"暫停寄{zh}"
+                        t_en = f"Ships to {en} again" if on else f"Not shipping to {en} now"
+                        evs.append({"ts": ts, "type": "ship", "brand": b["id"], "brand_name": b["name"],
+                                    "brand_ja": b.get("name_ja", ""), "id": f"{b['id']}:ship:{c}",
+                                    "title": f"{t_zh} {'✅' if on else '❌'} {t_en}", "title_zh": t_zh, "title_en": t_en,
+                                    "url": b["shop_url"], "kind": "powder", "country": c, "on": on})
+                        print(f"  {b['id']}: shipping to {en} {'available again' if on else 'stopped'}")
                 st["ship"] = {**ship, "checked": ts}
             if st.get("ship"):
                 for e in evs:
