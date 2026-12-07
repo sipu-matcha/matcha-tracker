@@ -347,15 +347,24 @@ def marukyu(opts):
         # Shipping destinations, on every check (quick ones too): Marukyu drops a country from its shipping-country
         # list when it can't ship there (Taiwan sometimes). The member's shipping-address form carries the same
         # list - one page, no cart involved. A short or missing list is ignored rather than reported as a change.
+        # Only page facts are recorded for diagnosis (address, status, title, form field names) - no account data.
         try:
             time.sleep(POLITE_DELAY * 3.5)
-            sp = BeautifulSoup(session.get(ACCOUNT_EDIT_SHIPPING, timeout=40).text, "html.parser")
-            sel = sp.select_one("select[name=shipping_country]")
+            resp = session.get(ACCOUNT_EDIT_SHIPPING, timeout=40)
+            sp = BeautifulSoup(resp.text, "html.parser")
+            sel = sp.select_one("select[name=shipping_country]") or sp.select_one("select[name$=_country]")
             codes = {o.get("value") for o in sel.select("option") if o.get("value")} if sel is not None else set()
             if len(codes) >= 10:
                 STATUS["marukyu_ship"] = {"HK": "HK" in codes, "TW": "TW" in codes}
-            print("  marukyu ships to:", STATUS.get("marukyu_ship") or f"unknown ({len(codes)} countries listed)")
+            STATUS["marukyu_shipdiag"] = {
+                "status": resp.status_code, "path": resp.url.split("marukyu-koyamaen.co.jp")[-1][:80],
+                "title": (sp.title.get_text(strip=True)[:60] if sp.title else ""),
+                "logged_in": "customer-logout" in resp.text.lower(), "countries": len(codes),
+                "selects": [x.get("name") or x.get("id") for x in sp.select("select")][:8],
+                "forms": [(f.get("class") or [""])[0] for f in sp.select("form")][:6]}
+            print("  marukyu ships to:", STATUS.get("marukyu_ship") or STATUS["marukyu_shipdiag"])
         except Exception as ex:
+            STATUS["marukyu_shipdiag"] = {"error": str(ex)[:80]}
             print("  marukyu shipping list unavailable:", str(ex)[:80])
     cards, seen_urls = [], set()
     lis = []

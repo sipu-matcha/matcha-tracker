@@ -696,6 +696,8 @@ def main(only=None):
             from adapters import STATUS
             st["access"] = STATUS.get(b["id"])
             st["diag"] = STATUS.get(b["id"] + "_diag")
+            if STATUS.get(b["id"] + "_shipdiag") is not None:
+                st["ship_diag"] = STATUS.get(b["id"] + "_shipdiag")
             ship = STATUS.get(b["id"] + "_ship")      # shipping to HK / TW (Marukyu; read on every check)
             if ship is not None:
                 old = st.get("ship") or {}
@@ -745,7 +747,7 @@ def main(only=None):
             "on_sale": sum(1 for i in mine if i.get("regular")),
             "last_check": st.get("last_check"), "last_ok": st.get("last_ok"), "error": st.get("error"),
             "last_full": st.get("last_full"),
-            "ship": st.get("ship"),
+            "ship": st.get("ship"), "ship_diag": st.get("ship_diag"),
             "access": st.get("access"),
             "diag": st.get("diag"),
             "news_seen": st.get("news_seen") or [],
