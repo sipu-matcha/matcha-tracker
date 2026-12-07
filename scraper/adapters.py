@@ -302,7 +302,9 @@ def _marukyu_row_stock(row):
     return None
 
 
-ACCOUNT_EDIT_SHIPPING = "https://www.marukyu-koyamaen.co.jp/english/shop/account/edit-address/shipping/"
+# no trailing slash: the shop redirects ".../shipping/" to ".../shipping", and requests drops a hand-set Cookie
+# header when it follows a redirect (the page then comes back logged out)
+ACCOUNT_EDIT_SHIPPING = "https://www.marukyu-koyamaen.co.jp/english/shop/account/edit-address/shipping"
 
 
 def marukyu(opts):
