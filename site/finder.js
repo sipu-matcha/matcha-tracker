@@ -304,10 +304,14 @@
   // (40g is the smallest common tin, so that is always allowed)
   const maxPack = () => Math.max(40, Math.floor((monthlyG() * 1.3) / 10) * 10);
   const packKey = (g) => (g <= 15 ? "s" : g <= 70 ? "m" : g <= 140 ? "l" : "xl");
+  // matcha intensity index: mostly how much matcha you go through (Q2 + Q3 -> monthly grams),
+  // then nudged by how strong you take it (drink style, sweetness, Q7 taste) by up to about +-12
   function intensity() {
-    const u = { koicha: 20, usucha: 6, latte: -4, cold: -8, cooking: -6 }[A.use1] || 0;
-    const sw = { none: 8, little: 0, very: -10 }[A.sweet] || 0;
-    return Math.round(clamp(52 + A.x * 18 + A.y * 14 + u + sw + (A.freq === "multi" ? 6 : 0), 8, 99));
+    const g = monthlyG();   // about 10g (now and then) up to 240g (koicha, twice a day)
+    const amount = clamp(10 + 33 * Math.log2(g / 8) / Math.log2(240 / 8) * 2.6, 6, 92);
+    const u = { koicha: 6, usucha: 2, latte: -1, cold: -3, cooking: -4 }[A.use1] || 0;
+    const sw = { none: 3, little: 0, very: -3 }[A.sweet] || 0;
+    return Math.round(clamp(amount + u + sw + A.x * 2 + A.y * 2, 5, 99));
   }
 
   // what the user's ideal cup tastes like
