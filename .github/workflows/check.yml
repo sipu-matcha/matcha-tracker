@@ -41,7 +41,20 @@ jobs:
           path: .mk_cache
           key: marukyu-session-${{ github.run_id }}
           restore-keys: marukyu-session-
+      # A website-only push (quiz, pages, styles) just republishes the site with the newest data; it does not
+      # start an extra round of shop checks, so code updates never crowd or disturb the regular stock checks.
+      - name: What changed
+        id: changed
+        run: |
+          # files changed by the pushed commits (from the push event); if unsure, the check runs as normal
+          if [ "${{ github.event_name }}" = "push" ]; then
+            files=$(jq -r '[.commits[]? | (.added + .modified + .removed)[]] | .[]' "$GITHUB_EVENT_PATH")
+            if [ -n "$files" ] && ! echo "$files" | grep -qvE '^site/'; then
+              echo "site_only=true" >> "$GITHUB_OUTPUT"; echo "website-only update: publishing without an extra shop check"
+            fi
+          fi
       - name: Check shops
+        if: steps.changed.outputs.site_only != 'true'
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
