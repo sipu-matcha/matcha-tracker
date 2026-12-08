@@ -304,14 +304,15 @@
   // (40g is the smallest common tin, so that is always allowed)
   const maxPack = () => Math.max(40, Math.floor((monthlyG() * 1.3) / 10) * 10);
   const packKey = (g) => (g <= 15 ? "s" : g <= 70 ? "m" : g <= 140 ? "l" : "xl");
-  // matcha intensity index: mostly how much matcha you go through (Q2 + Q3 -> monthly grams),
-  // then nudged by how strong you take it (drink style, sweetness, Q7 taste) by up to about +-12
+  // matcha intensity index = 50% how much they drink (monthly grams from Q2 + Q3)
+  //                         + 25% drink style (Q3/Q4: koicha strongest, baking lightest)
+  //                         + 25% taste (Q7 map: rich and bold score high; Q6: unsweetened adds, very sweet takes off)
   function intensity() {
-    const g = monthlyG();   // about 10g (now and then) up to 240g (koicha, twice a day)
-    const amount = clamp(10 + 33 * Math.log2(g / 8) / Math.log2(240 / 8) * 2.6, 6, 92);
-    const u = { koicha: 6, usucha: 2, latte: -1, cold: -3, cooking: -4 }[A.use1] || 0;
-    const sw = { none: 3, little: 0, very: -3 }[A.sweet] || 0;
-    return Math.round(clamp(amount + u + sw + A.x * 2 + A.y * 2, 5, 99));
+    const amount = clamp(Math.log2(monthlyG() / 10) / Math.log2(24) * 100, 0, 100);   // 10g -> 0, 240g -> 100
+    const STYLE = { koicha: 100, usucha: 70, latte: 40, cold: 35, cooking: 25 };
+    const style = A.use2 ? (STYLE[A.use1] ?? 50) * 0.75 + (STYLE[A.use2] ?? 50) * 0.25 : (STYLE[A.use1] ?? 50);
+    const taste = clamp(((A.x + 1) / 2) * 50 + ((A.y + 1) / 2) * 50 + ({ none: 15, little: 0, very: -15 }[A.sweet] || 0), 0, 100);
+    return Math.round(clamp(0.5 * amount + 0.25 * style + 0.25 * taste, 5, 99));
   }
 
   // what the user's ideal cup tastes like
