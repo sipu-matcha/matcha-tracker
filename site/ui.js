@@ -305,7 +305,7 @@
     const pop = document.createElement("div");
     pop.className = "quiz-pop";
     pop.innerHTML = `<a href="matcha-personality-test" aria-label="${zh ? "你是哪一種抹茶人？做抹茶人格測驗" : "What kind of matcha person are you? Take the matcha personality quiz"}">` +
-      `<img src="quiz/cover${zh ? "" : "-en"}.webp" alt="" width="120" height="180" onerror="this.onerror=null;this.src='quiz/cover.webp'"></a>` +
+      `<img src="quiz/cover${zh ? "" : "-en"}.webp" alt="" width="240" height="360" onerror="this.onerror=null;this.src='quiz/cover.webp'"></a>` +
       `<button type="button" class="quiz-pop-x" aria-label="${zh ? "關閉" : "Close"}">×</button>`;
     document.body.append(pop);
     pop.querySelector(".quiz-pop-x").addEventListener("click", () => {
