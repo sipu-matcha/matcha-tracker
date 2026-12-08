@@ -36,7 +36,7 @@
   const I18N = {
     zh: {
       loading: "載入中…", load_fail: "暫時未能載入資料，請稍後再試。", next: "下一步", back: "返回", skip: "略過", see: "查看結果",
-      tip_h: "怎樣標記", tip1: "點一下", tip2: "兩下", tip3: "三下", tip_f: "再點一下取消 · 只會儲存在你的裝置", st: { love: "喜歡", ok: "一般", no: "不合", none: "未試" },
+      tip_h: "怎樣標記", tip1: "點一下", tip2: "兩下", tip3: "三下", tip_f: "再點一下取消", st: { love: "喜歡", ok: "一般", no: "不合", none: "未試" },
       for_you: "FOR YOU", match: "配對 {p}%", poster_alt: "MATCHA WATCH 你是哪一種抹茶人？抹茶人格測驗",
       intro_h: "你是哪一種抹茶人？", intro_p: "回答幾個小問題，看看你的抹茶人格，再從 13 間日本茶舖的現貨中，找出最適合你的一款。", fact1: "8 種抹茶人格", fact2: "約 1–2 分鐘", start: "開始",
       q: "問題 {n}",
@@ -90,7 +90,7 @@
     },
     en: {
       loading: "Loading…", load_fail: "Couldn't load the data right now. Please try again later.", next: "Next", back: "Back", skip: "Skip", see: "View results",
-      tip_h: "How to mark", tip1: "Tap once", tip2: "Twice", tip3: "Three times", tip_f: "Tap again to clear · saved only on this device", st: { love: "Loved", ok: "Okay", no: "Not for me", none: "Not tried" },
+      tip_h: "How to mark", tip1: "Tap once", tip2: "Twice", tip3: "Three times", tip_f: "Tap again to clear", st: { love: "Loved", ok: "Okay", no: "Not for me", none: "Not tried" },
       for_you: "FOR YOU", match: "{p}% match", poster_alt: "MATCHA WATCH - What kind of matcha person are you? Matcha personality quiz",
       intro_h: "What kind of matcha person are you?", fact1: "8 matcha personalities", fact2: "1-2 minutes", intro_p: "Answer a few quick questions to find your matcha personality - and the matcha in stock now at 13 Japanese tea shops that suits you best. Takes 1-2 minutes.", start: "Start",
       q: "Question {n}",
@@ -253,8 +253,9 @@
 
   // ================================================================== answers + scoring
   const A = { level: null, freq: null, use1: null, use2: null, milk: null, sweet: null, x: 0, y: 0, moved: false, time: null, wk: null, budget: 0,
-    tasted: store.get("mw.tasted", {}), nope: new Set(), shown: 0 };
-  const saveTasted = () => store.set("mw.tasted", A.tasted);
+    tasted: {}, nope: new Set(), shown: 0 };
+  // every quiz starts blank: earlier "tried" marks are not kept (and old saved ones are cleared)
+  try { localStorage.removeItem("mw.tasted"); } catch { /* private mode */ }
 
   // points each answer gives each character (every character can be reached from 3+ questions)
   const PTS = {
@@ -733,7 +734,6 @@
       const order = ["", "love", "ok", "no"], k = t.dataset.tk;
       const n = order[(order.indexOf(A.tasted[k] || "") + 1) % order.length];
       if (n) A.tasted[k] = n; else delete A.tasted[k];
-      saveTasted();
       t.className = "tc " + n; t.setAttribute("aria-pressed", String(!!n));
       t.querySelector(".pill").outerHTML = triedPill(n);
       $("#tn").textContent = T("tried_n", { n: Object.keys(A.tasted).length });
@@ -767,7 +767,7 @@
         else { await navigator.clipboard.writeText(url); toast(T("copied")); }
       } catch { /* cancelled */ }
     } else if (act === "again") {
-      Object.assign(A, { level: null, freq: null, use1: null, use2: null, milk: null, sweet: null, x: 0, y: 0, moved: false, time: null, wk: null, budget: 0, nope: new Set(), shown: 0 });
+      Object.assign(A, { level: null, freq: null, use1: null, use2: null, milk: null, sweet: null, x: 0, y: 0, moved: false, time: null, wk: null, budget: 0, tasted: {}, q: "", nope: new Set(), shown: 0 });
       view = "receipt"; history.replaceState(null, "", location.pathname); go("intro");
     }
   });
