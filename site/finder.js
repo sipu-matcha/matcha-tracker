@@ -727,8 +727,6 @@
       if (f === "use1" && A.use2 === v) A.use2 = null;
       t.closest(".opts").querySelectorAll(".opt").forEach((b) => { const on = b === t && A[f] === v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
       const nb = $("[data-act=next]"); if (nb) nb.disabled = false;
-      if (f === "use2") return;
-      setTimeout(() => step(1), 320);
       return;
     }
     if (t.dataset.tk) {
