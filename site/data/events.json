@@ -1,6 +1,19 @@
 {
- "updated": "2026-12-08T04:23:10+00:00",
+ "updated": "2026-12-08T04:37:12+00:00",
  "events": [
+  {
+   "ts": "2026-12-08T04:37:12+00:00",
+   "type": "news",
+   "brand": "ippodo",
+   "brand_name": "Ippodo Tea",
+   "brand_ja": "一保堂茶舖",
+   "id": "ippodo:news:https://global.ippodo-tea.co.jp/blogs/news/important-beware-of-unauthorized-fraudulent-websites",
+   "title": "Important: Beware of Unauthorized fraudulent websites",
+   "url": "https://global.ippodo-tea.co.jp/blogs/news/important-beware-of-unauthorized-fraudulent-websites",
+   "kind": "powder",
+   "shop_time": "2026-12-08T13:31:54+09:00",
+   "relevant": false
+  },
   {
    "ts": "2026-12-08T03:04:17+00:00",
    "type": "soldout",
