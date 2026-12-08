@@ -620,7 +620,7 @@
         <div class="flavour-and-metrics"><section class="taste-radar"><h2>${esc(T("radar"))}</h2>${radarSVG()}</section>
           <dl class="result-metrics">
             <div><dt>${esc(T("conc"))}</dt><dd class="metric-percent">${intensity()}<span>%</span></dd></div>
-            <div><dt>${esc(T("month"))}</dt><dd class="metric-grams">${lang === "zh" ? "約 " : "≈ "}${g}<span>g</span></dd><p><span class="pill r-pill">${esc(T("pack", { p: maxPack() + "g" }))}</span></p></div>
+            <div><dt>${esc(T("month"))}</dt><dd class="metric-grams">${lang === "zh" ? "約 " : "≈ "}${g}<span>g</span></dd></div>
             <div><dt>${esc(T("lucky"))}</dt><dd class="metric-teaware">${esc(ct.lucky)}</dd></div></dl></div>
         <div class="receipt-rule"></div>
         <section class="personality-note"><h2>${esc(T("persona"))}</h2><p>${esc(ct.desc)}</p></section>
