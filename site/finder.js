@@ -35,7 +35,9 @@
   // ================================================================== text (written Chinese + English)
   const I18N = {
     zh: {
-      loading: "載入中…", load_fail: "暫時未能載入資料，請稍後再試。", next: "下一步", back: "返回", skip: "略過", see: "看看我是哪一種抹茶人",
+      loading: "載入中…", load_fail: "暫時未能載入資料，請稍後再試。", next: "下一步", back: "返回", skip: "略過", see: "查看結果",
+      tip_h: "怎樣標記", tip1: "點一下", tip2: "兩下", tip3: "三下", tip_f: "再點一下取消 · 只會儲存在你的裝置", st: { love: "喜歡", ok: "一般", no: "不合", none: "未試" },
+      for_you: "FOR YOU", match: "配對 {p}%", poster_alt: "MATCHA WATCH 你是哪一種抹茶人？抹茶人格測驗",
       intro_h: "你是哪一種抹茶人？", intro_p: "回答幾個小問題，看看你的抹茶人格，再從 13 間日本茶舖的現貨中，找出最適合你的一款。", fact1: "8 種抹茶人格", fact2: "約 1–2 分鐘", start: "開始",
       q: "問題 {n}",
       level_h: "你和抹茶的關係是…", level: { new: ["剛開始接觸", "還在摸索自己喜歡甚麼"], regular: ["已經常常喝", "想發掘未試過的新口味"] },
@@ -87,7 +89,9 @@
       },
     },
     en: {
-      loading: "Loading…", load_fail: "Couldn't load the data right now. Please try again later.", next: "Next", back: "Back", skip: "Skip", see: "Reveal my matcha type",
+      loading: "Loading…", load_fail: "Couldn't load the data right now. Please try again later.", next: "Next", back: "Back", skip: "Skip", see: "View results",
+      tip_h: "How to mark", tip1: "Tap once", tip2: "Twice", tip3: "Three times", tip_f: "Tap again to clear · saved only on this device", st: { love: "Loved", ok: "Okay", no: "Not for me", none: "Not tried" },
+      for_you: "FOR YOU", match: "{p}% match", poster_alt: "MATCHA WATCH - What kind of matcha person are you? Matcha personality quiz",
       intro_h: "What kind of matcha person are you?", fact1: "8 matcha personalities", fact2: "1-2 minutes", intro_p: "Answer a few quick questions to find your matcha personality - and the matcha in stock now at 13 Japanese tea shops that suits you best. Takes 1-2 minutes.", start: "Start",
       q: "Question {n}",
       level_h: "You and matcha are…", level: { new: ["Just getting started", "Still finding what I like"], regular: ["Old friends", "I want to discover something new"] },
@@ -176,8 +180,8 @@
   }
   const cleanJa = (t) => t.replace(/【[^】]*】/g, "").replace(/[(（][ぁ-んァ-ヶー・\s]+[)）]/g, "").replace(SIZE_RE, " ").replace(/[(（]\s*[)）]/g, "")
     .replace(/^\d{4,}\s+/, "").replace(/\s+/g, " ").trim();
-  const SYMBOL = { JPY: "¥", HKD: "HK$", TWD: "NT$" };
-  let RATES = { JPY: 1, HKD: 0.049, TWD: 0.21 };
+  const SYMBOL = { JPY: "¥", HKD: "HK$", TWD: "NT$", USD: "US$" };
+  let RATES = { JPY: 1, HKD: 0.049, TWD: 0.21, USD: 0.0064 };
   let cur = store.get("mw.cur", "HKD");
   if (!SYMBOL[cur]) cur = "HKD";
   const toCur = (jpy) => jpy * (RATES[cur] || 1);
@@ -386,21 +390,32 @@
     sweet: { none: "koicha", little: "mochi", very: "dango" }, time: { morning: "chasen", afternoon: "latte", work: "tin", night: "pudding", weekend: "mochi" },
     wk: { cafe: "latte", home: "chasen", bake: "dango", outdoor: "kakigori", stay: "pudding" },
   };
-  const icon = (v) => (CHARS[v] ? charImg(v) : v);
-  function shell(inner, opts = {}) {
+  // the little matcha drop that walks along the progress line (same drawing as the taste-map drop)
+  const walkerSVG = `<svg viewBox="0 0 58 58" aria-hidden="true"><path d="M29 4 C19 19 9 27 9 38 a20 20 0 0 0 40 0 C49 27 39 19 29 4 z" fill="#8cc63f" stroke="#283b26" stroke-width="2.5"/>` +
+    `<circle cx="22" cy="37" r="2.4" fill="#283b26"/><circle cx="36" cy="37" r="2.4" fill="#283b26"/><path d="M25.5 43 q3.5 3 7 0" fill="none" stroke="#283b26" stroke-width="2" stroke-linecap="round"/>` +
+    `<ellipse cx="21" cy="26" rx="3" ry="5" fill="#fff" opacity=".7"/></svg>`;
+  const flagSVG = `<svg class="flag" viewBox="0 0 24 34" aria-hidden="true"><path d="M3 33 V3" stroke="#283b26" stroke-width="2" stroke-linecap="round"/><path d="M4 3 L21 9 L4 15 Z" fill="#2f4a22" stroke="#283b26" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+  const SLIP = `<span class="slip" aria-hidden="true"></span>`;
+  // question screen: progress line with the walking drop, a character + question number, the question, then the footer
+  function shell(title, hint, body, opts = {}) {
     const s = SCREENS().filter((x) => x !== "intro" && x !== "result");
-    const i = s.indexOf(at);
-    const bar = i >= 0 ? `<div class="bar"><i style="width:${Math.round(((i + 1) / s.length) * 100)}%"></i></div>` : "";
-    const num = i >= 0 ? `<div class="qnum">${esc(T("q", { n: i + 1 }))} / ${s.length}</div>` : "";
-    const nav = opts.nav === false ? "" : `<div class="row"><button type="button" class="back" data-act="back">← ${esc(T("back"))}</button>` +
-      (opts.next ? `<button type="button" class="btn" data-act="next" ${opts.disabled ? "disabled" : ""}>${esc(opts.next)}</button>` : "") + `</div>`;
-    return `<div class="q">${bar}<section class="qcard pop">${num}${inner}${nav}</section></div>`;
+    const i = s.indexOf(at), n = s.length, two = (k) => String(k).padStart(2, "0");
+    const dots = s.map((_, k) => `<span class="dot${k <= i ? " done" : ""}">${k === i ? `<span class="walker">${walkerSVG}</span>` : ""}</span>`).join("");
+    const prog = `<div class="prog" role="img" aria-label="${esc(T("q", { n: i + 1 }))} / ${n}"><span class="prog-count">${two(i + 1)} / ${two(n)}</span>` +
+      `<div class="track"><span class="trail"></span>${dots}${flagSVG}</div></div>`;
+    const head = `<div class="qhead"><span class="qbadge">${charImg(ORDER[Math.max(i, 0) % ORDER.length], "qchar")}<b>Q${i + 1}</b></span>` +
+      `<div><h2>${esc(title)}</h2>${hint ? `<p class="hint">${esc(hint)}</p>` : ""}</div></div>`;
+    const nav = `<div class="row"><button type="button" class="back" data-act="back">← ${esc(T("back"))}</button>` +
+      (opts.skip ? `<button type="button" class="skip" data-act="skip">${esc(T("skip"))}</button>` : "") +
+      `<button type="button" class="cta" data-act="next"${opts.need && !A[opts.need] ? " disabled" : ""}>${esc(opts.next || T("next"))} →</button></div>`;
+    return `<div class="q qs${opts.cls ? " " + opts.cls : ""}">${prog}${head}<div class="qbody">${body}</div>${nav}</div>`;
   }
-  function optsHTML(group, field, keys, iconGroup) {
-    return `<div class="opts">${keys.map((k, i) => {
-      const [t, d] = T(`${group}.${k}`);
-      const wide = keys.length % 2 === 1 && i === keys.length - 1 ? " wide" : "";
-      return `<button type="button" class="opt${A[field] === k ? " on" : ""}${wide}" data-set="${field}" data-val="${k}"><span class="rd" aria-hidden="true"></span><span><b>${esc(t)}</b><small>${esc(d)}</small></span></button>`;
+  // answers are torn paper slips; the chosen one turns green and tilts
+  function optsHTML(group, field, keys) {
+    return `<div class="opts">${keys.map((k) => {
+      const [t, d] = T(`${group}.${k}`), on = A[field] === k;
+      return `<button type="button" class="opt${on ? " on" : ""}" data-set="${field}" data-val="${k}" aria-pressed="${on}">${SLIP}<span class="slip tint" aria-hidden="true"></span>` +
+        `<span class="ot"><b>${esc(t)}</b><small>${esc(d)}</small></span></button>`;
     }).join("")}</div>`;
   }
 
@@ -408,54 +423,58 @@
     document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
     document.querySelectorAll("[data-lang]").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
     document.body.classList.toggle("receipt-bg", at === "result");
+    document.body.classList.toggle("kraft-bg", at !== "result");
     switch (at) {
       case "intro":
-        app.innerHTML = `<div class="q"><section class="qcard intro pop">
-          <p class="kicker">Matcha Personality Quiz</p>
-          <h1>${lang === "zh" ? esc(T("intro_h")).replace("哪一種", "哪一種<br>") : esc(T("intro_h"))}</h1><p class="hint">${esc(T("intro_p"))}</p>
-          <div class="stage" aria-hidden="true">${["chasen", "dango", "latte", "tin", "koicha", "kakigori", "pudding", "mochi"].map((c) => charImg(c, "s-" + c)).join("")}</div>
-          <div class="facts"><span>${esc(T("fact1"))}</span><span>${esc(T("fact2"))}</span></div>
-          <div class="row"><button type="button" class="btn wide-btn" data-act="next">${esc(T("start"))} →</button></div></section></div>`;
+        // the poster is the cover; tapping its 開始測驗 circle starts the quiz
+        app.innerHTML = `<div class="cover"><div class="poster-wrap"><img class="poster" src="quiz/cover.webp" width="780" height="1170" alt="${esc(T("poster_alt"))}">
+          <button type="button" class="start" data-act="next" aria-label="${esc(T("start"))}"></button></div>
+          ${lang === "en" ? `<p class="cover-en">${esc(T("intro_p"))}</p><button type="button" class="cta" data-act="next">${esc(T("start"))} →</button>` : ""}</div>`;
         break;
-      case "level": app.innerHTML = shell(`<h2>${esc(T("level_h"))}</h2>` + optsHTML("level", "level", ["new", "regular"])); break;
-      case "freq": app.innerHTML = shell(`<h2>${esc(T("freq_h"))}</h2>` + optsHTML("freq", "freq", ["occ", "weekly", "daily", "multi"])); break;
-      case "use1": app.innerHTML = shell(`<h2>${esc(T("use1_h"))}</h2>` + optsHTML("use", "use1", ["latte", "usucha", "koicha", "cold", "cooking"])); break;
+      case "level": app.innerHTML = shell(T("level_h"), "", optsHTML("level", "level", ["new", "regular"]), { need: "level" }); break;
+      case "freq": app.innerHTML = shell(T("freq_h"), "", optsHTML("freq", "freq", ["occ", "weekly", "daily", "multi"]), { need: "freq" }); break;
+      case "use1": app.innerHTML = shell(T("use1_h"), "", optsHTML("use", "use1", ["latte", "usucha", "koicha", "cold", "cooking"]), { need: "use1" }); break;
       case "use2": {
         const keys = ["latte", "usucha", "koicha", "cold", "cooking"].filter((k) => k !== A.use1);
-        app.innerHTML = shell(`<h2>${esc(T("use2_h"))}</h2><p class="hint">${esc(T("use2_p"))}</p>` + optsHTML("use", "use2", keys), { next: A.use2 ? T("next") : T("skip") });
+        app.innerHTML = shell(T("use2_h"), T("use2_p"), optsHTML("use", "use2", keys), { skip: true });
         break;
       }
-      case "milk": app.innerHTML = shell(`<h2>${esc(T("milk_h"))}</h2>` + optsHTML("milk", "milk", ["dairy", "oat", "soy", "other"])); break;
-      case "sweet": app.innerHTML = shell(`<h2>${esc(T("sweet_h"))}</h2>` + optsHTML("sweet", "sweet", ["none", "little", "very"])); break;
+      case "milk": app.innerHTML = shell(T("milk_h"), "", optsHTML("milk", "milk", ["dairy", "oat", "soy", "other"]), { need: "milk" }); break;
+      case "sweet": app.innerHTML = shell(T("sweet_h"), "", optsHTML("sweet", "sweet", ["none", "little", "very"]), { need: "sweet" }); break;
       case "taste":
-        app.innerHTML = shell(`<h2>${esc(T("taste_h"))}</h2><p class="hint">${esc(T("taste_p"))}</p>
-          <div class="tw"><div class="pad" id="pad" role="slider" tabindex="0" aria-label="${esc(T("taste_h"))}">
+        app.innerHTML = shell(T("taste_h"), T("taste_p"), `<div class="tw"><div class="pad" id="pad" role="slider" tabindex="0" aria-label="${esc(T("taste_h"))}">
             <span class="ln lv"></span><span class="ln lh"></span>
             <span class="ax t">${esc(T("ax.t"))}</span><span class="ax b">${esc(T("ax.b"))}</span><span class="ax l">${esc(T("ax.l"))}</span><span class="ax r">${esc(T("ax.r"))}</span>
             <span class="drop ${A.moved ? "" : "idle"}" id="drop">${dropSVG}</span></div>
-            <div><p class="read" id="read"></p><p class="read-s" id="near"></p></div></div>`, { next: T("next") });
+            <div><p class="read" id="read"></p><p class="read-s" id="near"></p></div></div>`);
         setupPad();
         break;
-      case "time": app.innerHTML = shell(`<h2>${esc(T("time_h"))}</h2>` + optsHTML("time", "time", ["morning", "afternoon", "work", "night", "weekend"])); break;
-      case "wk": app.innerHTML = shell(`<h2>${esc(T("wk_h"))}</h2>` + optsHTML("wk", "wk", ["cafe", "home", "bake", "outdoor", "stay"])); break;
+      case "time": app.innerHTML = shell(T("time_h"), "", optsHTML("time", "time", ["morning", "afternoon", "work", "night", "weekend"]), { need: "time" }); break;
+      case "wk": app.innerHTML = shell(T("wk_h"), "", optsHTML("wk", "wk", ["cafe", "home", "bake", "outdoor", "stay"]), { need: "wk" }); break;
       case "budget": {
-        const stepV = cur === "JPY" ? 100 : cur === "TWD" ? 20 : 5;
+        const stepV = cur === "JPY" ? 100 : cur === "TWD" ? 20 : cur === "USD" ? 1 : 5;
         const min = Math.round(toCur(700) / stepV) * stepV, max = Math.round(toCur(6000) / stepV) * stepV;
-        app.innerHTML = shell(`<h2>${esc(T("bud_h"))}</h2><p class="hint">${esc(T("bud_p"))}</p>
+        app.innerHTML = shell(T("bud_h"), T("bud_p"), `<div class="budbox">${SLIP}<div class="bb">
           <div class="cur">${Object.keys(SYMBOL).map((c) => `<button type="button" class="${c === cur ? "on" : ""}" data-cur="${c}">${SYMBOL[c]}</button>`).join("")}</div>
-          <div class="bud" id="bv"></div><input type="range" id="br" min="${min}" max="${max + stepV}" step="${stepV}" value="${A.budget ? clamp(A.budget, min, max) : max + stepV}" aria-label="${esc(T("bud_h"))}">
-          <div class="scale"><span>${money(toCur(700))}</span><span>${esc(T("bud_any"))}</span></div>`,
+          <div class="bud" id="bv"></div><input class="bud-range" type="range" id="br" min="${min}" max="${max + stepV}" step="${stepV}" value="${A.budget ? clamp(A.budget, min, max) : max + stepV}" aria-label="${esc(T("bud_h"))}">
+          <div class="scale"><span>${money(toCur(700))}</span><span>${esc(T("bud_any"))}</span></div></div></div>`,
         { next: A.level === "regular" ? T("next") : T("see") });
         const br = $("#br");
         // upper limit: slide left to cap the price; the far right means no limit
-        const show = () => { const v = +br.value; A.budget = v > max ? 0 : v; $("#bv").innerHTML = A.budget ? `${esc(T("bud_max", { p: money(A.budget) }))}<small>${esc(T("per30"))}</small>` : esc(T("bud_any")); };
+        const show = () => {
+          const v = +br.value; A.budget = v > max ? 0 : v;
+          br.style.setProperty("--p", ((v - +br.min) / (+br.max - +br.min)) * 100 + "%");
+          $("#bv").innerHTML = A.budget ? `${esc(T("bud_max", { p: money(A.budget) }))}<small>${esc(T("per30"))}</small>` : esc(T("bud_any"));
+        };
         br.addEventListener("input", show); show();
         break;
       }
       case "tried":
-        app.innerHTML = shell(`<h2>${esc(T("tried_h"))}</h2><p class="hint">${esc(T("tried_p"))}</p>
-          <input class="tq" id="tq" type="search" placeholder="${esc(T("tried_q"))}" value="${esc(A.q || "")}"><div class="tg" id="tg"></div>
-          <p class="hint" id="tn" style="margin:8px 0 0"></p>`, { next: T("see") });
+        app.innerHTML = shell(T("tried_h"), "", `<div class="tipbox"><p class="tip-h">${esc(T("tip_h"))}</p><div class="tips">` +
+          [["tip1", "love"], ["tip2", "ok"], ["tip3", "no"]].map(([a, b]) => `<span>${esc(T(a))}<i class="pill st-${b}">${esc(T("st." + b))}</i></span>`).join("") +
+          `</div><p class="tip-f">${esc(T("tip_f"))}</p></div>
+          <input class="tq" id="tq" type="search" placeholder="${esc(T("tried_q"))}" value="${esc(A.q || "")}" aria-label="${esc(T("tried_q"))}">
+          <div class="tlist">${SLIP}<div class="tg" id="tg"></div></div><p class="tcount" id="tn"></p>`, { next: T("see"), skip: true, cls: "tried-s" });
         renderTried();
         $("#tq").addEventListener("input", (e) => { A.q = e.target.value; renderTried(); });
         break;
@@ -463,6 +482,7 @@
     }
   }
 
+  const triedPill = (st) => `<span class="pill st-${st || "none"}">${esc(T("st." + (st || "none")))}</span>`;
   function renderTried() {
     const q = (A.q || "").trim().toLowerCase();
     let list = PRODUCTS.filter((p) => p.hasTaste);
@@ -470,11 +490,10 @@
       : list.filter((p) => p.reviewed || A.tasted[p.key]);
     const pri = (p) => BRANDS[p.brand]?.priority ?? 99;
     list.sort((a, b) => (A.tasted[b.key] ? 1 : 0) - (A.tasted[a.key] ? 1 : 0) || pri(a) - pri(b) || (b.reviewed - a.reviewed));
-    const BD = { love: "💚", ok: "😐", no: "👎" };
     $("#tg").innerHTML = list.slice(0, 90).map((p) => {
       const st = A.tasted[p.key] || "";
-      return `<button type="button" class="tc ${st}" data-tk="${esc(p.key)}" aria-pressed="${!!st}">${st ? `<span class="bd">${BD[st]}</span>` : ""}` +
-        `<img loading="lazy" src="${escUrl(p.img)}" alt="" referrerpolicy="no-referrer"><span class="n">${esc(pname(p))}</span><span class="s">${esc(shopName(p))}</span></button>`;
+      return `<button type="button" class="tc ${st}" data-tk="${esc(p.key)}" aria-pressed="${!!st}"><span class="tph">${p.img ? `<img loading="lazy" src="${escUrl(p.img)}" alt="" referrerpolicy="no-referrer">` : ""}</span>` +
+        `<span class="tn"><span class="s">${esc(shopName(p))}</span><b class="n">${esc(pname(p))}</b></span>${triedPill(st)}</button>`;
     }).join("");
     $("#tn").textContent = T("tried_n", { n: Object.keys(A.tasted).length });
   }
@@ -510,7 +529,7 @@
   // ================================================================== result: café receipt / stationery collage
   // (design from the Sipu "editable handoff": real paper, tape and cup photos, characters as paper stickers;
   //  all text, numbers and the radar stay live HTML/SVG)
-  const sticker = (id, cls = "") => `<img class="paper-sticker ${cls}" src="receipt/stickers/${id}.webp" alt="" draggable="false">`;
+  const sticker = (id, cls = "") => `<img class="paper-sticker ${cls}" src="chars/${id}.png" alt="" draggable="false">`;
   function radarSVG() {
     const t = target();
     const vals = [t.sweet, t.body, t.bitter, t.roast, t.fresh, t.floral].map((v) => clamp((v + 0.6) / 1.6, 0.08, 1));
@@ -561,19 +580,19 @@
       <article class="receipt">
         <header class="receipt-header"><p class="wordmark">MATCHA WATCH</p><p class="receipt-kicker">PERSONALITY RECEIPT</p><div class="receipt-rule"></div></header>
         <section class="result-hero"><div class="hero-copy"><p class="eyebrow">${esc(T("you_are"))}</p><h1 class="${[...ct.name].length > 3 || lang === "en" ? "long" : ""}">${esc(ct.name)}</h1>
-          <p class="personality-name">${esc(ct.type)}</p><ul class="result-tags">${ct.tags.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+          <p class="personality-name"><span class="type-pill"><span class="tp-dot" aria-hidden="true"></span>${esc(ct.type)}</span></p><ul class="result-tags">${ct.tags.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
           ${sticker(cid, "hero-sticker")}</section>
         <div class="receipt-rule"></div>
         <div class="flavour-and-metrics"><section class="taste-radar"><h2>${esc(T("radar"))}</h2>${radarSVG()}</section>
           <dl class="result-metrics">
             <div><dt>${esc(T("conc"))}</dt><dd class="metric-percent">${intensity()}<span>%</span></dd></div>
-            <div><dt>${esc(T("month"))}</dt><dd class="metric-grams">${lang === "zh" ? "約 " : "≈ "}${g}<span>g</span></dd><p>${esc(T("pack", { p: T("packs." + packKey(g)) }))}</p></div>
+            <div><dt>${esc(T("month"))}</dt><dd class="metric-grams">${lang === "zh" ? "約 " : "≈ "}${g}<span>g</span></dd><p><span class="pill r-pill">${esc(T("pack", { p: T("packs." + packKey(g)) }))}</span></p></div>
             <div><dt>${esc(T("lucky"))}</dt><dd class="metric-teaware">${esc(ct.lucky)}</dd></div></dl></div>
         <div class="receipt-rule"></div>
         <section class="personality-note"><h2>${esc(T("persona"))}</h2><p>${esc(ct.desc)}</p></section>
         ${tea}
         <section class="tea-friends"><h2>${esc(T("buddies"))}</h2><div class="friends-row">
-          ${C.buddies.map((b) => `<figure>${sticker(b)}<figcaption>${esc(T("chars." + b).name)}</figcaption></figure>`).join("")}</div></section>
+          ${C.buddies.map((b) => `<figure>${sticker(b)}<figcaption><span class="pill r-pill">${esc(T("chars." + b).name)}</span></figcaption></figure>`).join("")}</div></section>
         <footer class="receipt-footer"><div class="receipt-rule"></div>
           <div class="receipt-bars" aria-hidden="true">${BARS.map((w) => `<i style="width:${w}px"></i>`).join("")}</div>
           <p>THANK YOU FOR BEING YOU</p><span>SIPU-MATCHA.GITHUB.IO · @SIPU.MATCHA</span></footer>
@@ -581,25 +600,29 @@
 
     const recCard = (r, isIdeal) => {
       const p = r.p, pct = clamp(Math.round(55 + 45 * r.score), 55, 98);
-      const stock = p.inStock ? `<span class="instock">${esc(p.restocked ? T("restocked") : T("in_stock"))}</span>` : `<span class="soldout">${esc(T("sold_out"))}</span>`;
+      const stock = `<span class="stock-badge${p.inStock ? "" : " out"}"><span class="tp-dot" aria-hidden="true"></span>${esc(p.inStock ? (p.restocked ? T("restocked") : T("in_stock")) : T("sold_out"))}</span>`;
+      const sz = r.bestSize || p.sizes.find((x) => x.available) || p.sizes[0];
+      const jpy = sz?.price ? sz.price / (RATES[sz.currency || "JPY"] || 1) : null;
+      const price = [sz?.g ? sz.g + "g" : "", jpy ? "¥" + Math.round(jpy).toLocaleString("en-US") : ""].filter(Boolean).join(" · ");
+      const local = jpy && cur !== "JPY" ? ` <span class="rec-local">${money(toCur(jpy))}</span>` : "";
       const watchId = (r.bestSize || p.sizes[0]).id;
       const watching = (store.get("mw.watch", []) || []).includes(watchId);
-      return `<article class="rec"><img loading="lazy" src="${escUrl(p.img)}" alt="" referrerpolicy="no-referrer"><div>
-        <h3>${esc(pname(p))}</h3><div class="shop">${esc(shopName(p))} · ${stock} · <span class="pct">${pct}%</span></div>
-        <ul>${reasons(r).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-        <div class="ra"><a href="${escUrl(p.url)}" target="_blank" rel="noopener">${esc(T("r_open"))}</a>
-        <button type="button" class="tiny${watching ? " on" : ""}" data-star="${esc(watchId)}">${esc(watching ? T("starred") : T("star"))}</button>
-        ${isIdeal ? `<a href="https://t.me/sipumatchawatch" target="_blank" rel="noopener">${esc(T("tg"))}</a>`
-          : `<button type="button" class="tiny" data-nope="${esc(p.key)}">👎 ${esc(T("r_nope"))}</button>`}</div></div></article>`;
+      return `<article class="rec"><div class="rec-top"><div class="rec-ph">${p.img ? `<img loading="lazy" src="${escUrl(p.img)}" alt="" referrerpolicy="no-referrer">` : ""}${stock}</div>
+        <div class="rec-info"><div class="rec-row"><p class="rec-shop">${esc(shopName(p))}</p><span class="rec-pct">${esc(T("match", { p: pct }))}</span></div>
+        <h3>${esc(pname(p))}</h3>${price ? `<p class="rec-price">${esc(price)}${local}</p>` : ""}
+        <div class="rec-tags">${reasons(r).map((x) => `<span class="pill r-pill">${esc(x)}</span>`).join("")}</div></div></div>
+        <div class="rec-act"><a class="rec-open" href="${escUrl(p.url)}" target="_blank" rel="noopener">${esc(T("r_open"))}</a>
+        <button type="button" class="rec-star${watching ? " on" : ""}" data-star="${esc(watchId)}" aria-pressed="${watching}" aria-label="${esc(watching ? T("starred") : T("star"))}">${watching ? "★" : "☆"}</button>
+        ${isIdeal ? `<a class="rec-tg" href="https://t.me/sipumatchawatch" target="_blank" rel="noopener">${esc(T("tg"))}</a>`
+          : `<button type="button" class="rec-nope" data-nope="${esc(p.key)}">${esc(T("r_nope"))}</button>`}</div></article>`;
     };
     app.innerHTML = `<div class="rc pop">${toolbar}${receipt}
       <div class="result-actions">
-        <button type="button" class="action primary" data-act="save">${esc(T("save_receipt"))} <span aria-hidden="true">↓</span></button>
         <button type="button" class="action" data-act="print">${esc(T("print"))}</button>
         <button type="button" class="action" data-act="share">${esc(T("share"))}</button>
         <button type="button" class="action" data-act="again">↺ ${esc(T("again"))}</button></div>
       <section class="recs"><div class="receipt-rule"></div>
-        <h2>${esc(T("r_h"))}</h2><p class="hint">${esc(T("r_p"))}</p>
+        <p class="r-kicker">${esc(T("for_you"))}</p><h2>${esc(T("r_h"))}</h2><p class="hint">${esc(T("r_p"))}</p>
         ${picks.length ? picks.map((r) => recCard(r, false)).join("") : `<p class="hint">${esc(T("none"))}</p>`}
         ${inStock.length > A.shown + 3 ? `<button type="button" class="action" data-act="more">${esc(T("r_more"))}</button>` : ""}
         ${ideal ? `<h2 style="margin-top:24px">${esc(T("ideal_h"))}</h2><p class="hint">${esc(T("ideal_p"))}</p>${recCard(ideal, true)}` : ""}
@@ -702,9 +725,10 @@
       const f = t.dataset.set, v = t.dataset.val;
       A[f] = f === "use2" && A.use2 === v ? null : v;
       if (f === "use1" && A.use2 === v) A.use2 = null;
-      t.closest(".opts").querySelectorAll(".opt").forEach((b) => b.classList.toggle("on", b === t && A[f] === v));
-      if (f === "use2") { const nb = $("[data-act=next]"); if (nb) nb.textContent = A.use2 ? T("next") : T("skip"); return; }
-      setTimeout(() => step(1), 220);
+      t.closest(".opts").querySelectorAll(".opt").forEach((b) => { const on = b === t && A[f] === v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
+      const nb = $("[data-act=next]"); if (nb) nb.disabled = false;
+      if (f === "use2") return;
+      setTimeout(() => step(1), 320);
       return;
     }
     if (t.dataset.tk) {
@@ -712,10 +736,8 @@
       const n = order[(order.indexOf(A.tasted[k] || "") + 1) % order.length];
       if (n) A.tasted[k] = n; else delete A.tasted[k];
       saveTasted();
-      const BD = { love: "💚", ok: "😐", no: "👎" };
       t.className = "tc " + n; t.setAttribute("aria-pressed", String(!!n));
-      t.querySelector(".bd")?.remove();
-      if (n) t.insertAdjacentHTML("afterbegin", `<span class="bd">${BD[n]}</span>`);
+      t.querySelector(".pill").outerHTML = triedPill(n);
       $("#tn").textContent = T("tried_n", { n: Object.keys(A.tasted).length });
       return;
     }
@@ -725,7 +747,8 @@
       const w = new Set(store.get("mw.watch", []) || []), id = t.dataset.star;
       w.has(id) ? w.delete(id) : w.add(id);
       store.set("mw.watch", [...w]);
-      t.textContent = w.has(id) ? T("starred") : T("star");
+      if (t.classList.contains("rec-star")) { t.textContent = w.has(id) ? "★" : "☆"; t.setAttribute("aria-label", w.has(id) ? T("starred") : T("star")); t.setAttribute("aria-pressed", String(w.has(id))); }
+      else t.textContent = w.has(id) ? T("starred") : T("star");
       t.classList.toggle("on", w.has(id));
       const wl = $("#watch-link");
       if (wl) wl.outerHTML = watchLink();
@@ -733,6 +756,7 @@
     }
     const act = t.dataset.act;
     if (act === "next") step(1);
+    else if (act === "skip") { if (at === "use2") A.use2 = null; step(1); }
     else if (act === "back") step(-1);
     else if (act === "more") { A.shown += 3; renderResult(); }
     else if (act === "save") saveImage();
