@@ -385,8 +385,10 @@
     }
     // only suggest matcha that suits the way they drink it most (e.g. koicha-grade for koicha drinkers),
     // as long as there are enough of those to choose from
-    const suited = out.filter((r) => !A.use1 || r.fit1 >= 0.75);
-    return (suited.length >= 3 ? suited : out).sort((a, b) => b.score - a.score);
+    // and always list the ones that suit it ahead of the rest
+    const ok = (r) => !A.use1 || r.fit1 >= 0.75;
+    const suited = out.filter(ok);
+    return (suited.length >= 3 ? suited : out).sort((a, b) => (ok(b) - ok(a)) || b.score - a.score);
   }
   function pickSet(ranked, from) {
     const out = [], used = new Set(), rest = ranked.slice(from);
