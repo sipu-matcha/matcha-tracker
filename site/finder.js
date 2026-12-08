@@ -37,7 +37,11 @@
     zh: {
       loading: "載入中…", load_fail: "暫時未能載入資料，請稍後再試。", next: "下一步", back: "返回", skip: "略過", see: "查看結果",
       tip_h: "怎樣標記", tip1: "點一下", tip2: "兩下", tip3: "三下", tip_f: "再點一下取消", st: { love: "喜歡", ok: "一般", no: "不合", none: "未試" },
-      for_you: "FOR YOU", match: "配對 {p}%", poster_alt: "MATCHA WATCH 你是哪一種抹茶人？抹茶人格測驗",
+      for_you: "FOR YOU", match: "配對 {p}%", more: "詳細資料", less: "收起",
+      t_flavour: "風味", t_aroma: "香氣", t_bitter: "苦澀味", t_use: "適合", t_reviews: "網上評價", t_sizes: "規格及庫存",
+      notes_from_rv: "{a}來自網上評價", notes_from_off: "{a}來自官方", chip_in: "有貨", chip_out: "售罄", chip_unk: "不明", bitter_low: "低",
+      aromas: { floral: "花香", seaweed: "海苔／海風香", grassy: "青草／菠菜香", nutty: "堅果香", roasted: "烘焙香", sweet: "甜香", creamy: "奶香", aromatic: "香氣濃郁", pine: "松木香" },
+      uses_full: { koicha: "濃茶", usucha: "薄茶", latte: "抹茶拿鐵", cooking: "烹飪及烘焙", cold: "冷泡／冰飲", daily: "日常飲用", ceremony: "茶道" }, poster_alt: "MATCHA WATCH 你是哪一種抹茶人？抹茶人格測驗",
       intro_h: "你是哪一種抹茶人？", intro_p: "回答幾個小問題，看看你的抹茶人格，再從 13 間日本茶舖的現貨中，找出最適合你的一款。", fact1: "8 種抹茶人格", fact2: "約 1–2 分鐘", start: "開始",
       q: "問題 {n}",
       level_h: "你和抹茶的關係是…", level: { new: ["剛開始接觸", "還在摸索自己喜歡甚麼"], regular: ["已經常常喝", "想發掘未試過的新口味"] },
@@ -91,7 +95,11 @@
     en: {
       loading: "Loading…", load_fail: "Couldn't load the data right now. Please try again later.", next: "Next", back: "Back", skip: "Skip", see: "View results",
       tip_h: "How to mark", tip1: "Tap once", tip2: "Twice", tip3: "Three times", tip_f: "Tap again to clear", st: { love: "Loved", ok: "Okay", no: "Not for me", none: "Not tried" },
-      for_you: "FOR YOU", match: "{p}% match", poster_alt: "MATCHA WATCH - Find your matcha personality! Matcha personality quiz",
+      for_you: "FOR YOU", match: "{p}% match", more: "Details", less: "Hide",
+      t_flavour: "Flavour", t_aroma: "Aroma", t_bitter: "Bitterness", t_use: "Good for", t_reviews: "Reviews online", t_sizes: "Sizes & stock",
+      notes_from_rv: "{a} from online reviews", notes_from_off: "{a} from the shop", chip_in: "In", chip_out: "Sold out", chip_unk: "Unknown", bitter_low: "low",
+      aromas: { floral: "floral", seaweed: "seaweed / sea breeze", grassy: "fresh grass / spinach", nutty: "nutty", roasted: "toasty / roasted", sweet: "sweet", creamy: "creamy", aromatic: "strongly fragrant", pine: "pine" },
+      uses_full: { koicha: "koicha (thick tea)", usucha: "usucha (thin tea)", latte: "lattes", cooking: "cooking & baking", cold: "cold / iced", daily: "everyday drinking", ceremony: "tea ceremony" }, poster_alt: "MATCHA WATCH - Find your matcha personality! Matcha personality quiz",
       intro_h: "What kind of matcha person are you?", fact1: "8 matcha personalities", fact2: "1-2 minutes", intro_p: "Answer a few quick questions to find your matcha personality - and the matcha in stock now at 13 Japanese tea shops that suits you best. Takes 1-2 minutes.", start: "Start",
       q: "Question {n}",
       level_h: "You and matcha are…", level: { new: ["Just getting started", "Still finding what I like"], regular: ["Old friends", "I want to discover something new"] },
@@ -242,7 +250,7 @@
         .replace(/_n(?=[\s　【]|$)/g, "").replace(/^\d{4,}\s+/, "").replace(SIZE_RE, " ").replace(/[\s　／/]+$/, "").replace(/\s+/g, " ").trim() || g.name;
       const inSizes = g.sizes.filter((s) => s.available === true);
       return {
-        key: g.key, brand: g.brand, en, zh: zh || null, img: g.sizes.find((s) => s.image)?.image || "",
+        key: g.key, brand: g.brand, en, zh: zh || null, img: g.sizes.find((s) => s.image)?.image || "", rv: rv || null, shopTags: desc, shopUse: [...use],
         url: (inSizes[0] || g.sizes[0]).url, sizes: g.sizes, tags, hasTaste: tags.length > 0, reviewed: !!rv, v: vec(tags), use, per30,
         minG: Math.min(...g.sizes.map((s) => s.g || Infinity)), inStock: inSizes.length > 0,
         lowCaf: /low caffeine|caffeine[- ]?less|decaf|低カフェ|カフェインレス|低咖啡因/i.test(g.name + " " + (ja || "")),
@@ -649,6 +657,49 @@
           <p>THANK YOU FOR BEING YOU</p><span>@SIPU.MATCHA</span></footer>
       </article></div></div>`;
 
+    // the stock page's full card content: flavour / aroma / bitterness / good for, online reviews, every size
+    const NOTE_ICON = {
+      flavour: '<path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/><path d="M5 19c3-4 6-7 9-9"/>',
+      aroma: '<path d="M3 9h10a3 3 0 1 0-3-3"/><path d="M3 14h14a3 3 0 1 1-3 3"/><path d="M3 19h6"/>',
+      use: '<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 3c0 1.5 1 1.5 1 3M12.5 3c0 1.5 1 1.5 1 3"/>',
+      bitter: '<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/>',
+    };
+    const note = (label, values, icon) => `<li class="rnote"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${NOTE_ICON[icon]}</svg></span>` +
+      `<b>${esc(label)}</b><span class="nv">${values.map((v) => `<span>${esc(v)}</span>`).join("")}</span></li>`;
+    const L = I18N[lang], tl = (k) => L.tags[k] || k;
+    const drop = (list) => { let f = list.filter((k) => !k.startsWith("bitter") && k !== "aromatic");
+      for (const [x, y] of [["rich", "light"], ["fresh", "roasted"]]) if (f.includes(x) && f.includes(y)) f = f.filter((k) => k !== x && k !== y);
+      return f.slice(0, 4); };
+    function details(p) {
+      const li = [], from = { rv: [], off: [] };
+      if (p.rv?.tags?.length) {
+        const fl = drop(p.rv.tags), ar = [...(p.rv.aroma || [])];
+        if (p.rv.tags.includes("aromatic") && !ar.includes("aromatic")) ar.push("aromatic");
+        if (fl.length) { li.push(note(T("t_flavour"), fl.map(tl), "flavour")); from.rv.push(T("t_flavour")); }
+        if (ar.length) { li.push(note(T("t_aroma"), ar.slice(0, 4).map((k) => L.aromas[k] || tl(k)), "aroma")); from.rv.push(T("t_aroma")); }
+      } else {
+        const fl = drop(p.shopTags || []), bitter = (p.shopTags || []).find((k) => k.startsWith("bitter"));
+        if (fl.length) { li.push(note(T("t_flavour"), fl.map(tl), "flavour")); from.off.push(T("t_flavour")); }
+        if ((p.shopTags || []).includes("aromatic")) { li.push(note(T("t_aroma"), [L.aromas.aromatic], "aroma")); from.off.push(T("t_aroma")); }
+        if (bitter) { li.push(note(T("t_bitter"), [L[bitter] || bitter], "bitter")); from.off.push(T("t_bitter")); }
+      }
+      const uses = p.shopUse?.length ? p.shopUse : [...p.use];
+      if (uses.length) { li.push(note(T("t_use"), uses.map((k) => L.uses_full[k] || k), "use")); from.off.push(T("t_use")); }
+      const join = (a) => a.join(lang === "zh" ? "、" : ", ");
+      const src = [from.rv.length ? T("notes_from_rv", { a: join(from.rv) }) : "", from.off.length ? T("notes_from_off", { a: join(from.off) }) : ""].filter(Boolean).join(" · ");
+      const pts = p.rv ? (p.rv[lang] || p.rv.en || []) : [];
+      const rows = p.sizes.slice().sort((a, b) => (a.g || 0) - (b.g || 0)).map((x) => {
+        const jpy = x.price ? x.price / (RATES[x.currency || "JPY"] || 1) : null;
+        const chip = x.available === true ? `<span class="chip c-in">${esc(T("chip_in"))}</span>` : x.available === false ? `<span class="chip c-out">${esc(T("chip_out"))}</span>` : `<span class="chip c-unk">${esc(T("chip_unk"))}</span>`;
+        const on = (store.get("mw.watch", []) || []).includes(x.id);
+        return `<li class="srow${x.available === false ? " o" : ""}"><a class="s" href="${escUrl(x.url)}" target="_blank" rel="noopener">${esc(x.size || (x.g ? x.g + "g" : "–"))} <i aria-hidden="true">↗</i></a>` +
+          `<span class="sp">${jpy ? money(toCur(jpy)) + (cur !== "JPY" ? `<small>¥${Math.round(jpy).toLocaleString("en-US")}</small>` : "") : ""}</span>${chip}` +
+          `<button type="button" class="rec-star sm${on ? " on" : ""}" data-star="${esc(x.id)}" aria-pressed="${on}" aria-label="${esc(on ? T("starred") : T("star"))}">${on ? "★" : "☆"}</button></li>`;
+      }).join("");
+      return (li.length ? `<ul class="notes">${li.join("")}</ul>` : "") + (src ? `<p class="notes-src">${esc(src)}</p>` : "") +
+        (pts.length ? `<div class="rev"><p class="rev-h">${esc(T("t_reviews"))} (${pts.length})</p><ul>${pts.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "") +
+        `<p class="rev-h">${esc(T("t_sizes"))}</p><ul class="srows">${rows}</ul>`;
+    }
     const recCard = (r, isIdeal) => {
       const p = r.p, pct = clamp(Math.round(55 + 45 * r.score), 55, 98);
       const stock = `<span class="stock-badge${p.inStock ? "" : " out"}"><span class="tp-dot" aria-hidden="true"></span>${esc(p.inStock ? (p.restocked ? T("restocked") : T("in_stock")) : T("sold_out"))}</span>`;
@@ -661,7 +712,9 @@
       return `<article class="rec"><div class="rec-top"><div class="rec-ph">${p.img ? `<img loading="lazy" src="${escUrl(p.img)}" alt="" referrerpolicy="no-referrer">` : ""}${stock}</div>
         <div class="rec-info"><div class="rec-row"><p class="rec-shop">${esc(shopName(p))}</p><span class="rec-pct">${esc(T("match", { p: pct }))}</span></div>
         <h3>${esc(pname(p))}</h3>${price ? `<p class="rec-price">${esc(price)}${local}</p>` : ""}
-        <div class="rec-tags">${reasons(r).map((x) => `<span class="pill r-pill">${esc(x)}</span>`).join("")}</div></div></div>
+        <div class="rec-tags">${reasons(r).map((x) => `<span class="pill r-pill">${esc(x)}</span>`).join("")}</div>
+        <button type="button" class="rec-more-h" data-expand="1" aria-expanded="false"><span>${esc(T("more"))}</span><i aria-hidden="true">⌄</i></button></div></div>
+        <div class="rec-more" hidden>${details(p)}</div>
         <div class="rec-act"><a class="rec-open" href="${escUrl(p.url)}" target="_blank" rel="noopener">${esc(T("r_open"))}</a>
         <button type="button" class="rec-star${watching ? " on" : ""}" data-star="${esc(watchId)}" aria-pressed="${watching}" aria-label="${esc(watching ? T("starred") : T("star"))}">${watching ? "★" : "☆"}</button>
         ${isIdeal ? `<a class="rec-tg" href="https://t.me/sipumatchawatch" target="_blank" rel="noopener">${esc(T("tg"))}</a>`
@@ -767,9 +820,15 @@
   }
 
   // ================================================================== events
+  // a recommendation card opens into the full stock-page details (tap anywhere on its top part, or "Details")
+  function toggleRec(card) {
+    const more = card.querySelector(".rec-more"), btn = card.querySelector(".rec-more-h"), open = more.hidden;
+    more.hidden = !open; card.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", String(open)); btn.querySelector("span").textContent = open ? T("less") : T("more");
+  }
   document.addEventListener("click", async (e) => {
     const t = e.target.closest("button");
-    if (!t) return;
+    if (!t) { const top = !e.target.closest("a") && e.target.closest(".rec-top"); if (top) toggleRec(top.closest(".rec")); return; }
     if (t.dataset.lang) { lang = t.dataset.lang; store.set("mw.lang", lang); render(); return; }
     if (t.dataset.cur) { const jpy = A.budget ? A.budget / (RATES[cur] || 1) : 0; cur = t.dataset.cur; store.set("mw.cur", cur); A.budget = jpy ? toCur(jpy) : 0; render(); return; }
     if (t.dataset.set) {
@@ -789,6 +848,7 @@
       $("#tn").textContent = T("tried_n", { n: Object.keys(A.tasted).length });
       return;
     }
+    if (t.dataset.expand) { toggleRec(t.closest(".rec")); return; }
     if (t.dataset.nope) { A.nope.add(t.dataset.nope); renderResult(); return; }
     if (t.dataset.view) { view = t.dataset.view; renderResult(); return; }
     if (t.dataset.star) {
