@@ -54,7 +54,7 @@
       wk_h: "一個理想的週末，你會…", wk: { cafe: ["到處探索咖啡店", "順便打卡"], home: ["在家慢慢點一碗茶", "享受安靜時光"], bake: ["動手做甜點", "廚房就是遊樂場"], outdoor: ["出門走走", "手上一杯冰飲"], stay: ["躲在家追劇", "配一點甜品"] },
       bud_h: "一罐 30g 的抹茶，你的預算是？", bud_p: "大部分茶舖一罐約 20–40g。", bud_any: "不限", bud_max: "最多 {p}", per30: "／30g",
       tried_h: "你試過哪些抹茶？", tried_p: "點一下 = 💚 喜歡　兩下 = 😐 一般　三下 = 👎 不合口味　再點 = 取消。只會儲存在你的裝置。", tried_q: "搜尋，例如 青嵐、Sayaka、一保堂…", tried_n: "已標記 {n} 款",
-      you_are: "你是…", conc: "抹茶濃度指數", month: "每月用量", month_v: "約 {g}g", pack: "建議買 {p}", lucky: "幸運茶具", radar: "口味雷達", persona: "抹茶人格",
+      you_are: "你是…", conc: "抹茶濃度指數", month: "每月用量", month_v: "約 {g}g", pack: "每包最好不超過 {p}", lucky: "幸運茶具", radar: "口味雷達", persona: "抹茶人格",
       your_matcha: "你的命定抹茶", buddies: "最佳茶友", foot: "你是哪一種抹茶人？",
       r_h: "為你推薦的抹茶", r_p: "按你的口味、喝法、用量和預算排序，現貨優先。", r_more: "再推薦三款", r_nope: "不合口味", r_open: "官方網店 →",
       ideal_h: "你的理想抹茶", ideal_p: "最合你口味，但暫時售罄。加入關注，補貨時通知你。", star: "☆ 加入關注", starred: "★ 已加入關注", tg: "Telegram 補貨通知", my_watch: "查看我的關注清單 →", watch_n: "已關注 {n} 款",
@@ -91,7 +91,7 @@
     en: {
       loading: "Loading…", load_fail: "Couldn't load the data right now. Please try again later.", next: "Next", back: "Back", skip: "Skip", see: "View results",
       tip_h: "How to mark", tip1: "Tap once", tip2: "Twice", tip3: "Three times", tip_f: "Tap again to clear", st: { love: "Loved", ok: "Okay", no: "Not for me", none: "Not tried" },
-      for_you: "FOR YOU", match: "{p}% match", poster_alt: "MATCHA WATCH - What kind of matcha person are you? Matcha personality quiz",
+      for_you: "FOR YOU", match: "{p}% match", poster_alt: "MATCHA WATCH - Find your matcha personality! Matcha personality quiz",
       intro_h: "What kind of matcha person are you?", fact1: "8 matcha personalities", fact2: "1-2 minutes", intro_p: "Answer a few quick questions to find your matcha personality - and the matcha in stock now at 13 Japanese tea shops that suits you best. Takes 1-2 minutes.", start: "Start",
       q: "Question {n}",
       level_h: "You and matcha are…", level: { new: ["Just getting started", "Still finding what I like"], regular: ["Old friends", "I want to discover something new"] },
@@ -108,7 +108,7 @@
       wk_h: "Your ideal weekend is…", wk: { cafe: ["Café hopping", "And a photo or two"], home: ["Whisking a bowl at home", "Quiet me-time"], bake: ["Baking something", "The kitchen is my playground"], outdoor: ["Out and about", "Iced drink in hand"], stay: ["Bingeing shows at home", "With something sweet"] },
       bud_h: "Your budget for a 30g tin?", bud_p: "Most shops sell tins of about 20-40g.", bud_any: "No limit", bud_max: "Up to {p}", per30: " / 30g",
       tried_h: "Which have you tried?", tried_p: "Tap once = 💚 loved · twice = 😐 okay · three times = 👎 not for me · again = clear. Saved only on this device.", tried_q: "Search, e.g. Aoarashi, Sayaka, Ippodo…", tried_n: "{n} marked",
-      you_are: "You are…", conc: "Matcha intensity", month: "Monthly use", month_v: "≈ {g}g", pack: "Best in {p}", lucky: "Lucky tea tool", radar: "Taste radar", persona: "Matcha persona",
+      you_are: "You are…", conc: "Matcha intensity", month: "Monthly use", month_v: "≈ {g}g", pack: "Packs up to {p}", lucky: "Lucky tea tool", radar: "Taste radar", persona: "Matcha persona",
       your_matcha: "Your matcha", buddies: "Matcha buddies", foot: "What kind of matcha person are you?",
       r_h: "Matcha picked for you", r_p: "Ranked by taste, how you drink it, how much and budget - in stock first.", r_more: "3 more picks", r_nope: "Not for me", r_open: "Official shop →",
       ideal_h: "Your ideal matcha", ideal_p: "Your best taste match, but sold out right now. Watch it to get a restock alert.", star: "☆ Watch it", starred: "★ Watching", tg: "Telegram restock alerts", my_watch: "See my watchlist →", watch_n: "{n} watched",
@@ -206,6 +206,8 @@
   }
   const dist = (a, b) => Math.sqrt(DIMS.reduce((s, d) => s + WT[d] * (a[d] - b[d]) ** 2, 0));
   const sim = (a, b) => Math.exp(-(dist(a, b) ** 2) / 3.2);
+  // stricter match for recommendations: a clearly different taste should score low
+  const tasteSim = (a, b) => Math.exp(-(dist(a, b) ** 2) / 1.4);
 
   let PRODUCTS = [], BRANDS = {};
   async function getJSON(p) { const r = await fetch(p + "?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw new Error(p); return r.json(); }
@@ -257,33 +259,51 @@
   // every quiz starts blank: earlier "tried" marks are not kept (and old saved ones are cleared)
   try { localStorage.removeItem("mw.tasted"); } catch { /* private mode */ }
 
-  // points each answer gives each character (every character can be reached from 3+ questions)
+  // points each answer gives each character. How you usually drink it leads; when, the ideal weekend, how often,
+  // sweetness and the taste map (Q7) refine it. Every character can be reached from several answers.
   const PTS = {
-    freq: { occ: { mochi: 3, pudding: 1 }, weekly: { latte: 1, mochi: 1, kakigori: 1 }, daily: { chasen: 1, tin: 2, koicha: 1 }, multi: { tin: 3, koicha: 1 } },
     use: { latte: { latte: 3 }, usucha: { chasen: 3 }, koicha: { koicha: 3 }, cold: { kakigori: 3 }, cooking: { dango: 3 } },
-    sweet: { none: { koicha: 1, chasen: 1, tin: 1 }, little: { mochi: 2, pudding: 1 }, very: { dango: 2, latte: 1, pudding: 1 } },
-    time: { morning: { chasen: 2, tin: 1 }, afternoon: { latte: 1, dango: 2 }, work: { tin: 3 }, night: { pudding: 3 }, weekend: { mochi: 1, koicha: 1 } },
-    wk: { cafe: { latte: 3 }, home: { chasen: 2 }, bake: { dango: 2, mochi: 1 }, outdoor: { kakigori: 3 }, stay: { pudding: 3, mochi: 1 } },
+    freq: { occ: { mochi: 2.5, pudding: 0.5 }, weekly: { latte: 0.5, kakigori: 0.5, mochi: 1 }, daily: { chasen: 1, tin: 2 }, multi: { tin: 3.5, koicha: 1 } },
+    sweet: { none: { koicha: 1, chasen: 1, tin: 1.5 }, little: { mochi: 1.5, pudding: 1, chasen: 0.5 }, very: { dango: 1.5, latte: 1, pudding: 1.5 } },
+    time: { morning: { chasen: 2, tin: 1 }, afternoon: { latte: 1, dango: 1.5 }, work: { tin: 3 }, night: { pudding: 3 }, weekend: { mochi: 1.5, kakigori: 1 } },
+    wk: { cafe: { latte: 2.5 }, home: { chasen: 1.5, tin: 0.5, koicha: 0.5 }, bake: { dango: 2.5 }, outdoor: { kakigori: 2.5 }, stay: { pudding: 2.5, mochi: 1 } },
   };
+  const W = { use: 1.3, use2: 0.4, freq: 0.9, sweet: 0.8, time: 0.9, wk: 0.9, taste: 1 };
+  // Q7 taste map: each corner of the map suits different characters
+  function tastePts() {
+    const { x, y } = A;
+    if (Math.abs(x) < 0.25 && Math.abs(y) < 0.25) return { mochi: 1.5, chasen: 0.5 };
+    const o = {};
+    const add = (c, v) => { o[c] = (o[c] || 0) + v; };
+    if (y < -0.25) { add("pudding", 1); x > 0.2 ? (add("latte", 1), add("dango", 1)) : (add("mochi", 1), add("kakigori", 0.5)); }
+    if (y > 0.25) { x > 0.2 ? (add("koicha", 2), add("tin", 0.5)) : (add("chasen", 1), add("kakigori", 0.5)); }
+    if (x < -0.35) add("kakigori", 1);
+    if (x > 0.35 && y >= -0.25) add("koicha", 0.5);
+    return o;
+  }
   // ties go to the types that are rarer by design, so the common ones don't win every draw
   const TIE = ["pudding", "mochi", "kakigori", "tin", "latte", "dango", "koicha", "chasen"];
   function character() {
     const s = Object.fromEntries(ORDER.map((c) => [c, 0]));
-    const add = (o, k = 1) => { for (const [c, p] of Object.entries(o || {})) s[c] += p * k; };
-    add(PTS.freq[A.freq]); add(PTS.use[A.use1]); add(PTS.use[A.use2], 0.5); add(PTS.sweet[A.sweet]); add(PTS.time[A.time]); add(PTS.wk[A.wk]);
-    if (A.y < -0.35) add(A.x > 0 ? { dango: 1, pudding: 1 } : { pudding: 1, mochi: 1 });
-    if (A.y > 0.35) add({ koicha: 2 });
-    if (A.x > 0.35) add({ koicha: 1, tin: 1 });
-    if (A.x < -0.35) add({ kakigori: 2, mochi: 1 });
-    if (Math.abs(A.x) < 0.3 && Math.abs(A.y) < 0.3) add({ mochi: 2 });
-    // tie-break: the most "identity" answers (how you drink it, when, ideal weekend), then the rarer types
-    const core = Object.fromEntries(ORDER.map((c) => [c, 0]));
-    for (const o of [PTS.use[A.use1], PTS.time[A.time], PTS.wk[A.wk]]) for (const [c, p] of Object.entries(o || {})) core[c] += p;
-    return TIE.reduce((best, c) => (s[c] > s[best] || (s[c] === s[best] && core[c] > core[best]) ? c : best), TIE[0]);
+    const add = (o, k) => { for (const [c, p] of Object.entries(o || {})) s[c] += p * k; };
+    add(PTS.use[A.use1], W.use); add(PTS.use[A.use2], W.use2); add(PTS.freq[A.freq], W.freq); add(PTS.sweet[A.sweet], W.sweet);
+    add(PTS.time[A.time], W.time); add(PTS.wk[A.wk], W.wk); add(tastePts(), W.taste);
+    if (A.level === "new") add({ mochi: 1.5 }, 1);
+    // a very sweet tooth doesn't fit the purist types, and an unsweetened one doesn't fit the dessert types
+    if (A.sweet === "very") { s.koicha -= 1.5; s.chasen -= 1; }
+    if (A.sweet === "none") { s.dango -= 1; s.pudding -= 0.5; }
+    // tie-break: how you drink it, then the rarer types
+    const core = Object.fromEntries(ORDER.map((c) => [c, (PTS.use[A.use1] || {})[c] || 0]));
+    return TIE.reduce((best, c) => (s[c] > s[best] + 1e-9 || (Math.abs(s[c] - s[best]) < 1e-9 && core[c] > core[best]) ? c : best), TIE[0]);
   }
-  const MONTH_G = { occ: 8, weekly: 15, daily: 60, multi: 130 };
-  // opened matcha is best within about a month: a monthly 60g suits 30-40g tins, not a 100g bag
-  const packKey = (g) => (g <= 12 ? "s" : g <= 70 ? "m" : g <= 140 ? "l" : "xl");
+  // monthly use = cups a month x grams per cup (koicha needs about twice as much powder as usucha)
+  const CUPS = { occ: 4, weekly: 10, daily: 30, multi: 60 };
+  const G_PER_CUP = { usucha: 2, latte: 2.5, koicha: 4, cold: 2, cooking: 3 };
+  const monthlyG = () => Math.max(5, Math.round(((CUPS[A.freq] || 10) * (G_PER_CUP[A.use1] || 2)) / 5) * 5);
+  // opened matcha is best within about a month, so the pack should not be much bigger than a month's use
+  // (40g is the smallest common tin, so that is always allowed)
+  const maxPack = () => Math.max(40, Math.floor((monthlyG() * 1.3) / 10) * 10);
+  const packKey = (g) => (g <= 15 ? "s" : g <= 70 ? "m" : g <= 140 ? "l" : "xl");
   function intensity() {
     const u = { koicha: 20, usucha: 6, latte: -4, cold: -8, cooking: -6 }[A.use1] || 0;
     const sw = { none: 8, little: 0, very: -10 }[A.sweet] || 0;
@@ -325,33 +345,38 @@
     const loved = PRODUCTS.filter((p) => A.tasted[p.key] === "love" && p.hasTaste);
     const disliked = PRODUCTS.filter((p) => A.tasted[p.key] === "no" && p.hasTaste);
     const budgetJPY = A.budget ? A.budget / (RATES[cur] || 1) : null;
-    const want = MONTH_G[A.freq] || 30;
-    // Q10: a budget is a hard limit (price per 30g must be known and within it)
-    // Q11: tried ones are not suggested again, and anything tasting close to a "not for me" is dropped
+    const want = monthlyG(), cap = maxPack();
     const disSim = (p) => (disliked.length ? Math.max(...disliked.map((d) => sim(d.v, p.v))) : 0);
-    return PRODUCTS.filter((p) => p.hasTaste && !A.tasted[p.key] && !A.nope.has(p.key) && (includeSoldOut || p.inStock)
-        && (!budgetJPY || (p.per30 != null && p.per30 <= budgetJPY)) && disSim(p) <= 0.8)
-      .map((p) => {
-        // Q7 (the taste map, pulled towards what they loved in Q11) carries the most weight
-        const taste = sim(tgt, p.v);
-        const use = A.use2 ? (useFit(p, A.use1) + 0.5 * useFit(p, A.use2)) / 1.5 : useFit(p, A.use1);
-        const budget = 1;
-        // the size that suits how much they drink (finished within about a month of opening)
-        const sizes = p.sizes.filter((s) => s.g && (includeSoldOut || s.available === true));
-        // pick the size closest to a month's use; only call it "the right amount" when it really fits
-        let packFit = 0, bestSize = null;
-        for (const s of sizes) { const f = Math.exp(-Math.abs(Math.log(s.g / clamp(want, 20, 200))) * 0.8); if (f > packFit) { packFit = f; bestSize = s; } }
-        const pack = sizes.length ? packFit : 0.6;
-        let score = 0.6 * taste + 0.2 * use + 0.08 * pack + (p.reviewed ? 0.03 : 0) + (p.restocked ? 0.02 : 0);
-        if (A.time === "night") score += p.lowCaf ? 0.08 : 0;
-        if (p.minG > 300 && p.minG !== Infinity && A.use1 !== "cooking") score -= 0.12;
-        const dis = disSim(p);
-        if (dis > 0.55) score -= (dis - 0.55) * 0.8;
-        const like = loved.length ? loved.map((l) => [l, sim(l.v, p.v)]).sort((a, b) => b[1] - a[1])[0] : null;
-        if (like) score += 0.08 * like[1];
-        return { p, score, taste, use, budget, like, bestSize, packFit };
-      })
-      .sort((a, b) => b.score - a.score);
+    const out = [];
+    for (const p of PRODUCTS) {
+      // Q11: tried ones are not suggested again, and anything tasting close to a "not for me" is dropped
+      if (!p.hasTaste || A.tasted[p.key] || A.nope.has(p.key) || !(includeSoldOut || p.inStock) || disSim(p) > 0.8) continue;
+      // pack size: only sizes that would be finished within about a month of opening
+      const sizes = p.sizes.filter((x) => x.g && x.g <= cap && (includeSoldOut || x.available === true));
+      if (!sizes.length) continue;
+      let bestSize = null, packFit = -1;
+      for (const x of sizes) { const f = Math.exp(-Math.abs(Math.log(x.g / Math.max(want, 20))) * 0.8); if (f > packFit) { packFit = f; bestSize = x; } }
+      // price per 30g of that size; Q10 budget is a hard limit on it
+      const per30 = bestSize.price ? bestSize.price / (RATES[bestSize.currency || "JPY"] || 1) * (30 / bestSize.g) : null;
+      if (budgetJPY && (per30 == null || per30 > budgetJPY)) continue;
+      // Q7 taste map (pulled towards what they loved in Q11) carries the most weight
+      const taste = tasteSim(tgt, p.v);
+      // a strong flavour they did not ask for (roasty, bitter) or a missing sweetness they did ask for is a clash
+      const clash = Math.max(0, p.v.roast - tgt.roast - 0.5) + Math.max(0, p.v.bitter - tgt.bitter - 0.6) + Math.max(0, tgt.sweet - p.v.sweet - 0.9)
+        + Math.max(0, Math.abs(p.v.body - tgt.body) - 1.2);
+      const use = A.use2 ? (useFit(p, A.use1) + 0.5 * useFit(p, A.use2)) / 1.5 : useFit(p, A.use1);
+      let score = 0.6 * taste + 0.2 * use + 0.1 * packFit + (p.reviewed ? 0.03 : 0) + (p.restocked ? 0.02 : 0) - 0.5 * clash;
+      if (A.time === "night") score += p.lowCaf ? 0.08 : 0;
+      // for baking (and to a lesser degree lattes) a premium ceremonial grade is wasted: lean towards good value
+      if (per30 != null && (A.use1 === "cooking" || A.use1 === "latte"))
+        score -= clamp((per30 - 2500) / (A.use1 === "cooking" ? 12000 : 20000), 0, 0.2);
+      const dis = disSim(p);
+      if (dis > 0.55) score -= (dis - 0.55) * 0.8;
+      const like = loved.length ? loved.map((l) => [l, sim(l.v, p.v)]).sort((a, b) => b[1] - a[1])[0] : null;
+      if (like) score += 0.08 * like[1];
+      out.push({ p, score, taste, clash, use, budget: 1, like, bestSize, packFit, per30 });
+    }
+    return out.sort((a, b) => b.score - a.score);
   }
   function pickSet(ranked, from) {
     const out = [], used = new Set(), rest = ranked.slice(from);
@@ -365,14 +390,14 @@
   function reasons(r) {
     const p = r.p, out = [];
     if (r.like && r.like[1] > 0.6) out.push(T("why_like", { n: pname(r.like[0]) }));
-    if (r.taste > 0.5) out.push(T("why_taste", { n: T("read." + tasteKey()) }));
+    if (r.taste > 0.55 && !r.clash) out.push(T("why_taste", { n: T("read." + tasteKey()) }));
     const top = p.tags.filter((t) => I18N[lang].tags[t]).slice(0, 3).map((t) => T("tags." + t));
     if (top.length) out.push(top.join(lang === "zh" ? "、" : ", "));
     const u = A.use1 && useFit(p, A.use1) >= 0.75 ? A.use1 : A.use2 && useFit(p, A.use2) >= 0.75 ? A.use2 : null;
     if (u) out.push(T("why_use", { u: T("uses." + u) }));
     if (A.time === "night" && p.lowCaf) out.push(T("why_caf"));
-    if (r.bestSize?.g && r.packFit >= 0.6) out.push(T("why_pack", { s: (r.bestSize.g >= 1000 ? r.bestSize.g / 1000 + "kg" : r.bestSize.g + "g") }));
-    if (p.per30 != null) out.push(T("why_price", { p: money(toCur(p.per30)) }) + (A.budget && r.budget === 1 ? " · " + T("why_budget") : ""));
+    if (r.bestSize?.g && r.packFit >= 0.55) out.push(T("why_pack", { s: (r.bestSize.g >= 1000 ? r.bestSize.g / 1000 + "kg" : r.bestSize.g + "g") }));
+    if (r.per30 != null) out.push(T("why_price", { p: money(toCur(r.per30)) }) + (A.budget ? " · " + T("why_budget") : ""));
     return out;
   }
 
@@ -434,9 +459,11 @@
     switch (at) {
       case "intro":
         // the poster is the cover; tapping its 開始測驗 circle starts the quiz
-        app.innerHTML = `<div class="cover"><div class="poster-wrap"><img class="poster" src="quiz/cover.webp" width="780" height="1170" alt="${esc(T("poster_alt"))}">
+        // English uses its own poster (quiz/cover-en.webp); until that file exists it falls back to the Chinese one plus an English line
+        app.innerHTML = `<div class="cover${lang === "en" ? " en" : ""}"><div class="poster-wrap"><img class="poster" src="quiz/cover${lang === "en" ? "-en" : ""}.webp" width="780" height="1170" alt="${esc(T("poster_alt"))}"
+          onerror="this.onerror=null;this.src='quiz/cover.webp';this.closest('.cover').classList.add('fallback')">
           <button type="button" class="start" data-act="next" aria-label="${esc(T("start"))}"></button></div>
-          ${lang === "en" ? `<p class="cover-en">${esc(T("intro_p"))}</p><button type="button" class="cta" data-act="next">${esc(T("start"))} →</button>` : ""}</div>`;
+          ${lang === "en" ? `<p class="cover-en">${esc(T("intro_p"))}</p><button type="button" class="cta cover-en" data-act="next">${esc(T("start"))} →</button>` : ""}</div>`;
         break;
       case "level": app.innerHTML = shell(T("level_h"), "", optsHTML("level", "level", ["new", "regular"]), { need: "level" }); break;
       case "freq": app.innerHTML = shell(T("freq_h"), "", optsHTML("freq", "freq", ["occ", "weekly", "daily", "multi"]), { need: "freq" }); break;
@@ -559,7 +586,7 @@
     const picks = pickSet(inStock, A.shown);
     const ideal = all[0] && !all[0].p.inStock ? all[0] : null;
     const top = picks[0] || inStock[0];
-    const g = MONTH_G[A.freq] || 30;
+    const g = monthlyG();
     const toolbar = `<nav class="app-toolbar" aria-label="${esc(T("tab_receipt"))}">
       <button type="button" data-view="receipt" aria-pressed="${view === "receipt"}">${esc(T("tab_receipt"))}</button>
       <button type="button" data-view="stickers" aria-pressed="${view === "stickers"}">${esc(T("tab_stickers"))} <span>08</span></button></nav>`;
@@ -578,7 +605,7 @@
         <a class="tea-ticket-content" href="${escUrl(top.p.url)}" target="_blank" rel="noopener">
           <div class="tea-illustration">${top.p.img ? `<img class="product-image p-tin" src="${escUrl(top.p.img)}" alt="" referrerpolicy="no-referrer">` : sticker("tin")}</div>
           <div class="tea-details"><h2>${esc(T("your_matcha"))}</h2><h3>${esc(pname(top.p))}</h3>
-            <p class="tea-origin">${esc([best?.g ? best.g + "g" : "", top.p.per30 != null ? T("why_price", { p: money(toCur(top.p.per30)) }) : ""].filter(Boolean).join(" · "))}</p>
+            <p class="tea-origin">${esc([best?.g ? best.g + "g" : "", best?.price ? money(toCur(best.price / (RATES[best.currency || "JPY"] || 1))) : ""].filter(Boolean).join(" · "))}</p>
             <p class="tea-brand">${esc(shopName(top.p))}</p></div>
           <span class="tea-arrow" aria-hidden="true">↗</span></a></section>` : "";
     const receipt = `<div class="receipt-shot" id="poster"><div class="receipt-stage">
@@ -593,7 +620,7 @@
         <div class="flavour-and-metrics"><section class="taste-radar"><h2>${esc(T("radar"))}</h2>${radarSVG()}</section>
           <dl class="result-metrics">
             <div><dt>${esc(T("conc"))}</dt><dd class="metric-percent">${intensity()}<span>%</span></dd></div>
-            <div><dt>${esc(T("month"))}</dt><dd class="metric-grams">${lang === "zh" ? "約 " : "≈ "}${g}<span>g</span></dd><p><span class="pill r-pill">${esc(T("pack", { p: T("packs." + packKey(g)) }))}</span></p></div>
+            <div><dt>${esc(T("month"))}</dt><dd class="metric-grams">${lang === "zh" ? "約 " : "≈ "}${g}<span>g</span></dd><p><span class="pill r-pill">${esc(T("pack", { p: maxPack() + "g" }))}</span></p></div>
             <div><dt>${esc(T("lucky"))}</dt><dd class="metric-teaware">${esc(ct.lucky)}</dd></div></dl></div>
         <div class="receipt-rule"></div>
         <section class="personality-note"><h2>${esc(T("persona"))}</h2><p>${esc(ct.desc)}</p></section>
@@ -625,6 +652,7 @@
     };
     app.innerHTML = `<div class="rc pop">${receipt}
       <div class="result-actions">
+        <button type="button" class="action primary" data-act="save">${esc(T("save_receipt"))} <span aria-hidden="true">↓</span></button>
         <button type="button" class="action" data-act="share">${esc(T("share"))}</button>
         <button type="button" class="action" data-act="again">↺ ${esc(T("again"))}</button></div>
       <section class="recs"><div class="receipt-rule"></div>

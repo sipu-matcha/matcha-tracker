@@ -459,6 +459,23 @@ html { scrollbar-color: var(--line-strong) transparent; }
   .foot { padding-bottom: 80px; }
 }
 
+/* ---------------------------------------------------------------- quiz pop-up poster (above the feedback button) */
+.quiz-pop { position: fixed; right: 20px; bottom: 76px; z-index: 59; width: 120px; transform-origin: 100% 100%;
+  animation: quiz-pop-in .6s 1.2s cubic-bezier(.2, .8, .2, 1.2) both; transition: opacity .2s ease, visibility .2s; }
+.quiz-pop.off { opacity: 0; visibility: hidden; }
+.quiz-pop a { display: block; border-radius: 6px; overflow: hidden; box-shadow: 0 3px 0 rgba(31, 42, 23, .25), var(--shadow-float);
+  transform: rotate(-3deg); transition: transform .2s ease; animation: quiz-pop-float 3.2s 2s ease-in-out infinite; }
+.quiz-pop a:hover { transform: rotate(0deg) scale(1.05); animation-play-state: paused; }
+.quiz-pop a:focus-visible { outline: 3px solid var(--matcha-vivid); outline-offset: 3px; }
+.quiz-pop img { display: block; width: 100%; height: auto; }
+.quiz-pop-x { position: absolute; top: -10px; left: -10px; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--matcha-900); color: var(--cup-cream); font: 600 16px/26px var(--font-sans); box-shadow: var(--shadow-float); cursor: pointer; }
+.quiz-pop-x:focus-visible { outline: 2px solid var(--matcha-vivid); outline-offset: 2px; }
+@keyframes quiz-pop-in { from { opacity: 0; transform: translateY(16px) scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes quiz-pop-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+@media (max-width: 600px) { .quiz-pop { right: 12px; bottom: 68px; width: 88px; } }
+@media (prefers-reduced-motion: reduce) { .quiz-pop, .quiz-pop a { animation: none; } }
+
 /* narrow product cards (two per row on phones): compact arrangement */
 @container (max-width: 250px) {
   .cap { padding-top: 10px; gap: 6px; }

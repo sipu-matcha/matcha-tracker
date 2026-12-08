@@ -294,5 +294,29 @@
     document.head.appendChild(s);
   })();
 
+  // ------------------------------------------------------------------ quiz pop-up (bottom right, above the feedback button)
+  // A small copy of the quiz poster; tapping it opens the personality quiz. The x hides it for this visit.
+  (() => {
+    if (!document.querySelector(".fb-fab") || /matcha-personality-test|finder/.test(location.pathname)) return;
+    let hidden = false;
+    try { hidden = sessionStorage.getItem("mw.quizpop") === "x"; } catch { /* ignore */ }
+    if (hidden) return;
+    const zh = fbLang() === "zh";
+    const pop = document.createElement("div");
+    pop.className = "quiz-pop";
+    pop.innerHTML = `<a href="matcha-personality-test" aria-label="${zh ? "你是哪一種抹茶人？做抹茶人格測驗" : "What kind of matcha person are you? Take the matcha personality quiz"}">` +
+      `<img src="quiz/cover${zh ? "" : "-en"}.webp" alt="" width="120" height="180" onerror="this.onerror=null;this.src='quiz/cover.webp'"></a>` +
+      `<button type="button" class="quiz-pop-x" aria-label="${zh ? "關閉" : "Close"}">×</button>`;
+    document.body.append(pop);
+    pop.querySelector(".quiz-pop-x").addEventListener("click", () => {
+      pop.remove();
+      try { sessionStorage.setItem("mw.quizpop", "x"); } catch { /* ignore */ }
+    });
+    // step aside while the feedback panel is open
+    const sync = () => pop.classList.toggle("off", !panel.hidden);
+    new MutationObserver(sync).observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+    sync();
+  })();
+
   window.MW_UI = { enhance };
 })();

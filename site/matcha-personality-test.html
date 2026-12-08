@@ -360,6 +360,9 @@
   .start:hover { transform: scale(1.06); }
   .start:active { transform: scale(.94); }
   .start:focus-visible { outline: 3px solid var(--k-deep); outline-offset: 4px; }
+  .cover .cover-en { display: none; }
+  .cover.fallback .cover-en { display: inline-flex; }
+  .cover.fallback p.cover-en { display: block; }
   .cover-en { margin: 0 24px; text-align: center; font-size: 14px; line-height: 1.6; color: var(--k-muted); max-width: 30em; }
 
   /* question screens */
@@ -490,7 +493,7 @@
   .receipt-footer p { font: 600 11px/1.4 var(--font); letter-spacing: .08em; color: #5a6550; }
   .receipt-footer > span { font: 500 10px/1.5 var(--font); letter-spacing: .1em; color: #5a6550; }
   .kraft-backer { background: #dcae7e url("quiz/kraft.jpg") center / cover; }
-  .result-actions .action:first-child { grid-column: auto; }
+  .result-actions .action:first-child { grid-column: 1 / -1; }
   .result-actions .action:last-child { grid-column: auto; }
   /* compact recommendation cards */
   .r-kicker { margin: 0 0 6px; font: 600 12.5px/14px var(--font); letter-spacing: .08em; color: #5a6550; }
@@ -552,6 +555,6 @@
 </header>
 <main id="app"></main>
 <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js" defer></script>
-<script src="finder.js?v=20261208100000" defer></script>
+<script src="finder.js?v=20261208120000" defer></script>
 </body>
 </html>
