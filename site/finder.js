@@ -62,7 +62,7 @@
       your_matcha: "你的命定抹茶", buddies: "最佳茶友", foot: "你是哪一種抹茶人？",
       r_h: "為你推薦的抹茶", r_p: "按你的口味、喝法、用量和預算排序，現貨優先。", r_more: "再推薦三款", r_nope: "不合口味", r_open: "官方網店 →",
       ideal_h: "你的理想抹茶", ideal_p: "最合你口味，但暫時售罄。加入關注，補貨時通知你。", star: "☆ 加入關注", starred: "★ 已加入關注", tg: "Telegram 補貨通知", my_watch: "查看我的關注清單 →", watch_n: "已關注 {n} 款",
-      save: "儲存圖片", save_receipt: "儲存小票圖片", print: "列印小票", dl_sticker: "下載我的角色貼紙", tab_receipt: "人格小票", tab_stickers: "角色貼紙",
+      save: "儲存圖片", save_receipt: "儲存小票圖片", ss_h: "你的抹茶人格小票", ss_tip: "長按圖片即可儲存到相簿", ss_share: "儲存／分享", ss_dl: "下載圖片", ss_close: "關閉", print: "列印小票", dl_sticker: "下載我的角色貼紙", tab_receipt: "人格小票", tab_stickers: "角色貼紙",
       g_h: "把抹茶日常，貼起來。", g_p: "八款角色・紙感邊框・透明背景 PNG", g_all: "下載全部 8 款", g_png: "下載 PNG", credits: "素材來源", share: "分享連結", again: "再玩一次", saving: "正在產生圖片…", saved: "圖片已儲存", save_fail: "未能產生圖片，請直接截圖保存。", copied: "已複製連結",
       in_stock: "有貨", sold_out: "售罄", restocked: "今日補貨",
       why_like: "和你喜歡的「{n}」相似", why_taste: "符合你選的「{n}」口味", why_use: "適合{u}", why_price: "30g 約 {p}", why_budget: "預算之內", why_pack: "{s} 裝，份量剛好", why_caf: "低咖啡因，晚上也適合",
@@ -120,7 +120,7 @@
       your_matcha: "Your matcha", buddies: "Matcha buddies", foot: "What kind of matcha person are you?",
       r_h: "Matcha picked for you", r_p: "Ranked by taste, how you drink it, how much and budget - in stock first.", r_more: "3 more picks", r_nope: "Not for me", r_open: "Official shop →",
       ideal_h: "Your ideal matcha", ideal_p: "Your best taste match, but sold out right now. Watch it to get a restock alert.", star: "☆ Watch it", starred: "★ Watching", tg: "Telegram restock alerts", my_watch: "See my watchlist →", watch_n: "{n} watched",
-      save: "Save image", save_receipt: "Save receipt image", print: "Print receipt", dl_sticker: "Download my sticker", tab_receipt: "Receipt", tab_stickers: "Stickers",
+      save: "Save image", save_receipt: "Save receipt image", ss_h: "Your matcha receipt", ss_tip: "Press and hold the picture to save it to your photos", ss_share: "Save / share", ss_dl: "Download", ss_close: "Close", print: "Print receipt", dl_sticker: "Download my sticker", tab_receipt: "Receipt", tab_stickers: "Stickers",
       g_h: "Stick your matcha days on.", g_p: "Eight characters · paper border · transparent PNG", g_all: "Download all 8", g_png: "Download PNG", credits: "Material credits", share: "Share link", again: "Play again", saving: "Making your image…", saved: "Image saved", save_fail: "Couldn't make the image - take a screenshot instead.", copied: "Link copied",
       in_stock: "In stock", sold_out: "Sold out", restocked: "Restocked today",
       why_like: "Like the {n} you loved", why_taste: "Matches your \"{n}\" taste", why_use: "Good for {u}", why_price: "≈ {p} per 30g", why_budget: "Within budget", why_pack: "{s} - right amount for you", why_caf: "Low caffeine - fine for evenings",
@@ -765,10 +765,17 @@
     }));
     return out.join("\n");
   }
-  async function saveImage() {
+  // Saving the receipt as a picture, on computers and phones:
+  // 1) draw the receipt into a PNG (Safari often leaves pictures out of the first drawing, so it is drawn twice);
+  // 2) computers: download it straight away;
+  //    phones: show the finished picture in a sheet - long-press it to save (works on every phone), or tap
+  //    "save / share", which opens the phone's share sheet (iPhone: Save Image; Android: Save to gallery / Drive).
+  //    The share sheet needs its own tap, because phones refuse it a few seconds after the first tap.
+  const isPhone = () => matchMedia("(pointer: coarse)").matches;
+  const isSafari = () => /Safari/.test(navigator.userAgent) && !/Chrome|CriOS|FxiOS|EdgiOS|Android/.test(navigator.userAgent);
+  async function renderPoster() {
     const el = $("#poster");
-    if (!el || !window.htmlToImage) return toast(T("save_fail"));
-    toast(T("saving"));
+    if (!el || !window.htmlToImage) throw new Error("not ready");
     // shop photos can't be copied into an image directly (no cross-site permission), so for saving only,
     // load the tin photo through the public image relay wsrv.nl, which allows it; restored afterwards
     const tin = el.querySelector(".p-tin"), orig = tin && tin.getAttribute("src");
@@ -779,25 +786,57 @@
     }
     el.classList.add("shooting");
     try {
-      let url, fonts = "";
+      let fonts = "";
       try { fonts = await fontEmbedCSS(el); } catch { /* falls back to the default font */ }
-      const base = fonts ? { pixelRatio: 3, fontEmbedCSS: fonts } : { pixelRatio: 3 };
-      try { url = await window.htmlToImage.toPng(el, { ...base, cacheBust: true }); }
+      // phones: 2x is plenty and stays inside the phone browsers' picture-size limits
+      const ratio = isPhone() ? 2 : 3;
+      const base = fonts ? { pixelRatio: ratio, fontEmbedCSS: fonts } : { pixelRatio: ratio };
+      const noTin = { filter: (n) => !(n.classList && n.classList.contains("p-tin")) };
+      const draw = async (opts) => {
+        if (isSafari()) { try { await window.htmlToImage.toPng(el, opts); } catch { /* warm-up only */ } }
+        return window.htmlToImage.toPng(el, opts);
+      };
+      try { return await draw({ ...base, cacheBust: true }); }
       catch {
-        try { url = await window.htmlToImage.toPng(el, { ...base, filter: (n) => !(n.classList && n.classList.contains("p-tin")) }); }
-        catch { url = await window.htmlToImage.toPng(el, { pixelRatio: 3, skipFonts: true, filter: (n) => !(n.classList && n.classList.contains("p-tin")) }); }
+        try { return await draw({ ...base, ...noTin }); }
+        catch { return await draw({ pixelRatio: ratio, skipFonts: true, ...noTin }); }
       }
-      const name = `matcha-type-${character()}.png`;
-      const blob = await (await fetch(url)).blob();
-      const file = new File([blob], name, { type: "image/png" });
-      if (navigator.canShare && navigator.canShare({ files: [file] }) && matchMedia("(pointer: coarse)").matches) {
-        await navigator.share({ files: [file], title: T("foot") });
-      } else {
-        const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
-        toast(T("saved"));
-      }
-    } catch { toast(T("save_fail")); }
-    finally { el.classList.remove("shooting"); if (tin && orig) { tin.removeAttribute("crossorigin"); tin.src = orig; } }
+    } finally { el.classList.remove("shooting"); if (tin && orig) { tin.removeAttribute("crossorigin"); tin.src = orig; } }
+  }
+  function downloadURL(url, name) {
+    const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  }
+  async function saveImage() {
+    toast(T("saving"));
+    let url;
+    try { url = await renderPoster(); } catch { return toast(T("save_fail")); }
+    const name = `matcha-type-${character()}.png`;
+    if (!isPhone()) { downloadURL(url, name); return toast(T("saved")); }
+    const blob = await (await fetch(url)).blob();
+    const file = new File([blob], name, { type: "image/png" });
+    const canShare = !!(navigator.canShare && navigator.canShare({ files: [file] }));
+    document.querySelectorAll(".toast, .save-sheet").forEach((x) => x.remove());
+    const sheet = document.createElement("div");
+    sheet.className = "save-sheet"; sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-modal", "true"); sheet.setAttribute("aria-label", T("save_receipt"));
+    sheet.innerHTML = `<div class="ss-card"><p class="ss-h">${esc(T("ss_h"))}</p><img class="ss-img" src="${url}" alt="${esc(T("foot"))}">
+      <p class="ss-tip">${esc(T("ss_tip"))}</p>
+      <div class="ss-act">${canShare ? `<button type="button" class="action primary" data-ss="share">${esc(T("ss_share"))}</button>` : ""}
+        <button type="button" class="action${canShare ? "" : " primary"}" data-ss="dl">${esc(T("ss_dl"))}</button>
+        <button type="button" class="action" data-ss="close">${esc(T("ss_close"))}</button></div></div>`;
+    document.body.appendChild(sheet);
+    const close = () => { sheet.remove(); document.removeEventListener("keydown", onKey); };
+    const onKey = (e) => { if (e.key === "Escape") close(); };
+    document.addEventListener("keydown", onKey);
+    sheet.addEventListener("click", async (e) => {
+      if (e.target === sheet) return close();
+      const b = e.target.closest("[data-ss]");
+      if (!b) return;
+      if (b.dataset.ss === "close") return close();
+      if (b.dataset.ss === "dl") { downloadURL(URL.createObjectURL(blob), name); return; }
+      try { await navigator.share({ files: [file], title: T("foot") }); close(); }
+      catch (err) { if (err && err.name !== "AbortError") downloadURL(URL.createObjectURL(blob), name); }
+    });
+    sheet.querySelector("[data-ss]").focus();
   }
   function shareUrl() {
     const q = new URLSearchParams({ lv: A.level || "", f: A.freq || "", u1: A.use1 || "", u2: A.use2 || "", m: A.milk || "", s: A.sweet || "",
