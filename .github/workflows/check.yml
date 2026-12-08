@@ -25,7 +25,11 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.deployment2.outputs.page_url }}
     steps:
+      # Always start from the newest data on main. A run that waited in the queue (or was started by a code push)
+      # would otherwise use the older data from when it was triggered, see the same restocks again and re-send them.
       - uses: actions/checkout@v5
+        with:
+          ref: main
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -78,7 +82,7 @@ jobs:
         run: |
           rm -rf _public && cp -r site _public
           rm -f _public/price.html _public/price.js
-          rm -f _public/data/price_history.json _public/data/price_log.json _public/data/resale.json
+          rm -f _public/data/price_history.json _public/data/price_log.json _public/data/resale.json _public/data/alerted.json
       - name: Search-engine and AI-readable pages (stock.html, sitemap.xml, llms.txt)
         run: python scraper/seo.py _public
       - uses: actions/configure-pages@v5

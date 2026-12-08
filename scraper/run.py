@@ -590,11 +590,28 @@ def marukyu_login_watch():
     save("telegram.json", state)
 
 
+ALERT_REPEAT_HOURS = 3
+
+
 def notify(new_events):
     want_all = os.environ.get("ALERT_KINDS", "powder").lower() == "all"
     alerts = [e for e in new_events if e["type"] in ALERT_TYPES
               and (want_all or e.get("kind") != "other")    # new releases alert even when "coming soon" / sold out
               and (e["type"] != "news" or e.get("relevant"))]  # announcements: only matcha/release/sale-related
+    # never send the same alert twice within a few hours (e.g. overlapping runs, or a shop page that flickers)
+    sent_log = load("alerted.json", {})
+    now = datetime.now(timezone.utc)
+    recent = (now - timedelta(hours=ALERT_REPEAT_HOURS)).isoformat()
+    key = lambda e: f'{e["type"]}|{e.get("id") or e.get("url") or e.get("title", "")}'
+    fresh = [e for e in alerts if sent_log.get(key(e), "") < recent]
+    if len(fresh) < len(alerts):
+        print(f"  skipped {len(alerts) - len(fresh)} alert(s) already sent in the last {ALERT_REPEAT_HOURS}h")
+    alerts = fresh
+    week_ago = (now - timedelta(days=7)).isoformat()
+    sent_log = {k: v for k, v in sent_log.items() if v >= week_ago}
+    for e in alerts:
+        sent_log[key(e)] = now.replace(microsecond=0).isoformat()
+    save("alerted.json", sent_log)
     if not alerts:
         return 0
     # one message per brand keeps phones from buzzing 40 times
