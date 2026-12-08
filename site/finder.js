@@ -369,8 +369,10 @@
       // a strong flavour they did not ask for (roasty, bitter) or a missing sweetness they did ask for is a clash
       const clash = Math.max(0, p.v.roast - tgt.roast - 0.5) + Math.max(0, p.v.bitter - tgt.bitter - 0.6) + Math.max(0, tgt.sweet - p.v.sweet - 0.9)
         + Math.max(0, Math.abs(p.v.body - tgt.body) - 1.2);
-      const use = A.use2 ? (useFit(p, A.use1) + 0.5 * useFit(p, A.use2)) / 1.5 : useFit(p, A.use1);
-      let score = 0.6 * taste + 0.2 * use + 0.1 * packFit + (p.reviewed ? 0.03 : 0) + (p.restocked ? 0.02 : 0) - 0.5 * clash;
+      // how they drink it MOST (Q3) leads; the extra way (Q4) only adds a little
+      const fit1 = useFit(p, A.use1), fit2 = A.use2 ? useFit(p, A.use2) : null;
+      const use = fit2 == null ? fit1 : fit1 * 0.8 + fit2 * 0.2;
+      let score = 0.45 * taste + 0.35 * use + 0.1 * packFit + (p.reviewed ? 0.03 : 0) + (p.restocked ? 0.02 : 0) - 0.5 * clash;
       if (A.time === "night") score += p.lowCaf ? 0.08 : 0;
       // for baking (and to a lesser degree lattes) a premium ceremonial grade is wasted: lean towards good value
       if (per30 != null && (A.use1 === "cooking" || A.use1 === "latte"))
@@ -379,9 +381,12 @@
       if (dis > 0.55) score -= (dis - 0.55) * 0.8;
       const like = loved.length ? loved.map((l) => [l, sim(l.v, p.v)]).sort((a, b) => b[1] - a[1])[0] : null;
       if (like) score += 0.08 * like[1];
-      out.push({ p, score, taste, clash, use, budget: 1, like, bestSize, packFit, per30 });
+      out.push({ p, score, taste, clash, use, fit1, budget: 1, like, bestSize, packFit, per30 });
     }
-    return out.sort((a, b) => b.score - a.score);
+    // only suggest matcha that suits the way they drink it most (e.g. koicha-grade for koicha drinkers),
+    // as long as there are enough of those to choose from
+    const suited = out.filter((r) => !A.use1 || r.fit1 >= 0.75);
+    return (suited.length >= 3 ? suited : out).sort((a, b) => b.score - a.score);
   }
   function pickSet(ranked, from) {
     const out = [], used = new Set(), rest = ranked.slice(from);
@@ -398,7 +403,7 @@
     if (r.taste > 0.55 && !r.clash) out.push(T("why_taste", { n: T("read." + tasteKey()) }));
     const top = p.tags.filter((t) => I18N[lang].tags[t]).slice(0, 3).map((t) => T("tags." + t));
     if (top.length) out.push(top.join(lang === "zh" ? "、" : ", "));
-    const u = A.use1 && useFit(p, A.use1) >= 0.75 ? A.use1 : A.use2 && useFit(p, A.use2) >= 0.75 ? A.use2 : null;
+    const u = A.use1 && useFit(p, A.use1) >= 0.75 ? A.use1 : !A.use1 && A.use2 && useFit(p, A.use2) >= 0.75 ? A.use2 : null;
     if (u) out.push(T("why_use", { u: T("uses." + u) }));
     if (A.time === "night" && p.lowCaf) out.push(T("why_caf"));
     if (r.bestSize?.g && r.packFit >= 0.55) out.push(T("why_pack", { s: (r.bestSize.g >= 1000 ? r.bestSize.g / 1000 + "kg" : r.bestSize.g + "g") }));
