@@ -29,7 +29,20 @@ UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/126.0 Safari/537.36 matcha-stock-tracker"
 )
-SESSION = requests.Session()
+def retrying(session):
+    """Shop sites drop the odd connection or answer 'busy' (502/503/504) for a moment; retry those page loads twice
+    (after ~5 s and ~10 s, or the shop's own Retry-After) instead of skipping the shop until the next check.
+    Only GET/HEAD are retried - logins and form posts are never sent twice."""
+    from requests.adapters import HTTPAdapter
+    from urllib3.util.retry import Retry
+    retry = Retry(total=2, connect=2, read=2, status=2, backoff_factor=5, status_forcelist=(429, 500, 502, 503, 504),
+                  allowed_methods=frozenset({"GET", "HEAD"}), respect_retry_after_header=True, raise_on_status=False)
+    for scheme in ("https://", "http://"):
+        session.mount(scheme, HTTPAdapter(max_retries=retry))
+    return session
+
+
+SESSION = retrying(requests.Session())
 SESSION.headers.update({"User-Agent": UA, "Accept-Language": "ja,en;q=0.8"})
 POLITE_DELAY = 1.0  # seconds between detail-page requests
 STATUS = {}         # per-brand notes for the site, e.g. {"marukyu": "guest"} when the member login isn't active
@@ -310,7 +323,7 @@ ACCOUNT_EDIT_SHIPPING = "https://www.marukyu-koyamaen.co.jp/english/shop/account
 def marukyu(opts):
     """Every size of every matcha. Sizes and prices are public; stock per size is only shown to
     logged-in members, so `available` stays None unless MARUKYU_EMAIL / MARUKYU_PASSWORD are set."""
-    session = requests.Session()
+    session = retrying(requests.Session())
     session.headers.update(SESSION.headers)
     prev = opts.get("_prev") or []          # last known items (passed in by run.py)
     prev_by_url = {}
