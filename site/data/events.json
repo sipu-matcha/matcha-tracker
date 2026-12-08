@@ -1,6 +1,27 @@
 {
- "updated": "2026-12-08T08:14:46+00:00",
+ "updated": "2026-12-08T08:16:35+00:00",
  "events": [
+  {
+   "ts": "2026-12-08T08:16:35+00:00",
+   "type": "restock",
+   "brand": "marukyu",
+   "brand_name": "Marukyu Koyamaen",
+   "brand_ja": "丸久小山園",
+   "id": "marukyu:11b1100c1:1B27100C6",
+   "title": "Wakatake (Matcha for Cooking) – 100g bag",
+   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11b1100c1",
+   "price": 3340,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2022/04/01-23-wakatake-100g-can-480x480.jpg",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null,
+   "ship": {
+    "HK": true,
+    "TW": false
+   }
+  },
   {
    "ts": "2026-12-08T08:14:46+00:00",
    "type": "restock",
