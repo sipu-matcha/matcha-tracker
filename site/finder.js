@@ -61,7 +61,7 @@
       save: "儲存圖片", save_receipt: "儲存小票圖片", print: "列印小票", dl_sticker: "下載我的角色貼紙", tab_receipt: "人格小票", tab_stickers: "角色貼紙",
       g_h: "把抹茶日常，貼起來。", g_p: "八款角色・紙感邊框・透明背景 PNG", g_all: "下載全部 8 款", g_png: "下載 PNG", credits: "素材來源", share: "分享連結", again: "再玩一次", saving: "正在產生圖片…", saved: "圖片已儲存", save_fail: "未能產生圖片，請直接截圖保存。", copied: "已複製連結",
       in_stock: "有貨", sold_out: "售罄", restocked: "今日補貨",
-      why_like: "和你喜歡的「{n}」相似", why_use: "適合{u}", why_price: "30g 約 {p}", why_budget: "預算之內", why_pack: "{s} 裝，份量剛好", why_caf: "低咖啡因，晚上也適合",
+      why_like: "和你喜歡的「{n}」相似", why_taste: "符合你選的「{n}」口味", why_use: "適合{u}", why_price: "30g 約 {p}", why_budget: "預算之內", why_pack: "{s} 裝，份量剛好", why_caf: "低咖啡因，晚上也適合",
       none: "暫時找不到合適又有貨的抹茶，試試放寬預算。",
       note: "人格結果只供娛樂。推薦按網上評價及官方描述的口味標籤計算；價錢及庫存以官方網店為準。",
       tags: { umami: "旨味", sweet: "甘甜", mellow: "圓潤順滑", rich: "濃郁醇厚", light: "清淡", fresh: "清新", creamy: "綿滑", nutty: "堅果香", roasted: "焙香",
@@ -115,7 +115,7 @@
       save: "Save image", save_receipt: "Save receipt image", print: "Print receipt", dl_sticker: "Download my sticker", tab_receipt: "Receipt", tab_stickers: "Stickers",
       g_h: "Stick your matcha days on.", g_p: "Eight characters · paper border · transparent PNG", g_all: "Download all 8", g_png: "Download PNG", credits: "Material credits", share: "Share link", again: "Play again", saving: "Making your image…", saved: "Image saved", save_fail: "Couldn't make the image - take a screenshot instead.", copied: "Link copied",
       in_stock: "In stock", sold_out: "Sold out", restocked: "Restocked today",
-      why_like: "Like the {n} you loved", why_use: "Good for {u}", why_price: "≈ {p} per 30g", why_budget: "Within budget", why_pack: "{s} - right amount for you", why_caf: "Low caffeine - fine for evenings",
+      why_like: "Like the {n} you loved", why_taste: "Matches your \"{n}\" taste", why_use: "Good for {u}", why_price: "≈ {p} per 30g", why_budget: "Within budget", why_pack: "{s} - right amount for you", why_caf: "Low caffeine - fine for evenings",
       none: "No in-stock matcha fits yet - try a higher budget.",
       note: "The personality is just for fun. Picks use taste tags from online reviews and the shops' own descriptions; always check price and stock on the official shop.",
       tags: { umami: "umami", sweet: "sweet", mellow: "smooth", rich: "rich", light: "light", fresh: "fresh", creamy: "creamy", nutty: "nutty", roasted: "roasty",
@@ -326,24 +326,29 @@
     const disliked = PRODUCTS.filter((p) => A.tasted[p.key] === "no" && p.hasTaste);
     const budgetJPY = A.budget ? A.budget / (RATES[cur] || 1) : null;
     const want = MONTH_G[A.freq] || 30;
-    return PRODUCTS.filter((p) => p.hasTaste && !A.tasted[p.key] && !A.nope.has(p.key) && (includeSoldOut || p.inStock))
+    // Q10: a budget is a hard limit (price per 30g must be known and within it)
+    // Q11: tried ones are not suggested again, and anything tasting close to a "not for me" is dropped
+    const disSim = (p) => (disliked.length ? Math.max(...disliked.map((d) => sim(d.v, p.v))) : 0);
+    return PRODUCTS.filter((p) => p.hasTaste && !A.tasted[p.key] && !A.nope.has(p.key) && (includeSoldOut || p.inStock)
+        && (!budgetJPY || (p.per30 != null && p.per30 <= budgetJPY)) && disSim(p) <= 0.8)
       .map((p) => {
+        // Q7 (the taste map, pulled towards what they loved in Q11) carries the most weight
         const taste = sim(tgt, p.v);
         const use = A.use2 ? (useFit(p, A.use1) + 0.5 * useFit(p, A.use2)) / 1.5 : useFit(p, A.use1);
-        let budget = 1;
-        if (budgetJPY) budget = p.per30 == null ? 0.7 : p.per30 <= budgetJPY ? 1 : Math.exp(-((p.per30 - budgetJPY) / budgetJPY) * 3);
+        const budget = 1;
         // the size that suits how much they drink (finished within about a month of opening)
         const sizes = p.sizes.filter((s) => s.g && (includeSoldOut || s.available === true));
         // pick the size closest to a month's use; only call it "the right amount" when it really fits
         let packFit = 0, bestSize = null;
         for (const s of sizes) { const f = Math.exp(-Math.abs(Math.log(s.g / clamp(want, 20, 200))) * 0.8); if (f > packFit) { packFit = f; bestSize = s; } }
         const pack = sizes.length ? packFit : 0.6;
-        let score = 0.45 * taste + 0.22 * use + 0.15 * budget + 0.08 * pack + (p.reviewed ? 0.04 : 0) + (p.restocked ? 0.02 : 0);
+        let score = 0.6 * taste + 0.2 * use + 0.08 * pack + (p.reviewed ? 0.03 : 0) + (p.restocked ? 0.02 : 0);
         if (A.time === "night") score += p.lowCaf ? 0.08 : 0;
         if (p.minG > 300 && p.minG !== Infinity && A.use1 !== "cooking") score -= 0.12;
-        const dis = disliked.length ? Math.max(...disliked.map((d) => sim(d.v, p.v))) : 0;
-        if (dis > 0.75) score -= (dis - 0.75) * 0.8;
+        const dis = disSim(p);
+        if (dis > 0.55) score -= (dis - 0.55) * 0.8;
         const like = loved.length ? loved.map((l) => [l, sim(l.v, p.v)]).sort((a, b) => b[1] - a[1])[0] : null;
+        if (like) score += 0.08 * like[1];
         return { p, score, taste, use, budget, like, bestSize, packFit };
       })
       .sort((a, b) => b.score - a.score);
@@ -360,6 +365,7 @@
   function reasons(r) {
     const p = r.p, out = [];
     if (r.like && r.like[1] > 0.6) out.push(T("why_like", { n: pname(r.like[0]) }));
+    if (r.taste > 0.5) out.push(T("why_taste", { n: T("read." + tasteKey()) }));
     const top = p.tags.filter((t) => I18N[lang].tags[t]).slice(0, 3).map((t) => T("tags." + t));
     if (top.length) out.push(top.join(lang === "zh" ? "、" : ", "));
     const u = A.use1 && useFit(p, A.use1) >= 0.75 ? A.use1 : A.use2 && useFit(p, A.use2) >= 0.75 ? A.use2 : null;
@@ -499,13 +505,13 @@
     $("#tn").textContent = T("tried_n", { n: Object.keys(A.tasted).length });
   }
 
+  const tasteKey = () => (Math.abs(A.x) < 0.25 && Math.abs(A.y) < 0.25 ? "mid" : (A.y <= 0 ? "sweet" : "bold") + "_" + (A.x <= 0 ? "light" : "rich"));
   function setupPad() {
     const pad = $("#pad"), drop = $("#drop");
     const named = PRODUCTS.filter((p) => p.reviewed);
     const place = () => {
       drop.style.left = ((A.x + 1) / 2) * 100 + "%"; drop.style.top = ((A.y + 1) / 2) * 100 + "%";
-      const k = Math.abs(A.x) < 0.25 && Math.abs(A.y) < 0.25 ? "mid" : (A.y <= 0 ? "sweet" : "bold") + "_" + (A.x <= 0 ? "light" : "rich");
-      $("#read").textContent = T("read." + k);
+      $("#read").textContent = T("read." + tasteKey());
       const pv = padVec();
       const near = named.map((p) => [p, sim(pv, p.v)]).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([p]) => `${shopName(p)} ${pname(p)}`);
       $("#near").textContent = near.length ? T("near", { n: near.join(lang === "zh" ? "、" : ", ") }) : "";
@@ -596,7 +602,7 @@
           ${C.buddies.map((b) => `<figure>${sticker(b)}<figcaption><span class="pill r-pill">${esc(T("chars." + b).name)}</span></figcaption></figure>`).join("")}</div></section>
         <footer class="receipt-footer"><div class="receipt-rule"></div>
           <div class="receipt-bars" aria-hidden="true">${BARS.map((w) => `<i style="width:${w}px"></i>`).join("")}</div>
-          <p>THANK YOU FOR BEING YOU</p><span>SIPU-MATCHA.GITHUB.IO · @SIPU.MATCHA</span></footer>
+          <p>THANK YOU FOR BEING YOU</p><span>@SIPU.MATCHA</span></footer>
       </article></div></div>`;
 
     const recCard = (r, isIdeal) => {
@@ -604,8 +610,8 @@
       const stock = `<span class="stock-badge${p.inStock ? "" : " out"}"><span class="tp-dot" aria-hidden="true"></span>${esc(p.inStock ? (p.restocked ? T("restocked") : T("in_stock")) : T("sold_out"))}</span>`;
       const sz = r.bestSize || p.sizes.find((x) => x.available) || p.sizes[0];
       const jpy = sz?.price ? sz.price / (RATES[sz.currency || "JPY"] || 1) : null;
-      const price = [sz?.g ? sz.g + "g" : "", jpy ? "¥" + Math.round(jpy).toLocaleString("en-US") : ""].filter(Boolean).join(" · ");
-      const local = jpy && cur !== "JPY" ? ` <span class="rec-local">${money(toCur(jpy))}</span>` : "";
+      const price = [sz?.g ? sz.g + "g" : "", jpy ? money(toCur(jpy)) : ""].filter(Boolean).join(" · ");
+      const local = jpy && cur !== "JPY" ? ` <span class="rec-local">¥${Math.round(jpy).toLocaleString("en-US")}</span>` : "";
       const watchId = (r.bestSize || p.sizes[0]).id;
       const watching = (store.get("mw.watch", []) || []).includes(watchId);
       return `<article class="rec"><div class="rec-top"><div class="rec-ph">${p.img ? `<img loading="lazy" src="${escUrl(p.img)}" alt="" referrerpolicy="no-referrer">` : ""}${stock}</div>
@@ -617,9 +623,8 @@
         ${isIdeal ? `<a class="rec-tg" href="https://t.me/sipumatchawatch" target="_blank" rel="noopener">${esc(T("tg"))}</a>`
           : `<button type="button" class="rec-nope" data-nope="${esc(p.key)}">${esc(T("r_nope"))}</button>`}</div></article>`;
     };
-    app.innerHTML = `<div class="rc pop">${toolbar}${receipt}
+    app.innerHTML = `<div class="rc pop">${receipt}
       <div class="result-actions">
-        <button type="button" class="action" data-act="print">${esc(T("print"))}</button>
         <button type="button" class="action" data-act="share">${esc(T("share"))}</button>
         <button type="button" class="action" data-act="again">↺ ${esc(T("again"))}</button></div>
       <section class="recs"><div class="receipt-rule"></div>
