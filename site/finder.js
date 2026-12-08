@@ -298,7 +298,7 @@
   }
   // monthly use = cups a month x grams per cup (koicha needs about twice as much powder as usucha)
   const CUPS = { occ: 4, weekly: 10, daily: 30, multi: 60 };
-  const G_PER_CUP = { usucha: 2, latte: 2.5, koicha: 4, cold: 2, cooking: 3 };
+  const G_PER_CUP = { usucha: 2, latte: 3.3, koicha: 4, cold: 2, cooking: 3 };   // a cafe-strength latte takes about 3-4g
   const monthlyG = () => Math.max(5, Math.round(((CUPS[A.freq] || 10) * (G_PER_CUP[A.use1] || 2)) / 5) * 5);
   // opened matcha is best within about a month, so the pack should not be much bigger than a month's use
   // (40g is the smallest common tin, so that is always allowed)
