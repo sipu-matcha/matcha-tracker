@@ -303,6 +303,10 @@
   // opened matcha is best within about a month, so the pack should not be much bigger than a month's use
   // (40g is the smallest common tin, so that is always allowed)
   const maxPack = () => Math.max(40, Math.floor((monthlyG() * 1.3) / 10) * 10);
+  // ...and not so small that a heavy drinker would need a stack of them: at least about a sixth of a month's use
+  // (60g a month -> 20g+, 240g a month -> 40g+), and no single-serve sticks/sachets once they drink most days
+  const minPack = () => (monthlyG() >= 60 ? Math.max(20, Math.floor(monthlyG() / 6 / 10) * 10) : 0);
+  const STICK = /stick|sachet|スティック|個包装|分包|individually/i;
   const packKey = (g) => (g <= 15 ? "s" : g <= 70 ? "m" : g <= 140 ? "l" : "xl");
   // matcha intensity index = 50% how much they drink (monthly grams from Q2 + Q3)
   //                         + 25% drink style (Q3/Q4: koicha strongest, baking lightest)
@@ -350,14 +354,15 @@
     const loved = PRODUCTS.filter((p) => A.tasted[p.key] === "love" && p.hasTaste);
     const disliked = PRODUCTS.filter((p) => A.tasted[p.key] === "no" && p.hasTaste);
     const budgetJPY = A.budget ? A.budget / (RATES[cur] || 1) : null;
-    const want = monthlyG(), cap = maxPack();
+    const want = monthlyG(), cap = maxPack(), low = minPack();
     const disSim = (p) => (disliked.length ? Math.max(...disliked.map((d) => sim(d.v, p.v))) : 0);
     const out = [];
     for (const p of PRODUCTS) {
       // Q11: tried ones are not suggested again, and anything tasting close to a "not for me" is dropped
       if (!p.hasTaste || A.tasted[p.key] || A.nope.has(p.key) || !(includeSoldOut || p.inStock) || disSim(p) > 0.8) continue;
       // pack size: only sizes that would be finished within about a month of opening
-      const sizes = p.sizes.filter((x) => x.g && x.g <= cap && (includeSoldOut || x.available === true));
+      if (low > 0 && STICK.test(p.en + " " + (p.zh || "") + " " + p.sizes.map((x) => x.product).join(" "))) continue;
+      const sizes = p.sizes.filter((x) => x.g && x.g <= cap && x.g >= low && (includeSoldOut || x.available === true));
       if (!sizes.length) continue;
       let bestSize = null, packFit = -1;
       for (const x of sizes) { const f = Math.exp(-Math.abs(Math.log(x.g / Math.max(want, 20))) * 0.8); if (f > packFit) { packFit = f; bestSize = x; } }
