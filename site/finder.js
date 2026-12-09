@@ -76,7 +76,7 @@
         },
       },
       for_you: "FOR YOU", match: "配對 {p}%", more: "詳細資料", less: "收起",
-      t_flavour: "風味", t_aroma: "香氣", t_bitter: "苦澀味", t_use: "適合", t_reviews: "網上評價", t_sizes: "規格及庫存",
+      t_flavour: "風味", t_aroma: "香氣", t_bitter: "苦澀味", t_use: "適合", bitter: "明顯", t_reviews: "網上評價", t_sizes: "規格及庫存",
       notes_from_rv: "{a}來自網上評價", notes_from_off: "{a}來自官方", chip_in: "有貨", chip_out: "售罄", chip_unk: "不明", bitter_low: "低",
       aromas: { floral: "花香", seaweed: "海苔／海風香", grassy: "青草／菠菜香", nutty: "堅果香", roasted: "烘焙香", sweet: "甜香", creamy: "奶香", aromatic: "香氣濃郁", pine: "松木香" },
       uses_full: { koicha: "濃茶", usucha: "薄茶", latte: "抹茶拿鐵", cooking: "烹飪及烘焙", cold: "冷泡／冰飲", daily: "日常飲用", ceremony: "茶道" }, poster_alt: "MATCHA WATCH 你是哪一種抹茶人？抹茶人格測驗",
@@ -101,7 +101,10 @@
       r_h: "為你推薦的抹茶", r_p: "按你的口味、喝法、用量和預算排序，現貨優先。", r_more: "再推薦三款", r_nope: "不合口味", r_open: "官方網店 →",
       ideal_h: "你的理想抹茶", ideal_p: "最合你口味，但暫時售罄。加入關注，補貨時通知你。", star: "☆ 加入關注", starred: "★ 已加入關注", tg: "Telegram 補貨通知", my_watch: "查看我的關注清單 →", watch_n: "已關注 {n} 款",
       save: "儲存圖片", save_receipt: "儲存小票圖片", ss_h: "你的抹茶人格小票", ss_tip: "長按圖片即可儲存到相簿", ss_share: "儲存／分享", ss_dl: "下載圖片", ss_close: "關閉", print: "列印小票", dl_sticker: "下載我的角色貼紙", tab_receipt: "人格小票", tab_stickers: "角色貼紙",
-      g_h: "把抹茶日常，貼起來。", g_p: "八款角色・紙感邊框・透明背景 PNG", g_all: "下載全部 8 款", g_png: "下載 PNG", credits: "素材來源", share: "分享連結", again: "再玩一次", saving: "正在產生圖片…", saved: "圖片已儲存", save_fail: "未能產生圖片，請直接截圖保存。", copied: "已複製連結",
+      g_h: "把抹茶日常，貼起來。", g_p: "八款角色・紙感邊框・透明背景 PNG", g_all: "下載全部 8 款", g_png: "下載 PNG", credits: "素材來源", share: "分享連結", again: "再玩一次",
+      rp_btn: "結果不準確？回報給我們", rp_h: "哪裡不準確？", rp_types: { character: "角色不像我", taste: "口味分析不準", picks: "推薦的抹茶不合適", other: "其他" },
+      rp_ph: "可以簡單說說原因，例如：我很少喝拿鐵，但結果是抹茶拿鐵", rp_note: "會連同你的測驗答案一併匿名送出，不含任何個人資料。", rp_send: "送出", rp_sending: "送出中…",
+      rp_thanks: "多謝！我們會用你的意見改善測驗。", rp_fail: "未能送出，請稍後再試。", saving: "正在產生圖片…", saved: "圖片已儲存", save_fail: "未能產生圖片，請直接截圖保存。", copied: "已複製連結",
       in_stock: "有貨", sold_out: "售罄", restocked: "今日補貨",
       why_like: "和你喜歡的「{n}」相似", why_taste: "符合你選的「{n}」口味", why_use: "適合{u}", why_price: "30g 約 {p}", why_budget: "預算之內", why_pack: "{s} 裝，份量剛好", why_caf: "低咖啡因，晚上也適合",
       none: "暫時找不到合適又有貨的抹茶，試試放寬預算。",
@@ -172,7 +175,7 @@
         },
       },
       for_you: "FOR YOU", match: "{p}% match", more: "Details", less: "Hide",
-      t_flavour: "Flavour", t_aroma: "Aroma", t_bitter: "Bitterness", t_use: "Good for", t_reviews: "Reviews online", t_sizes: "Sizes & stock",
+      t_flavour: "Flavour", t_aroma: "Aroma", t_bitter: "Bitterness", t_use: "Good for", bitter: "noticeable", t_reviews: "Reviews online", t_sizes: "Sizes & stock",
       notes_from_rv: "{a} from online reviews", notes_from_off: "{a} from the shop", chip_in: "In", chip_out: "Sold out", chip_unk: "Unknown", bitter_low: "low",
       aromas: { floral: "floral", seaweed: "seaweed / sea breeze", grassy: "fresh grass / spinach", nutty: "nutty", roasted: "toasty / roasted", sweet: "sweet", creamy: "creamy", aromatic: "strongly fragrant", pine: "pine" },
       uses_full: { koicha: "koicha (thick tea)", usucha: "usucha (thin tea)", latte: "lattes", cooking: "cooking & baking", cold: "cold / iced", daily: "everyday drinking", ceremony: "tea ceremony" }, poster_alt: "MATCHA WATCH - Find your matcha personality! Matcha personality quiz",
@@ -197,7 +200,10 @@
       r_h: "Matcha picked for you", r_p: "Ranked by taste, how you drink it, how much and budget - in stock first.", r_more: "3 more picks", r_nope: "Not for me", r_open: "Official shop →",
       ideal_h: "Your ideal matcha", ideal_p: "Your best taste match, but sold out right now. Watch it to get a restock alert.", star: "☆ Watch it", starred: "★ Watching", tg: "Telegram restock alerts", my_watch: "See my watchlist →", watch_n: "{n} watched",
       save: "Save image", save_receipt: "Save receipt image", ss_h: "Your matcha receipt", ss_tip: "Press and hold the picture to save it to your photos", ss_share: "Save / share", ss_dl: "Download", ss_close: "Close", print: "Print receipt", dl_sticker: "Download my sticker", tab_receipt: "Receipt", tab_stickers: "Stickers",
-      g_h: "Stick your matcha days on.", g_p: "Eight characters · paper border · transparent PNG", g_all: "Download all 8", g_png: "Download PNG", credits: "Material credits", share: "Share link", again: "Play again", saving: "Making your image…", saved: "Image saved", save_fail: "Couldn't make the image - take a screenshot instead.", copied: "Link copied",
+      g_h: "Stick your matcha days on.", g_p: "Eight characters · paper border · transparent PNG", g_all: "Download all 8", g_png: "Download PNG", credits: "Material credits", share: "Share link", again: "Play again",
+      rp_btn: "Result not right? Tell us", rp_h: "What wasn't right?", rp_types: { character: "The character isn't me", taste: "Taste analysis is off", picks: "Recommended matcha don't fit", other: "Something else" },
+      rp_ph: "A few words on why, e.g. I rarely drink lattes but got Matcha Latte", rp_note: "Sent anonymously together with your quiz answers - no personal details.", rp_send: "Send", rp_sending: "Sending…",
+      rp_thanks: "Thank you! We'll use this to improve the quiz.", rp_fail: "Couldn't send - please try again later.", saving: "Making your image…", saved: "Image saved", save_fail: "Couldn't make the image - take a screenshot instead.", copied: "Link copied",
       in_stock: "In stock", sold_out: "Sold out", restocked: "Restocked today",
       why_like: "Like the {n} you loved", why_taste: "Matches your \"{n}\" taste", why_use: "Good for {u}", why_price: "≈ {p} per 30g", why_budget: "Within budget", why_pack: "{s} - right amount for you", why_caf: "Low caffeine - fine for evenings",
       none: "No in-stock matcha fits yet - try a higher budget.",
@@ -460,8 +466,11 @@
       if (low > 0 && STICK.test(p.en + " " + (p.zh || "") + " " + p.sizes.map((x) => x.product).join(" "))) continue;
       const sizes = p.sizes.filter((x) => x.g && x.g <= cap && x.g >= low && (includeSoldOut || x.available === true));
       if (!sizes.length) continue;
-      let bestSize = null, packFit = -1;
-      for (const x of sizes) { const f = Math.exp(-Math.abs(Math.log(x.g / Math.max(want, 20))) * 0.8); if (f > packFit) { packFit = f; bestSize = x; } }
+      // size matters least: suggest the standard tin (closest to 30g, the smaller one on a tie) rather than a big bag;
+      // packFit (closeness to a month's use) is only used for the "right amount" note
+      let bestSize = null, std = Infinity;
+      for (const x of sizes) { const d = Math.abs(Math.log(x.g / 30)); if (d < std - 1e-9 || (Math.abs(d - std) < 1e-9 && x.g < bestSize.g)) { std = d; bestSize = x; } }
+      const packFit = Math.exp(-Math.abs(Math.log(bestSize.g / Math.max(want, 20))) * 0.8);
       // price per 30g of that size; Q10 budget is a hard limit on it
       const per30 = bestSize.price ? bestSize.price / (RATES[bestSize.currency || "JPY"] || 1) * (30 / bestSize.g) : null;
       if (budgetJPY && (per30 == null || per30 > budgetJPY)) continue;
@@ -478,10 +487,10 @@
       // how they drink it MOST (Q3) leads; the extra way (Q4) only adds a little
       const fit1 = useFit(p, A.use1), fit2 = A.use2 ? useFit(p, A.use2) : null;
       const use = fit2 == null ? fit1 : fit1 * 0.8 + fit2 * 0.2;
-      // priority: budget level -> taste -> size (how they drink it is already a filter below)
+      // priority: budget level -> taste (flavour and aroma); pack size doesn't count (how they drink it is a filter below)
       let score = budgetFit != null
-        ? 0.4 * budgetFit + 0.35 * taste + 0.1 * packFit + 0.15 * use
-        : 0.5 * taste + 0.3 * use + 0.2 * packFit;
+        ? 0.45 * budgetFit + 0.4 * taste + 0.15 * use
+        : 0.6 * taste + 0.4 * use;
       score += (p.reviewed ? 0.03 : 0) + (p.restocked ? 0.02 : 0) - 0.5 * clash;
       if (A.time === "night") score += p.lowCaf ? 0.08 : 0;
       // no budget given: for baking a premium ceremonial grade is wasted, so lean towards good value
@@ -907,6 +916,16 @@
         <button type="button" class="action primary" data-act="save">${esc(T("save_receipt"))} <span aria-hidden="true">↓</span></button>
         <button type="button" class="action" data-act="share">${esc(T("share"))}</button>
         <button type="button" class="action" data-act="again">↺ ${esc(T("again"))}</button></div>
+      <div class="report"><button type="button" class="report-btn" data-act="report" aria-expanded="false">${esc(T("rp_btn"))}</button>
+        <form class="report-form" id="report-form" hidden>
+          <p class="rp-h">${esc(T("rp_h"))}</p>
+          <div class="rp-types">${Object.entries(T("rp_types")).map(([k, v], i) => `<label><input type="radio" name="rp" value="${k}"${i === 0 ? " checked" : ""}> ${esc(v)}</label>`).join("")}</div>
+          <label class="rp-lbl" for="rp-text">${esc(T("rp_h"))}</label>
+          <textarea id="rp-text" rows="3" maxlength="1500" placeholder="${esc(T("rp_ph"))}"></textarea>
+          <input type="text" name="website" class="rp-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="rp-note">${esc(T("rp_note"))}</p>
+          <button type="submit" class="action primary">${esc(T("rp_send"))}</button>
+        </form></div>
       <section class="recs"><div class="receipt-rule"></div>
         <p class="r-kicker">${esc(T("for_you"))}</p><h2>${esc(T("r_h"))}</h2><p class="hint">${esc(T("r_p"))}</p>
         ${picks.length ? picks.map((r) => recCard(r, false)).join("") : `<p class="hint">${esc(T("none"))}</p>`}
@@ -1063,6 +1082,28 @@
     at = "result";
     return true;
   }
+  // "result not right" reports: go to the feedback Sheet like the site's feedback button, with the answers + result attached
+  document.addEventListener("submit", async (e) => {
+    const f = e.target.closest("#report-form");
+    if (!f) return;
+    e.preventDefault();
+    const url = (window.MATCHA_CONFIG || {}).feedbackUrl, btn = f.querySelector("[type=submit]");
+    if (!url) return toast(T("rp_fail"));
+    const kind = (f.querySelector("input[name=rp]:checked") || {}).value || "other";
+    const me = profile(), picks = pickSet(rank(false), 0).map((x) => x.p.en);
+    const note = f.querySelector("textarea").value.trim();
+    const text = [`[${T("rp_types")[kind]}] ${note || "-"}`, "",
+      `Result: ${character()} · ${me.type} · ${me.tags.join(" ")} · intensity ${intensity()}% · ${monthlyG()}g/month`,
+      `Picks: ${picks.join(" / ") || "-"}`,
+      `Answers: level=${A.level} freq=${A.freq} drink=${A.use1}${A.use2 ? "+" + A.use2 : ""} milk=${A.milk || "-"} sweet=${A.sweet} taste=(${A.x.toFixed(2)},${A.y.toFixed(2)}) when=${A.time} weekend=${A.wk} budget=${A.budget ? money(A.budget) : "none"} tried(love/ok/no)=${["love", "ok", "no"].map((v) => Object.values(A.tasted).filter((x) => x === v).length).join("/")}`,
+      `Link: ${shareUrl()}`].join(String.fromCharCode(10));
+    btn.disabled = true; btn.textContent = T("rp_sending");
+    try {
+      await fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ type: "Quiz result", text, page: "matcha-personality-test", lang, width: innerWidth, hp: f.querySelector(".rp-hp").value }) });
+      f.outerHTML = `<p class="rp-thanks">✓ ${esc(T("rp_thanks"))}</p>`;
+    } catch { btn.disabled = false; btn.textContent = T("rp_send"); toast(T("rp_fail")); }
+  });
   function toast(msg) {
     document.querySelectorAll(".toast").forEach((t) => t.remove());
     const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t);
@@ -1126,6 +1167,9 @@
         if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ title: T("foot"), url });
         else { await navigator.clipboard.writeText(url); toast(T("copied")); }
       } catch { /* cancelled */ }
+    } else if (act === "report") {
+      const f = $("#report-form"); f.hidden = !f.hidden; t.setAttribute("aria-expanded", String(!f.hidden));
+      if (!f.hidden) f.querySelector("textarea").focus();
     } else if (act === "again") {
       Object.assign(A, { level: null, freq: null, use1: null, use2: null, milk: null, sweet: null, x: 0, y: 0, moved: false, time: null, wk: null, budget: 0, tasted: {}, q: "", nope: new Set(), shown: 0 });
       view = "receipt"; history.replaceState(null, "", location.pathname); try { localStorage.removeItem("mw.quiz"); } catch { /* ignore */ } go("intro");

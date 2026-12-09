@@ -526,6 +526,20 @@
   .rec-nope, .rec-tg { min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; border: 1px solid #e1e5d6; border-radius: 4px; background: #fff; color: #5a6550;
     font: 600 12px/1 var(--font); letter-spacing: .04em; text-decoration: none; }
 
+  /* "result not right" report */
+  .report { max-width: 510px; margin: 14px auto 0; text-align: center; }
+  .report-btn { border: 0; background: none; padding: 10px 6px; font: 600 12.5px/1 var(--font); letter-spacing: .04em; color: #4a6b33; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .report-form { margin-top: 8px; padding: 16px; border-radius: 6px; background: #fff; box-shadow: var(--shadow-card); text-align: left; display: grid; gap: 10px; }
+  .rp-h { margin: 0; font-weight: 600; font-size: 15px; }
+  .rp-types { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; }
+  .rp-types label { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; cursor: pointer; }
+  .rp-types input { accent-color: #2f4a22; }
+  .rp-lbl, .rp-hp { position: absolute; left: -9999px; }
+  .report-form textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #c9cfba; border-radius: 4px; font: 14px/1.5 var(--font); resize: vertical; }
+  .rp-note { margin: 0; font-size: 12px; color: #5a6550; }
+  .report-form .action { justify-self: start; }
+  .rp-thanks { margin: 10px 0 0; font-weight: 600; color: #2f4a22; }
+
   /* saving the receipt on phones: the finished picture in a sheet */
   .receipt-shot.shooting .receipt-stage, .receipt-shot.shooting * { animation: none !important; transition: none !important; }
   .save-sheet { position: fixed; inset: 0; z-index: 80; display: flex; align-items: flex-end; justify-content: center; background: rgba(31,42,23,.55);
@@ -603,6 +617,6 @@
 <main id="app"></main>
 <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js" defer></script>
 <script src="config.js?v=20261209190000" defer></script>
-<script src="finder.js?v=20261209235000" defer></script>
+<script src="finder.js?v=20261210093000" defer></script>
 </body>
 </html>
