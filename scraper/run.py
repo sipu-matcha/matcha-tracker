@@ -21,6 +21,7 @@ import html as htmllib
 import json
 import os
 import re
+import signal
 import sys
 import time
 import traceback
@@ -667,6 +668,26 @@ def update_rates():
         print("  exchange rates unavailable:", ex)
 
 
+# A shop that stops answering must never hold up the others (or the site update): each shop gets a time limit,
+# after which it is skipped for this round with its previous data kept (no false sell-outs).
+SHOP_SECONDS = {"marukyu": 420}      # Marukyu may need to wait for an emailed login code
+SHOP_SECONDS_DEFAULT = 180
+
+
+class ShopTimeout(BaseException):   # not an Exception, so a shop adapter's own error handling can't swallow it
+    pass
+
+
+def _alarm(seconds):
+    if not hasattr(signal, "SIGALRM"):   # Windows (local runs): no time limit
+        return
+    if seconds:
+        def _raise(*_):
+            raise ShopTimeout(f"took over {seconds}s - skipped this round, previous data kept")
+        signal.signal(signal.SIGALRM, _raise)
+    signal.alarm(seconds)
+
+
 FULL_EVERY = timedelta(minutes=22)   # due on every 2nd run (runs ~14 min apart) -> a full check about every 30 minutes
 QUICK_BRANDS = {"marukyu"}           # ...and these also get a light pulse on every run (about every 15 minutes)
 
@@ -698,6 +719,7 @@ def main(only=None):
             st["last_full"] = ts
         first_run = not any(i.get("brand") == b["id"] for i in items.values())
         print(f"- {b['name']:28}" + ("" if full else " (quick)"), end=" ", flush=True)
+        _alarm(SHOP_SECONDS.get(b["id"], SHOP_SECONDS_DEFAULT))
         try:
             title_only = b["options"].get("only_title")
             if title_only:   # products excluded by a title filter were never really "removed from the shop": forget them silently
@@ -706,6 +728,7 @@ def main(only=None):
             prev = [i for i in items.values() if i.get("brand") == b["id"] and not i.get("missing")]
             fresh = [f for f in ADAPTERS[b["adapter"]]({**b["options"], "_prev": prev, "_quick": not full})
                      if f.get("kind") != "other"]
+            _alarm(0)
             if not fresh:
                 raise RuntimeError("no products found (shop layout may have changed)")
             evs = diff_brand(b, fresh, items, ts, first_run)
@@ -734,7 +757,8 @@ def main(only=None):
                     if e.get("type") in ("restock", "new"):
                         e["ship"] = {"HK": st["ship"].get("HK"), "TW": st["ship"].get("TW")}
             print(f"{len(fresh):4} items, {len(evs)} changes" + (" (baseline)" if first_run else ""))
-        except Exception as ex:
+        except (Exception, ShopTimeout) as ex:
+            _alarm(0)
             evs = []
             st.update(error=f"{type(ex).__name__}: {ex}"[:300])
             print("ERROR", st["error"])
