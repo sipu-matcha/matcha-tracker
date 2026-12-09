@@ -1026,7 +1026,7 @@
   // link to the main site's watchlist tab (shows each watched tin with its photo and shop link)
   function watchLink() {
     const n = (store.get("mw.watch", []) || []).length;
-    return `<a class="action watch-link" id="watch-link" href="index.html#watch" ${n ? "" : "hidden"}>★ ${esc(T("watch_n", { n }))} · ${esc(T("my_watch"))}</a>`;
+    return `<a class="action watch-link" id="watch-link" href="./#watch" ${n ? "" : "hidden"}>★ ${esc(T("watch_n", { n }))} · ${esc(T("my_watch"))}</a>`;
   }
 
   // ================================================================== save / share
