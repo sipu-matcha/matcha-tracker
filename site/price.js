@@ -172,7 +172,7 @@
         <h3 class="nm">${it ? `<a href="${escUrl(it.url)}" target="_blank" rel="noopener">${esc(name)}</a>` : esc(name)}</h3>
         <span class="ref">${esc(sub)} · ${T("ref", { s: c.grams + "g" })}</span></div>
       <div class="pr-now"><div><div class="lbl">${T("official")} · ${T("now")}</div>
-        <div class="big">${now ? "¥" + now.toLocaleString() : "—"}${now && state.cur ? `<small class="cv">${esc(T("approx_in", { p: conv(now).replace(/^\s*≈\s*/, "") }))}</small>` : ""}</div>
+        <div class="big">${now ? "¥" + now.toLocaleString() : "-"}${now && state.cur ? `<small class="cv">${esc(T("approx_in", { p: conv(now).replace(/^\s*≈\s*/, "") }))}</small>` : ""}</div>
         ${perg ? `<div class="sub pg">${esc(T("per_gram_line", { p: Math.round(perg) }))}</div>` : ""}</div>${riseBox}</div>
       ${riseSrc}
       ${chart(series)}${series.length > 1 ? `<div class="date-note">${T("date_note")}</div>` : ""}

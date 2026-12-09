@@ -60,7 +60,7 @@
       no_events_filtered: "No matching changes in the past 7 days.",
       updated: "updated {t}", no_data: "no data yet", load_fail: "could not load data",
       just_now: "just now", min_ago: "{n} min ago", h_ago: "{n} h ago", d_ago: "{n} d ago",
-      watch: "Watch", unwatch: "Stop watching", single: "—",
+      watch: "Watch", unwatch: "Stop watching", single: "-",
       n_ev: { ship: "Shipping update", restock: "Back in stock now", new: "Newly listed", sale: "On sale", price_drop: "Price dropped", soldout: "Just sold out", scheduled: "Sale day today" }, n_tap: "Click to open the official shop", colon: ": ", ev: { ship: "Shipping", news: "Announcement", restock: "Restocked", new: "New", sale: "On sale", price_drop: "Price drop", soldout: "Sold out", sale_end: "Sale ended", price_up: "Price up", scheduled: "Sale day" },
       n_back: "Back in stock", n_sale: "On sale {p} (was {r})", n_drop: "Price drop {o} → {p}",
       back_in_shop: "back in the shop", removed: "removed from the shop",
@@ -68,7 +68,7 @@
     zh: {
       title: "抹茶庫存追蹤",
       subtitle: "追蹤日本 {n} 家茶舖的補貨、新品及優惠",
-      a_tg_h: "Telegram 通知", a_tg_tag: "手機及電腦適用", a_tg_p: "免費接收補貨、新品及優惠通知，關閉此網頁後亦可收到。需使用 Telegram 應用程式。", a_tg_btn: "加入 Telegram 頻道", a_mob: "手機暫不支援瀏覽器通知，請加入 Telegram 頻道接收通知。", a_br_h: "瀏覽器通知", a_br_tag: "測試版 · 僅限電腦", a_br_p: "開啟通知後，請保持此網頁分頁開啟；切換至其他分頁亦可接收。通知可能延遲或遺漏。", a_br_support: "支援電腦版 Chrome、Edge、Firefox 及 Safari。", no_tw: "暫停寄台灣", ship_hk: "寄香港", ship_tw: "寄台灣", ship_tip: "偵測到變動時丸久小山園可寄送的地區", ship_now: "丸久小山園目前可寄送的地區（每 15 分鐘確認一次）", a_br_tip: "提示：避免瀏覽器令此分頁休眠。Chrome：設定 →「效能」→ 在「一律保持啟用的網站」新增 sipu-matcha.github.io。Edge：設定 →「系統與效能」→ 在「永不讓這些網站進入睡眠狀態」新增。", a_o1: "已收藏規格的補貨及優惠", a_o2: "所有茶舖的新品", a_o3: "所有茶舖的優惠及減價", a_o4: "所有抹茶補貨", a_o5: "所有抹茶售罄", a_freq: "通知可能較頻密。", get_alerts: "接收通知", intro_k: "日本抹茶圖鑑・即時庫存", intro_h: "找到你的抹茶", intro_p: "13 間日本茶舖的抹茶口味、價錢和補貨紀錄——可以搜尋、逐款瀏覽，或做個測驗。", iq_h: "你是哪一種抹茶人？", iq_p: "新手想入門、老手想找新口味都適用——1 分鐘測驗，從現貨中推薦最適合你的抹茶。", iq_t1: "新手入門", iq_t2: "老手尋新", iq_go: "開始測驗", quiz_link: "抹茶人格測驗", quiz_short: "測驗", close_btn: "關閉", rv_sources: "{n} 個來源", rv_rule: "風味標籤只列出至少兩篇評價一致的描述。", privacy_note: "本網站使用 Cloudflare Web Analytics 統計匿名瀏覽次數，不使用 cookies，亦不收集個人資料。", tg_h: "Telegram 頻道・手機及電腦適用", tg_p: "即使關閉網頁，手機都會收到補貨、新品及優惠通知。免費，只需 Telegram 應用程式；其他追蹤者看不到你。", tg_btn: "在 Telegram 追蹤", mobile_unsupported_tg: "手機無法使用瀏覽器通知，請改用下面的 Telegram 頻道。", beta: "測試版", beta_note: "測試版：只適用於電腦瀏覽器（Chrome、Edge、Firefox、Safari），並需保持網頁開啟；手機暫不支援。通知可能會延遲或遺漏。", mobile_unsupported: "手機暫不支援：iPhone 及 Android 瀏覽器無法顯示這類通知，請在電腦上開啟本網站使用。", tab_activity: "最新動態", tab_stock: "庫存", tab_watch: "我的關注",
+      a_tg_h: "Telegram 通知", a_tg_tag: "手機及電腦適用", a_tg_p: "免費接收補貨、新品及優惠通知，關閉此網頁後亦可收到。需使用 Telegram 應用程式。", a_tg_btn: "加入 Telegram 頻道", a_mob: "手機暫不支援瀏覽器通知，請加入 Telegram 頻道接收通知。", a_br_h: "瀏覽器通知", a_br_tag: "測試版 · 僅限電腦", a_br_p: "開啟通知後，請保持此網頁分頁開啟；切換至其他分頁亦可接收。通知可能延遲或遺漏。", a_br_support: "支援電腦版 Chrome、Edge、Firefox 及 Safari。", no_tw: "暫停寄台灣", ship_hk: "寄香港", ship_tw: "寄台灣", ship_tip: "偵測到變動時丸久小山園可寄送的地區", ship_now: "丸久小山園目前可寄送的地區（每 15 分鐘確認一次）", a_br_tip: "提示：避免瀏覽器令此分頁休眠。Chrome：設定 →「效能」→ 在「一律保持啟用的網站」新增 sipu-matcha.github.io。Edge：設定 →「系統與效能」→ 在「永不讓這些網站進入睡眠狀態」新增。", a_o1: "已收藏規格的補貨及優惠", a_o2: "所有茶舖的新品", a_o3: "所有茶舖的優惠及減價", a_o4: "所有抹茶補貨", a_o5: "所有抹茶售罄", a_freq: "通知可能較頻密。", get_alerts: "接收通知", intro_k: "日本抹茶圖鑑・即時庫存", intro_h: "找到你的抹茶", intro_p: "13 間日本茶舖的抹茶口味、價錢和補貨紀錄，可以搜尋、逐款瀏覽，或做個測驗。", iq_h: "你是哪一種抹茶人？", iq_p: "新手想入門、老手想找新口味都適用：1 分鐘測驗，從現貨中推薦最適合你的抹茶。", iq_t1: "新手入門", iq_t2: "老手尋新", iq_go: "開始測驗", quiz_link: "抹茶人格測驗", quiz_short: "測驗", close_btn: "關閉", rv_sources: "{n} 個來源", rv_rule: "風味標籤只列出至少兩篇評價一致的描述。", privacy_note: "本網站使用 Cloudflare Web Analytics 統計匿名瀏覽次數，不使用 cookies，亦不收集個人資料。", tg_h: "Telegram 頻道・手機及電腦適用", tg_p: "即使關閉網頁，手機都會收到補貨、新品及優惠通知。免費，只需 Telegram 應用程式；其他追蹤者看不到你。", tg_btn: "在 Telegram 追蹤", mobile_unsupported_tg: "手機無法使用瀏覽器通知，請改用下面的 Telegram 頻道。", beta: "測試版", beta_note: "測試版：只適用於電腦瀏覽器（Chrome、Edge、Firefox、Safari），並需保持網頁開啟；手機暫不支援。通知可能會延遲或遺漏。", mobile_unsupported: "手機暫不支援：iPhone 及 Android 瀏覽器無法顯示這類通知，請在電腦上開啟本網站使用。", tab_activity: "最新動態", tab_stock: "庫存", tab_watch: "我的關注",
       chip_restock: "補貨", chip_new: "新品", chip_sale: "優惠", chip_soldout: "售罄", chip_news: "官方公告",
       se_all: "所有系列", se_classic: "經典系列", se_special: "特別系列",
       so_default: "經典優先", so_stock: "排序：有貨優先",
@@ -113,7 +113,7 @@
       no_events_filtered: "過去 7 日沒有符合篩選條件的動態。",
       updated: "更新於{t}", no_data: "暫無資料", load_fail: "無法載入資料",
       just_now: "剛剛", min_ago: "{n} 分鐘前", h_ago: "{n} 小時前", d_ago: "{n} 日前",
-      watch: "關注", unwatch: "取消關注", single: "—",
+      watch: "關注", unwatch: "取消關注", single: "-",
       n_ev: { ship: "寄送地區更新", restock: "已補貨，現在有貨", new: "剛剛上架", sale: "優惠中", price_drop: "已減價", soldout: "剛剛售罄", scheduled: "今天是優惠日" }, n_tap: "點擊前往官方網店", colon: "：", ev: { ship: "寄送", news: "官方公告", restock: "補貨", new: "新品", sale: "優惠", price_drop: "減價", soldout: "售罄", sale_end: "優惠結束", price_up: "加價", scheduled: "優惠日" },
       n_back: "已補貨", n_sale: "優惠 {p}（原價 {r}）", n_drop: "減價 {o} → {p}",
       back_in_shop: "重新上架", removed: "已下架",
@@ -1051,7 +1051,7 @@
     $("#mob-warn").hidden = false;
     $$("#alerts [data-npref], #btn-notify, #btn-test-notif").forEach((el) => (el.disabled = true));
   }
-  $("#ntfy-topic").textContent = CFG.ntfyTopic || "—";
+  $("#ntfy-topic").textContent = CFG.ntfyTopic || "-";
   $("#rss-url").textContent = new URL("data/feed.xml", location.href).href;
   applyStatic();
   if (location.hash === "#alerts") $("#alerts").showModal();
