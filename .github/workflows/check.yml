@@ -105,6 +105,7 @@ jobs:
           rm -rf _public && cp -r site _public
           rm -f _public/price.html _public/price.js
           rm -f _public/data/price_history.json _public/data/price_log.json _public/data/resale.json _public/data/alerted.json
+          python scraper/public_data.py _public   # no login state, secret names or diagnostics on the public site
       - name: Search-engine and AI-readable pages (stock.html, sitemap.xml, llms.txt)
         run: python scraper/seo.py _public
       - uses: actions/configure-pages@v5

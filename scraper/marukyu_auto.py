@@ -211,8 +211,9 @@ def login(session, sleep=time.sleep, code_waiter=None):
     soup = BeautifulSoup(r.text, "html.parser")
     code_form, field = find_code_form(soup)
     if not code_form:
-        errors = " ".join(e.get_text(" ", strip=True) for e in soup.select(".woocommerce-error"))[:120]
-        stage = "password rejected" if errors else "code page not recognised"
+        errors = " ".join(e.get_text(" ", strip=True) for e in soup.select(".woocommerce-error"))
+        errors = re.sub(r"\S+@\S+", "[email]", errors)[:140]   # keep the shop's reason, never the address
+        stage = ("password rejected - shop said: " + errors) if errors else "code page not recognised"
         raise AutoLoginError(stage, _form_summary(soup))
     code = (code_waiter or wait_for_code)(started)
     if not code:

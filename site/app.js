@@ -529,13 +529,11 @@
   }
 
   function brandNote(b) {
-    if (b.error && /session expired/i.test(b.error)) return `<span class="bnote err">${esc(T("member_expired"))}</span>`;
     if (b.error) {
       const when = b.last_ok ? new Date(b.last_ok).toLocaleString(locale(), { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
-      return `<span class="bnote" title="${esc(b.error)}">${esc(when ? T("check_failed", { t: when }) : T("never_updated"))}</span>`;
+      return `<span class="bnote">${esc(when ? T("check_failed", { t: when }) : T("never_updated"))}</span>`;
     }
     if (b.schedule && b.next_dates?.length) return `<span class="bnote sale">${esc(T("next_sale", { d: new Date(b.next_dates[0] + "T00:00:00").toLocaleDateString(locale(), { month: "short", day: "numeric" }) }))}</span>`;
-    if (b.access === "guest") return `<span class="bnote err">${esc(T("member_off"))}</span>`;
     if (b.ship && b.ship.TW === false) return `<span class="bnote err">🚚 ${esc(T("no_tw"))}</span>`;
     return "";
   }
