@@ -49,6 +49,16 @@
         wk: { cafe: "理想的週末是到處探索咖啡店", home: "理想的週末是在家慢慢點一碗茶", bake: "理想的週末是在廚房做甜點", outdoor: "理想的週末是拿著冰飲出門走走", stay: "理想的週末是在家追劇配甜品" },
         taste: "口味偏{t}",
         new: "剛開始認識抹茶，正是慢慢找到心頭好的時候。",
+        like: "你和{n}一樣：{r}。",
+        why: {
+          use: { latte: "最愛一杯抹茶拿鐵", usucha: "喜歡點一碗薄茶", koicha: "只喝夠濃的濃茶", cold: "偏愛冰涼的抹茶", cooking: "愛用抹茶做甜點" },
+          freq: { occ: "想起才喝、不急不忙", weekly: "每週來兩三杯", daily: "每天都要一杯", multi: "一天不只一杯" },
+          sweet: { none: "不加糖", little: "喜歡微甜", very: "甜度不能少" },
+          time: { morning: "用抹茶開啟早晨", afternoon: "下午茶少不了它", work: "靠它專注工作", night: "夜晚喝來療癒", weekend: "週末才慢慢享受" },
+          wk: { cafe: "愛到處探索咖啡店", home: "喜歡在家點茶", bake: "週末愛在廚房做甜點", outdoor: "喜歡帶著冰飲出門", stay: "週末宅家追劇配甜品" },
+          taste: { sweet_light: "偏愛清甜輕盈", sweet_rich: "偏愛甘甜濃郁", bold_light: "偏愛甘苦清爽", bold_rich: "偏愛濃厚焙香", mid: "口味均衡" },
+          level: "剛開始認識抹茶",
+        },
         loved: "你喜歡的「{n}」也透露了你的口味。",
         tags: {
           use: { latte: "#拿鐵控", usucha: "#刷刷刷", koicha: "#越濃越好", cold: "#加冰才是正義", cooking: "#抹茶甜點控" },
@@ -95,7 +105,7 @@
       tags: { umami: "旨味", sweet: "甘甜", mellow: "圓潤順滑", rich: "濃郁醇厚", light: "清淡", fresh: "清新", creamy: "綿滑", nutty: "堅果香", roasted: "焙香",
         grassy: "青草香", floral: "花香", cocoa: "可可", seaweed: "海苔香", lingering: "餘韻悠長", caramel: "焦糖", fruity: "果香", tart: "微酸", aromatic: "香氣足", bitter_low: "苦味輕" },
       uses: { latte: "抹茶拿鐵", usucha: "薄茶", koicha: "濃茶", cold: "冰飲", cooking: "烘焙" },
-      rd: ["甘甜", "濃郁", "苦韻", "焙香", "清新", "花香"],
+      rd: ["甘甜", "花香", "青草", "海苔", "苦韻", "焙香", "濃郁", "堅果"],
       packs: { s: "20g 小罐", m: "30–40g 罐", l: "100g 袋", xl: "100g 以上大包裝" },
       chars: {
         chasen: { name: "茶筅", type: "晨間儀式派", tags: ["#一日之計在於茶", "#刷刷刷", "#儀式感滿分"], lucky: "茶杓",
@@ -131,6 +141,16 @@
         wk: { cafe: "Your ideal weekend: café hopping", home: "Your ideal weekend: whisking a bowl at home", bake: "Your ideal weekend: baking something", outdoor: "Your ideal weekend: out and about with an iced drink", stay: "Your ideal weekend: shows at home with something sweet" },
         taste: "Taste-wise you lean {t}",
         new: "You're just getting to know matcha - the fun part is finding your favourite.",
+        like: "Like the {n}, you {r}.",
+        why: {
+          use: { latte: "love a matcha latte", usucha: "like whisking a bowl of usucha", koicha: "only take it thick and strong", cold: "like it iced", cooking: "love baking with matcha" },
+          freq: { occ: "drink it when the mood strikes", weekly: "have a few cups a week", daily: "need one every day", multi: "drink more than one a day" },
+          sweet: { none: "skip the sugar", little: "like it lightly sweet", very: "love it sweet" },
+          time: { morning: "start your mornings with it", afternoon: "never skip tea break", work: "rely on it to focus", night: "unwind with it at night", weekend: "save it for slow weekends" },
+          wk: { cafe: "love café hopping", home: "like whisking at home", bake: "bake at weekends", outdoor: "head out with an iced drink", stay: "stay in with shows and sweets" },
+          taste: { sweet_light: "lean light and sweet", sweet_rich: "lean rich and sweet", bold_light: "lean crisp and bitter", bold_rich: "lean deep and roasty", mid: "like it balanced" },
+          level: "are just starting out",
+        },
         loved: "Loving {n} says a lot about your taste too.",
         tags: {
           use: { latte: "#LatteLover", usucha: "#WhiskWhiskWhisk", koicha: "#StrongerIsBetter", cold: "#IceIsRight", cooking: "#MatchaDessertFan" },
@@ -177,7 +197,7 @@
       tags: { umami: "umami", sweet: "sweet", mellow: "smooth", rich: "rich", light: "light", fresh: "fresh", creamy: "creamy", nutty: "nutty", roasted: "roasty",
         grassy: "grassy", floral: "floral", cocoa: "cocoa", seaweed: "seaweed", lingering: "long finish", caramel: "caramel", fruity: "fruity", tart: "tart", aromatic: "fragrant", bitter_low: "low bitterness" },
       uses: { latte: "lattes", usucha: "usucha", koicha: "koicha", cold: "iced drinks", cooking: "baking" },
-      rd: ["Sweet", "Rich", "Bitter", "Roasty", "Fresh", "Floral"],
+      rd: ["Sweet", "Floral", "Grassy", "Seaweed", "Bitter", "Roasty", "Rich", "Nutty"],
       packs: { s: "a 20g tin", m: "a 30-40g tin", l: "a 100g bag", xl: "100g+ packs" },
       chars: {
         chasen: { name: "Chasen", type: "The Morning Ritualist", tags: ["#TeaFirstThing", "#WhiskWhiskWhisk", "#RitualMode"], lucky: "Bamboo scoop",
@@ -244,15 +264,16 @@
   const money = (n) => SYMBOL[cur] + Math.round(n).toLocaleString("en-US");
 
   // taste profile: body (light->rich), sweet, bitter, roast, fresh, floral, seaweed
-  const DIMS = ["body", "sweet", "bitter", "roast", "fresh", "floral", "seaweed"];
-  const WT = { body: 1.2, sweet: 1.2, bitter: 1.1, roast: 0.9, fresh: 0.8, floral: 0.6, seaweed: 0.6 };
+  // taste profile: body (light->rich), sweet, bitter, roast, fresh (fresh / grassy), floral, seaweed (umami / marine), nutty
+  const DIMS = ["body", "sweet", "bitter", "roast", "fresh", "floral", "seaweed", "nutty"];
+  const WT = { body: 1.2, sweet: 1.2, bitter: 1.1, roast: 0.9, fresh: 0.8, floral: 0.6, seaweed: 0.6, nutty: 0.6 };
   const TAG_VEC = {
-    rich: { body: 1 }, umami: { body: 0.5, sweet: 0.4, seaweed: 0.2 }, creamy: { body: 0.5, sweet: 0.4 }, lingering: { body: 0.3 },
-    light: { body: -1, fresh: 0.3 }, fresh: { body: -0.4, fresh: 1 }, grassy: { fresh: 0.8, bitter: 0.3 },
-    sweet: { sweet: 1 }, mellow: { sweet: 0.6, bitter: -0.3 }, caramel: { sweet: 0.5, roast: 0.6 },
+    rich: { body: 1 }, umami: { body: 0.4, sweet: 0.3, seaweed: 0.5 }, creamy: { body: 0.5, sweet: 0.4 }, lingering: { body: 0.3 },
+    light: { body: -1, fresh: 0.3 }, fresh: { body: -0.4, fresh: 1 }, grassy: { fresh: 1, bitter: 0.2 },
+    sweet: { sweet: 1 }, mellow: { sweet: 0.6, bitter: -0.3 }, caramel: { sweet: 0.5, nutty: 0.4, roast: 0.3 },
     bitter: { bitter: 1, sweet: -0.4 }, astringent: { bitter: 1 }, tart: { bitter: 0.4, fresh: 0.3 }, bitter_low: { bitter: -0.8 },
-    roasted: { roast: 1 }, nutty: { roast: 0.8 }, cocoa: { roast: 0.8, body: 0.2 },
-    floral: { floral: 1 }, fruity: { floral: 0.7 }, aromatic: { floral: 0.4 }, seaweed: { seaweed: 1, body: 0.2 }, pine: { fresh: 0.4 },
+    roasted: { roast: 1, floral: -0.3 }, nutty: { nutty: 1, roast: 0.2 }, cocoa: { nutty: 0.5, roast: 0.5, body: 0.2 },
+    floral: { floral: 1, roast: -0.3 }, fruity: { floral: 0.7 }, aromatic: { floral: 0.4 }, seaweed: { seaweed: 1, body: 0.2 }, pine: { fresh: 0.4 },
   };
   function vec(tags) {
     const v = Object.fromEntries(DIMS.map((d) => [d, 0]));
@@ -339,19 +360,25 @@
   }
   // ties go to the types that are rarer by design, so the common ones don't win every draw
   const TIE = ["pudding", "mochi", "kakigori", "tin", "latte", "dango", "koicha", "chasen"];
-  function character() {
+  // character scores, plus how much each answer added to each character (used to explain the result)
+  function scoreChars() {
     const s = Object.fromEntries(ORDER.map((c) => [c, 0]));
-    const add = (o, k) => { for (const [c, p] of Object.entries(o || {})) s[c] += p * k; };
-    add(PTS.use[A.use1], W.use); add(PTS.use[A.use2], W.use2); add(PTS.freq[A.freq], W.freq); add(PTS.sweet[A.sweet], W.sweet);
-    add(PTS.time[A.time], W.time); add(PTS.wk[A.wk], W.wk); add(tastePts(), W.taste);
-    if (A.level === "new") add({ mochi: 1.5 }, 1);
+    const by = {};   // by[question][character] = points
+    const add = (q, o, k) => { for (const [c, p] of Object.entries(o || {})) { s[c] += p * k; ((by[q] ||= {})[c] = (by[q][c] || 0) + p * k); } };
+    add("use", PTS.use[A.use1], W.use); add("use2", PTS.use[A.use2], W.use2); add("freq", PTS.freq[A.freq], W.freq); add("sweet", PTS.sweet[A.sweet], W.sweet);
+    add("time", PTS.time[A.time], W.time); add("wk", PTS.wk[A.wk], W.wk); add("taste", tastePts(), W.taste);
+    if (A.level === "new") add("level", { mochi: 1.5 }, 1);
     // a very sweet tooth doesn't fit the purist types, and an unsweetened one doesn't fit the dessert types
     if (A.sweet === "very") { s.koicha -= 1.5; s.chasen -= 1; }
     if (A.sweet === "none") { s.dango -= 1; s.pudding -= 0.5; }
     // tie-break: how you drink it, then the rarer types
     const core = Object.fromEntries(ORDER.map((c) => [c, (PTS.use[A.use1] || {})[c] || 0]));
-    return TIE.reduce((best, c) => (s[c] > s[best] + 1e-9 || (Math.abs(s[c] - s[best]) < 1e-9 && core[c] > core[best]) ? c : best), TIE[0]);
+    const cid = TIE.reduce((best, c) => (s[c] > s[best] + 1e-9 || (Math.abs(s[c] - s[best]) < 1e-9 && core[c] > core[best]) ? c : best), TIE[0]);
+    // which answers made it this character, strongest first
+    const why = Object.entries(by).map(([q, o]) => [q, o[cid] || 0]).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).map(([q]) => q);
+    return { cid, why };
   }
+  const character = () => scoreChars().cid;
   // monthly use = cups a month x grams per cup (koicha needs about twice as much powder as usucha)
   const CUPS = { occ: 4, weekly: 10, daily: 30, multi: 60 };
   const G_PER_CUP = { usucha: 2, latte: 3.3, koicha: 4, cold: 2, cooking: 3 };   // a cafe-strength latte takes about 3-4g
@@ -377,8 +404,12 @@
 
   // what the user's ideal cup tastes like
   function padVec() {
-    return { body: A.x, sweet: -A.y * 0.9 + 0.2, bitter: Math.max(0, A.y) * 0.9 - Math.max(0, -A.y) * 0.4, roast: Math.max(0, A.y) * 0.7,
-      fresh: Math.max(0, -A.x) * 0.6, floral: 0, seaweed: 0 };
+    // the taste map: up = sweet & smooth, down = bold & roasty, left = light & fresh, right = rich & deep.
+    // Opposites stay opposite: sweet vs bitter, floral (light, sweet side) vs roasty (bold side), grassy vs rich, seaweed vs nutty.
+    const up = Math.max(0, -A.y), down = Math.max(0, A.y), left = Math.max(0, -A.x), right = Math.max(0, A.x);
+    return { body: A.x, sweet: -A.y * 0.9 + 0.2, bitter: down * 0.9 - up * 0.4, roast: down * 0.7 - up * 0.2,
+      fresh: left * 0.6 - right * 0.2, floral: up * 0.35 + left * 0.2 - down * 0.3, seaweed: right * 0.45 * (1 - down * 0.5) + left * 0.1,
+      nutty: down * 0.35 + right * 0.15 - up * 0.1 };
   }
   function target() {
     const t = padVec();
@@ -485,7 +516,25 @@
   };
   let at = "intro";
   const app = $("#app");
-  function go(name) { at = name; render(); window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
+  // Phones often reload a page that was in the background (e.g. after taking a screenshot and switching to a chat app).
+  // Keep the quiz where it was for a couple of hours so the result (or the question you were on) comes back;
+  // "play again" clears it, and an old one is ignored, so a new visit still starts blank.
+  const KEEP_MS = 2 * 3600 * 1000;
+  function saveProgress() {
+    if (at === "intro") { try { localStorage.removeItem("mw.quiz"); } catch { /* ignore */ } return; }
+    const { nope, ...rest } = A;
+    store.set("mw.quiz", { t: Date.now(), at, A: { ...rest, nope: [...nope] } });
+  }
+  function restoreProgress() {
+    const s = store.get("mw.quiz", null);
+    if (!s || !s.A || Date.now() - s.t > KEEP_MS) return false;
+    Object.assign(A, s.A, { nope: new Set(s.A.nope || []) });
+    at = s.at;
+    return true;
+  }
+  addEventListener("pagehide", saveProgress);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") saveProgress(); });
+  function go(name) { at = name; saveProgress(); render(); window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
   function step(d) { const s = SCREENS(); go(s[clamp(s.indexOf(at) + d, 0, s.length - 1)]); }
 
   // little pictures on the answer cards: the owner's characters (milk answers keep simple emoji)
@@ -639,13 +688,14 @@
   const sticker = (id, cls = "") => `<img class="paper-sticker ${cls}" src="chars/${id}.png" alt="" draggable="false">`;
   function radarSVG() {
     const t = target();
-    const vals = [t.sweet, t.body, t.bitter, t.roast, t.fresh, t.floral].map((v) => clamp((v + 0.6) / 1.6, 0.08, 1));
-    const C0 = 120, R = 73;
-    const pt = (i, sc = 1) => { const a = -Math.PI / 2 + i * Math.PI / 3; return [C0 + Math.cos(a) * R * sc, C0 + Math.sin(a) * R * sc]; };
-    const poly = (sc) => Array.from({ length: 6 }, (_, i) => pt(i, sc).map((n) => n.toFixed(1)).join(",")).join(" ");
+    // eight axes; each sits opposite its opposite: sweet-bitter, floral-roasty, grassy-rich, seaweed-nutty
+    const vals = [t.sweet, t.floral, t.fresh, t.seaweed, t.bitter, t.roast, t.body, t.nutty].map((v) => clamp((v + 0.6) / 1.6, 0.08, 1));
+    const N = vals.length, C0 = 120, R = 73;
+    const pt = (i, sc = 1) => { const a = -Math.PI / 2 + i * 2 * Math.PI / N; return [C0 + Math.cos(a) * R * sc, C0 + Math.sin(a) * R * sc]; };
+    const poly = (sc) => Array.from({ length: N }, (_, i) => pt(i, sc).map((n) => n.toFixed(1)).join(",")).join(" ");
     return `<svg viewBox="0 0 240 240" role="img" aria-label="${esc(T("radar"))}">` +
       [1, 2 / 3, 1 / 3].map((sc) => `<polygon points="${poly(sc)}" class="radar-grid"/>`).join("") +
-      Array.from({ length: 6 }, (_, i) => `<line x1="${C0}" y1="${C0}" x2="${pt(i)[0].toFixed(1)}" y2="${pt(i)[1].toFixed(1)}" class="radar-spoke"/>`).join("") +
+      Array.from({ length: N }, (_, i) => `<line x1="${C0}" y1="${C0}" x2="${pt(i)[0].toFixed(1)}" y2="${pt(i)[1].toFixed(1)}" class="radar-spoke"/>`).join("") +
       `<polygon points="${vals.map((v, i) => pt(i, v).map((n) => n.toFixed(1)).join(",")).join(" ")}" class="radar-value"/>` +
       T("rd").map((l, i) => { const [x, y] = pt(i, 1.29); return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle">${esc(l)}</text>`; }).join("") +
       `</svg>`;
@@ -653,40 +703,43 @@
   const BARS = [2, 1, 3, 1, 2, 4, 1, 2, 2, 1, 3, 1, 4, 2, 1, 2, 3, 1, 2, 1, 4, 1, 2, 3, 1, 2, 4, 1];
   let view = "receipt";
 
-  // The type label, hashtags and personality paragraph come from the person's own answers (not a fixed text per
-  // character): label = when they drink it + how they drink it; hashtags = their main drink plus their two most
-  // telling other answers; paragraph = one line per answer.
+  // The type label, hashtags and personality paragraph all come from the person's own answers, and from the SAME
+  // answers that decided their character, so the character, its label and its hashtags always tell one story:
+  //  - hashtags: the answers that counted most towards their character (strongest first), topped up with other telling ones;
+  //  - label: "when + how they drink" when their drink decided the character, otherwise the character's own type;
+  //  - paragraph: why they are this character (their two strongest reasons), then a line per remaining answer.
   function profile() {
-    const M = I18N[lang].me, zh = lang === "zh";
-    const type = A.time && A.use1 ? M.type.replace("{w}", M.when[A.time]).replace("{s}", M.style[A.use1]) : "";
-    // how telling each answer is (common, middle-of-the-road answers say less about someone)
-    const TELL = {
-      time: { morning: 2, afternoon: 1.5, work: 2.5, night: 3, weekend: 2 },
-      wk: { cafe: 2.5, home: 2, bake: 2.5, outdoor: 2.5, stay: 2.5 },
-      sweet: { none: 2.5, little: 0.8, very: 2.5 },
-      freq: { occ: 2, weekly: 1, daily: 1.8, multi: 3 },
-      milk: { oat: 2.2, soy: 2.2, dairy: 0.6 },
-    };
-    const cand = [];
-    for (const q of ["time", "wk", "sweet", "freq"]) if (A[q] && M.tags[q][A[q]]) cand.push([TELL[q][A[q]] || 1, M.tags[q][A[q]]]);
-    const tk = tasteKey();
-    if (A.moved) cand.push([tk === "mid" ? 1 : 2.4, M.tags.taste[tk]]);
-    if (A.milk && M.tags.milk[A.milk] && ["latte", "cold"].includes(A.use1)) cand.push([TELL.milk[A.milk] || 1, M.tags.milk[A.milk]]);
-    if (A.level === "new") cand.push([2.6, M.tags.new]);
-    cand.sort((a, b) => b[0] - a[0]);
-    const tags = [A.use1 && M.tags.use[A.use1], ...cand.map((c) => c[1])].filter(Boolean).filter((t, i, a) => a.indexOf(t) === i).slice(0, 3);
+    const M = I18N[lang].me, zh = lang === "zh", tk = tasteKey();
+    const { cid, why } = scoreChars();
+    const ct = T("chars." + cid);
+    const val = { use: A.use1, use2: A.use2, freq: A.freq, sweet: A.sweet, time: A.time, wk: A.wk, taste: tk, level: A.level === "new" ? "new" : null };
+    const tagOf = (q) => q === "level" ? (val.level ? M.tags.new : null) : q === "use2" ? M.tags.use[A.use2] : (M.tags[q] || {})[val[q]];
+    const whyOf = (q) => q === "level" ? (val.level ? M.why.level : null) : q === "use2" ? M.why.use[A.use2] : (M.why[q] || {})[val[q]];
+    // hashtags: reasons for the character first, then the most telling of the rest
+    const TELL = { time: { night: 3, work: 2.5, morning: 2, weekend: 2, afternoon: 1.5 }, wk: { cafe: 2.5, bake: 2.5, outdoor: 2.5, stay: 2.5, home: 2 },
+      sweet: { none: 2.5, very: 2.5, little: 0.8 }, freq: { multi: 3, occ: 2, daily: 1.8, weekly: 1 } };
+    const rest = ["use", "time", "wk", "sweet", "freq", "taste"].filter((q) => !why.includes(q))
+      .sort((a, b) => ((TELL[b] || {})[val[b]] || (b === "use" ? 2.8 : 1)) - ((TELL[a] || {})[val[a]] || (a === "use" ? 2.8 : 1)));
+    let tags = [...why, ...rest].map(tagOf).filter(Boolean).filter((t, i, a) => a.indexOf(t) === i).slice(0, 3);
+    if (A.milk && ["latte", "cold"].includes(A.use1) && tags.length < 3 && M.tags.milk[A.milk]) tags.push(M.tags.milk[A.milk]);
+    // label
+    const type = why[0] === "use" && A.time && A.use1 ? M.type.replace("{w}", M.when[A.time]).replace("{s}", M.style[A.use1]) : ct.type;
     // paragraph
+    const reasons = why.map(whyOf).filter(Boolean).filter((t, i, a) => a.indexOf(t) === i).slice(0, 2);
+    const used = new Set(why.slice(0, 2));
     const end = zh ? "。" : ". ";
     const parts = [];
+    if (reasons.length) parts.push(M.like.replace("{n}", ct.name).replace("{r}", reasons.join(zh ? "、" : " and ")).replace(/[。.]$/, ""));
     if (A.use1 && A.freq) parts.push(zh ? `你最常喝${M.drink[A.use1]}${A.milk && ["latte", "cold"].includes(A.use1) ? M.milk[A.milk] : ""}，${M.freq[A.freq]}`
       : `You mostly drink ${M.drink[A.use1]}${A.milk && ["latte", "cold"].includes(A.use1) ? M.milk[A.milk] : ""}, ${M.freq[A.freq]}`);
-    if (A.time) parts.push(M.time[A.time]);
-    if (A.sweet) parts.push(M.taste.replace("{t}", zh ? T("read." + tk) : T("read." + tk).toLowerCase()) + (zh ? "，" : ", and take it ") + M.sweet[A.sweet]);
-    if (A.wk) parts.push(M.wk[A.wk]);
+    if (A.time && !used.has("time")) parts.push(M.time[A.time]);
+    if (A.sweet && !(used.has("sweet") && used.has("taste")))
+      parts.push(M.taste.replace("{t}", zh ? T("read." + tk) : T("read." + tk).toLowerCase()) + (zh ? "，" : ", and take it ") + M.sweet[A.sweet]);
+    if (A.wk && !used.has("wk")) parts.push(M.wk[A.wk]);
     let desc = parts.map((x) => x + end).join("").trim();
     const loved = PRODUCTS.filter((p) => A.tasted[p.key] === "love");
     if (loved.length) desc += (zh ? "" : " ") + M.loved.replace("{n}", pname(loved[0]));
-    if (A.level === "new") desc += (zh ? "" : " ") + M.new;
+    if (A.level === "new" && !used.has("level")) desc += (zh ? "" : " ") + M.new;
     return { type, tags, desc };
   }
 
@@ -1029,13 +1082,13 @@
       } catch { /* cancelled */ }
     } else if (act === "again") {
       Object.assign(A, { level: null, freq: null, use1: null, use2: null, milk: null, sweet: null, x: 0, y: 0, moved: false, time: null, wk: null, budget: 0, tasted: {}, q: "", nope: new Set(), shown: 0 });
-      view = "receipt"; history.replaceState(null, "", location.pathname); go("intro");
+      view = "receipt"; history.replaceState(null, "", location.pathname); try { localStorage.removeItem("mw.quiz"); } catch { /* ignore */ } go("intro");
     }
   });
 
   // ================================================================== start
   app.innerHTML = `<div class="q"><section class="qcard"><p class="hint">${esc(T("loading"))}</p></section></div>`;
-  load().then(() => { fromHash(); render(); })
+  load().then(() => { if (!fromHash()) restoreProgress(); render(); })
     .catch(() => { app.innerHTML = `<div class="q"><section class="qcard"><p class="hint">${esc(T("load_fail"))}</p></section></div>`; });
   // test hook: ?mwtest exposes internals for automated checks
   if (/[?&]mwtest\b/.test(location.search)) window.__mq = { A, character, rank, go, PRODUCTS: () => PRODUCTS, ORDER };
