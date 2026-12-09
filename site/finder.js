@@ -55,7 +55,7 @@
         new: "剛開始認識抹茶？很好，最好玩的部分正要開始。",
         like: "你是{n}，因為你{r}。",
         why: {
-          use: { latte: "最愛一杯抹茶拿鐵", usucha: "喜歡刷一碗薄茶", koicha: "只喝夠濃的濃茶", cold: "偏愛冰涼的抹茶", cooking: "愛用抹茶做甜點" },
+          use: { latte: "奶香和茶香缺一不可", usucha: "喜歡刷一碗薄茶", koicha: "越濃越對味", cold: "偏愛冰涼的抹茶", cooking: "愛用抹茶做甜點" },
           freq: { occ: "想起才喝、不急不忙", weekly: "每週來兩三杯", daily: "每天都要一杯", multi: "一天不只一杯" },
           sweet: { none: "不加糖", little: "喜歡微甜", very: "甜度不能少" },
           time: { morning: "用抹茶開啟早晨", afternoon: "下午茶少不了它", work: "靠它專注工作", night: "愛在夜晚喝一杯療癒自己", weekend: "週末才慢慢享受" },
@@ -151,7 +151,7 @@
         new: "New to matcha? Good - the fun part starts now.",
         like: "You're the {n} because you {r}.",
         why: {
-          use: { latte: "can't resist a matcha latte", usucha: "like whisking a bowl of usucha", koicha: "only take it thick and strong", cold: "like it iced", cooking: "love baking with matcha" },
+          use: { latte: "need that creamy, milky hit", usucha: "like whisking a bowl of usucha", koicha: "want it as thick as soup", cold: "like it iced", cooking: "love baking with matcha" },
           freq: { occ: "drink it when the mood strikes", weekly: "have a few cups a week", daily: "need one every day", multi: "drink more than one a day" },
           sweet: { none: "skip the sugar", little: "like it lightly sweet", very: "love it sweet" },
           time: { morning: "start your mornings with it", afternoon: "never skip tea break", work: "rely on it to focus", night: "unwind with it at night", weekend: "save it for slow weekends" },
@@ -398,6 +398,7 @@
   // (60g a month -> 20g+, 240g a month -> 40g+), and no single-serve sticks/sachets once they drink most days
   const minPack = () => (monthlyG() >= 60 ? Math.max(20, Math.floor(monthlyG() / 6 / 10) * 10) : 0);
   const STICK = /stick|sachet|スティック|個包装|分包|individually/i;
+  const CULINARY = /料理|加工用|製菓|食品用|業務用|culinary|cooking|for baking|ingredient/i;
   const packKey = (g) => (g <= 15 ? "s" : g <= 70 ? "m" : g <= 140 ? "l" : "xl");
   // matcha intensity index = 50% how much they drink (monthly grams from Q2 + Q3)
   //                         + 25% drink style (Q3/Q4: koicha strongest, baking lightest)
@@ -464,6 +465,11 @@
       // price per 30g of that size; Q10 budget is a hard limit on it
       const per30 = bestSize.price ? bestSize.price / (RATES[bestSize.currency || "JPY"] || 1) * (30 / bestSize.g) : null;
       if (budgetJPY && (per30 == null || per30 > budgetJPY)) continue;
+      // culinary / cooking grade only for people who bake with it (or who set a really low budget)
+      if (CULINARY.test(p.en + " " + (p.zh || "")) && A.use1 !== "cooking" && !(budgetJPY && budgetJPY < 2200)) continue;
+      // budget is a price level, not just a ceiling: someone with a HK$260 budget wants something near it,
+      // not the cheapest powder. Fit = 1 from about 55% of the budget up, falling to 0 at about 20%.
+      const budgetFit = budgetJPY && per30 != null ? clamp((per30 / budgetJPY - 0.2) / 0.35, 0, 1) : null;
       // Q7 taste map (pulled towards what they loved in Q11) carries the most weight
       const taste = tasteSim(tgt, p.v);
       // a strong flavour they did not ask for (roasty, bitter) or a missing sweetness they did ask for is a clash
@@ -472,11 +478,14 @@
       // how they drink it MOST (Q3) leads; the extra way (Q4) only adds a little
       const fit1 = useFit(p, A.use1), fit2 = A.use2 ? useFit(p, A.use2) : null;
       const use = fit2 == null ? fit1 : fit1 * 0.8 + fit2 * 0.2;
-      let score = 0.45 * taste + 0.35 * use + 0.1 * packFit + (p.reviewed ? 0.03 : 0) + (p.restocked ? 0.02 : 0) - 0.5 * clash;
+      // priority: budget level -> taste -> size (how they drink it is already a filter below)
+      let score = budgetFit != null
+        ? 0.4 * budgetFit + 0.35 * taste + 0.1 * packFit + 0.15 * use
+        : 0.5 * taste + 0.3 * use + 0.2 * packFit;
+      score += (p.reviewed ? 0.03 : 0) + (p.restocked ? 0.02 : 0) - 0.5 * clash;
       if (A.time === "night") score += p.lowCaf ? 0.08 : 0;
-      // for baking (and to a lesser degree lattes) a premium ceremonial grade is wasted: lean towards good value
-      if (per30 != null && (A.use1 === "cooking" || A.use1 === "latte"))
-        score -= clamp((per30 - 2500) / (A.use1 === "cooking" ? 12000 : 20000), 0, 0.2);
+      // no budget given: for baking a premium ceremonial grade is wasted, so lean towards good value
+      if (budgetFit == null && per30 != null && A.use1 === "cooking") score -= clamp((per30 - 2500) / 12000, 0, 0.2);
       const dis = disSim(p);
       if (dis > 0.55) score -= (dis - 0.55) * 0.8;
       const like = loved.length ? loved.map((l) => [l, sim(l.v, p.v)]).sort((a, b) => b[1] - a[1])[0] : null;
@@ -633,11 +642,13 @@
       case "wk": app.innerHTML = shell(T("wk_h"), "", optsHTML("wk", "wk", ["cafe", "home", "bake", "outdoor", "stay"]), { need: "wk" }); break;
       case "budget": {
         const stepV = cur === "JPY" ? 100 : cur === "TWD" ? 20 : cur === "USD" ? 1 : 5;
-        const min = Math.round(toCur(700) / stepV) * stepV, max = Math.round(toCur(6000) / stepV) * stepV;
+        // range: about HK$80 to HK$400 per 30g (in the chosen currency); the far right end means 400+ / no limit
+        const hkd = RATES.HKD || 0.049, lo = toCur(80 / hkd), hi = toCur(400 / hkd);
+        const min = Math.round(lo / stepV) * stepV, max = Math.round(hi / stepV) * stepV;
         app.innerHTML = shell(T("bud_h"), T("bud_p"), `<div class="budbox">${SLIP}<div class="bb">
           <div class="cur">${Object.keys(SYMBOL).map((c) => `<button type="button" class="${c === cur ? "on" : ""}" data-cur="${c}">${SYMBOL[c]}</button>`).join("")}</div>
           <div class="bud" id="bv"></div><input class="bud-range" type="range" id="br" min="${min}" max="${max + stepV}" step="${stepV}" value="${A.budget ? clamp(A.budget, min, max) : max + stepV}" aria-label="${esc(T("bud_h"))}">
-          <div class="scale"><span>${money(toCur(700))}</span><span>${esc(T("bud_any"))}</span></div></div></div>`,
+          <div class="scale"><span>${money(min)}</span><span>${money(max)}+</span></div></div></div>`,
         { next: A.level === "regular" ? T("next") : T("see") });
         const br = $("#br");
         // upper limit: slide left to cap the price; the far right means no limit
@@ -757,10 +768,15 @@
     if (reasons.length) parts.push(M.like.replace("{n}", ct.name).replace("{r}", reasons.join(zh ? "、" : " and ")).replace(/[。.]$/, ""));
     if (A.use1 === "cooking" && A.freq) parts.push(used.has("use") ? (zh ? `而且${M.cook[A.freq]}` : `You're at it ${M.cook[A.freq]}`)
       : (zh ? `你最愛用抹茶做甜點，${M.cook[A.freq]}` : `You mostly bake with matcha, ${M.cook[A.freq]}`));
-    else if (A.use1 && A.freq) parts.push(zh ? `你最常喝${M.drink[A.use1]}${A.milk && ["latte", "cold"].includes(A.use1) ? M.milk[A.milk] : ""}，${M.freq[A.freq]}`
+    else if (A.use1 && A.freq && used.has("use")) {
+      const milk = A.milk && ["latte", "cold"].includes(A.use1) ? M.milk[A.milk] : "";
+      parts.push(zh ? `${milk ? "平時" + milk + "，" : "你"}${M.freq[A.freq]}` : `You drink it${milk ? milk + "," : ""} ${M.freq[A.freq]}`);
+    } else if (A.use1 && A.freq) parts.push(zh ? `你最常喝${M.drink[A.use1]}${A.milk && ["latte", "cold"].includes(A.use1) ? M.milk[A.milk] : ""}，${M.freq[A.freq]}`
       : `You mostly drink ${M.drink[A.use1]}${A.milk && ["latte", "cold"].includes(A.use1) ? M.milk[A.milk] : ""}, ${M.freq[A.freq]}`);
     if (A.time && !used.has("time")) parts.push(M.time[A.time]);
-    if (A.sweet && !(used.has("sweet") && used.has("taste")))
+    // taste already given as a reason: only add the sweetness
+    if (A.sweet && used.has("taste") && !used.has("sweet")) parts.push(zh ? M.sweet[A.sweet] : "Sugar-wise, " + M.sweet[A.sweet]);
+    else if (A.sweet && !used.has("taste"))
       parts.push(M.taste.replace("{t}", zh ? T("read." + tk) : T("read." + tk).toLowerCase()) + (zh ? "，" : "; sugar-wise, ") + M.sweet[A.sweet]);
     if (A.wk && !used.has("wk")) parts.push(M.wk[A.wk]);
     let desc = parts.map((x) => x + end).join("").trim();
@@ -900,7 +916,7 @@
         <p class="note">${esc(T("note"))}</p></section>
       <p class="materials-credit"><a href="receipt/credits.html">${esc(T("credits"))}</a></p></div>`;
     // phones: get the receipt picture ready now (after the page has settled), so "save" can open the share sheet at once
-    if (isPhone()) setTimeout(() => { if (at === "result" && !shot && $("#poster")) prepareShot(); }, 1200);
+    if (isIOS()) setTimeout(() => { if (at === "result" && !shot && $("#poster")) prepareShot(); }, 1200);
   }
 
   // link to the main site's watchlist tab (shows each watched tin with its photo and shop link)
@@ -942,6 +958,8 @@
   //   shows the picture (press and hold to save);
   // - computers: the PNG downloads.
   const isPhone = () => matchMedia("(pointer: coarse)").matches;
+  // iPhone / iPad (iPadOS reports itself as a Mac, so also check for a touch screen)
+  const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   const isSafari = () => /Safari/.test(navigator.userAgent) && !/Chrome|CriOS|FxiOS|EdgiOS|Android/.test(navigator.userAgent);
   async function renderPoster() {
     const src = $("#poster");
@@ -994,8 +1012,9 @@
   function downloadURL(url, name) {
     const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
   }
+  // iPhone / iPad: the share sheet ("Save Image" saves to Photos). Everything else (Android, computers): straight download.
   function saveImage() {   // runs inside the tap, so a ready picture can open the share sheet immediately
-    if (isPhone() && shot?.file && canShareFile(shot.file)) {
+    if (isIOS() && shot?.file && canShareFile(shot.file)) {
       navigator.share({ files: [shot.file], title: T("foot") }).catch((err) => { if (err && err.name !== "AbortError") saveSheet(shot); });
       return;
     }
@@ -1003,7 +1022,7 @@
       toast(T("saving"));
       let s;
       try { s = await (shot || prepareShot()).promise; } catch { return toast(T("save_fail")); }
-      if (!isPhone()) { downloadURL(s.url, s.name); return toast(T("saved")); }
+      if (!isIOS()) { downloadURL(URL.createObjectURL(s.blob), s.name); return toast(T("saved")); }
       try { if (!canShareFile(s.file)) throw new Error("no share"); await navigator.share({ files: [s.file], title: T("foot") }); }
       catch (err) { if (!err || err.name !== "AbortError") saveSheet(s); }
     })();
