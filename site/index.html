@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Matcha Watch 抹茶庫存</title>
-<meta name="description" content="丸久小山園、一保堂、山政小山園、上林春松等 13 間日本抹茶店的即時庫存、補貨、新品及優惠通知。Live stock, restock, new-release and discount alerts for Marukyu Koyamaen, Ippodo, Yamamasa Koyamaen and 10 more Japanese matcha shops.">
+<title>Matcha Watch 日本抹茶圖鑑・即時庫存</title>
+<meta name="description" content="日本抹茶圖鑑：丸久小山園、一保堂、山政小山園、上林春松等 13 間茶舖的抹茶口味、價錢、即時庫存及補貨通知，還有抹茶人格測驗。A Japanese matcha guide: taste notes, prices, live stock and restock alerts for Marukyu Koyamaen, Ippodo, Yamamasa Koyamaen and 10 more shops, plus a matcha personality quiz.">
 <meta name="theme-color" content="#e8efdc">
 <link rel="canonical" href="https://sipu-matcha.github.io/matcha-tracker/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Matcha Watch">
-<meta property="og:title" content="Matcha Watch 抹茶庫存追蹤 · 日本抹茶補貨通知">
-<meta property="og:description" content="丸久小山園、一保堂、山政小山園、上林春松等 13 間日本抹茶店的即時庫存、補貨、新品及優惠通知。Live stock, restock, new-release and discount alerts for Marukyu Koyamaen, Ippodo, Yamamasa Koyamaen and 10 more Japanese matcha shops.">
+<meta property="og:title" content="Matcha Watch 日本抹茶圖鑑・即時庫存及補貨通知">
+<meta property="og:description" content="日本抹茶圖鑑：丸久小山園、一保堂、山政小山園、上林春松等 13 間茶舖的抹茶口味、價錢、即時庫存及補貨通知，還有抹茶人格測驗。A Japanese matcha guide: taste notes, prices, live stock and restock alerts for Marukyu Koyamaen, Ippodo, Yamamasa Koyamaen and 10 more shops, plus a matcha personality quiz.">
 <meta property="og:url" content="https://sipu-matcha.github.io/matcha-tracker/">
 <meta property="og:image" content="https://sipu-matcha.github.io/matcha-tracker/og.png">
 <meta property="og:image:width" content="1200">
@@ -18,13 +18,13 @@
 <meta property="og:locale" content="zh_HK">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Matcha Watch", "alternateName": ["抹茶庫存追蹤", "Sipu Matcha Watch"], "url": "https://sipu-matcha.github.io/matcha-tracker/", "description": "丸久小山園、一保堂、山政小山園、上林春松等 13 間日本抹茶店的即時庫存、補貨、新品及優惠通知。Live stock, restock, new-release and discount alerts for Marukyu Koyamaen, Ippodo, Yamamasa Koyamaen and 10 more Japanese matcha shops.", "inLanguage": ["zh-Hant", "en"], "publisher": {"@type": "Organization", "name": "Sipu Matcha", "url": "https://sipu-matcha.github.io/matcha-tracker/", "logo": "https://sipu-matcha.github.io/matcha-tracker/sipu-cup.svg", "sameAs": ["https://www.instagram.com/sipu.matcha/", "https://www.threads.net/@sipu.matcha", "https://t.me/sipumatchawatch"]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Matcha Watch", "alternateName": ["抹茶庫存追蹤", "Sipu Matcha Watch"], "url": "https://sipu-matcha.github.io/matcha-tracker/", "description": "日本抹茶圖鑑：丸久小山園、一保堂、山政小山園、上林春松等 13 間茶舖的抹茶口味、價錢、即時庫存及補貨通知，還有抹茶人格測驗。A Japanese matcha guide: taste notes, prices, live stock and restock alerts for Marukyu Koyamaen, Ippodo, Yamamasa Koyamaen and 10 more shops, plus a matcha personality quiz.", "inLanguage": ["zh-Hant", "en"], "publisher": {"@type": "Organization", "name": "Sipu Matcha", "url": "https://sipu-matcha.github.io/matcha-tracker/", "logo": "https://sipu-matcha.github.io/matcha-tracker/sipu-cup.svg", "sameAs": ["https://www.instagram.com/sipu.matcha/", "https://www.threads.net/@sipu.matcha", "https://t.me/sipumatchawatch"]}}</script>
 <link rel="alternate" type="application/rss+xml" title="Matcha alerts" href="data/feed.xml">
 <link rel="icon" href="sipu-cup.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261208150000">
+<link rel="stylesheet" href="style.css?v=20261209160000">
 </head>
 <body>
 <!-- seo-summary -->
@@ -41,10 +41,24 @@
   <button id="btn-alerts" class="cta hcta" type="button"><span data-i18n="get_alerts">Get alerts</span><span class="beta" data-i18n="beta">Beta</span></button>
 </header>
 
+<div class="quiz-band"><a class="intro-quiz" id="intro-quiz" href="matcha-personality-test">
+  <img src="quiz/og.jpg" alt="" width="1200" height="630">
+  <span class="iq-txt"><span class="iq-tags"><i data-i18n="iq_t1">New to matcha</i><i data-i18n="iq_t2">Seasoned drinkers</i></span>
+    <b data-i18n="iq_h">What kind of matcha person are you?</b><small data-i18n="iq_p"></small></span>
+  <span class="iq-go"><span data-i18n="iq_go">Take the quiz</span> <i aria-hidden="true">→</i></span>
+</a></div>
+
 <div class="layout">
   <nav id="rail" class="rail" aria-label="Shops"></nav>
 
   <section class="main">
+    <div class="intro">
+      <div class="intro-txt">
+        <p class="intro-k" data-i18n="intro_k">Japanese matcha guide · live stock</p>
+        <h1 class="intro-h" data-i18n="intro_h">Find your matcha</h1>
+        <p class="intro-p" data-i18n="intro_p"></p>
+      </div>
+    </div>
     <div class="headrow"><h2 class="h2" id="heading"></h2><div class="headside" id="headside"></div></div>
     <div id="tiles" class="tiles"></div>
 
@@ -149,7 +163,7 @@
 </dialog>
 
 <script src="config.js?v=20261207161127"></script>
-<script src="ui.js?v=20261208150000"></script>
-<script src="app.js?v=20261208150000"></script>
+<script src="ui.js?v=20261209160000"></script>
+<script src="app.js?v=20261209160000"></script>
 </body>
 </html>

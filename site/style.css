@@ -170,6 +170,37 @@ html, body { overflow-x: clip; }
 .shop:hover .bar > span { filter: brightness(1.06); }
 
 /* ---------------------------------------------------------------- headings + tiles */
+.intro { margin: 0 0 20px; }
+.intro-k { margin: 0 0 8px; font: 600 12px/1 var(--font-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--matcha-700); }
+.intro-h { margin: 0; font: 400 clamp(30px, 4vw, 44px)/1.08 var(--font-sans); letter-spacing: -.03em; color: var(--ink); }
+.intro-p { margin: 10px 0 0; max-width: 40em; font-size: 15px; line-height: 1.55; color: var(--ink-muted); }
+/* quiz banner: top of the page, under the header */
+.quiz-band { max-width: 1440px; margin: 0 auto; padding: 14px 28px 0; }
+.intro-quiz { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; align-items: center; gap: 18px; padding: 10px 18px 10px 10px;
+  border-radius: 10px; background: #dcae7e url("quiz/kraft.jpg") center / cover; color: #1f2a17; text-decoration: none; box-shadow: var(--shadow-card);
+  transition: transform .2s ease, box-shadow .2s ease; }
+.intro-quiz:hover { transform: translateY(-2px); box-shadow: var(--shadow-float); color: #1f2a17; }
+.intro-quiz:focus-visible { outline: 3px solid var(--matcha-vivid); outline-offset: 3px; }
+.intro-quiz img { width: 150px; height: 88px; object-fit: cover; border-radius: 6px; }
+.iq-txt { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.iq-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.iq-tags i { font: 600 11.5px/1 var(--font-sans); font-style: normal; letter-spacing: .04em; padding: 5px 8px; border-radius: 4px; background: #2f4a22; color: #fffdf5; }
+.iq-tags i + i { background: #fffdf5; color: #2f4a22; }
+.iq-txt b { font: 700 20px/1.25 var(--font-sans); letter-spacing: -.01em; }
+.iq-txt small { font-size: 13.5px; line-height: 1.5; color: #33402a; }
+.iq-go { display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px; border-radius: 6px; background: #2f4a22; color: #fffdf5; white-space: nowrap;
+  font: 600 13px/1 var(--font-sans); letter-spacing: .06em; box-shadow: 0 3px 0 #1f2a17; }
+.iq-go i { font-style: normal; }
+@media (max-width: 760px) {
+  /* phones: compact banner; the intro text is left out so the live restock tiles stay near the top */
+  .quiz-band { padding: 10px 12px 0; }
+  .intro { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .intro-quiz { grid-template-columns: 86px minmax(0, 1fr); gap: 10px; padding: 8px 10px 8px 8px; }
+  .intro-quiz img { width: 86px; height: 70px; grid-row: span 2; }
+  .iq-txt b { font-size: 16px; } .iq-txt small { font-size: 12.5px; }
+  .iq-tags i { font-size: 10.5px; padding: 4px 6px; }
+  .iq-go { justify-self: start; padding: 8px 12px; font-size: 12px; }
+}
 .headrow { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
 .h2 { margin: 0; font: 300 34px/1.08 var(--font-sans); letter-spacing: -.03em; }
 .h2 span { display: block; color: var(--ink-soft); }

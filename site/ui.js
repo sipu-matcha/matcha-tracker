@@ -297,7 +297,8 @@
   // ------------------------------------------------------------------ quiz pop-up (bottom right, above the feedback button)
   // A small copy of the quiz poster; tapping it opens the personality quiz. The x hides it for this visit.
   (() => {
-    if (!document.querySelector(".fb-fab") || /matcha-personality-test|finder/.test(location.pathname)) return;
+    // not on the quiz itself, and not where the page already has the quiz banner (the main page)
+    if (!document.querySelector(".fb-fab") || /matcha-personality-test|finder/.test(location.pathname) || document.getElementById("intro-quiz")) return;
     let hidden = false;
     try { hidden = sessionStorage.getItem("mw.quizpop") === "x"; } catch { /* ignore */ }
     if (hidden) return;

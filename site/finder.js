@@ -105,7 +105,7 @@
       in_stock: "有貨", sold_out: "售罄", restocked: "今日補貨",
       why_like: "和你喜歡的「{n}」相似", why_taste: "符合你選的「{n}」口味", why_use: "適合{u}", why_price: "30g 約 {p}", why_budget: "預算之內", why_pack: "{s} 裝，份量剛好", why_caf: "低咖啡因，晚上也適合",
       none: "暫時找不到合適又有貨的抹茶，試試放寬預算。",
-      note: "人格結果只供娛樂。推薦按網上評價及官方描述的口味標籤計算；價錢及庫存以官方網店為準。",
+      note: "測驗答案會以匿名方式記錄（不含任何個人資料），用來改善推薦。人格結果只供娛樂。推薦按網上評價及官方描述的口味標籤計算；價錢及庫存以官方網店為準。",
       tags: { umami: "旨味", sweet: "甘甜", mellow: "圓潤順滑", rich: "濃郁醇厚", light: "清淡", fresh: "清新", creamy: "綿滑", nutty: "堅果香", roasted: "焙香",
         grassy: "青草香", floral: "花香", cocoa: "可可", seaweed: "海苔香", lingering: "餘韻悠長", caramel: "焦糖", fruity: "果香", tart: "微酸", aromatic: "香氣足", bitter_low: "苦味輕" },
       uses: { latte: "抹茶拿鐵", usucha: "薄茶", koicha: "濃茶", cold: "冰飲", cooking: "烘焙" },
@@ -201,7 +201,7 @@
       in_stock: "In stock", sold_out: "Sold out", restocked: "Restocked today",
       why_like: "Like the {n} you loved", why_taste: "Matches your \"{n}\" taste", why_use: "Good for {u}", why_price: "≈ {p} per 30g", why_budget: "Within budget", why_pack: "{s} - right amount for you", why_caf: "Low caffeine - fine for evenings",
       none: "No in-stock matcha fits yet - try a higher budget.",
-      note: "The personality is just for fun. Picks use taste tags from online reviews and the shops' own descriptions; always check price and stock on the official shop.",
+      note: "Quiz answers are recorded anonymously (no personal details) to improve the picks. The personality is just for fun. Picks use taste tags from online reviews and the shops' own descriptions; always check price and stock on the official shop.",
       tags: { umami: "umami", sweet: "sweet", mellow: "smooth", rich: "rich", light: "light", fresh: "fresh", creamy: "creamy", nutty: "nutty", roasted: "roasty",
         grassy: "grassy", floral: "floral", cocoa: "cocoa", seaweed: "seaweed", lingering: "long finish", caramel: "caramel", fruity: "fruity", tart: "tart", aromatic: "fragrant", bitter_low: "low bitterness" },
       uses: { latte: "lattes", usucha: "usucha", koicha: "koicha", cold: "iced drinks", cooking: "baking" },
@@ -542,7 +542,23 @@
   }
   addEventListener("pagehide", saveProgress);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") saveProgress(); });
-  function go(name) { at = name; saveProgress(); render(); window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
+  // Anonymous quiz statistics: when someone finishes the quiz, one row (answers + result, nothing that identifies
+  // them) goes to the site owner's private Google Sheet via the same Apps Script as the feedback form.
+  // Skipped when the browser asks not to be tracked. Opening a shared result link or reloading doesn't count again.
+  function logQuiz() {
+    try {
+      const url = (window.MATCHA_CONFIG || {}).feedbackUrl;
+      if (!url || navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true) return;
+      const me = profile(), picks = pickSet(rank(false), 0);
+      const count = (v) => Object.values(A.tasted).filter((x) => x === v).length;
+      const body = JSON.stringify({ kind: "quiz", v: "20261209", lang, device: matchMedia("(pointer: coarse)").matches ? "phone" : "computer", steps: SCREENS().length - 2,
+        a: { level: A.level, freq: A.freq, use1: A.use1, use2: A.use2, milk: A.milk, sweet: A.sweet, x: +A.x.toFixed(2), y: +A.y.toFixed(2), moved: A.moved,
+          time: A.time, wk: A.wk, budget: A.budget ? Math.round(A.budget / (RATES[cur] || 1)) : 0, loved: count("love"), ok: count("ok"), no: count("no") },
+        r: { character: character(), type: me.type, tags: me.tags.join(" "), intensity: intensity(), month: monthlyG(), picks: picks.map((x) => x.p.en) } });
+      fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body, keepalive: true }).catch(() => {});
+    } catch { /* statistics must never break the quiz */ }
+  }
+  function go(name) { if (name === "result" && at !== "result") setTimeout(logQuiz, 0); at = name; saveProgress(); render(); window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
   function step(d) { const s = SCREENS(); go(s[clamp(s.indexOf(at) + d, 0, s.length - 1)]); }
 
   // little pictures on the answer cards: the owner's characters (milk answers keep simple emoji)

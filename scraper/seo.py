@@ -161,7 +161,7 @@ th,td{{text-align:left;padding:6px 8px;border-bottom:1px solid #dfe5d6;vertical-
 </style>
 </head>
 <body><main>
-<p class="meta"><a href="./">Matcha Watch 抹茶庫存追蹤</a> › 庫存一覽 Stock list</p>
+<p class="meta"><a href="./">Matcha Watch 日本抹茶圖鑑・即時庫存</a> › 庫存一覽 Stock list</p>
 <h1>日本抹茶庫存及補貨一覽<br><small>Japanese matcha stock list</small></h1>
 <p>{esc(desc)}</p>
 <p class="meta">最後更新 Last updated：{esc(updated)}。每 15–30 分鐘自動更新 Updated automatically every 15–30 minutes.</p>
@@ -215,7 +215,7 @@ Unofficial fan project, not affiliated with or endorsed by any shop listed. Alwa
 
 
 def noscript_summary(shops, restocks, updated):
-    parts = [f'<noscript><section class="seo-summary"><h1>Matcha Watch 抹茶庫存追蹤</h1>'
+    parts = [f'<noscript><section class="seo-summary"><h1>Matcha Watch 日本抹茶圖鑑・即時庫存</h1>'
              f"<p>日本抹茶即時庫存、補貨、新品及優惠通知。Live stock, restock, new-release and discount alerts for "
              f"{len(shops)} Japanese matcha shops. 最後更新 Last updated: {esc(updated)}.</p>"
              f'<p><a href="stock.html">完整庫存一覽 Full stock list</a></p>']
@@ -233,7 +233,7 @@ def noscript_summary(shops, restocks, updated):
 
 
 def llms_txt(shops, updated):
-    lines = ["# Matcha Watch 抹茶庫存追蹤", "",
+    lines = ["# Matcha Watch 日本抹茶圖鑑・即時庫存", "",
              "> Unofficial, free tracker of stock, restocks, new releases and discounts at popular Japanese matcha shops. "
              "Checked automatically (Marukyu Koyamaen about every 15 minutes, other shops every 30). "
              "Not affiliated with any shop; always confirm on the official shop before buying.", "",

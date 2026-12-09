@@ -11,6 +11,12 @@
  *       Execute as: Me      Who has access: Anyone
  *     Click Deploy, allow the permissions it asks for (it's your own script), and copy the "Web app URL".
  *  4. Put that URL in site/config.js as feedbackUrl.
+ *
+ * Updating this script later (keeps the same URL): paste the new version, Save, then
+ *   Deploy -> Manage deployments -> pencil (Edit) -> Version: "New version" -> Deploy.
+ *
+ * Also receives anonymous personality-quiz results (kind = "quiz"). They go to a separate tab, "Quiz results",
+ * with no email. No names, emails or anything that identifies a person is sent - only the answers and the result.
  */
 
 const FOLDER_NAME = "Matcha Watch feedback images";
@@ -19,10 +25,18 @@ const MAX_PER_HOUR = 60;        // simple flood protection
 const MAX_IMAGES = 3;
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
 
+const QUIZ_SHEET = "Quiz results";
+const QUIZ_MAX_PER_HOUR = 600;
+const QUIZ_COLS = ["Time", "Language", "Device", "Level", "How often", "Main drink", "Also drinks", "Milk", "Sweetness",
+  "Taste x (light-rich)", "Taste y (sweet-bold)", "Taste moved", "When", "Weekend", "Budget (JPY per 30g)",
+  "Tried: loved", "Tried: okay", "Tried: not for me", "Character", "Type label", "Hashtags", "Intensity %", "Monthly g",
+  "Pick 1", "Pick 2", "Pick 3", "Questions answered", "Version"];
+
 function doPost(e) {
   try {
     const d = JSON.parse((e && e.postData && e.postData.contents) || "{}");
     if (d.hp) return reply("ok");                                   // honeypot field filled in -> a bot
+    if (d.kind === "quiz") return saveQuiz(d);
     const cache = CacheService.getScriptCache();
     const n = Number(cache.get("n") || 0);
     if (n >= MAX_PER_HOUR) return reply("busy");
@@ -59,6 +73,25 @@ function doPost(e) {
   } catch (err) {
     return reply("error");
   }
+}
+
+// One anonymous quiz result per row in the "Quiz results" tab (created on first use)
+function saveQuiz(d) {
+  const cache = CacheService.getScriptCache();
+  const n = Number(cache.get("q") || 0);
+  if (n >= QUIZ_MAX_PER_HOUR) return reply("busy");
+  cache.put("q", String(n + 1), 3600);
+  const book = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = book.getSheetByName(QUIZ_SHEET) || book.insertSheet(QUIZ_SHEET);
+  if (sheet.getLastRow() === 0) { sheet.appendRow(QUIZ_COLS); sheet.setFrozenRows(1); }
+  const a = d.a || {}, r = d.r || {};
+  const num = (v) => (typeof v === "number" && isFinite(v) ? v : "");
+  const picks = Array.isArray(r.picks) ? r.picks.slice(0, 3) : [];
+  sheet.appendRow([new Date(), safe(d.lang, 5), safe(d.device, 10), safe(a.level, 12), safe(a.freq, 12), safe(a.use1, 12), safe(a.use2, 12),
+    safe(a.milk, 12), safe(a.sweet, 12), num(a.x), num(a.y), a.moved ? "yes" : "no", safe(a.time, 12), safe(a.wk, 12), num(a.budget),
+    num(a.loved), num(a.ok), num(a.no), safe(r.character, 20), safe(r.type, 40), safe(r.tags, 120), num(r.intensity), num(r.month),
+    safe(picks[0], 120), safe(picks[1], 120), safe(picks[2], 120), num(d.steps), safe(d.v, 20)]);
+  return reply("ok");
 }
 
 // Stop text from being read as a spreadsheet formula (e.g. starting with "=")
