@@ -172,7 +172,7 @@ html, body { overflow-x: clip; }
 /* ---------------------------------------------------------------- headings + tiles */
 .intro { margin: 0 0 16px; }
 .intro-k { margin: 0 0 8px; font: 600 12px/1 var(--font-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--matcha-700); }
-.intro-h { margin: 0; font: 400 clamp(30px, 4vw, 44px)/1.08 var(--font-sans); letter-spacing: -.03em; color: var(--ink); }
+.intro-h { color: var(--ink); }
 .intro-p { margin: 10px 0 0; max-width: 40em; font-size: 15px; line-height: 1.55; color: var(--ink-muted); }
 /* quiz banner: top of the page, under the header */
 .quiz-band { margin: 0 0 22px; }
@@ -185,18 +185,18 @@ html, body { overflow-x: clip; }
 .iq-txt { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .iq-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .iq-tags i { font: 600 12px/1 var(--font-sans); font-style: normal; letter-spacing: .04em; padding: 6px 9px; border-radius: 4px; background: #e4edd5; color: #2f4a22; }
-.iq-txt b { font: 700 20px/1.25 var(--font-sans); letter-spacing: -.01em; }
+.iq-txt b { font: 700 26px/1.2 var(--font-sans); letter-spacing: -.015em; }
 .iq-txt small { font-size: 13.5px; line-height: 1.5; color: #33402a; }
 .iq-go { display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px; border-radius: 6px; background: #2f4a22; color: #fffdf5; white-space: nowrap;
   font: 600 13px/1 var(--font-sans); letter-spacing: .06em; box-shadow: 0 3px 0 #1f2a17; }
 .iq-go i { font-style: normal; }
 @media (max-width: 760px) {
   /* phones: compact banner; the intro text is left out so the live restock tiles stay near the top */
-  .quiz-band { margin: 0 0 14px; }
-  .intro { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .intro-quiz { grid-template-columns: 86px minmax(0, 1fr); gap: 10px; padding: 8px 10px 8px 8px; }
-  .intro-quiz img { width: 86px; height: 70px; grid-row: span 2; }
-  .iq-txt b { font-size: 16px; } .iq-txt small { font-size: 12.5px; }
+  .quiz-band { margin: 0 0 18px; }
+  .intro { margin: 0; }
+  .intro-quiz { grid-template-columns: 124px minmax(0, 1fr); gap: 10px 12px; padding: 18px 14px 18px 12px; }
+  .intro-quiz img { width: 124px; height: 100px; grid-row: span 2; }
+  .iq-txt b { font-size: 20px; } .iq-txt small { font-size: 12.5px; }
   .iq-tags i { font-size: 10.5px; padding: 4px 6px; }
   .iq-go { justify-self: start; padding: 8px 12px; font-size: 12px; }
 }
@@ -606,8 +606,9 @@ html { scrollbar-color: var(--line-strong) transparent; }
   .home { flex: 1; }
   .srch-wrap { order: 5; flex-basis: 100%; justify-content: stretch; }
   .srch { width: 100%; }
-  .layout { flex-direction: column; padding: 16px 16px 32px; gap: 20px; }
-  .main { width: 100%; }
+  .layout { flex-direction: column; align-items: stretch; padding: 28px 16px 32px; gap: 20px; }
+  .main { width: 100%; display: contents; }
+  .main > .intro, .main > .quiz-band { order: -1; }
   .rail { position: static; max-height: none; overflow: visible; flex: none; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px; padding: 0; margin: 0; }
   .rail-head, .shop.all { grid-column: 1 / -1; }
@@ -688,7 +689,7 @@ html { scrollbar-color: var(--line-strong) transparent; }
 @media (max-width: 480px) {
   .wm { display: none; }
   .hcta { padding: 10px 12px; }
-  .layout { padding: 14px 12px 28px; }
+  .layout { padding: 26px 12px 28px; }
   .hdr { padding: 10px 12px; }
   .foot { padding: 8px 12px 36px; }
   .h2 { font-size: 25px; }
