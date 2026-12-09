@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T06:56:04+00:00",
+ "updated": "2026-12-09T07:12:58+00:00",
  "brands": [
   {
    "id": "marukyu",
@@ -19,9 +19,9 @@
    "sold_out": 115,
    "unknown": 0,
    "on_sale": 0,
-   "last_check": "2026-12-09T06:56:04+00:00",
+   "last_check": "2026-12-09T07:12:58+00:00",
    "last_ok": "2026-12-09T06:56:04+00:00",
-   "error": null,
+   "error": "RuntimeError: Marukyu session expired - automatic login failed (password rejected)",
    "last_full": "2026-12-09T06:56:04+00:00",
    "ship": {
     "HK": true,
