@@ -699,6 +699,24 @@ def full_due(st, now):
         return True
 
 
+def apply_shop_notes(items):
+    """Fill in hand-read taste tags (scraper/shop_notes.json) for items whose page gave no tags of their own."""
+    try:
+        notes = json.loads((ROOT / "scraper" / "shop_notes.json").read_text(encoding="utf-8"))["notes"]
+    except Exception as e:  # a broken notes file must never stop the stock check
+        print("shop notes skipped:", e)
+        return
+    for it in items:
+        t = it.get("taste") or {}
+        if t.get("tags"):
+            continue
+        name = (it.get("product") or "").lower()
+        for n in notes:
+            if n["brand"] == it.get("brand") and n["match"].lower() in name:
+                it["taste"] = {"tags": list(n["tags"]), "use": list(t.get("use") or n.get("use") or [])}
+                break
+
+
 def main(only=None):
     ts = now_iso()
     now = datetime.now(timezone.utc)
@@ -796,6 +814,7 @@ def main(only=None):
 
     week_ago = (datetime.now(timezone.utc) - timedelta(days=7)).isoformat()
     events_log = [e for e in new_events + events_log if (e.get("ts") or "") >= week_ago][:MAX_EVENTS]
+    apply_shop_notes(items.values())
     save("items.json", {"updated": ts, "items": sorted(items.values(), key=lambda i: (i["brand"], i["product"]))})
     save("events.json", {"updated": ts, "events": events_log})
     save("brands.json", {"updated": ts, "brands": brands_out})

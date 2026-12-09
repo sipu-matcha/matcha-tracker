@@ -1273,5 +1273,5 @@
   load().then(() => { if (!fromHash()) restoreProgress(); render(); })
     .catch(() => { app.innerHTML = `<div class="q"><section class="qcard"><p class="hint">${esc(T("load_fail"))}</p></section></div>`; });
   // test hook: ?mwtest exposes internals for automated checks
-  if (/[?&]mwtest\b/.test(location.search)) window.__mq = { A, character, rank, go, PRODUCTS: () => PRODUCTS, ORDER };
+  if (/[?&]mwtest\b/.test(location.search)) window.__mq = { A, character, rank, pickSet, go, PRODUCTS: () => PRODUCTS, ORDER };
 })();

@@ -1,0 +1,34 @@
+{
+ "note": "Taste tags read by hand from each shop's own product description, for matcha whose page the automatic tagger can't read (text in a chart, a script-loaded tab, or a long page). Only used when the item has no taste tags of its own. Matched by brand + a substring of the product name; first match wins, so put more specific names first. Products whose shop gives no taste description are left out on purpose, and so are pages that only repeat the shop's general wording used for every matcha.",
+ "notes": [
+  {"brand": "tokichi", "match": "初の昔", "tags": ["umami", "mellow", "lingering", "bitter_low"], "use": ["koicha"]},
+  {"brand": "tokichi", "match": "塵外の昔", "tags": ["umami", "rich", "lingering", "bitter_low"], "use": ["koicha"]},
+  {"brand": "tokichi", "match": "成光の昔", "tags": ["umami", "light", "fresh", "bitter"], "use": ["usucha", "koicha"]},
+  {"brand": "tokichi", "match": "朝霧の昔", "tags": ["umami", "light", "fresh", "aromatic", "bitter_low"], "use": ["usucha", "koicha"]},
+  {"brand": "tokichi", "match": "藤の白", "tags": ["light", "fresh", "bitter"], "use": ["usucha", "latte", "cooking"]},
+
+  {"brand": "giontsujiri", "match": "迎春用御濃茶", "tags": ["sweet", "umami", "rich", "aromatic"], "use": ["koicha"]},
+  {"brand": "giontsujiri", "match": "迎春用御薄茶", "tags": ["sweet", "light", "fresh", "aromatic"], "use": ["usucha"]},
+  {"brand": "giontsujiri", "match": "迎春用抹茶セット", "tags": ["sweet", "umami", "aromatic"], "use": ["koicha", "usucha"]},
+
+  {"brand": "ippodo", "match": "To-Go Packets", "tags": ["mellow"], "use": ["usucha", "daily"]},
+  {"brand": "fukujuen", "match": "静友の白", "tags": ["mellow"], "use": ["usucha"]},
+
+  {"brand": "morihan", "match": "手摘み抹茶", "tags": ["umami", "rich", "aromatic"], "use": []},
+  {"brand": "morihan", "match": "朝露", "tags": ["rich", "sweet", "aromatic", "lingering"], "use": []},
+  {"brand": "morihan", "match": "駒影", "tags": ["sweet", "fresh", "light", "mellow"], "use": []},
+
+  {"brand": "ochamura", "match": "さえあかりNR", "tags": ["roasted", "nutty", "sweet", "rich"], "use": ["latte"]},
+  {"brand": "ochamura", "match": "さえみどりNR", "tags": ["roasted", "nutty", "umami", "rich", "bitter_low"], "use": ["latte"]},
+  {"brand": "ochamura", "match": "奥翠A", "tags": ["mellow", "umami", "sweet", "rich", "bitter_low"], "use": ["usucha", "latte"]},
+  {"brand": "ochamura", "match": "露光A", "tags": ["floral", "sweet", "fresh", "light", "bitter_low"], "use": ["latte"]},
+  {"brand": "ochamura", "match": "八女抹茶　さえあかり　", "tags": ["sweet", "mellow", "floral", "umami", "bitter_low"], "use": ["usucha", "latte"]},
+  {"brand": "ochamura", "match": "八女抹茶　奥翠　", "tags": ["sweet", "light", "mellow", "bitter_low"], "use": ["usucha"]},
+  {"brand": "ochamura", "match": "八女抹茶　焙香", "tags": ["roasted", "nutty", "rich", "umami"], "use": ["koicha", "usucha"]},
+  {"brand": "ochamura", "match": "翠宝", "tags": ["mellow", "light", "aromatic"], "use": ["usucha"]},
+  {"brand": "ochamura", "match": "きらり", "tags": ["umami", "rich", "sweet", "fresh"], "use": ["latte"]},
+  {"brand": "ochamura", "match": "八女抹茶HM", "tags": ["light", "mellow"], "use": []},
+  {"brand": "ochamura", "match": "Ｔａｓｔｙ", "tags": ["light", "mellow"], "use": []},
+  {"brand": "ochamura", "match": "八女抹茶　1kg", "tags": ["aromatic"], "use": ["usucha", "cooking"]}
+ ]
+}
