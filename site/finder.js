@@ -37,6 +37,30 @@
     zh: {
       loading: "載入中…", load_fail: "暫時未能載入資料，請稍後再試。", next: "下一步", back: "返回", skip: "略過", see: "查看結果",
       tip_h: "怎樣標記", tip1: "點一下", tip2: "兩下", tip3: "三下", tip_f: "再點一下取消", st: { love: "喜歡", ok: "一般", no: "不合", none: "未試" },
+      me: {
+        when: { morning: "晨間", afternoon: "午後", work: "專注", night: "深夜", weekend: "週末" },
+        style: { latte: "拿鐵", usucha: "薄茶", koicha: "濃茶", cold: "冰抹茶", cooking: "甜點" },
+        type: "{w}{s}派",
+        drink: { latte: "抹茶拿鐵", usucha: "一碗薄茶", koicha: "濃茶", cold: "冰抹茶", cooking: "抹茶甜點" },
+        milk: { dairy: "配鮮奶", oat: "配燕麥奶", soy: "配豆奶", other: "" },
+        freq: { occ: "偶爾想起才來一杯", weekly: "每週兩三杯，是生活裡的小確幸", daily: "每天一杯，已經是日常的一部分", multi: "一天不只一杯，抹茶就是你的燃料" },
+        time: { morning: "最常在起床後喝，用它開啟一天", afternoon: "下午茶時間最需要它", work: "工作或讀書時靠它保持專注", night: "晚上喝來放鬆，是一天的獎勵", weekend: "留到週末才慢慢享受" },
+        sweet: { none: "不加糖，要喝出茶本身的味道", little: "微甜就剛好", very: "越甜越快樂" },
+        wk: { cafe: "理想的週末是到處探索咖啡店", home: "理想的週末是在家慢慢點一碗茶", bake: "理想的週末是在廚房做甜點", outdoor: "理想的週末是拿著冰飲出門走走", stay: "理想的週末是在家追劇配甜品" },
+        taste: "口味偏{t}",
+        new: "剛開始認識抹茶，正是慢慢找到心頭好的時候。",
+        loved: "你喜歡的「{n}」也透露了你的口味。",
+        tags: {
+          use: { latte: "#拿鐵控", usucha: "#刷刷刷", koicha: "#越濃越好", cold: "#加冰才是正義", cooking: "#抹茶甜點控" },
+          freq: { occ: "#想起才喝", weekly: "#每週小確幸", daily: "#一日一杯", multi: "#一天不只一杯" },
+          sweet: { none: "#無糖主義", little: "#微甜剛好", very: "#甜度不能少" },
+          time: { morning: "#一日之計在於茶", afternoon: "#下午茶時間", work: "#工作燃料", night: "#夜貓子", weekend: "#週末限定" },
+          wk: { cafe: "#咖啡店巡禮", home: "#在家點茶", bake: "#廚房實驗室", outdoor: "#手上一杯冰", stay: "#宅家療癒" },
+          taste: { sweet_light: "#清甜系", sweet_rich: "#甘甜濃郁", bold_light: "#甘苦清爽", bold_rich: "#濃厚焙香", mid: "#均衡派" },
+          milk: { oat: "#燕麥奶派", soy: "#豆奶派", dairy: "#鮮奶派" },
+          new: "#抹茶新手",
+        },
+      },
       for_you: "FOR YOU", match: "配對 {p}%", more: "詳細資料", less: "收起",
       t_flavour: "風味", t_aroma: "香氣", t_bitter: "苦澀味", t_use: "適合", t_reviews: "網上評價", t_sizes: "規格及庫存",
       notes_from_rv: "{a}來自網上評價", notes_from_off: "{a}來自官方", chip_in: "有貨", chip_out: "售罄", chip_unk: "不明", bitter_low: "低",
@@ -95,6 +119,30 @@
     en: {
       loading: "Loading…", load_fail: "Couldn't load the data right now. Please try again later.", next: "Next", back: "Back", skip: "Skip", see: "View results",
       tip_h: "How to mark", tip1: "Tap once", tip2: "Twice", tip3: "Three times", tip_f: "Tap again to clear", st: { love: "Loved", ok: "Okay", no: "Not for me", none: "Not tried" },
+      me: {
+        when: { morning: "Morning", afternoon: "Afternoon", work: "Focus-time", night: "Late-night", weekend: "Weekend" },
+        style: { latte: "latte", usucha: "usucha", koicha: "koicha", cold: "iced matcha", cooking: "matcha dessert" },
+        type: "{w} {s} lover",
+        drink: { latte: "a matcha latte", usucha: "a bowl of usucha", koicha: "koicha", cold: "iced matcha", cooking: "matcha in desserts and bakes" },
+        milk: { dairy: " with dairy milk", oat: " with oat milk", soy: " with soy milk", other: "" },
+        freq: { occ: "now and then, when you feel like it", weekly: "two or three times a week, as a small treat", daily: "once a day, as part of your routine", multi: "more than once a day; it's your fuel" },
+        time: { morning: "It's how you start the day", afternoon: "Tea-break time is when you need it most", work: "It keeps you focused while you work or study", night: "In the evening it's your reward and wind-down", weekend: "You save it for slow weekends" },
+        sweet: { none: "unsweetened, to taste the tea itself", little: "just a little sweet", very: "the sweeter the better" },
+        wk: { cafe: "Your ideal weekend: café hopping", home: "Your ideal weekend: whisking a bowl at home", bake: "Your ideal weekend: baking something", outdoor: "Your ideal weekend: out and about with an iced drink", stay: "Your ideal weekend: shows at home with something sweet" },
+        taste: "Taste-wise you lean {t}",
+        new: "You're just getting to know matcha - the fun part is finding your favourite.",
+        loved: "Loving {n} says a lot about your taste too.",
+        tags: {
+          use: { latte: "#LatteLover", usucha: "#WhiskWhiskWhisk", koicha: "#StrongerIsBetter", cold: "#IceIsRight", cooking: "#MatchaDessertFan" },
+          freq: { occ: "#WhenIFeelLikeIt", weekly: "#WeeklyTreat", daily: "#OneADay", multi: "#MoreThanOneCup" },
+          sweet: { none: "#NoSugar", little: "#JustABitSweet", very: "#SweetTooth" },
+          time: { morning: "#TeaFirstThing", afternoon: "#TeaBreak", work: "#FocusFuel", night: "#NightOwl", weekend: "#WeekendOnly" },
+          wk: { cafe: "#CafeHopper", home: "#HomeWhisker", bake: "#KitchenLab", outdoor: "#IcedOnTheGo", stay: "#CosyNightIn" },
+          taste: { sweet_light: "#LightAndSweet", sweet_rich: "#RichAndSweet", bold_light: "#CrispAndBitter", bold_rich: "#DeepAndRoasty", mid: "#Balanced" },
+          milk: { oat: "#OatMilk", soy: "#SoyMilk", dairy: "#DairyMilk" },
+          new: "#MatchaNewbie",
+        },
+      },
       for_you: "FOR YOU", match: "{p}% match", more: "Details", less: "Hide",
       t_flavour: "Flavour", t_aroma: "Aroma", t_bitter: "Bitterness", t_use: "Good for", t_reviews: "Reviews online", t_sizes: "Sizes & stock",
       notes_from_rv: "{a} from online reviews", notes_from_off: "{a} from the shop", chip_in: "In", chip_out: "Sold out", chip_unk: "Unknown", bitter_low: "low",
@@ -605,8 +653,46 @@
   const BARS = [2, 1, 3, 1, 2, 4, 1, 2, 2, 1, 3, 1, 4, 2, 1, 2, 3, 1, 2, 1, 4, 1, 2, 3, 1, 2, 4, 1];
   let view = "receipt";
 
+  // The type label, hashtags and personality paragraph come from the person's own answers (not a fixed text per
+  // character): label = when they drink it + how they drink it; hashtags = their main drink plus their two most
+  // telling other answers; paragraph = one line per answer.
+  function profile() {
+    const M = I18N[lang].me, zh = lang === "zh";
+    const type = A.time && A.use1 ? M.type.replace("{w}", M.when[A.time]).replace("{s}", M.style[A.use1]) : "";
+    // how telling each answer is (common, middle-of-the-road answers say less about someone)
+    const TELL = {
+      time: { morning: 2, afternoon: 1.5, work: 2.5, night: 3, weekend: 2 },
+      wk: { cafe: 2.5, home: 2, bake: 2.5, outdoor: 2.5, stay: 2.5 },
+      sweet: { none: 2.5, little: 0.8, very: 2.5 },
+      freq: { occ: 2, weekly: 1, daily: 1.8, multi: 3 },
+      milk: { oat: 2.2, soy: 2.2, dairy: 0.6 },
+    };
+    const cand = [];
+    for (const q of ["time", "wk", "sweet", "freq"]) if (A[q] && M.tags[q][A[q]]) cand.push([TELL[q][A[q]] || 1, M.tags[q][A[q]]]);
+    const tk = tasteKey();
+    if (A.moved) cand.push([tk === "mid" ? 1 : 2.4, M.tags.taste[tk]]);
+    if (A.milk && M.tags.milk[A.milk] && ["latte", "cold"].includes(A.use1)) cand.push([TELL.milk[A.milk] || 1, M.tags.milk[A.milk]]);
+    if (A.level === "new") cand.push([2.6, M.tags.new]);
+    cand.sort((a, b) => b[0] - a[0]);
+    const tags = [A.use1 && M.tags.use[A.use1], ...cand.map((c) => c[1])].filter(Boolean).filter((t, i, a) => a.indexOf(t) === i).slice(0, 3);
+    // paragraph
+    const end = zh ? "。" : ". ";
+    const parts = [];
+    if (A.use1 && A.freq) parts.push(zh ? `你最常喝${M.drink[A.use1]}${A.milk && ["latte", "cold"].includes(A.use1) ? M.milk[A.milk] : ""}，${M.freq[A.freq]}`
+      : `You mostly drink ${M.drink[A.use1]}${A.milk && ["latte", "cold"].includes(A.use1) ? M.milk[A.milk] : ""}, ${M.freq[A.freq]}`);
+    if (A.time) parts.push(M.time[A.time]);
+    if (A.sweet) parts.push(M.taste.replace("{t}", zh ? T("read." + tk) : T("read." + tk).toLowerCase()) + (zh ? "，" : ", and take it ") + M.sweet[A.sweet]);
+    if (A.wk) parts.push(M.wk[A.wk]);
+    let desc = parts.map((x) => x + end).join("").trim();
+    const loved = PRODUCTS.filter((p) => A.tasted[p.key] === "love");
+    if (loved.length) desc += (zh ? "" : " ") + M.loved.replace("{n}", pname(loved[0]));
+    if (A.level === "new") desc += (zh ? "" : " ") + M.new;
+    return { type, tags, desc };
+  }
+
   function renderResult() {
-    const cid = character(), C = CHARS[cid], ct = T("chars." + cid);
+    shot = null;
+    const cid = character(), C = CHARS[cid], ct = T("chars." + cid), me = profile();
     const inStock = rank(false), all = rank(true);
     const picks = pickSet(inStock, A.shown);
     const ideal = all[0] && !all[0].p.inStock ? all[0] : null;
@@ -639,7 +725,7 @@
       <article class="receipt">
         <header class="receipt-header"><p class="wordmark">MATCHA WATCH</p><p class="receipt-kicker">PERSONALITY RECEIPT</p><div class="receipt-rule"></div></header>
         <section class="result-hero"><div class="hero-copy"><p class="eyebrow">${esc(T("you_are"))}</p><h1 class="${[...ct.name].length > 3 || lang === "en" ? "long" : ""}">${esc(ct.name)}</h1>
-          <p class="personality-name"><span class="type-pill"><span class="tp-dot" aria-hidden="true"></span>${esc(ct.type)}</span></p><ul class="result-tags">${ct.tags.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+          <p class="personality-name"><span class="type-pill"><span class="tp-dot" aria-hidden="true"></span>${esc(me.type || ct.type)}</span></p><ul class="result-tags">${(me.tags.length ? me.tags : ct.tags).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
           ${sticker(cid, "hero-sticker")}</section>
         <div class="receipt-rule"></div>
         <div class="flavour-and-metrics"><section class="taste-radar"><h2>${esc(T("radar"))}</h2>${radarSVG()}</section>
@@ -648,7 +734,7 @@
             <div><dt>${esc(T("month"))}</dt><dd class="metric-grams">${lang === "zh" ? "約 " : "≈ "}${g}<span>g</span></dd></div>
             <div><dt>${esc(T("lucky"))}</dt><dd class="metric-teaware">${esc(ct.lucky)}</dd></div></dl></div>
         <div class="receipt-rule"></div>
-        <section class="personality-note"><h2>${esc(T("persona"))}</h2><p>${esc(ct.desc)}</p></section>
+        <section class="personality-note"><h2>${esc(T("persona"))}</h2><p>${esc(me.desc || ct.desc)}</p></section>
         ${tea}
         <section class="tea-friends"><h2>${esc(T("buddies"))}</h2><div class="friends-row">
           ${C.buddies.map((b) => `<figure>${sticker(b)}<figcaption><span class="pill r-pill">${esc(T("chars." + b).name)}</span></figcaption></figure>`).join("")}</div></section>
@@ -733,6 +819,8 @@
         ${watchLink()}
         <p class="note">${esc(T("note"))}</p></section>
       <p class="materials-credit"><a href="receipt/credits.html">${esc(T("credits"))}</a></p></div>`;
+    // phones: get the receipt picture ready now (after the page has settled), so "save" can open the share sheet at once
+    if (isPhone()) setTimeout(() => { if (at === "result" && !shot && $("#poster")) prepareShot(); }, 1200);
   }
 
   // link to the main site's watchlist tab (shows each watched tin with its photo and shop link)
@@ -766,29 +854,35 @@
     return out.join("\n");
   }
   // Saving the receipt as a picture, on computers and phones:
-  // 1) draw the receipt into a PNG (Safari often leaves pictures out of the first drawing, so it is drawn twice);
-  // 2) computers: download it straight away;
-  //    phones: show the finished picture in a sheet - long-press it to save (works on every phone), or tap
-  //    "save / share", which opens the phone's share sheet (iPhone: Save Image; Android: Save to gallery / Drive).
-  //    The share sheet needs its own tap, because phones refuse it a few seconds after the first tap.
+  // - the picture is drawn from an off-screen copy of the receipt (so the page doesn't jump), twice on Safari
+  //   (it often leaves pictures out of the first drawing), at 2x on phones (within phone picture-size limits);
+  // - phones: the picture is prepared in the background as soon as the result shows, so tapping the button can open
+  //   the phone's own share sheet straight away (iPhone: "Save Image"; Android: save to gallery / Drive). Phones only
+  //   allow that sheet right after a tap, which is why it must be ready beforehand. If it isn't, a fallback sheet
+  //   shows the picture (press and hold to save);
+  // - computers: the PNG downloads.
   const isPhone = () => matchMedia("(pointer: coarse)").matches;
   const isSafari = () => /Safari/.test(navigator.userAgent) && !/Chrome|CriOS|FxiOS|EdgiOS|Android/.test(navigator.userAgent);
   async function renderPoster() {
-    const el = $("#poster");
-    if (!el || !window.htmlToImage) throw new Error("not ready");
-    // shop photos can't be copied into an image directly (no cross-site permission), so for saving only,
-    // load the tin photo through the public image relay wsrv.nl, which allows it; restored afterwards
-    const tin = el.querySelector(".p-tin"), orig = tin && tin.getAttribute("src");
-    if (tin && /^https?:\/\//.test(orig)) {
-      tin.crossOrigin = "anonymous";
-      tin.src = "https://wsrv.nl/?url=" + encodeURIComponent(orig.replace(/^https?:\/\//, "")) + "&w=240&h=240&fit=contain&bg=white&output=png";
-      await Promise.race([tin.decode().catch(() => {}), new Promise((r) => setTimeout(r, 4000))]);
-    }
+    const src = $("#poster");
+    if (!src || !window.htmlToImage) throw new Error("not ready");
+    const host = document.createElement("div");
+    host.setAttribute("aria-hidden", "true");
+    host.style.cssText = "position:fixed;left:-12000px;top:0;pointer-events:none;";
+    const el = src.cloneNode(true);
+    el.removeAttribute("id");
     el.classList.add("shooting");
+    host.appendChild(el); document.body.appendChild(host);
     try {
+      // shop photos can't be copied into an image directly (no cross-site permission): use the public image relay wsrv.nl
+      const tin = el.querySelector(".p-tin"), orig = tin && tin.getAttribute("src");
+      if (tin && /^https?:\/\//.test(orig)) {
+        tin.crossOrigin = "anonymous";
+        tin.src = "https://wsrv.nl/?url=" + encodeURIComponent(orig.replace(/^https?:\/\//, "")) + "&w=240&h=240&fit=contain&bg=white&output=png";
+      }
+      await Promise.race([Promise.all([...el.querySelectorAll("img")].map((im) => im.decode().catch(() => {}))), new Promise((r) => setTimeout(r, 5000))]);
       let fonts = "";
       try { fonts = await fontEmbedCSS(el); } catch { /* falls back to the default font */ }
-      // phones: 2x is plenty and stays inside the phone browsers' picture-size limits
       const ratio = isPhone() ? 2 : 3;
       const base = fonts ? { pixelRatio: ratio, fontEmbedCSS: fonts } : { pixelRatio: ratio };
       const noTin = { filter: (n) => !(n.classList && n.classList.contains("p-tin")) };
@@ -801,40 +895,58 @@
         try { return await draw({ ...base, ...noTin }); }
         catch { return await draw({ pixelRatio: ratio, skipFonts: true, ...noTin }); }
       }
-    } finally { el.classList.remove("shooting"); if (tin && orig) { tin.removeAttribute("crossorigin"); tin.src = orig; } }
+    } finally { host.remove(); }
   }
+  // the prepared picture for the receipt on screen: { promise, url, blob, file } (cleared whenever the result is redrawn)
+  let shot = null;
+  function prepareShot() {
+    const name = `matcha-type-${character()}.png`;
+    const s = { name };
+    s.promise = renderPoster().then(async (url) => {
+      s.url = url; s.blob = await (await fetch(url)).blob(); s.file = new File([s.blob], name, { type: "image/png" });
+      return s;
+    });
+    s.promise.catch(() => { if (shot === s) shot = null; });
+    shot = s;
+    return s;
+  }
+  const canShareFile = (f) => !!(f && navigator.canShare && navigator.canShare({ files: [f] }));
   function downloadURL(url, name) {
     const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
   }
-  async function saveImage() {
-    toast(T("saving"));
-    let url;
-    try { url = await renderPoster(); } catch { return toast(T("save_fail")); }
-    const name = `matcha-type-${character()}.png`;
-    if (!isPhone()) { downloadURL(url, name); return toast(T("saved")); }
-    const blob = await (await fetch(url)).blob();
-    const file = new File([blob], name, { type: "image/png" });
-    const canShare = !!(navigator.canShare && navigator.canShare({ files: [file] }));
+  function saveImage() {   // runs inside the tap, so a ready picture can open the share sheet immediately
+    if (isPhone() && shot?.file && canShareFile(shot.file)) {
+      navigator.share({ files: [shot.file], title: T("foot") }).catch((err) => { if (err && err.name !== "AbortError") saveSheet(shot); });
+      return;
+    }
+    (async () => {
+      toast(T("saving"));
+      let s;
+      try { s = await (shot || prepareShot()).promise; } catch { return toast(T("save_fail")); }
+      if (!isPhone()) { downloadURL(s.url, s.name); return toast(T("saved")); }
+      try { if (!canShareFile(s.file)) throw new Error("no share"); await navigator.share({ files: [s.file], title: T("foot") }); }
+      catch (err) { if (!err || err.name !== "AbortError") saveSheet(s); }
+    })();
+  }
+  // fallback on phones that can't open the share sheet: show the picture to press and hold
+  function saveSheet(s) {
     document.querySelectorAll(".toast, .save-sheet").forEach((x) => x.remove());
     const sheet = document.createElement("div");
     sheet.className = "save-sheet"; sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-modal", "true"); sheet.setAttribute("aria-label", T("save_receipt"));
-    sheet.innerHTML = `<div class="ss-card"><p class="ss-h">${esc(T("ss_h"))}</p><img class="ss-img" src="${url}" alt="${esc(T("foot"))}">
+    sheet.innerHTML = `<div class="ss-card"><p class="ss-h">${esc(T("ss_h"))}</p><img class="ss-img" src="${s.url}" alt="${esc(T("foot"))}">
       <p class="ss-tip">${esc(T("ss_tip"))}</p>
-      <div class="ss-act">${canShare ? `<button type="button" class="action primary" data-ss="share">${esc(T("ss_share"))}</button>` : ""}
-        <button type="button" class="action${canShare ? "" : " primary"}" data-ss="dl">${esc(T("ss_dl"))}</button>
+      <div class="ss-act"><button type="button" class="action primary" data-ss="dl">${esc(T("ss_dl"))}</button>
         <button type="button" class="action" data-ss="close">${esc(T("ss_close"))}</button></div></div>`;
     document.body.appendChild(sheet);
     const close = () => { sheet.remove(); document.removeEventListener("keydown", onKey); };
     const onKey = (e) => { if (e.key === "Escape") close(); };
     document.addEventListener("keydown", onKey);
-    sheet.addEventListener("click", async (e) => {
+    sheet.addEventListener("click", (e) => {
       if (e.target === sheet) return close();
       const b = e.target.closest("[data-ss]");
       if (!b) return;
       if (b.dataset.ss === "close") return close();
-      if (b.dataset.ss === "dl") { downloadURL(URL.createObjectURL(blob), name); return; }
-      try { await navigator.share({ files: [file], title: T("foot") }); close(); }
-      catch (err) { if (err && err.name !== "AbortError") downloadURL(URL.createObjectURL(blob), name); }
+      downloadURL(URL.createObjectURL(s.blob), s.name);
     });
     sheet.querySelector("[data-ss]").focus();
   }
