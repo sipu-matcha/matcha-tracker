@@ -985,7 +985,8 @@
     if (!src || !window.htmlToImage) throw new Error("not ready");
     const host = document.createElement("div");
     host.setAttribute("aria-hidden", "true");
-    host.style.cssText = "position:fixed;left:-12000px;top:0;pointer-events:none;";
+    // same width as on screen, so the picture is laid out exactly like the page
+    host.style.cssText = `position:fixed;left:-12000px;top:0;pointer-events:none;width:${Math.round(src.getBoundingClientRect().width - parseFloat(getComputedStyle(src).paddingLeft) - parseFloat(getComputedStyle(src).paddingRight)) + 60}px;`;
     const el = src.cloneNode(true);
     el.removeAttribute("id");
     el.classList.add("shooting");
