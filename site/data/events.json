@@ -1,6 +1,40 @@
 {
- "updated": "2026-12-09T03:29:18+00:00",
+ "updated": "2026-12-09T03:43:38+00:00",
  "events": [
+  {
+   "ts": "2026-12-09T03:43:38+00:00",
+   "type": "soldout",
+   "brand": "marukyu",
+   "brand_name": "Marukyu Koyamaen",
+   "brand_ja": "丸久小山園",
+   "id": "marukyu:1d48020c1:1D48040C1",
+   "title": "Christmas Limited Edition Matcha Seiya no Shiro (Limited Edition Teas) – 40g can",
+   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1d48020c1",
+   "price": 4520,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-20-seiyanoshiro_2023-400x400.jpg",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null
+  },
+  {
+   "ts": "2026-12-09T03:43:38+00:00",
+   "type": "soldout",
+   "brand": "marukyu",
+   "brand_name": "Marukyu Koyamaen",
+   "brand_ja": "丸久小山園",
+   "id": "marukyu:1171020c1:1171100C1",
+   "title": "Yugen (Principal matcha) – 100g can",
+   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1171020c1",
+   "price": 8650,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-07-yugen-400x400.jpg",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null
+  },
   {
    "ts": "2026-12-09T03:28:22+00:00",
    "type": "soldout",
@@ -3153,23 +3187,6 @@
    "kind": "powder",
    "shop_time": "2026-11-27T08:57:42+09:00",
    "relevant": false
-  },
-  {
-   "ts": "2026-12-02T03:46:13+00:00",
-   "type": "soldout",
-   "brand": "marukyu",
-   "brand_name": "Marukyu Koyamaen",
-   "brand_ja": "丸久小山園",
-   "id": "marukyu:1191040c1:1F43100C6",
-   "title": "Isuzu (Principal matcha) – 100g bag",
-   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1191040c1",
-   "price": 5340,
-   "regular": null,
-   "kind": "powder",
-   "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-09-isuzu-40g-7400-400x400.jpg",
-   "currency": "JPY",
-   "alt_prices": null,
-   "shop_time": null
   }
  ]
 }
