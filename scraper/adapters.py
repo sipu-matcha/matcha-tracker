@@ -17,6 +17,7 @@ import json
 import os
 import re
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -238,24 +239,57 @@ def marukyu_login(session):
     account = "https://www.marukyu-koyamaen.co.jp/english/shop/account"
 
     def works(cookie_header):
+        session.cookies.clear()
         session.headers["Cookie"] = cookie_header
         if "customer-logout" in session.get(account, timeout=40).text.lower():
             return True
         session.headers.pop("Cookie", None)
         return False
 
-    # 1) the session saved by an earlier automatic login (private, encrypted Actions cache)
+    def keep(cookie_header, how):
+        # Whatever login worked, use the shop's newest cookie values from now on and keep them in the encrypted
+        # cache, so the next run starts from this session (the cookie secret is only the fallback).
+        header = auto.merge_cookies(cookie_header, session)
+        session.headers["Cookie"] = header
+        auto.remember(header)
+        STATUS["marukyu_login"] = how
+        renew_early(header)
+        return True
+
+    def renew_early(header):
+        # WordPress login cookies end at a fixed time, however often they are used. Log in again with the dedicated
+        # account during the last 2 days, while the current session still works - a failed try costs nothing.
+        ends = auto.login_expiry(header)
+        if not ends:
+            return
+        left = ends - datetime.now(timezone.utc)
+        print(f"  marukyu: session good for about {left.total_seconds() / 86400:.1f} more days")
+        if left > auto.RENEW_BEFORE or not auto.configured() or not auto.may_attempt():
+            return
+        auto.mark_attempt()
+        fresh = retrying(requests.Session())
+        fresh.headers.update({k: v for k, v in session.headers.items() if k.lower() != "cookie"})
+        try:
+            new = auto.login(fresh)
+        except auto.AutoLoginError as ex:
+            print(f"::warning::Marukyu early re-login failed ({ex.stage}){auto.diag_text(ex.diag)} - current "
+                  "session still works; next try in 6 hours")
+            return
+        session.headers["Cookie"] = new
+        auto.remember(new)
+        STATUS["marukyu_login"] = "automatic login (early renewal)"
+        print("  marukyu: renewed the session automatically")
+
+    # 1) the session saved by an earlier login (private, encrypted Actions cache)
     saved = auto.load_session()
     if saved and works(saved):
-        STATUS["marukyu_login"] = "saved session"
-        return True
+        return keep(saved, "saved session")
     # 2) the cookie copied by hand from the owner's browser
     cookie = (os.environ.get("MARUKYU_COOKIE") or "").strip()
     if cookie.lower().startswith("cookie:"):
         cookie = cookie[7:].strip()
     if cookie and works(cookie):
-        STATUS["marukyu_login"] = "cookie secret"
-        return True
+        return keep(cookie, "cookie secret")
     # 3) automatic login with the dedicated account (email code read from its Gmail inbox)
     if auto.configured():
         if not auto.may_attempt():
@@ -266,8 +300,9 @@ def marukyu_login(session):
             header = auto.login(session)
         except auto.AutoLoginError as ex:
             STATUS["marukyu_diag"] = {"autologin": ex.stage, **ex.diag}
-            raise RuntimeError(f"Marukyu session expired - automatic login failed ({ex.stage})")
-        auto.save_session(header)
+            raise RuntimeError(f"Marukyu session expired - automatic login failed ({ex.stage}){auto.diag_text(ex.diag)}")
+        auto.remember(header)
+        session.headers["Cookie"] = header   # same form as a saved session from here on
         STATUS["marukyu_login"] = "automatic login"
         print("  marukyu: logged in automatically")
         return True

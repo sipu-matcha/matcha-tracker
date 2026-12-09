@@ -30,6 +30,7 @@ CACHE_DIR = Path(os.environ.get("MK_CACHE_DIR", ".mk_cache"))
 SESSION_FILE = CACHE_DIR / "session.enc"
 ATTEMPT_FILE = CACHE_DIR / "last_attempt.txt"
 MIN_GAP = timedelta(hours=6)
+RENEW_BEFORE = timedelta(days=2)   # log in again this long before the current session runs out (several tries)
 CODE_WAIT_SECONDS = 180
 CODE_HINT = re.compile(r"code|otp|token|verif|pin|認証|コード|確認", re.I)
 
@@ -69,6 +70,46 @@ def save_session(cookie_header):
     SESSION_FILE.write_bytes(Fernet(_key()).encrypt(cookie_header.encode("utf-8")))
 
 
+def remember(cookie_header_value):
+    """Keep a working session in the encrypted cache, whichever way it was obtained (never raises)."""
+    if not (cookie_header_value and os.environ.get("MARUKYU_PASSWORD")):
+        return False
+    try:
+        save_session(cookie_header_value)
+        return True
+    except Exception:
+        return False
+
+
+def merge_cookies(cookie_header_value, session):
+    """The Cookie header with any newer values the shop just sent (Set-Cookie lands in session.cookies, but a
+    hand-set Cookie header would otherwise keep sending the old ones)."""
+    jar = {c.name: c.value for c in session.cookies if "marukyu" in (c.domain or "")}
+    out, seen = [], set()
+    for part in (cookie_header_value or "").split(";"):
+        name, sep, value = part.strip().partition("=")
+        if not sep or name in seen:
+            continue
+        seen.add(name)
+        out.append(f"{name}={jar.get(name, value)}")
+    out += [f"{n}={v}" for n, v in jar.items() if n not in seen]
+    return "; ".join(out)
+
+
+def login_expiry(cookie_header_value):
+    """When the WordPress login cookie stops working (its 2nd '|' field is the expiry time), or None.
+    WordPress fixes this time at login - visiting pages does not extend it - so the session must be renewed
+    by logging in again before then."""
+    from urllib.parse import unquote
+    for part in (cookie_header_value or "").split(";"):
+        name, _, value = part.strip().partition("=")
+        if name.startswith("wordpress_logged_in"):
+            bits = unquote(value).split("|")
+            if len(bits) >= 4 and bits[1].isdigit():
+                return datetime.fromtimestamp(int(bits[1]), timezone.utc)
+    return None
+
+
 def cookie_header(session):
     return "; ".join(f"{c.name}={c.value}" for c in session.cookies if "marukyu" in (c.domain or ""))
 
@@ -103,6 +144,14 @@ def _form_summary(soup):
     return {"title": title, "forms": out[:6]}
 
 
+def diag_text(diag):
+    """One short line of page facts for the error message: page title and each form's field NAMES (no values)."""
+    if not diag:
+        return ""
+    forms = "; ".join(f"[{','.join(f['fields'][:8])}]" for f in diag.get("forms", []) if f.get("fields"))
+    return f" | page: {diag.get('title', '')[:50]} | forms: {forms}"[:220]
+
+
 def _form_data(form):
     data = {}
     for i in form.select("input[name]"):
@@ -116,15 +165,19 @@ def _form_data(form):
 def find_code_form(soup):
     """The form asking for the emailed code: a text/number input whose name, id, placeholder or label looks like a code."""
     for f in soup.select("form"):
-        if f.select_one("input[name=password]") or "search" in " ".join(f.get("class") or []) or f.select_one("input[name=s]"):
+        if "search" in " ".join(f.get("class") or []) or f.select_one("input[name=s]"):
             continue
+        # Some code plugins show the login form again with an extra code box; there the box itself must look
+        # like a code field (the form's text alone isn't enough, it may just say "lost your password").
+        with_password = f.select_one("input[name=password]") is not None
         for i in f.select("input"):
             t = (i.get("type") or "text").lower()
-            if t not in ("text", "number", "tel", ""):
+            if t not in ("text", "number", "tel", "") or i.get("name") in ("username", "password", "email"):
                 continue
             label = " ".join(filter(None, [i.get("name"), i.get("id"), i.get("placeholder"), i.get("aria-label"),
                                            i.get("autocomplete")]))
-            if CODE_HINT.search(label) or i.get("autocomplete") == "one-time-code" or CODE_HINT.search(f.get_text(" ", strip=True)):
+            own = CODE_HINT.search(label) or i.get("autocomplete") == "one-time-code"
+            if own or (not with_password and CODE_HINT.search(f.get_text(" ", strip=True))):
                 if i.get("name"):
                     return f, i.get("name")
     return None, None
@@ -213,13 +266,18 @@ def login(session, sleep=time.sleep, code_waiter=None):
     if not code_form:
         errors = " ".join(e.get_text(" ", strip=True) for e in soup.select(".woocommerce-error"))
         errors = re.sub(r"\S+@\S+", "[email]", errors)[:140]   # keep the shop's reason, never the address
-        stage = ("password rejected - shop said: " + errors) if errors else "code page not recognised"
+        stage = ("login refused - shop said: " + errors) if errors else "code page not recognised"
         raise AutoLoginError(stage, _form_summary(soup))
     code = (code_waiter or wait_for_code)(started)
     if not code:
         raise AutoLoginError("no code email arrived", _form_summary(soup))
     payload = _form_data(code_form)
     payload[field] = code
+    if "password" in payload:                     # the login form shown again with a code box
+        payload.update({"username": os.environ["MARUKYU_EMAIL"], "password": os.environ["MARUKYU_PASSWORD"],
+                        "rememberme": "forever"})
+        if code_form.select_one("[name=login]"):
+            payload["login"] = "Log in"
     action = urljoin(r.url, code_form.get("action") or r.url)
     method = (code_form.get("method") or "post").lower()
     send = session.post if method == "post" else session.get
