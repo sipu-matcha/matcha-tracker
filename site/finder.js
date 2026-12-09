@@ -508,8 +508,20 @@
     const suited = out.filter(ok);
     return (suited.length >= 3 ? suited : out).sort((a, b) => (ok(b) - ok(a)) || b.score - a.score);
   }
+  // Variety: the ranking stays, but matcha that score about the same are shuffled per person (a fixed random "seed"
+  // for each quiz, so the result doesn't change on reload, language switch or "more picks"). Close scores swap
+  // freely; clearly better matches stay ahead. Then at most one pick per shop.
+  function seeded(seed) { let t = seed >>> 0; return () => { t += 0x6D2B79F5; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
+  const VARIETY = 0.12;
+  function varied(ranked) {
+    const rnd = seeded(A.seed || 1);
+    // only matcha close to the best match take part in the shuffle; weaker ones keep their place behind them
+    const best = ranked.length ? ranked[0].score : 0;
+    const keyed = ranked.map((r) => [r, r.score >= best - 0.25 && r.clash < 0.2 ? r.score - VARIETY * Math.log(-Math.log(Math.max(1e-9, rnd()))) : r.score - 1]);
+    return keyed.sort((a, b) => b[1] - a[1]).map(([r]) => r);
+  }
   function pickSet(ranked, from) {
-    const out = [], used = new Set(), rest = ranked.slice(from);
+    const out = [], used = new Set(), rest = varied(ranked).slice(from);
     for (const r of rest) {
       if (out.length >= 3) break;
       if (used.has(r.p.brand) && rest.filter((x) => !used.has(x.p.brand) && !out.includes(x)).length >= 3 - out.length) continue;
@@ -576,7 +588,9 @@
       fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body, keepalive: true }).catch(() => {});
     } catch { /* statistics must never break the quiz */ }
   }
-  function go(name) { if (name === "result" && at !== "result") setTimeout(logQuiz, 0); at = name; saveProgress(); render(); window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
+  function go(name) {
+    if (at === "intro" && name !== "intro" && !A.seed) A.seed = 1 + Math.floor(Math.random() * 2e9);
+    if (name === "result" && at !== "result") setTimeout(logQuiz, 0); at = name; saveProgress(); render(); window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
   function step(d) { const s = SCREENS(); go(s[clamp(s.indexOf(at) + d, 0, s.length - 1)]); }
 
   // little pictures on the answer cards: the owner's characters (milk answers keep simple emoji)
@@ -1071,7 +1085,7 @@
   }
   function shareUrl() {
     const q = new URLSearchParams({ lv: A.level || "", f: A.freq || "", u1: A.use1 || "", u2: A.use2 || "", m: A.milk || "", s: A.sweet || "",
-      x: A.x.toFixed(2), y: A.y.toFixed(2), t: A.time || "", w: A.wk || "", b: A.budget ? Math.round(A.budget / (RATES[cur] || 1)) : 0 });
+      x: A.x.toFixed(2), y: A.y.toFixed(2), t: A.time || "", w: A.wk || "", b: A.budget ? Math.round(A.budget / (RATES[cur] || 1)) : 0, sd: A.seed || 0 });
     return location.origin + location.pathname + "#" + q.toString();
   }
   function fromHash() {
@@ -1079,7 +1093,7 @@
     const q = new URLSearchParams(location.hash.slice(1));
     Object.assign(A, { level: q.get("lv") || "new", freq: q.get("f") || null, use1: q.get("u1") || null, use2: q.get("u2") || null, milk: q.get("m") || null,
       sweet: q.get("s") || null, x: +q.get("x") || 0, y: +q.get("y") || 0, moved: true, time: q.get("t") || null, wk: q.get("w") || null,
-      budget: +q.get("b") ? toCur(+q.get("b")) : 0 });
+      budget: +q.get("b") ? toCur(+q.get("b")) : 0, seed: +q.get("sd") || 0 });
     at = "result";
     return true;
   }
@@ -1172,7 +1186,7 @@
       const f = $("#report-form"); f.hidden = !f.hidden; t.setAttribute("aria-expanded", String(!f.hidden));
       if (!f.hidden) f.querySelector("textarea").focus();
     } else if (act === "again") {
-      Object.assign(A, { level: null, freq: null, use1: null, use2: null, milk: null, sweet: null, x: 0, y: 0, moved: false, time: null, wk: null, budget: 0, tasted: {}, q: "", nope: new Set(), shown: 0 });
+      Object.assign(A, { level: null, freq: null, use1: null, use2: null, milk: null, sweet: null, x: 0, y: 0, moved: false, time: null, wk: null, budget: 0, tasted: {}, q: "", nope: new Set(), shown: 0, seed: 0 });
       view = "receipt"; history.replaceState(null, "", location.pathname); try { localStorage.removeItem("mw.quiz"); } catch { /* ignore */ } go("intro");
     }
   });
