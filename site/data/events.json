@@ -1,6 +1,23 @@
 {
- "updated": "2026-12-09T06:10:56+00:00",
+ "updated": "2026-12-09T06:24:54+00:00",
  "events": [
+  {
+   "ts": "2026-12-09T06:24:54+00:00",
+   "type": "soldout",
+   "brand": "marukyu",
+   "brand_name": "Marukyu Koyamaen",
+   "brand_ja": "丸久小山園",
+   "id": "marukyu:1161020c1:1161040C1",
+   "title": "Wako (Principal matcha) – 40g can",
+   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1161020c1",
+   "price": 4520,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-06-wako-400x400.jpg",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null
+  },
   {
    "ts": "2026-12-09T04:35:03+00:00",
    "type": "soldout",
