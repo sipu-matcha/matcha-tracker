@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T02:27:02+00:00",
+ "updated": "2026-12-09T02:41:11+00:00",
  "events": [
   {
    "ts": "2026-12-09T01:43:57+00:00",
@@ -3213,27 +3213,6 @@
    "alt_prices": {
     "TWD": {
      "price": 475,
-     "regular": null
-    }
-   }
-  },
-  {
-   "ts": "2026-12-02T02:43:58+00:00",
-   "type": "restock",
-   "brand": "hatoya",
-   "brand_name": "Hatoya",
-   "brand_ja": "八十八良葉舎",
-   "id": "hatoya:41841559666763",
-   "title": "Limited - Fermented – 20g",
-   "url": "https://8108global.com/products/recommended-fermented-20g?variant=41841559666763",
-   "price": 225,
-   "regular": null,
-   "kind": "powder",
-   "image": "https://cdn.shopify.com/s/files/1/0600/6731/5787/files/LINE_ALBUM_EC____251205_43.jpg?v=1766074283",
-   "currency": "HKD",
-   "alt_prices": {
-    "TWD": {
-     "price": 904,
      "regular": null
     }
    }
