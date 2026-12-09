@@ -1,6 +1,19 @@
 {
- "updated": "2026-12-09T06:42:04+00:00",
+ "updated": "2026-12-09T06:56:04+00:00",
  "events": [
+  {
+   "ts": "2026-12-09T06:56:04+00:00",
+   "type": "news",
+   "brand": "ippodo",
+   "brand_name": "Ippodo Tea",
+   "brand_ja": "一保堂茶舖",
+   "id": "ippodo:news:https://global.ippodo-tea.co.jp/blogs/news/obukucha",
+   "title": "Now Available: Obukucha, Good Fortune Tea",
+   "url": "https://global.ippodo-tea.co.jp/blogs/news/obukucha",
+   "kind": "powder",
+   "shop_time": "2026-11-15T00:00:03+09:00",
+   "relevant": false
+  },
   {
    "ts": "2026-12-09T06:24:54+00:00",
    "type": "soldout",
