@@ -42,7 +42,7 @@
       rss_h: "RSS feed", rss_p: "Every restock, release and discount as a feed.", copy: "Copy", copied: "Copied", done: "Close",
       in_stock: "in stock", sold_out: "sold out", unknown: "unknown", intl_shop: "international shop", browser_how: "Keep this page open in a Chrome tab - you can switch to other tabs or windows and the alerts still pop up. The page fetches new data every 5 minutes (shops are checked every 15-30 minutes). Tip: so Chrome never puts the tab to sleep, open Chrome Settings → Performance → \"Always keep these sites active\" → Add → sipu-matcha.github.io.", np_watched: "Sizes I starred (☆): restock, sale or price drop", np_new: "New matcha releases (any shop)", np_sale: "Discounts and price drops (any shop)", np_soldout: "Every sell-out (any matcha - can be many)", np_restock: "Every restock (any matcha - can be many)", test_notif: "Test notification", n_sent: "Sent ✓", n_test_no: "test {n}", n_test: "Notifications are working.", n_more: "…and {n} more changes", watch_hint_short: "Tap ☆ next to any size to watch it. While this page is open, your browser will notify you when a watched size restocks or goes on sale.", p_in: "in stock", p_out: "sold out", p_unk: "unknown", p_count: "products", sizes_line: "{i} of {s} sizes in stock", to_prices: "Prices", posted_at: "Posted by the shop", member_expired: "Member login expired - update the MARUKYU_COOKIE secret", new_badge: "NEW", st_new: "New (listed in the last month)", summary: "<b>{b}</b> shops · <b>{s}</b> matcha products · <b class=\"ok\">{i}</b> in stock · <b class=\"bad\">{o}</b> sold out", summary_unk: "{u} unknown", summary_sale: "{n} on sale", member_off: "Member login not active - stock can't be read", shop_updated_at: "Shop data updated", detected_at: "Spotted by our check",
       time_note: "Times show when our automatic check (Marukyu about every 15 min, other shops every 30) spotted the change - not a restock or sale time announced by the shop. The actual change may have happened up to one check earlier.", on_sale: "on sale", listed: "listed", sizes: "sizes",
-      next_sale: "Next sale: {d}", stock_hidden: "Stock needs member login · tracking sizes & prices", check_failed: "Last updated: {t}", never_updated: "Not updated yet",
+      next_sale: "Next sale: {d}", stock_hidden: "Tracking sizes & prices", check_failed: "Last updated: {t}", never_updated: "Not updated yet",
       b_in: "In stock", b_out: "Sold out", b_unk: "Stock n/a", from: "from ",
       mk_member: "Marukyu Koyamaen shows stock only to members, so its stock is checked with a member account, about every 2 hours per product.",
       mk_guest: "Marukyu Koyamaen shows stock only to members; its sizes and prices are tracked but stock shows as unknown.",
@@ -95,7 +95,7 @@
       rss_h: "RSS 訂閱", rss_p: "所有補貨、新品及優惠消息。", copy: "複製", copied: "已複製", done: "關閉",
       in_stock: "有貨", sold_out: "售罄", unknown: "不明", intl_shop: "國際網店", browser_how: "保持本網頁在 Chrome 分頁開啟即可，期間可切換到其他分頁或視窗，通知照樣彈出。網頁每 5 分鐘讀取一次最新資料（本站每 15 至 30 分鐘檢查各茶舖）。提示：為免 Chrome 令分頁休眠，請到 Chrome 設定 →「效能」→ 在「一律保持啟用的網站」新增 sipu-matcha.github.io。", np_watched: "我加了 ☆ 的規格：補貨、優惠或減價", np_new: "新品上架（所有茶舖）", np_sale: "優惠及減價（所有茶舖）", np_soldout: "所有售罄（任何抹茶，數量可能很多）", np_restock: "所有補貨（任何抹茶，數量可能很多）", test_notif: "測試通知", n_sent: "已發送 ✓", n_test_no: "測試 {n}", n_test: "通知功能正常運作。", n_more: "……另有 {n} 項變動", watch_hint_short: "按任何規格旁的 ☆ 即可關注。網頁開啟期間，關注的規格補貨或減價時，瀏覽器會通知你。", p_in: "款有貨", p_out: "款售罄", p_unk: "款不明", p_count: "款", sizes_line: "{s} 個規格中 {i} 個有貨", to_prices: "價格走勢", posted_at: "官網發佈於", member_expired: "會員登入已過期，請更新 MARUKYU_COOKIE", new_badge: "NEW 新品", st_new: "新品（近 1 個月上架）", summary: "<b>{b}</b> 家茶舖・<b>{s}</b> 款抹茶・<b class=\"ok\">{i}</b> 款有貨・<b class=\"bad\">{o}</b> 款售罄", summary_unk: "{u} 款不明", summary_sale: "{n} 款優惠中", member_off: "會員登入未生效，暫時無法讀取庫存", shop_updated_at: "官網資料更新", detected_at: "本站偵測到",
       time_note: "時間為本站自動檢查（丸久小山園約每 15 分鐘，其他茶舖每 30 分鐘）偵測到變動的時間，並非官方公佈的補貨或優惠時間；實際變動可能早於此時間（最多約一次檢查的間隔）。", on_sale: "優惠中", listed: "已上架", sizes: "個規格",
-      next_sale: "下次優惠：{d}", stock_hidden: "庫存需會員登入・追蹤規格及價格", check_failed: "最後更新：{t}", never_updated: "尚未更新",
+      next_sale: "下次優惠：{d}", stock_hidden: "追蹤規格及價格", check_failed: "最後更新：{t}", never_updated: "尚未更新",
       b_in: "有貨", b_out: "售罄", b_unk: "庫存不明", from: "",
       mk_member: "丸久小山園只向會員顯示庫存，因此以會員帳戶檢查，每件商品約每 2 小時更新一次。",
       mk_guest: "丸久小山園只向會員顯示庫存；現時只追蹤規格及價格，庫存顯示為「不明」。",
@@ -529,12 +529,10 @@
   }
 
   function brandNote(b) {
-    if (b.error) {
-      const when = b.last_ok ? new Date(b.last_ok).toLocaleString(locale(), { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
-      return `<span class="bnote">${esc(when ? T("check_failed", { t: when }) : T("never_updated"))}</span>`;
-    }
-    if (b.schedule && b.next_dates?.length) return `<span class="bnote sale">${esc(T("next_sale", { d: new Date(b.next_dates[0] + "T00:00:00").toLocaleDateString(locale(), { month: "short", day: "numeric" }) }))}</span>`;
+    // No error / check-failed text here: the public site never shows check or login problems.
     if (b.ship && b.ship.TW === false) return `<span class="bnote err">🚚 ${esc(T("no_tw"))}</span>`;
+    if (b.ship && b.ship.TW === true) return `<span class="bnote ok">🚚 ${esc(T("ship_tw"))} ✓</span>`;
+    if (b.schedule && b.next_dates?.length) return `<span class="bnote sale">${esc(T("next_sale", { d: new Date(b.next_dates[0] + "T00:00:00").toLocaleDateString(locale(), { month: "short", day: "numeric" }) }))}</span>`;
     return "";
   }
 

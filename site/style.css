@@ -159,6 +159,7 @@ html, body { overflow-x: clip; }
 .bnote { grid-column: 1 / -1; font-size: 13px; color: var(--ink-muted); }
 .bnote.err { color: var(--clay-ink); }
 .bnote.sale { color: var(--honey-ink); }
+.bnote.ok { color: var(--matcha-900, #2f5b22); }
 .shop.on { background: var(--matcha-900); color: var(--cup-cream); }
 .shop.on .mono { background: var(--matcha-vivid); color: var(--cup-cream); }
 .shop.on .sn small, .shop.on .go, .shop.on .bl, .shop.on .na, .shop.on .bnote { color: rgba(242, 239, 234, .72); }
