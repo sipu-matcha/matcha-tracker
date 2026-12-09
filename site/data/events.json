@@ -1,6 +1,40 @@
 {
- "updated": "2026-12-09T10:30:02+00:00",
+ "updated": "2026-12-09T10:47:28+00:00",
  "events": [
+  {
+   "ts": "2026-12-09T10:47:28+00:00",
+   "type": "soldout",
+   "brand": "marukyu",
+   "brand_name": "Marukyu Koyamaen",
+   "brand_ja": "丸久小山園",
+   "id": "marukyu:1g36020c1:1G36020C1",
+   "title": "Kiwami Choan (Principal matcha) – 20g can",
+   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1g36020c1",
+   "price": 12600,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2024/02/085bfe745034039159d6794fa04b8e9f-400x400.webp",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null
+  },
+  {
+   "ts": "2026-12-09T10:47:28+00:00",
+   "type": "soldout",
+   "brand": "marukyu",
+   "brand_name": "Marukyu Koyamaen",
+   "brand_ja": "丸久小山園",
+   "id": "marukyu:1131020c1:1131040C1",
+   "title": "Eiju (Principal matcha) – 40g can",
+   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1131020c1",
+   "price": 9120,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-03-eiju-400x400.jpg",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null
+  },
   {
    "ts": "2026-12-09T10:15:26+00:00",
    "type": "soldout",
