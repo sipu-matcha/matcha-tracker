@@ -52,7 +52,7 @@
         wk: { cafe: "週末行程只有一個：去下一間還沒打卡的咖啡店", home: "理想的週末是在家慢慢刷一碗茶，外面的世界可以等等", bake: "週末的廚房就是你的實驗室，抹茶粉是主角",
           outdoor: "週末出門三寶：鑰匙、錢包、一杯冰抹茶（次序可以倒轉）", stay: "週末追劇配甜品，沙發就是你的頭等艙" },
         taste: "口味偏{t}",
-        scent: "香氣上偏愛{s}，",
+        scent: "從你的口味地圖看，你會喜歡帶{s}的抹茶，",
         scentTags: { floral: "#花香控", nutty: "#堅果焙香派", umami: "#海苔旨味", fresh: "#青草系", creamy: "#奶香控" },
         new: "剛開始認識抹茶？很好，最好玩的部分正要開始。",
         like: "你是{n}，因為你{r}。",
@@ -98,7 +98,7 @@
       aroma: { floral: ["花香果香", "清雅、帶點花果氣息"], nutty: ["堅果焙香", "烘烤、可可般的香氣"], umami: ["海苔旨味", "鮮甜、帶海風般的回甘"],
         fresh: ["青草清新", "新鮮嫩葉的清爽"], creamy: ["奶香甘甜", "圓潤柔和，像牛奶糖"] },
       body_h: "你喜歡抹茶入口的口感是…", body: { light: ["清爽輕盈", "像茶一樣順口"], mid: ["圓潤適中", "不輕不重剛剛好"], rich: ["濃稠厚實", "越濃越過癮"] },
-      why_scent: "帶你喜歡的{n}",
+      why_scent: "帶{n}",
       time_h: "抹茶通常在甚麼時候出場？", time: { morning: ["起床後", "一天的開機鍵"], afternoon: ["午後", "下午茶時間"], work: ["工作或讀書時", "專注提神"], night: ["夜晚", "放鬆時刻"], weekend: ["週末", "慢慢享受"] },
       wk_h: "一個理想的週末，你會…", wk: { cafe: ["到處探索咖啡店", "順便打卡"], home: ["在家慢慢刷一碗茶", "享受安靜時光"], bake: ["動手做甜點", "廚房就是遊樂場"], outdoor: ["出門走走", "手上一杯冰飲"], stay: ["躲在家追劇", "配一點甜品"] },
       bud_h: "一罐 30g 的抹茶，你的預算是？", bud_p: "大部分茶舖一罐約 20–40g。", bud_any: "不限", bud_max: "最多 {p}", per30: "／30g",
@@ -158,7 +158,7 @@
         wk: { cafe: "Weekend plan: the next café you haven't been to yet", home: "Ideal weekend: whisking a bowl at home while the world waits", bake: "Weekends turn your kitchen into a lab, with matcha as the star",
           outdoor: "Weekend essentials: keys, wallet, iced matcha (not necessarily in that order)", stay: "Weekend: shows, sweets, and the sofa as first class" },
         taste: "Taste-wise you lean {t}",
-        scent: "You're drawn to {s} aromas. ",
+        scent: "Going by your taste map, you'll enjoy matcha with {s} notes. ",
         scentTags: { floral: "#FloralNotes", nutty: "#NuttyRoasty", umami: "#UmamiSeaweed", fresh: "#FreshAndGrassy", creamy: "#CreamySweet" },
         new: "New to matcha? Good - the fun part starts now.",
         like: "You're the {n} because you {r}.",
@@ -204,7 +204,7 @@
       aroma: { floral: ["Floral & fruity", "Delicate, a hint of flowers"], nutty: ["Nutty & roasty", "Toasty, cocoa-like"], umami: ["Seaweed & umami", "Savoury-sweet, oceanic finish"],
         fresh: ["Fresh & grassy", "Bright young leaves"], creamy: ["Creamy & sweet", "Smooth and soft, milky-caramel"] },
       body_h: "How full-bodied do you like it?", body: { light: ["Light & clean", "Easy, like tea"], mid: ["Smooth & medium", "Not too light, not too heavy"], rich: ["Thick & full", "The denser the better"] },
-      why_scent: "Has the {n} notes you like",
+      why_scent: "{n} notes",
       time_h: "When does matcha usually happen?", time: { morning: ["After waking up", "My start button"], afternoon: ["Afternoon", "Tea-break time"], work: ["Working or studying", "Focus fuel"], night: ["Evening", "Wind-down time"], weekend: ["Weekends", "Taking it slow"] },
       wk_h: "Your ideal weekend is…", wk: { cafe: ["Café hopping", "And a photo or two"], home: ["Whisking a bowl at home", "Quiet me-time"], bake: ["Baking something", "The kitchen is my playground"], outdoor: ["Out and about", "Iced drink in hand"], stay: ["Bingeing shows at home", "With something sweet"] },
       bud_h: "Your budget for a 30g tin?", bud_p: "Most shops sell tins of about 20-40g.", bud_any: "No limit", bud_max: "Up to {p}", per30: " / 30g",
@@ -421,6 +421,23 @@
   // which taste tags count as each aroma in the scent question
   const SCENT_TAGS = { floral: ["floral", "fruity"], nutty: ["nutty", "roasted", "cocoa", "caramel"], umami: ["umami", "seaweed"],
     fresh: ["fresh", "grassy", "pine"], creamy: ["creamy", "mellow", "sweet"] };
+  // The taste map also tells us which aromas they'd enjoy (up = sweet & smooth, down = bold & roasty,
+  // left = light & fresh, right = rich & deep). The two strongest become their scent preference.
+  function mapScents() {
+    if (A.aroma && A.aroma.length) return A.aroma;          // (older shared links may carry chosen aromas)
+    if (!A.moved) return [];
+    const up = clamp(-A.y, 0, 1), down = clamp(A.y, 0, 1), left = clamp(-A.x, 0, 1), right = clamp(A.x, 0, 1);
+    const w = { floral: up * 0.55 + left * 0.45, creamy: up * 0.55 + right * 0.45, umami: right * 0.75 + (1 - Math.abs(A.y)) * right * 0.25,
+      nutty: down * 0.55 + right * 0.45, fresh: left * 0.6 + down * 0.4 };
+    return Object.entries(w).filter(([, v]) => v >= 0.3).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k]) => k);
+  }
+  // The receipt's taste radar (six axes, each opposite its opposite: sweet-bitter, floral-roasty, light-rich),
+  // as 0-1 values. The same shape is worked out for every matcha, and picks must look like the person's own radar.
+  function radarOf(t) {
+    const light = clamp(-t.body * 0.8 + t.fresh * 0.4, -1.2, 1.2);
+    return [t.sweet, t.floral, light, t.bitter, t.roast, t.body].map((v) => clamp((v + 0.6) / 1.6, 0.08, 1));
+  }
+  const radarGap = (a, b) => a.reduce((s, v, i) => s + Math.abs(v - b[i]), 0) / a.length;   // 0 = same shape
   const CULINARY = /料理|加工用|製菓|食品用|業務用|culinary|cooking|for baking|ingredient/i;
   const packKey = (g) => (g <= 15 ? "s" : g <= 70 ? "m" : g <= 140 ? "l" : "xl");
   // matcha intensity index = 50% how much they drink (monthly grams from Q2 + Q3)
@@ -450,7 +467,7 @@
     // richness question: sets the light-rich target more precisely than the taste map alone
     if (A.body) t.body = t.body * 0.4 + { light: -0.8, mid: 0, rich: 0.85 }[A.body] * 0.6;
     // aroma question
-    for (const k of A.aroma || []) {
+    for (const k of mapScents()) {
       if (k === "floral") { t.floral += 0.8; t.roast -= 0.2; }
       if (k === "nutty") { t.nutty += 0.8; t.roast += 0.3; t.floral -= 0.2; }
       if (k === "umami") { t.seaweed += 0.8; t.body += 0.15; }
@@ -483,7 +500,7 @@
     const loved = PRODUCTS.filter((p) => A.tasted[p.key] === "love" && p.hasTaste);
     const disliked = PRODUCTS.filter((p) => A.tasted[p.key] === "no" && p.hasTaste);
     const budgetJPY = A.budget ? A.budget / (RATES[cur] || 1) : null;
-    const want = monthlyG(), cap = maxPack(), low = minPack();
+    const want = monthlyG(), cap = maxPack(), low = minPack(), scents = mapScents(), myRadar = radarOf(tgt);
     const disSim = (p) => (disliked.length ? Math.max(...disliked.map((d) => sim(d.v, p.v))) : 0);
     const out = [];
     for (const p of PRODUCTS) {
@@ -508,8 +525,8 @@
       const budgetFit = budgetJPY && per30 != null ? clamp((per30 / budgetJPY - 0.2) / 0.35, 0, 1) : null;
       // Q7 taste map (pulled towards what they loved in Q11) carries the most weight
       // the aromas they picked: how many of them this matcha actually has (from reviews, else the shop's description)
-      const scentHits = (A.aroma || []).filter((k) => SCENT_TAGS[k].some((t) => p.tags.includes(t)));
-      const taste = A.aroma && A.aroma.length ? 0.7 * tasteSim(tgt, p.v) + 0.3 * (scentHits.length / A.aroma.length) : tasteSim(tgt, p.v);
+      const scentHits = scents.filter((k) => SCENT_TAGS[k].some((t) => p.tags.includes(t)));
+      const taste = scents.length ? 0.7 * tasteSim(tgt, p.v) + 0.3 * (scentHits.length / scents.length) : tasteSim(tgt, p.v);
       // a strong flavour they did not ask for (roasty, bitter) or a missing sweetness they did ask for is a clash
       const clash = Math.max(0, p.v.roast - tgt.roast - 0.5) + Math.max(0, p.v.bitter - tgt.bitter - 0.6) + Math.max(0, tgt.sweet - p.v.sweet - 0.9)
         + Math.max(0, Math.abs(p.v.body - tgt.body) - 1.2);
@@ -528,14 +545,19 @@
       if (dis > 0.55) score -= (dis - 0.55) * 0.8;
       const like = loved.length ? loved.map((l) => [l, sim(l.v, p.v)]).sort((a, b) => b[1] - a[1])[0] : null;
       if (like) score += 0.08 * like[1];
-      out.push({ p, score, taste, clash, use, fit1, budget: 1, like, bestSize, packFit, per30, scentHits });
+      out.push({ p, score, taste, clash, use, fit1, budget: 1, like, bestSize, packFit, per30, scentHits, gap: radarGap(myRadar, radarOf(p.v)) });
     }
     // only suggest matcha that suits the way they drink it most (e.g. koicha-grade for koicha drinkers),
     // as long as there are enough of those to choose from
     // and always list the ones that suit it ahead of the rest
     const ok = (r) => !A.use1 || r.fit1 >= 0.75;
-    const suited = out.filter(ok);
-    return (suited.length >= 3 ? suited : out).sort((a, b) => (ok(b) - ok(a)) || b.score - a.score);
+    let list = out.filter(ok);
+    if (list.length < 3) list = out;
+    // radar filter: keep matcha whose taste radar looks like the person's (average gap per axis up to 0.2);
+    // if too few are that close, keep the 12 closest
+    const close = list.filter((r) => r.gap <= 0.2);
+    list = close.length >= 6 ? close : [...list].sort((a, b) => a.gap - b.gap).slice(0, 12);
+    return list.sort((a, b) => (ok(b) - ok(a)) || b.score - a.score);
   }
   // Variety: the ranking stays, but matcha that score about the same are shuffled per person (a fixed random "seed"
   // for each quiz, so the result doesn't change on reload, language switch or "more picks"). Close scores swap
@@ -577,7 +599,7 @@
   const SCREENS = () => {
     const s = ["intro", "level", "freq", "use1", "use2"];
     if (["latte", "cold"].includes(A.use1) || ["latte", "cold"].includes(A.use2)) s.push("milk");
-    s.push("sweet", "taste", "aroma", "body", "time", "wk", "budget");
+    s.push("sweet", "taste", "time", "wk", "budget");
     if (A.level === "regular") s.push("tried");
     s.push("result");
     return s;
@@ -613,7 +635,7 @@
       const count = (v) => Object.values(A.tasted).filter((x) => x === v).length;
       const body = JSON.stringify({ kind: "quiz", v: "20261209", lang, device: matchMedia("(pointer: coarse)").matches ? "phone" : "computer", steps: SCREENS().length - 2,
         a: { level: A.level, freq: A.freq, use1: A.use1, use2: A.use2, milk: A.milk, sweet: A.sweet, x: +A.x.toFixed(2), y: +A.y.toFixed(2), moved: A.moved,
-          time: A.time, wk: A.wk, aroma: (A.aroma || []).join("+"), body: A.body, budget: A.budget ? Math.round(A.budget / (RATES[cur] || 1)) : 0, loved: count("love"), ok: count("ok"), no: count("no") },
+          time: A.time, wk: A.wk, aroma: mapScents().join("+"), body: A.body, budget: A.budget ? Math.round(A.budget / (RATES[cur] || 1)) : 0, loved: count("love"), ok: count("ok"), no: count("no") },
         r: { character: character(), type: me.type, tags: me.tags.join(" "), intensity: intensity(), month: monthlyG(), picks: picks.map((x) => x.p.en) } });
       fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body, keepalive: true }).catch(() => {});
     } catch { /* statistics must never break the quiz */ }
@@ -789,10 +811,7 @@
   //  all text, numbers and the radar stay live HTML/SVG)
   const sticker = (id, cls = "") => `<img class="paper-sticker ${cls}" src="chars/${id}.png" alt="" draggable="false">`;
   function radarSVG() {
-    const t = target();
-    // six axes, each opposite its opposite: sweet-bitter, floral-roasty, light-rich
-    const light = clamp(-t.body * 0.8 + t.fresh * 0.4, -1.2, 1.2);
-    const vals = [t.sweet, t.floral, light, t.bitter, t.roast, t.body].map((v) => clamp((v + 0.6) / 1.6, 0.08, 1));
+    const vals = radarOf(target());
     const N = vals.length, C0 = 120, R = 73;
     const pt = (i, sc = 1) => { const a = -Math.PI / 2 + i * 2 * Math.PI / N; return [C0 + Math.cos(a) * R * sc, C0 + Math.sin(a) * R * sc]; };
     const poly = (sc) => Array.from({ length: N }, (_, i) => pt(i, sc).map((n) => n.toFixed(1)).join(",")).join(" ");
@@ -825,7 +844,8 @@
       .sort((a, b) => ((TELL[b] || {})[val[b]] || (b === "use" ? 2.8 : 1)) - ((TELL[a] || {})[val[a]] || (a === "use" ? 2.8 : 1)));
     let tags = [...why, ...rest].map(tagOf).filter(Boolean).filter((t, i, a) => a.indexOf(t) === i).slice(0, 3);
     // a chosen aroma replaces the least telling hashtag
-    if (A.aroma && A.aroma.length && M.scentTags[A.aroma[0]]) tags = [...tags.slice(0, 2), M.scentTags[A.aroma[0]]];
+    const sc0 = mapScents()[0];
+    if (sc0 && M.scentTags[sc0] && !why.slice(0, 3).includes("taste")) tags = [...tags.slice(0, 2), M.scentTags[sc0]];
     if (A.milk && ["latte", "cold"].includes(A.use1) && tags.length < 3 && M.tags.milk[A.milk]) tags.push(M.tags.milk[A.milk]);
     // label
     const type = why[0] === "use" && A.time && A.use1 ? M.type.replace("{w}", M.when[A.time]).replace("{s}", M.style[A.use1]) : ct.type;
@@ -847,9 +867,10 @@
     if (A.sweet && used.has("taste") && !used.has("sweet")) parts.push(zh ? M.sweet[A.sweet] : "Sugar-wise, " + M.sweet[A.sweet]);
     else if (A.sweet && !used.has("taste"))
       parts.push(M.taste.replace("{t}", zh ? T("read." + tk) : T("read." + tk).toLowerCase()) + (zh ? "，" : "; sugar-wise, ") + M.sweet[A.sweet]);
-    if (A.aroma && A.aroma.length) {
-      const names = A.aroma.map((k) => T("aroma." + k)[0]).join(zh ? "、" : " and ");
-      parts.push((zh ? M.scent.replace("{s}", names) + "選抹茶時最在意的就是這一口香" : M.scent.replace("{s}", names.toLowerCase()).trim()).replace(/[。.]$/, ""));
+    const sc = mapScents();
+    if (sc.length) {
+      const names = sc.map((k) => T("aroma." + k)[0]).join(zh ? "、" : " and ");
+      parts.push((zh ? M.scent.replace("{s}", names) + "這一口香就是你的心頭好" : M.scent.replace("{s}", names.toLowerCase()).trim()).replace(/[。.]$/, ""));
     }
     if (A.wk && !used.has("wk")) parts.push(M.wk[A.wk]);
     let desc = parts.map((x) => x + end).join("").trim();
@@ -1160,7 +1181,7 @@
     const text = [`[${T("rp_types")[kind]}] ${note || "-"}`, "",
       `Result: ${character()} · ${me.type} · ${me.tags.join(" ")} · intensity ${intensity()}% · ${monthlyG()}g/month`,
       `Picks: ${picks.join(" / ") || "-"}`,
-      `Answers: level=${A.level} freq=${A.freq} drink=${A.use1}${A.use2 ? "+" + A.use2 : ""} milk=${A.milk || "-"} sweet=${A.sweet} taste=(${A.x.toFixed(2)},${A.y.toFixed(2)}) aroma=${(A.aroma || []).join("+") || "-"} body=${A.body || "-"} when=${A.time} weekend=${A.wk} budget=${A.budget ? money(A.budget) : "none"} tried(love/ok/no)=${["love", "ok", "no"].map((v) => Object.values(A.tasted).filter((x) => x === v).length).join("/")}`,
+      `Answers: level=${A.level} freq=${A.freq} drink=${A.use1}${A.use2 ? "+" + A.use2 : ""} milk=${A.milk || "-"} sweet=${A.sweet} taste=(${A.x.toFixed(2)},${A.y.toFixed(2)}) scents=${mapScents().join("+") || "-"} when=${A.time} weekend=${A.wk} budget=${A.budget ? money(A.budget) : "none"} tried(love/ok/no)=${["love", "ok", "no"].map((v) => Object.values(A.tasted).filter((x) => x === v).length).join("/")}`,
       `Link: ${shareUrl()}`].join(String.fromCharCode(10));
     btn.disabled = true; btn.textContent = T("rp_sending");
     try {
