@@ -105,7 +105,7 @@
       tags: { umami: "旨味", sweet: "甘甜", mellow: "圓潤順滑", rich: "濃郁醇厚", light: "清淡", fresh: "清新", creamy: "綿滑", nutty: "堅果香", roasted: "焙香",
         grassy: "青草香", floral: "花香", cocoa: "可可", seaweed: "海苔香", lingering: "餘韻悠長", caramel: "焦糖", fruity: "果香", tart: "微酸", aromatic: "香氣足", bitter_low: "苦味輕" },
       uses: { latte: "抹茶拿鐵", usucha: "薄茶", koicha: "濃茶", cold: "冰飲", cooking: "烘焙" },
-      rd: ["甘甜", "花香", "青草", "海苔", "苦韻", "焙香", "濃郁", "堅果"],
+      rd: ["甘甜", "花香", "清爽", "苦韻", "焙香", "濃郁"],
       packs: { s: "20g 小罐", m: "30–40g 罐", l: "100g 袋", xl: "100g 以上大包裝" },
       chars: {
         chasen: { name: "茶筅", type: "晨間儀式派", tags: ["#一日之計在於茶", "#刷刷刷", "#儀式感滿分"], lucky: "茶杓",
@@ -197,7 +197,7 @@
       tags: { umami: "umami", sweet: "sweet", mellow: "smooth", rich: "rich", light: "light", fresh: "fresh", creamy: "creamy", nutty: "nutty", roasted: "roasty",
         grassy: "grassy", floral: "floral", cocoa: "cocoa", seaweed: "seaweed", lingering: "long finish", caramel: "caramel", fruity: "fruity", tart: "tart", aromatic: "fragrant", bitter_low: "low bitterness" },
       uses: { latte: "lattes", usucha: "usucha", koicha: "koicha", cold: "iced drinks", cooking: "baking" },
-      rd: ["Sweet", "Floral", "Grassy", "Seaweed", "Bitter", "Roasty", "Rich", "Nutty"],
+      rd: ["Sweet", "Floral", "Light", "Bitter", "Roasty", "Rich"],
       packs: { s: "a 20g tin", m: "a 30-40g tin", l: "a 100g bag", xl: "100g+ packs" },
       chars: {
         chasen: { name: "Chasen", type: "The Morning Ritualist", tags: ["#TeaFirstThing", "#WhiskWhiskWhisk", "#RitualMode"], lucky: "Bamboo scoop",
@@ -688,8 +688,9 @@
   const sticker = (id, cls = "") => `<img class="paper-sticker ${cls}" src="chars/${id}.png" alt="" draggable="false">`;
   function radarSVG() {
     const t = target();
-    // eight axes; each sits opposite its opposite: sweet-bitter, floral-roasty, grassy-rich, seaweed-nutty
-    const vals = [t.sweet, t.floral, t.fresh, t.seaweed, t.bitter, t.roast, t.body, t.nutty].map((v) => clamp((v + 0.6) / 1.6, 0.08, 1));
+    // six axes, each opposite its opposite: sweet-bitter, floral-roasty, light-rich
+    const light = clamp(-t.body * 0.8 + t.fresh * 0.4, -1.2, 1.2);
+    const vals = [t.sweet, t.floral, light, t.bitter, t.roast, t.body].map((v) => clamp((v + 0.6) / 1.6, 0.08, 1));
     const N = vals.length, C0 = 120, R = 73;
     const pt = (i, sc = 1) => { const a = -Math.PI / 2 + i * 2 * Math.PI / N; return [C0 + Math.cos(a) * R * sc, C0 + Math.sin(a) * R * sc]; };
     const poly = (sc) => Array.from({ length: N }, (_, i) => pt(i, sc).map((n) => n.toFixed(1)).join(",")).join(" ");
