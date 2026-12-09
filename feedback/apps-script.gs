@@ -30,7 +30,7 @@ const QUIZ_MAX_PER_HOUR = 600;
 const QUIZ_COLS = ["Time", "Language", "Device", "Level", "How often", "Main drink", "Also drinks", "Milk", "Sweetness",
   "Taste x (light-rich)", "Taste y (sweet-bold)", "Taste moved", "When", "Weekend", "Budget (JPY per 30g)",
   "Tried: loved", "Tried: okay", "Tried: not for me", "Character", "Type label", "Hashtags", "Intensity %", "Monthly g",
-  "Pick 1", "Pick 2", "Pick 3", "Questions answered", "Version"];
+  "Pick 1", "Pick 2", "Pick 3", "Questions answered", "Version", "Aromas", "Body"];
 
 function doPost(e) {
   try {
@@ -90,7 +90,7 @@ function saveQuiz(d) {
   sheet.appendRow([new Date(), safe(d.lang, 5), safe(d.device, 10), safe(a.level, 12), safe(a.freq, 12), safe(a.use1, 12), safe(a.use2, 12),
     safe(a.milk, 12), safe(a.sweet, 12), num(a.x), num(a.y), a.moved ? "yes" : "no", safe(a.time, 12), safe(a.wk, 12), num(a.budget),
     num(a.loved), num(a.ok), num(a.no), safe(r.character, 20), safe(r.type, 40), safe(r.tags, 120), num(r.intensity), num(r.month),
-    safe(picks[0], 120), safe(picks[1], 120), safe(picks[2], 120), num(d.steps), safe(d.v, 20)]);
+    safe(picks[0], 120), safe(picks[1], 120), safe(picks[2], 120), num(d.steps), safe(d.v, 20), safe(a.aroma, 40), safe(a.body, 10)]);
   return reply("ok");
 }
 

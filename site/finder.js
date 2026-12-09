@@ -52,6 +52,8 @@
         wk: { cafe: "週末行程只有一個：去下一間還沒打卡的咖啡店", home: "理想的週末是在家慢慢刷一碗茶，外面的世界可以等等", bake: "週末的廚房就是你的實驗室，抹茶粉是主角",
           outdoor: "週末出門三寶：鑰匙、錢包、一杯冰抹茶（次序可以倒轉）", stay: "週末追劇配甜品，沙發就是你的頭等艙" },
         taste: "口味偏{t}",
+        scent: "香氣上偏愛{s}，",
+        scentTags: { floral: "#花香控", nutty: "#堅果焙香派", umami: "#海苔旨味", fresh: "#青草系", creamy: "#奶香控" },
         new: "剛開始認識抹茶？很好，最好玩的部分正要開始。",
         like: "你是{n}，因為你{r}。",
         why: {
@@ -92,6 +94,11 @@
       ax: { t: "甘甜順口", b: "甘苦焙香", l: "清爽輕盈", r: "濃郁醇厚" },
       read: { sweet_light: "清甜輕盈", sweet_rich: "甘甜濃郁", bold_light: "清爽帶甘苦", bold_rich: "濃厚帶焙香", mid: "均衡圓潤" },
       near: "口味接近：{n}",
+      aroma_h: "你最喜歡哪種香氣？", aroma_p: "最多選兩個，也可以略過。",
+      aroma: { floral: ["花香果香", "清雅、帶點花果氣息"], nutty: ["堅果焙香", "烘烤、可可般的香氣"], umami: ["海苔旨味", "鮮甜、帶海風般的回甘"],
+        fresh: ["青草清新", "新鮮嫩葉的清爽"], creamy: ["奶香甘甜", "圓潤柔和，像牛奶糖"] },
+      body_h: "你喜歡抹茶入口的口感是…", body: { light: ["清爽輕盈", "像茶一樣順口"], mid: ["圓潤適中", "不輕不重剛剛好"], rich: ["濃稠厚實", "越濃越過癮"] },
+      why_scent: "帶你喜歡的{n}",
       time_h: "抹茶通常在甚麼時候出場？", time: { morning: ["起床後", "一天的開機鍵"], afternoon: ["午後", "下午茶時間"], work: ["工作或讀書時", "專注提神"], night: ["夜晚", "放鬆時刻"], weekend: ["週末", "慢慢享受"] },
       wk_h: "一個理想的週末，你會…", wk: { cafe: ["到處探索咖啡店", "順便打卡"], home: ["在家慢慢刷一碗茶", "享受安靜時光"], bake: ["動手做甜點", "廚房就是遊樂場"], outdoor: ["出門走走", "手上一杯冰飲"], stay: ["躲在家追劇", "配一點甜品"] },
       bud_h: "一罐 30g 的抹茶，你的預算是？", bud_p: "大部分茶舖一罐約 20–40g。", bud_any: "不限", bud_max: "最多 {p}", per30: "／30g",
@@ -151,6 +158,8 @@
         wk: { cafe: "Weekend plan: the next café you haven't been to yet", home: "Ideal weekend: whisking a bowl at home while the world waits", bake: "Weekends turn your kitchen into a lab, with matcha as the star",
           outdoor: "Weekend essentials: keys, wallet, iced matcha (not necessarily in that order)", stay: "Weekend: shows, sweets, and the sofa as first class" },
         taste: "Taste-wise you lean {t}",
+        scent: "You're drawn to {s} aromas. ",
+        scentTags: { floral: "#FloralNotes", nutty: "#NuttyRoasty", umami: "#UmamiSeaweed", fresh: "#FreshAndGrassy", creamy: "#CreamySweet" },
         new: "New to matcha? Good - the fun part starts now.",
         like: "You're the {n} because you {r}.",
         why: {
@@ -191,6 +200,11 @@
       ax: { t: "Sweet & smooth", b: "Bold & roasty", l: "Light & fresh", r: "Rich & deep" },
       read: { sweet_light: "Light and sweet", sweet_rich: "Rich and sweet", bold_light: "Crisp with a bitter edge", bold_rich: "Deep and roasty", mid: "Balanced and smooth" },
       near: "Tastes like: {n}",
+      aroma_h: "Which aromas do you like most?", aroma_p: "Pick up to two, or skip.",
+      aroma: { floral: ["Floral & fruity", "Delicate, a hint of flowers"], nutty: ["Nutty & roasty", "Toasty, cocoa-like"], umami: ["Seaweed & umami", "Savoury-sweet, oceanic finish"],
+        fresh: ["Fresh & grassy", "Bright young leaves"], creamy: ["Creamy & sweet", "Smooth and soft, milky-caramel"] },
+      body_h: "How full-bodied do you like it?", body: { light: ["Light & clean", "Easy, like tea"], mid: ["Smooth & medium", "Not too light, not too heavy"], rich: ["Thick & full", "The denser the better"] },
+      why_scent: "Has the {n} notes you like",
       time_h: "When does matcha usually happen?", time: { morning: ["After waking up", "My start button"], afternoon: ["Afternoon", "Tea-break time"], work: ["Working or studying", "Focus fuel"], night: ["Evening", "Wind-down time"], weekend: ["Weekends", "Taking it slow"] },
       wk_h: "Your ideal weekend is…", wk: { cafe: ["Café hopping", "And a photo or two"], home: ["Whisking a bowl at home", "Quiet me-time"], bake: ["Baking something", "The kitchen is my playground"], outdoor: ["Out and about", "Iced drink in hand"], stay: ["Bingeing shows at home", "With something sweet"] },
       bud_h: "Your budget for a 30g tin?", bud_p: "Most shops sell tins of about 20-40g.", bud_any: "No limit", bud_max: "Up to {p}", per30: " / 30g",
@@ -345,7 +359,7 @@
   const shopName = (p) => { const b = BRANDS[p.brand] || {}; return lang === "zh" ? (b.name_ja || b.name) : b.name; };
 
   // ================================================================== answers + scoring
-  const A = { level: null, freq: null, use1: null, use2: null, milk: null, sweet: null, x: 0, y: 0, moved: false, time: null, wk: null, budget: 0,
+  const A = { level: null, freq: null, use1: null, use2: null, milk: null, sweet: null, x: 0, y: 0, moved: false, aroma: [], body: null, time: null, wk: null, budget: 0,
     tasted: {}, nope: new Set(), shown: 0 };
   // every quiz starts blank: earlier "tried" marks are not kept (and old saved ones are cleared)
   try { localStorage.removeItem("mw.tasted"); } catch { /* private mode */ }
@@ -404,6 +418,9 @@
   // (60g a month -> 20g+, 240g a month -> 40g+), and no single-serve sticks/sachets once they drink most days
   const minPack = () => (monthlyG() >= 60 ? Math.max(20, Math.floor(monthlyG() / 6 / 10) * 10) : 0);
   const STICK = /stick|sachet|スティック|個包装|分包|individually/i;
+  // which taste tags count as each aroma in the scent question
+  const SCENT_TAGS = { floral: ["floral", "fruity"], nutty: ["nutty", "roasted", "cocoa", "caramel"], umami: ["umami", "seaweed"],
+    fresh: ["fresh", "grassy", "pine"], creamy: ["creamy", "mellow", "sweet"] };
   const CULINARY = /料理|加工用|製菓|食品用|業務用|culinary|cooking|for baking|ingredient/i;
   const packKey = (g) => (g <= 15 ? "s" : g <= 70 ? "m" : g <= 140 ? "l" : "xl");
   // matcha intensity index = 50% how much they drink (monthly grams from Q2 + Q3)
@@ -430,6 +447,16 @@
     const t = padVec();
     if (A.sweet === "very") { t.sweet += 0.35; t.bitter -= 0.3; }
     if (A.sweet === "none") t.bitter += 0.1;
+    // richness question: sets the light-rich target more precisely than the taste map alone
+    if (A.body) t.body = t.body * 0.4 + { light: -0.8, mid: 0, rich: 0.85 }[A.body] * 0.6;
+    // aroma question
+    for (const k of A.aroma || []) {
+      if (k === "floral") { t.floral += 0.8; t.roast -= 0.2; }
+      if (k === "nutty") { t.nutty += 0.8; t.roast += 0.3; t.floral -= 0.2; }
+      if (k === "umami") { t.seaweed += 0.8; t.body += 0.15; }
+      if (k === "fresh") { t.fresh += 0.8; }
+      if (k === "creamy") { t.sweet += 0.3; t.body += 0.1; t.bitter -= 0.2; }
+    }
     if ((A.use1 === "latte" || A.use2 === "latte") && (A.milk === "oat" || A.milk === "soy")) { t.body += 0.3; t.bitter += 0.2; t.roast += 0.2; }
     const loved = PRODUCTS.filter((p) => A.tasted[p.key] === "love" && p.hasTaste);
     if (!loved.length) return t;
@@ -480,7 +507,9 @@
       // not the cheapest powder. Fit = 1 from about 55% of the budget up, falling to 0 at about 20%.
       const budgetFit = budgetJPY && per30 != null ? clamp((per30 / budgetJPY - 0.2) / 0.35, 0, 1) : null;
       // Q7 taste map (pulled towards what they loved in Q11) carries the most weight
-      const taste = tasteSim(tgt, p.v);
+      // the aromas they picked: how many of them this matcha actually has (from reviews, else the shop's description)
+      const scentHits = (A.aroma || []).filter((k) => SCENT_TAGS[k].some((t) => p.tags.includes(t)));
+      const taste = A.aroma && A.aroma.length ? 0.7 * tasteSim(tgt, p.v) + 0.3 * (scentHits.length / A.aroma.length) : tasteSim(tgt, p.v);
       // a strong flavour they did not ask for (roasty, bitter) or a missing sweetness they did ask for is a clash
       const clash = Math.max(0, p.v.roast - tgt.roast - 0.5) + Math.max(0, p.v.bitter - tgt.bitter - 0.6) + Math.max(0, tgt.sweet - p.v.sweet - 0.9)
         + Math.max(0, Math.abs(p.v.body - tgt.body) - 1.2);
@@ -499,7 +528,7 @@
       if (dis > 0.55) score -= (dis - 0.55) * 0.8;
       const like = loved.length ? loved.map((l) => [l, sim(l.v, p.v)]).sort((a, b) => b[1] - a[1])[0] : null;
       if (like) score += 0.08 * like[1];
-      out.push({ p, score, taste, clash, use, fit1, budget: 1, like, bestSize, packFit, per30 });
+      out.push({ p, score, taste, clash, use, fit1, budget: 1, like, bestSize, packFit, per30, scentHits });
     }
     // only suggest matcha that suits the way they drink it most (e.g. koicha-grade for koicha drinkers),
     // as long as there are enough of those to choose from
@@ -532,6 +561,7 @@
   function reasons(r) {
     const p = r.p, out = [];
     if (r.like && r.like[1] > 0.6) out.push(T("why_like", { n: pname(r.like[0]) }));
+    if (r.scentHits && r.scentHits.length) out.push(T("why_scent", { n: r.scentHits.map((k) => T("aroma." + k)[0]).join(lang === "zh" ? "、" : " & ") }));
     if (r.taste > 0.55 && !r.clash) out.push(T("why_taste", { n: T("read." + tasteKey()) }));
     const top = p.tags.filter((t) => I18N[lang].tags[t]).slice(0, 3).map((t) => T("tags." + t));
     if (top.length) out.push(top.join(lang === "zh" ? "、" : ", "));
@@ -547,7 +577,7 @@
   const SCREENS = () => {
     const s = ["intro", "level", "freq", "use1", "use2"];
     if (["latte", "cold"].includes(A.use1) || ["latte", "cold"].includes(A.use2)) s.push("milk");
-    s.push("sweet", "taste", "time", "wk", "budget");
+    s.push("sweet", "taste", "aroma", "body", "time", "wk", "budget");
     if (A.level === "regular") s.push("tried");
     s.push("result");
     return s;
@@ -583,7 +613,7 @@
       const count = (v) => Object.values(A.tasted).filter((x) => x === v).length;
       const body = JSON.stringify({ kind: "quiz", v: "20261209", lang, device: matchMedia("(pointer: coarse)").matches ? "phone" : "computer", steps: SCREENS().length - 2,
         a: { level: A.level, freq: A.freq, use1: A.use1, use2: A.use2, milk: A.milk, sweet: A.sweet, x: +A.x.toFixed(2), y: +A.y.toFixed(2), moved: A.moved,
-          time: A.time, wk: A.wk, budget: A.budget ? Math.round(A.budget / (RATES[cur] || 1)) : 0, loved: count("love"), ok: count("ok"), no: count("no") },
+          time: A.time, wk: A.wk, aroma: (A.aroma || []).join("+"), body: A.body, budget: A.budget ? Math.round(A.budget / (RATES[cur] || 1)) : 0, loved: count("love"), ok: count("ok"), no: count("no") },
         r: { character: character(), type: me.type, tags: me.tags.join(" "), intensity: intensity(), month: monthlyG(), picks: picks.map((x) => x.p.en) } });
       fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body, keepalive: true }).catch(() => {});
     } catch { /* statistics must never break the quiz */ }
@@ -661,6 +691,16 @@
             <div><p class="read" id="read"></p><p class="read-s" id="near"></p></div></div>`);
         setupPad();
         break;
+      case "aroma": {
+        // up to two; tapping a third replaces the oldest
+        app.innerHTML = shell(T("aroma_h"), T("aroma_p"), `<div class="opts">${Object.keys(T("aroma")).map((k) => {
+          const [t, d] = T("aroma." + k), on = A.aroma.includes(k);
+          return `<button type="button" class="opt${on ? " on" : ""}" data-aroma="${k}" aria-pressed="${on}">${SLIP}<span class="slip tint" aria-hidden="true"></span>` +
+            `<span class="ot"><b>${esc(t)}</b><small>${esc(d)}</small></span></button>`;
+        }).join("")}</div>`, { skip: true });
+        break;
+      }
+      case "body": app.innerHTML = shell(T("body_h"), "", optsHTML("body", "body", ["light", "mid", "rich"]), { need: "body" }); break;
       case "time": app.innerHTML = shell(T("time_h"), "", optsHTML("time", "time", ["morning", "afternoon", "work", "night", "weekend"]), { need: "time" }); break;
       case "wk": app.innerHTML = shell(T("wk_h"), "", optsHTML("wk", "wk", ["cafe", "home", "bake", "outdoor", "stay"]), { need: "wk" }); break;
       case "budget": {
@@ -712,7 +752,11 @@
     $("#tn").textContent = T("tried_n", { n: Object.keys(A.tasted).length });
   }
 
-  const tasteKey = () => (Math.abs(A.x) < 0.25 && Math.abs(A.y) < 0.25 ? "mid" : (A.y <= 0 ? "sweet" : "bold") + "_" + (A.x <= 0 ? "light" : "rich"));
+  // the taste reading; the richness answer (if given) decides light vs rich over the taste map's left-right position
+  const tasteKey = () => {
+    const x = A.body ? { light: -0.6, mid: A.x * 0.3, rich: 0.6 }[A.body] : A.x;
+    return Math.abs(x) < 0.25 && Math.abs(A.y) < 0.25 ? "mid" : (A.y <= 0 ? "sweet" : "bold") + "_" + (x <= 0 ? "light" : "rich");
+  };
   function setupPad() {
     const pad = $("#pad"), drop = $("#drop");
     const named = PRODUCTS.filter((p) => p.reviewed);
@@ -780,6 +824,8 @@
     const rest = ["use", "time", "wk", "sweet", "freq", "taste"].filter((q) => !why.includes(q))
       .sort((a, b) => ((TELL[b] || {})[val[b]] || (b === "use" ? 2.8 : 1)) - ((TELL[a] || {})[val[a]] || (a === "use" ? 2.8 : 1)));
     let tags = [...why, ...rest].map(tagOf).filter(Boolean).filter((t, i, a) => a.indexOf(t) === i).slice(0, 3);
+    // a chosen aroma replaces the least telling hashtag
+    if (A.aroma && A.aroma.length && M.scentTags[A.aroma[0]]) tags = [...tags.slice(0, 2), M.scentTags[A.aroma[0]]];
     if (A.milk && ["latte", "cold"].includes(A.use1) && tags.length < 3 && M.tags.milk[A.milk]) tags.push(M.tags.milk[A.milk]);
     // label
     const type = why[0] === "use" && A.time && A.use1 ? M.type.replace("{w}", M.when[A.time]).replace("{s}", M.style[A.use1]) : ct.type;
@@ -801,6 +847,10 @@
     if (A.sweet && used.has("taste") && !used.has("sweet")) parts.push(zh ? M.sweet[A.sweet] : "Sugar-wise, " + M.sweet[A.sweet]);
     else if (A.sweet && !used.has("taste"))
       parts.push(M.taste.replace("{t}", zh ? T("read." + tk) : T("read." + tk).toLowerCase()) + (zh ? "，" : "; sugar-wise, ") + M.sweet[A.sweet]);
+    if (A.aroma && A.aroma.length) {
+      const names = A.aroma.map((k) => T("aroma." + k)[0]).join(zh ? "、" : " and ");
+      parts.push((zh ? M.scent.replace("{s}", names) + "選抹茶時最在意的就是這一口香" : M.scent.replace("{s}", names.toLowerCase()).trim()).replace(/[。.]$/, ""));
+    }
     if (A.wk && !used.has("wk")) parts.push(M.wk[A.wk]);
     let desc = parts.map((x) => x + end).join("").trim();
     const loved = PRODUCTS.filter((p) => A.tasted[p.key] === "love");
@@ -1085,7 +1135,7 @@
   }
   function shareUrl() {
     const q = new URLSearchParams({ lv: A.level || "", f: A.freq || "", u1: A.use1 || "", u2: A.use2 || "", m: A.milk || "", s: A.sweet || "",
-      x: A.x.toFixed(2), y: A.y.toFixed(2), t: A.time || "", w: A.wk || "", b: A.budget ? Math.round(A.budget / (RATES[cur] || 1)) : 0, sd: A.seed || 0 });
+      x: A.x.toFixed(2), y: A.y.toFixed(2), t: A.time || "", w: A.wk || "", b: A.budget ? Math.round(A.budget / (RATES[cur] || 1)) : 0, sd: A.seed || 0, ar: (A.aroma || []).join(","), bd: A.body || "" });
     return location.origin + location.pathname + "#" + q.toString();
   }
   function fromHash() {
@@ -1093,7 +1143,7 @@
     const q = new URLSearchParams(location.hash.slice(1));
     Object.assign(A, { level: q.get("lv") || "new", freq: q.get("f") || null, use1: q.get("u1") || null, use2: q.get("u2") || null, milk: q.get("m") || null,
       sweet: q.get("s") || null, x: +q.get("x") || 0, y: +q.get("y") || 0, moved: true, time: q.get("t") || null, wk: q.get("w") || null,
-      budget: +q.get("b") ? toCur(+q.get("b")) : 0, seed: +q.get("sd") || 0 });
+      budget: +q.get("b") ? toCur(+q.get("b")) : 0, seed: +q.get("sd") || 0, aroma: (q.get("ar") || "").split(",").filter((k) => SCENT_TAGS[k]), body: q.get("bd") || null });
     at = "result";
     return true;
   }
@@ -1110,7 +1160,7 @@
     const text = [`[${T("rp_types")[kind]}] ${note || "-"}`, "",
       `Result: ${character()} · ${me.type} · ${me.tags.join(" ")} · intensity ${intensity()}% · ${monthlyG()}g/month`,
       `Picks: ${picks.join(" / ") || "-"}`,
-      `Answers: level=${A.level} freq=${A.freq} drink=${A.use1}${A.use2 ? "+" + A.use2 : ""} milk=${A.milk || "-"} sweet=${A.sweet} taste=(${A.x.toFixed(2)},${A.y.toFixed(2)}) when=${A.time} weekend=${A.wk} budget=${A.budget ? money(A.budget) : "none"} tried(love/ok/no)=${["love", "ok", "no"].map((v) => Object.values(A.tasted).filter((x) => x === v).length).join("/")}`,
+      `Answers: level=${A.level} freq=${A.freq} drink=${A.use1}${A.use2 ? "+" + A.use2 : ""} milk=${A.milk || "-"} sweet=${A.sweet} taste=(${A.x.toFixed(2)},${A.y.toFixed(2)}) aroma=${(A.aroma || []).join("+") || "-"} body=${A.body || "-"} when=${A.time} weekend=${A.wk} budget=${A.budget ? money(A.budget) : "none"} tried(love/ok/no)=${["love", "ok", "no"].map((v) => Object.values(A.tasted).filter((x) => x === v).length).join("/")}`,
       `Link: ${shareUrl()}`].join(String.fromCharCode(10));
     btn.disabled = true; btn.textContent = T("rp_sending");
     try {
@@ -1145,6 +1195,12 @@
       const nb = $("[data-act=next]"); if (nb) nb.disabled = false;
       return;
     }
+    if (t.dataset.aroma) {
+      const k = t.dataset.aroma;
+      A.aroma = A.aroma.includes(k) ? A.aroma.filter((x) => x !== k) : [...A.aroma, k].slice(-2);
+      t.closest(".opts").querySelectorAll("[data-aroma]").forEach((b) => { const on = A.aroma.includes(b.dataset.aroma); b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
+      return;
+    }
     if (t.dataset.tk) {
       const order = ["", "love", "ok", "no"], k = t.dataset.tk;
       const n = order[(order.indexOf(A.tasted[k] || "") + 1) % order.length];
@@ -1170,7 +1226,7 @@
     }
     const act = t.dataset.act;
     if (act === "next") step(1);
-    else if (act === "skip") { if (at === "use2") A.use2 = null; step(1); }
+    else if (act === "skip") { if (at === "use2") A.use2 = null; if (at === "aroma") A.aroma = []; step(1); }
     else if (act === "back") step(-1);
     else if (act === "more") { A.shown += 3; renderResult(); }
     else if (act === "save") saveImage();
@@ -1186,7 +1242,7 @@
       const f = $("#report-form"); f.hidden = !f.hidden; t.setAttribute("aria-expanded", String(!f.hidden));
       if (!f.hidden) f.querySelector("textarea").focus();
     } else if (act === "again") {
-      Object.assign(A, { level: null, freq: null, use1: null, use2: null, milk: null, sweet: null, x: 0, y: 0, moved: false, time: null, wk: null, budget: 0, tasted: {}, q: "", nope: new Set(), shown: 0, seed: 0 });
+      Object.assign(A, { level: null, freq: null, use1: null, use2: null, milk: null, sweet: null, x: 0, y: 0, moved: false, time: null, wk: null, budget: 0, tasted: {}, q: "", nope: new Set(), shown: 0, seed: 0, aroma: [], body: null });
       view = "receipt"; history.replaceState(null, "", location.pathname); try { localStorage.removeItem("mw.quiz"); } catch { /* ignore */ } go("intro");
     }
   });
