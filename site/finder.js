@@ -43,13 +43,17 @@
         type: "{w}{s}派",
         drink: { latte: "抹茶拿鐵", usucha: "一碗薄茶", koicha: "濃茶", cold: "冰抹茶", cooking: "抹茶甜點" },
         milk: { dairy: "配鮮奶", oat: "配燕麥奶", soy: "配豆奶", other: "" },
-        freq: { occ: "偶爾想起才來一杯", weekly: "每週兩三杯，是生活裡的小確幸", daily: "每天一杯，已經是日常的一部分", multi: "一天不只一杯，抹茶就是你的燃料" },
-        time: { morning: "最常在起床後喝，用它開啟一天", afternoon: "下午茶時間最需要它", work: "工作或讀書時靠它保持專注", night: "晚上喝來放鬆，是一天的獎勵", weekend: "留到週末才慢慢享受" },
-        sweet: { none: "不加糖，要喝出茶本身的味道", little: "微甜就剛好", very: "越甜越快樂" },
-        wk: { cafe: "理想的週末是到處探索咖啡店", home: "理想的週末是在家慢慢刷一碗茶", bake: "理想的週末是在廚房做甜點", outdoor: "理想的週末是拿著冰飲出門走走", stay: "理想的週末是在家追劇配甜品" },
+        freq: { occ: "偶爾想起才來一杯——抹茶對你來說是客串嘉賓，不是常駐演員", weekly: "每週兩三杯，剛好是「我有好好照顧自己」的份量",
+          daily: "每天一杯，少了它，一天好像還沒開機", multi: "一天不只一杯，血液裡大概有三成是抹茶" },
+        cook: { occ: "偶爾心血來潮才開爐", weekly: "每週動手兩三次", daily: "幾乎天天都在做", multi: "廚房基本上是你的第二個家" },
+        time: { morning: "鬧鐘一響，第一件事是刷茶，咖啡只能排第二", afternoon: "每到下午三點，腦袋就自動發出抹茶訊號",
+          work: "工作越忙越要喝，抹茶是你的隱藏版生產力工具", night: "夜深人靜才是你的抹茶時間——今天辛苦了，這杯是獎勵", weekend: "平日太趕，抹茶要留到週末才配得上你的悠閒" },
+        sweet: { none: "不加糖，糖只會打擾你和茶的二人世界", little: "微甜剛好，人生和抹茶都不用太甜", very: "越甜越快樂，苦味請自動退場" },
+        wk: { cafe: "週末行程只有一個：去下一間還沒打卡的咖啡店", home: "理想的週末是在家慢慢刷一碗茶，外面的世界可以等等", bake: "週末的廚房就是你的實驗室，抹茶粉是主角",
+          outdoor: "週末出門三寶：鑰匙、錢包、一杯冰抹茶（次序可以倒轉）", stay: "週末追劇配甜品，沙發就是你的頭等艙" },
         taste: "口味偏{t}",
-        new: "剛開始認識抹茶，正是慢慢找到心頭好的時候。",
-        like: "你和{n}一樣：{r}。",
+        new: "剛開始認識抹茶？很好，最好玩的部分正要開始。",
+        like: "你和{n}簡直一個模樣：{r}。",
         why: {
           use: { latte: "最愛一杯抹茶拿鐵", usucha: "喜歡刷一碗薄茶", koicha: "只喝夠濃的濃茶", cold: "偏愛冰涼的抹茶", cooking: "愛用抹茶做甜點" },
           freq: { occ: "想起才喝、不急不忙", weekly: "每週來兩三杯", daily: "每天都要一杯", multi: "一天不只一杯" },
@@ -59,7 +63,7 @@
           taste: { sweet_light: "偏愛清甜輕盈", sweet_rich: "偏愛甘甜濃郁", bold_light: "偏愛甘苦清爽", bold_rich: "偏愛濃厚焙香", mid: "口味均衡" },
           level: "剛開始認識抹茶",
         },
-        loved: "你喜歡的「{n}」也透露了你的口味。",
+        loved: "你喜歡的「{n}」也出賣了你的口味。",
         tags: {
           use: { latte: "#拿鐵控", usucha: "#刷刷刷", koicha: "#越濃越好", cold: "#加冰才是正義", cooking: "#抹茶甜點控" },
           freq: { occ: "#想起才喝", weekly: "#每週小確幸", daily: "#一日一杯", multi: "#一天不只一杯" },
@@ -135,13 +139,17 @@
         type: "{w} {s} lover",
         drink: { latte: "a matcha latte", usucha: "a bowl of usucha", koicha: "koicha", cold: "iced matcha", cooking: "matcha in desserts and bakes" },
         milk: { dairy: " with dairy milk", oat: " with oat milk", soy: " with soy milk", other: "" },
-        freq: { occ: "now and then, when you feel like it", weekly: "two or three times a week, as a small treat", daily: "once a day, as part of your routine", multi: "more than once a day; it's your fuel" },
-        time: { morning: "It's how you start the day", afternoon: "Tea-break time is when you need it most", work: "It keeps you focused while you work or study", night: "In the evening it's your reward and wind-down", weekend: "You save it for slow weekends" },
-        sweet: { none: "unsweetened, to taste the tea itself", little: "just a little sweet", very: "the sweeter the better" },
-        wk: { cafe: "Your ideal weekend: café hopping", home: "Your ideal weekend: whisking a bowl at home", bake: "Your ideal weekend: baking something", outdoor: "Your ideal weekend: out and about with an iced drink", stay: "Your ideal weekend: shows at home with something sweet" },
+        freq: { occ: "now and then - matcha is a guest star, not a series regular", weekly: "two or three a week, the exact dose of \"I'm looking after myself\"",
+          daily: "once a day; without it the day doesn't quite boot up", multi: "more than once a day - your bloodstream is roughly 30% matcha" },
+        cook: { occ: "whenever inspiration strikes", weekly: "two or three times a week", daily: "almost every day", multi: "practically nonstop - the kitchen is your second home" },
+        time: { morning: "The alarm goes off and the whisk comes out; coffee can wait its turn", afternoon: "Around 3pm your brain sends out the matcha signal",
+          work: "The busier it gets, the more you drink - it's your secret productivity tool", night: "Late at night is matcha o'clock: a well-earned reward", weekend: "Weekdays are too rushed; matcha deserves your slow weekends" },
+        sweet: { none: "none at all - it would only get between you and your tea", little: "just a little; life and matcha needn't be too sugary", very: "the more the merrier - bitterness, please see yourself out" },
+        wk: { cafe: "Weekend plan: the next café you haven't been to yet", home: "Ideal weekend: whisking a bowl at home while the world waits", bake: "Weekends turn your kitchen into a lab, with matcha as the star",
+          outdoor: "Weekend essentials: keys, wallet, iced matcha (not necessarily in that order)", stay: "Weekend: shows, sweets, and the sofa as first class" },
         taste: "Taste-wise you lean {t}",
-        new: "You're just getting to know matcha - the fun part is finding your favourite.",
-        like: "Like the {n}, you {r}.",
+        new: "New to matcha? Good - the fun part starts now.",
+        like: "Just like the {n}, you {r}.",
         why: {
           use: { latte: "love a matcha latte", usucha: "like whisking a bowl of usucha", koicha: "only take it thick and strong", cold: "like it iced", cooking: "love baking with matcha" },
           freq: { occ: "drink it when the mood strikes", weekly: "have a few cups a week", daily: "need one every day", multi: "drink more than one a day" },
@@ -151,7 +159,7 @@
           taste: { sweet_light: "lean light and sweet", sweet_rich: "lean rich and sweet", bold_light: "lean crisp and bitter", bold_rich: "lean deep and roasty", mid: "like it balanced" },
           level: "are just starting out",
         },
-        loved: "Loving {n} says a lot about your taste too.",
+        loved: "Loving {n} gives your taste away too.",
         tags: {
           use: { latte: "#LatteLover", usucha: "#WhiskWhiskWhisk", koicha: "#StrongerIsBetter", cold: "#IceIsRight", cooking: "#MatchaDessertFan" },
           freq: { occ: "#WhenIFeelLikeIt", weekly: "#WeeklyTreat", daily: "#OneADay", multi: "#MoreThanOneCup" },
@@ -731,11 +739,13 @@
     const end = zh ? "。" : ". ";
     const parts = [];
     if (reasons.length) parts.push(M.like.replace("{n}", ct.name).replace("{r}", reasons.join(zh ? "、" : " and ")).replace(/[。.]$/, ""));
-    if (A.use1 && A.freq) parts.push(zh ? `你最常喝${M.drink[A.use1]}${A.milk && ["latte", "cold"].includes(A.use1) ? M.milk[A.milk] : ""}，${M.freq[A.freq]}`
+    if (A.use1 === "cooking" && A.freq) parts.push(used.has("use") ? (zh ? `而且${M.cook[A.freq]}` : `You're at it ${M.cook[A.freq]}`)
+      : (zh ? `你最愛用抹茶做甜點，${M.cook[A.freq]}` : `You mostly bake with matcha, ${M.cook[A.freq]}`));
+    else if (A.use1 && A.freq) parts.push(zh ? `你最常喝${M.drink[A.use1]}${A.milk && ["latte", "cold"].includes(A.use1) ? M.milk[A.milk] : ""}，${M.freq[A.freq]}`
       : `You mostly drink ${M.drink[A.use1]}${A.milk && ["latte", "cold"].includes(A.use1) ? M.milk[A.milk] : ""}, ${M.freq[A.freq]}`);
     if (A.time && !used.has("time")) parts.push(M.time[A.time]);
     if (A.sweet && !(used.has("sweet") && used.has("taste")))
-      parts.push(M.taste.replace("{t}", zh ? T("read." + tk) : T("read." + tk).toLowerCase()) + (zh ? "，" : ", and take it ") + M.sweet[A.sweet]);
+      parts.push(M.taste.replace("{t}", zh ? T("read." + tk) : T("read." + tk).toLowerCase()) + (zh ? "，" : "; sugar-wise, ") + M.sweet[A.sweet]);
     if (A.wk && !used.has("wk")) parts.push(M.wk[A.wk]);
     let desc = parts.map((x) => x + end).join("").trim();
     const loved = PRODUCTS.filter((p) => A.tasted[p.key] === "love");
