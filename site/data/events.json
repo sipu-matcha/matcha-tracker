@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T10:15:52+00:00",
+ "updated": "2026-12-10T10:33:34+00:00",
  "events": [
   {
    "ts": "2026-12-10T08:39:44+00:00",
@@ -2968,23 +2968,6 @@
    "regular": null,
    "kind": "powder",
    "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-05-kinrin-400x400.jpg",
-   "currency": "JPY",
-   "alt_prices": null,
-   "shop_time": null
-  },
-  {
-   "ts": "2026-12-03T10:29:13+00:00",
-   "type": "soldout",
-   "brand": "marukyu",
-   "brand_name": "Marukyu Koyamaen",
-   "brand_ja": "丸久小山園",
-   "id": "marukyu:1145020c1:1145040C1",
-   "title": "Matcha Obukucha (GOLD) (Limited Edition Teas) – 40g can",
-   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1145020c1",
-   "price": 8920,
-   "regular": null,
-   "kind": "powder",
-   "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/ofuku_matcha_gold-400x400.jpg",
    "currency": "JPY",
    "alt_prices": null,
    "shop_time": null
