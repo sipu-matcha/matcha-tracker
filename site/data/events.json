@@ -1,6 +1,23 @@
 {
- "updated": "2026-12-10T14:12:50+00:00",
+ "updated": "2026-12-10T14:27:33+00:00",
  "events": [
+  {
+   "ts": "2026-12-10T14:27:33+00:00",
+   "type": "restock",
+   "brand": "tokichi",
+   "brand_name": "Nakamura Tokichi Honten",
+   "brand_ja": "中村藤吉本店",
+   "id": "tokichi:43978309042389",
+   "title": "初昔／30g缶入",
+   "url": "https://tokichi.jp/products/mc12?variant=43978309042389",
+   "price": 17500,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://cdn.shopify.com/s/files/1/0636/5718/1397/files/01_85900642-2179-473a-b6fb-2e9f7.jpg?v=1736304545",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null
+  },
   {
    "ts": "2026-12-10T08:39:44+00:00",
    "type": "soldout",
