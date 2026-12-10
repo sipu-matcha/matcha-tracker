@@ -630,17 +630,31 @@
   // Anonymous quiz statistics: when someone finishes the quiz, one row (answers + result, nothing that identifies
   // them) goes to the site owner's private Google Sheet via the same Apps Script as the feedback form.
   // Skipped when the browser asks not to be tracked. Opening a shared result link or reloading doesn't count again.
+  // anonymous statistics -> the owner's Google Sheet (skipped with Do Not Track / Global Privacy Control)
+  function postStat(obj) {
+    const url = (window.MATCHA_CONFIG || {}).feedbackUrl;
+    if (!url || navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true) return;
+    fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(obj), keepalive: true }).catch(() => {});
+  }
+  // "show other picks" on the results page: which set they saw, and which set they asked for instead
+  function logMore(before, after) {
+    try {
+      postStat({ kind: "quiz_more", v: "20261210", qid: A.qid || "", lang, round: Math.round(A.shown / 3), character: character(),
+        use1: A.use1, budget: A.budget ? Math.round(A.budget / (RATES[cur] || 1)) : 0,
+        before: before.map((x) => x.p.en), after: after.map((x) => x.p.en) });
+    } catch { /* statistics must never break the quiz */ }
+  }
   function logQuiz() {
     try {
-      const url = (window.MATCHA_CONFIG || {}).feedbackUrl;
-      if (!url || navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true) return;
+      // random id for this result only (links "show other picks" rows to it; nothing about the person)
+      A.qid = Math.random().toString(36).slice(2, 10); saveProgress();
       const me = profile(), picks = pickSet(rank(false), 0);
       const count = (v) => Object.values(A.tasted).filter((x) => x === v).length;
-      const body = JSON.stringify({ kind: "quiz", v: "20261209", lang, device: matchMedia("(pointer: coarse)").matches ? "phone" : "computer", steps: SCREENS().length - 2,
+      const body = { kind: "quiz", v: "20261210", qid: A.qid, lang, device: matchMedia("(pointer: coarse)").matches ? "phone" : "computer", steps: SCREENS().length - 2,
         a: { level: A.level, freq: A.freq, use1: A.use1, use2: A.use2, milk: A.milk, sweet: A.sweet, x: +A.x.toFixed(2), y: +A.y.toFixed(2), moved: A.moved,
           time: A.time, wk: A.wk, aroma: mapScents().join("+"), body: A.body, budget: A.budget ? Math.round(A.budget / (RATES[cur] || 1)) : 0, loved: count("love"), ok: count("ok"), no: count("no") },
-        r: { character: character(), type: me.type, tags: me.tags.join(" "), intensity: intensity(), month: monthlyG(), picks: picks.map((x) => x.p.en) } });
-      fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body, keepalive: true }).catch(() => {});
+        r: { character: character(), type: me.type, tags: me.tags.join(" "), intensity: intensity(), month: monthlyG(), picks: picks.map((x) => x.p.en) } };
+      postStat(body);
     } catch { /* statistics must never break the quiz */ }
   }
   function go(name) {
@@ -1252,7 +1266,7 @@
     if (act === "next") step(1);
     else if (act === "skip") { if (at === "use2") A.use2 = null; if (at === "aroma") A.aroma = []; step(1); }
     else if (act === "back") step(-1);
-    else if (act === "more") { A.shown += 3; renderResult(); }
+    else if (act === "more") { const before = pickSet(rank(false), A.shown); A.shown += 3; logMore(before, pickSet(rank(false), A.shown)); renderResult(); }
     else if (act === "save") saveImage();
     else if (act === "print") window.print();
     else if (act === "share") {
@@ -1266,7 +1280,7 @@
       const f = $("#report-form"); f.hidden = !f.hidden; t.setAttribute("aria-expanded", String(!f.hidden));
       if (!f.hidden) f.querySelector("textarea").focus();
     } else if (act === "again") {
-      Object.assign(A, { level: null, freq: null, use1: null, use2: null, milk: null, sweet: null, x: 0, y: 0, moved: false, time: null, wk: null, budget: 0, tasted: {}, q: "", nope: new Set(), shown: 0, seed: 0, aroma: [], body: null });
+      Object.assign(A, { level: null, freq: null, use1: null, use2: null, milk: null, sweet: null, x: 0, y: 0, moved: false, time: null, wk: null, budget: 0, tasted: {}, q: "", nope: new Set(), shown: 0, seed: 0, aroma: [], body: null, qid: "" });
       view = "receipt"; history.replaceState(null, "", location.pathname); try { localStorage.removeItem("mw.quiz"); } catch { /* ignore */ } go("intro");
     }
   });
