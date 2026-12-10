@@ -418,6 +418,8 @@
   // (60g a month -> 20g+, 240g a month -> 40g+), and no single-serve sticks/sachets once they drink most days
   const minPack = () => (monthlyG() >= 60 ? Math.max(20, Math.floor(monthlyG() / 6 / 10) * 10) : 0);
   const STICK = /stick|sachet|スティック|個包装|分包|individually/i;
+  // never recommended: to-go packets (owner rule)
+  const TOGO = /to[\s-]?go|携帯用|持ち歩き/i;
   // which taste tags count as each aroma in the scent question
   const SCENT_TAGS = { floral: ["floral", "fruity"], nutty: ["nutty", "roasted", "cocoa", "caramel"], umami: ["umami", "seaweed"],
     fresh: ["fresh", "grassy", "pine"], creamy: ["creamy", "mellow", "sweet"] };
@@ -506,6 +508,7 @@
     for (const p of PRODUCTS) {
       // Q11: tried ones are not suggested again, and anything tasting close to a "not for me" is dropped
       if (!p.hasTaste || A.tasted[p.key] || A.nope.has(p.key) || !(includeSoldOut || p.inStock) || disSim(p) > 0.8) continue;
+      if (TOGO.test(p.en + " " + (p.zh || "") + " " + p.sizes.map((x) => x.product).join(" "))) continue;
       // pack size: only sizes that would be finished within about a month of opening
       if (low > 0 && STICK.test(p.en + " " + (p.zh || "") + " " + p.sizes.map((x) => x.product).join(" "))) continue;
       const sizes = p.sizes.filter((x) => x.g && x.g <= cap && x.g >= low && (includeSoldOut || x.available === true));

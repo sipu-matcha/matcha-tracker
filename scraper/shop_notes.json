@@ -11,7 +11,6 @@
   {"brand": "giontsujiri", "match": "迎春用御薄茶", "tags": ["sweet", "light", "fresh", "aromatic"], "use": ["usucha"]},
   {"brand": "giontsujiri", "match": "迎春用抹茶セット", "tags": ["sweet", "umami", "aromatic"], "use": ["koicha", "usucha"]},
 
-  {"brand": "ippodo", "match": "To-Go Packets", "tags": ["mellow"], "use": ["usucha", "daily"]},
   {"brand": "fukujuen", "match": "静友の白", "tags": ["mellow"], "use": ["usucha"]},
 
   {"brand": "morihan", "match": "手摘み抹茶", "tags": ["umami", "rich", "aromatic"], "use": []},
