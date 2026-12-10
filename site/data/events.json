@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T05:33:30+00:00",
+ "updated": "2026-12-10T05:50:27+00:00",
  "events": [
   {
    "ts": "2026-12-10T00:20:19+00:00",
@@ -3263,23 +3263,6 @@
    "alt_prices": null,
    "shop_time": null,
    "note": "removed from the shop"
-  },
-  {
-   "ts": "2026-12-03T05:41:46+00:00",
-   "type": "restock",
-   "brand": "tokichi",
-   "brand_name": "Nakamura Tokichi Honten",
-   "brand_ja": "中村藤吉本店",
-   "id": "tokichi:51613581148373",
-   "title": "別製初昔 “壱號”",
-   "url": "https://tokichi.jp/products/mc17?variant=51613581148373",
-   "price": 60000,
-   "regular": null,
-   "kind": "powder",
-   "image": "https://cdn.shopify.com/s/files/1/0636/5718/1397/files/mc17_prd_01.jpg?v=1752797229",
-   "currency": "JPY",
-   "alt_prices": null,
-   "shop_time": null
   }
  ]
 }
