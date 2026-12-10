@@ -697,6 +697,11 @@ html { scrollbar-color: var(--line-strong) transparent; }
   .shop { padding: 8px 9px; }
   .shop .mono.logo { padding: 2px; }
   .ftab { font-size: 11px; letter-spacing: .03em; padding: 11px 6px 0; }
+  /* the longer stock tab label wraps onto two lines instead of being cut off */
+  .ftab { white-space: normal; line-height: 1.15; height: auto; min-height: 34px; padding-bottom: 6px; text-overflow: clip; }
+  .ftab.on { min-height: 40px; }
+  .ftab.c1, .ftab.c3 { flex: 0 0 auto; white-space: nowrap; }
+  .ftab.c2 { flex: 1 1 0; text-align: left; }
   .lang summary { padding: 0 6px; }
 }
 @media (max-width: 360px) {
