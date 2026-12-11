@@ -284,9 +284,13 @@ def biggo_records(domain, q):
 
 def update_resale(force=False):
     res = load("resale.json", {"listings": {}, "updated": None})
-    if not force and res.get("updated"):
-        if datetime.now(timezone.utc) - datetime.fromisoformat(res["updated"]) < timedelta(hours=20):
+    if not force:
+        last = max(res.get("updated") or "", res.get("tried") or "")
+        if last and datetime.now(timezone.utc) - datetime.fromisoformat(last) < timedelta(hours=20):
             return False
+    # note the attempt first: if this scan fails or is cut off, it waits a day instead of retrying on every check
+    res["tried"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    save("resale.json", res)
     rates = load("rates.json", {"rates": {"JPY": 1, "HKD": 0.049, "TWD": 0.21, "USD": 0.0063}})["rates"]
     to_jpy = lambda p, cur: round(p / rates.get(cur, 1)) if p else None   # noqa: E731
     cl = classics()

@@ -594,16 +594,29 @@ def marukyu_login_watch():
 ALERT_REPEAT_HOURS = 3
 
 
-def notify(new_events):
+CATCH_UP_HOURS = 6
+
+
+def notify(new_events, log=(), items=None):
+    """`log` (the saved event log) and `items` (current stock) let a run catch up on alerts an earlier run recorded but
+    never got to send (cut off by a time limit, a crash, Telegram down): within CATCH_UP_HOURS, restocks still in stock
+    and new releases are sent late; stale sold-out / price notes are not."""
     want_all = os.environ.get("ALERT_KINDS", "powder").lower() == "all"
-    alerts = [e for e in new_events if e["type"] in ALERT_TYPES
+    sent_log = load("alerted.json", {})
+    now = datetime.now(timezone.utc)
+    key = lambda e: f'{e["type"]}|{e.get("id") or e.get("url") or e.get("title", "")}'
+    new_refs = {id(e) for e in new_events}
+    since = (now - timedelta(hours=CATCH_UP_HOURS)).isoformat()
+    missed = [e for e in log if id(e) not in new_refs and (e.get("ts") or "") >= since
+              and e["type"] in ("restock", "new", "ship") and sent_log.get(key(e), "") < e["ts"]
+              and (e["type"] != "restock" or ((items or {}).get(e.get("id")) or {}).get("available") is True)]
+    if missed:
+        print(f"  catching up on {len(missed)} alert(s) an earlier run didn't send")
+    alerts = [e for e in list(new_events) + missed if e["type"] in ALERT_TYPES
               and (want_all or e.get("kind") != "other")    # new releases alert even when "coming soon" / sold out
               and (e["type"] != "news" or e.get("relevant"))]  # announcements: only matcha/release/sale-related
     # never send the same alert twice within a few hours (e.g. overlapping runs, or a shop page that flickers)
-    sent_log = load("alerted.json", {})
-    now = datetime.now(timezone.utc)
     recent = (now - timedelta(hours=ALERT_REPEAT_HOURS)).isoformat()
-    key = lambda e: f'{e["type"]}|{e.get("id") or e.get("url") or e.get("title", "")}'
     fresh = [e for e in alerts if sent_log.get(key(e), "") < recent]
     if len(fresh) < len(alerts):
         print(f"  skipped {len(alerts) - len(fresh)} alert(s) already sent in the last {ALERT_REPEAT_HOURS}h")
@@ -687,6 +700,8 @@ def _alarm(seconds):
         signal.signal(signal.SIGALRM, _raise)
     signal.alarm(seconds)
 
+
+RESALE_SECONDS = 240
 
 FULL_EVERY = timedelta(minutes=22)   # due on every 2nd run (runs ~14 min apart) -> a full check about every 30 minutes
 QUICK_BRANDS = {"marukyu"}           # ...and these also get a light pulse on every run (about every 15 minutes)
@@ -818,6 +833,9 @@ def main(only=None):
     save("items.json", {"updated": ts, "items": sorted(items.values(), key=lambda i: (i["brand"], i["product"]))})
     save("events.json", {"updated": ts, "events": events_log})
     save("brands.json", {"updated": ts, "brands": brands_out})
+    # Alerts go out right after the data is saved - before the slower extras below (feed, rates, prices), so a slow
+    # extra can never hold back or cancel a restock alert.
+    sent = notify(new_events, events_log, items)
     write_feed(events_log)
     update_rates()
     # price page: our own record of official prices (every run) + resale listings (once a day)
@@ -825,11 +843,14 @@ def main(only=None):
         import prices
         prices.record_official(list(items.values()), ts)
         if not only:
-            prices.update_resale()
-    except Exception as ex:
+            _alarm(RESALE_SECONDS)       # daily resale scan: capped, so it can never stall the check
+            try:
+                prices.update_resale()
+            finally:
+                _alarm(0)
+    except (Exception, ShopTimeout) as ex:
         print("  price data failed:", ex)
     write_ics()
-    sent = notify(new_events)
     telegram_welcome()
     marukyu_login_watch()
     telegram_owner_test()
