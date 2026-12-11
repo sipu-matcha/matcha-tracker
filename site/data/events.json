@@ -1,6 +1,23 @@
 {
- "updated": "2026-12-11T16:20:42+00:00",
+ "updated": "2026-12-11T16:35:22+00:00",
  "events": [
+  {
+   "ts": "2026-12-11T16:35:22+00:00",
+   "type": "soldout",
+   "brand": "marukyu",
+   "brand_name": "Marukyu Koyamaen",
+   "brand_ja": "丸久小山園",
+   "id": "marukyu:11a1040c1:1F23100C6",
+   "title": "Aoarashi (Principal matcha) – 100g bag",
+   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11a1040c1",
+   "price": 4340,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-10-aoarashi-40g-7402-400x400.jpg",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null
+  },
   {
    "ts": "2026-12-11T15:17:45+00:00",
    "type": "soldout",
