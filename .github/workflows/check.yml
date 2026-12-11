@@ -162,3 +162,25 @@ jobs:
             echo "run ${id:-?} did not start - retrying ($attempt)"
             [ -n "$id" ] && gh run cancel "$id" --repo "$REPO" || true
           done
+
+  # Backup timer: if GitHub fails to give the "next" job a machine (it happened on 10 Dec and checks stopped for 11 hours),
+  # this second, independent waiter starts a check ~25 minutes later - unless a newer check has started by then.
+  next-backup:
+    needs: check
+    if: always()
+    runs-on: ubuntu-latest
+    concurrency:
+      group: next-backup
+      cancel-in-progress: true
+    steps:
+      - run: sleep 1500
+      - name: Start a check if the chain has stopped
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          MINE: ${{ github.run_id }}
+        run: |
+          newest=$(gh run list --repo "$REPO" --workflow check.yml -L 1 --json databaseId --jq '.[0].databaseId')
+          if [ "$newest" != "$MINE" ]; then echo "chain is alive (newest run $newest)"; exit 0; fi
+          echo "no newer check since this one - restarting the chain"
+          gh workflow run check.yml --repo "$REPO" --ref main

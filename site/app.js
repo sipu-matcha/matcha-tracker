@@ -645,13 +645,15 @@
   }
   // Restock / new rows: the status saved when the change was spotted, else (older rows, e.g. earlier today) the
   // shop's current status, so every Marukyu restock shows whether it can be shipped to HK / Taiwan.
+  // Shipping tags show the shop's status now (latest check), not when the restock was found: Marukyu can drop Taiwan
+  // in the middle of a restock, and an older ✓ would mislead.
+  const nowShip = (e) => { const b = brandById(e.brand); return (b && b.ship) || e.ship || null; };
   function eventShip(e) {
-    if (e.ship) return shipTags(e);
-    const b = brandById(e.brand);
-    return (e.type === "restock" || e.type === "new") && b && b.ship ? shipTags({ ship: b.ship }, "ship_now") : "";
+    const s = (e.ship || e.type === "restock" || e.type === "new") ? nowShip(e) : null;
+    return s ? shipTags({ ship: s }, "ship_now") : "";
   }
-  const shipText = (e) => !e.ship ? "" :
-    ` · ${T("ship_hk")} ${e.ship.HK ? "✓" : "✗"} · ${T("ship_tw")} ${e.ship.TW ? "✓" : "✗"}`;
+  const shipText = (e) => { const s = e.ship ? nowShip(e) : null; return !s ? "" :
+    ` · ${T("ship_hk")} ${s.HK ? "✓" : "✗"} · ${T("ship_tw")} ${s.TW ? "✓" : "✗"}`; };
   function eventRow(e) {
     const c = e.currency;
     let price = e.price ? `${money(e.price, c)}${e.regular ? ` <s>${money(e.regular, c)}</s>` : e.old_price ? ` <s>${money(e.old_price, c)}</s>` : ""}` : "";

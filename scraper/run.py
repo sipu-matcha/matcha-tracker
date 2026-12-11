@@ -602,7 +602,7 @@ ALERT_REPEAT_HOURS = 3
 CATCH_UP_HOURS = 6
 
 
-def notify(new_events, log=(), items=None):
+def notify(new_events, log=(), items=None, ships=None):
     """`log` (the saved event log) and `items` (current stock) let a run catch up on alerts an earlier run recorded but
     never got to send (cut off by a time limit, a crash, Telegram down): within CATCH_UP_HOURS, restocks still in stock
     and new releases are sent late; stale sold-out / price notes are not."""
@@ -626,6 +626,10 @@ def notify(new_events, log=(), items=None):
     if len(fresh) < len(alerts):
         print(f"  skipped {len(alerts) - len(fresh)} alert(s) already sent in the last {ALERT_REPEAT_HOURS}h")
     alerts = fresh
+    # shipping tags always show the status at the moment of sending (an alert held back from an earlier check could
+    # otherwise carry an outdated HK / Taiwan tag next to a newer one)
+    cur_ship = {b: {"HK": v.get("HK"), "TW": v.get("TW")} for b, v in (ships or {}).items() if v}
+    alerts = [{**e, "ship": cur_ship[e["brand"]]} if e.get("ship") and e["brand"] in cur_ship else e for e in alerts]
     week_ago = (now - timedelta(days=7)).isoformat()
     sent_log = {k: v for k, v in sent_log.items() if v >= week_ago}
     for e in alerts:
@@ -840,7 +844,7 @@ def main(only=None):
     save("brands.json", {"updated": ts, "brands": brands_out})
     # Alerts go out right after the data is saved - before the slower extras below (feed, rates, prices), so a slow
     # extra can never hold back or cancel a restock alert.
-    sent = notify(new_events, events_log, items)
+    sent = notify(new_events, events_log, items, {k: v.get("ship") for k, v in brand_state.items()})
     write_feed(events_log)
     update_rates()
     # price page: our own record of official prices (every run) + resale listings (once a day)
