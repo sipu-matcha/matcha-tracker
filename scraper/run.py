@@ -617,11 +617,16 @@ def notify(new_events, log=(), items=None, ships=None):
     want_all = os.environ.get("ALERT_KINDS", "powder").lower() == "all"
     sent_log = load("alerted.json", {})
     now = datetime.now(timezone.utc)
-    key = lambda e: f'{e["type"]}|{e.get("id") or e.get("url") or e.get("title", "")}'
+    # a shipping change is a real event every time it happens (Taiwan can stop, return and stop again in one
+    # afternoon), so it is keyed by its time too; restocks etc. are keyed by product
+    key = lambda e: (f'{e["type"]}|{e.get("id") or e.get("url") or e.get("title", "")}'
+                     + (f'|{e.get("ts")}' if e["type"] == "ship" else ""))
+    plain = lambda e: f'{e["type"]}|{e.get("id") or e.get("url") or e.get("title", "")}'  # noqa: E731 (older records)
+    sent_at = lambda e: max(sent_log.get(key(e), ""), sent_log.get(plain(e), ""))  # noqa: E731
     new_refs = {id(e) for e in new_events}
     since = (now - timedelta(hours=CATCH_UP_HOURS)).isoformat()
     missed = [e for e in log if id(e) not in new_refs and (e.get("ts") or "") >= since
-              and e["type"] in ("restock", "new", "ship") and sent_log.get(key(e), "") < e["ts"]
+              and e["type"] in ("restock", "new", "ship") and sent_at(e) < e["ts"]
               and (e["type"] != "restock" or ((items or {}).get(e.get("id")) or {}).get("available") is True)]
     if missed:
         print(f"  catching up on {len(missed)} alert(s) an earlier run didn't send")
@@ -820,6 +825,25 @@ def _alarm(seconds):
 
 RESALE_SECONDS = 240
 
+def ship_changes(b, st, ship, ts):
+    """Compare a fresh HK / TW shipping reading with the last one; returns 'ship' events and stores the new reading."""
+    evs, old = [], st.get("ship") or {}
+    for c, zh, en in (("TW", "台灣", "Taiwan"), ("HK", "香港", "Hong Kong")):
+        if old.get(c) is not None and ship.get(c) != old.get(c):
+            on = bool(ship.get(c))
+            t_zh = f"現可寄{zh}" if on else f"暫停寄{zh}"
+            t_en = f"Ships to {en} again" if on else f"Not shipping to {en} now"
+            evs.append({"ts": ts, "type": "ship", "brand": b["id"], "brand_name": b["name"],
+                        "brand_ja": b.get("name_ja", ""), "id": f"{b['id']}:ship:{c}",
+                        "title": f"{t_zh} {'✅' if on else '❌'} {t_en}", "title_zh": t_zh, "title_en": t_en,
+                        "url": b["shop_url"], "kind": "powder", "country": c, "on": on})
+            print(f"  {b['id']}: shipping to {en} {'available again' if on else 'stopped'}")
+    st["ship"] = {**ship, "checked": ts}
+    return evs
+
+
+FAST_FOR = timedelta(minutes=30)   # after a Marukyu restock / shipping change, check about every 4 minutes for this long
+
 FULL_EVERY = timedelta(minutes=22)   # due on every 2nd run (runs ~14 min apart) -> a full check about every 30 minutes
 QUICK_BRANDS = {"marukyu"}           # ...and these also get a light pulse on every run (about every 15 minutes)
 
@@ -890,18 +914,7 @@ def main(only=None):
                 st["ship_diag"] = STATUS.get(b["id"] + "_shipdiag")
             ship = STATUS.get(b["id"] + "_ship")      # shipping to HK / TW (Marukyu; read on every check)
             if ship is not None:
-                old = st.get("ship") or {}
-                for c, zh, en in (("TW", "台灣", "Taiwan"), ("HK", "香港", "Hong Kong")):
-                    if old.get(c) is not None and ship.get(c) != old.get(c):
-                        on = bool(ship.get(c))
-                        t_zh = f"現可寄{zh}" if on else f"暫停寄{zh}"
-                        t_en = f"Ships to {en} again" if on else f"Not shipping to {en} now"
-                        evs.append({"ts": ts, "type": "ship", "brand": b["id"], "brand_name": b["name"],
-                                    "brand_ja": b.get("name_ja", ""), "id": f"{b['id']}:ship:{c}",
-                                    "title": f"{t_zh} {'✅' if on else '❌'} {t_en}", "title_zh": t_zh, "title_en": t_en,
-                                    "url": b["shop_url"], "kind": "powder", "country": c, "on": on})
-                        print(f"  {b['id']}: shipping to {en} {'available again' if on else 'stopped'}")
-                st["ship"] = {**ship, "checked": ts}
+                evs += ship_changes(b, st, ship, ts)
             if st.get("ship"):
                 for e in evs:
                     if e.get("type") in ("restock", "new"):
@@ -921,6 +934,25 @@ def main(only=None):
         new_events += evs
         st["last_check"] = ts
         brand_state[b["id"]] = st
+
+    # Marukyu restocked: read its shipping list once more right now, seconds before the alerts go out - it sometimes
+    # drops Taiwan in the middle of a restock, after this check's first reading.
+    mk_b = next((x for x in BRANDS if x["id"] == "marukyu"), None)
+    mk_st = brand_state.get("marukyu")
+    if mk_b and mk_st and any(e["brand"] == "marukyu" and e["type"] in ("restock", "new") for e in new_events):
+        import adapters
+        adapters.STATUS.pop("marukyu_ship", None)
+        again = adapters.marukyu_read_ship()
+        if again:
+            new_events += ship_changes(mk_b, mk_st, again, ts)
+            for e in new_events:
+                if e["brand"] == "marukyu" and e["type"] in ("restock", "new"):
+                    e["ship"] = {"HK": again.get("HK"), "TW": again.get("TW")}
+    # restock mode: the next checks come every ~4 minutes for a while (the workflow reads fast_until)
+    fast_until = load("brands.json", {}).get("fast_until")
+    if any(e["brand"] == "marukyu" and e["type"] in ("restock", "new", "ship") for e in new_events):
+        fast_until = (datetime.now(timezone.utc) + FAST_FOR).replace(microsecond=0).isoformat()
+        print("  restock mode: quicker checks until", fast_until)
 
     # brand summary for the site
     brands_out = []
@@ -949,7 +981,7 @@ def main(only=None):
     apply_shop_notes(items.values())
     save("items.json", {"updated": ts, "items": sorted(items.values(), key=lambda i: (i["brand"], i["product"]))})
     save("events.json", {"updated": ts, "events": events_log})
-    save("brands.json", {"updated": ts, "brands": brands_out})
+    save("brands.json", {"updated": ts, "brands": brands_out, "fast_until": fast_until})
     # Alerts go out right after the data is saved - before the slower extras below (feed, rates, prices), so a slow
     # extra can never hold back or cancel a restock alert.
     ships_now = {k: v.get("ship") for k, v in brand_state.items()}

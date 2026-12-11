@@ -141,7 +141,16 @@ jobs:
       group: next-run
       cancel-in-progress: true
     steps:
-      - run: sleep 780
+      # Normally ~13 minutes. In "restock mode" (set by run.py for 30 minutes after a Marukyu restock or shipping
+      # change) only ~4 minutes, so a Taiwan / HK delivery change during a restock is caught and corrected quickly.
+      - name: Wait for the next check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          fast=$(gh api "repos/$REPO/contents/site/data/brands.json?ref=main" -H "Accept: application/vnd.github.raw"                    --jq '.fast_until // ""' 2>/dev/null || true)
+          now=$(date -u +%Y-%m-%dT%H:%M:%S)
+          if [ -n "$fast" ] && [ "$now" \< "${fast:0:19}" ]; then echo "restock mode until $fast"; sleep 240; else sleep 780; fi
       - name: Start the next check
         env:
           GH_TOKEN: ${{ github.token }}
