@@ -17,7 +17,7 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-11T10:37:16+00:00"
+  "checked": "2026-12-11T10:54:11+00:00"
  },
  "recent_alerts": [
   {
@@ -91,11 +91,35 @@
      "shop_time": null
     }
    ]
+  },
+  {
+   "id": 88,
+   "brand": "marukyu",
+   "ts": "2026-12-11T10:54:11+00:00",
+   "events": [
+    {
+     "ts": "2026-12-11T10:51:01+00:00",
+     "type": "soldout",
+     "brand": "marukyu",
+     "brand_name": "Marukyu Koyamaen",
+     "brand_ja": "丸久小山園",
+     "id": "marukyu:1191040c1:1F43100C6",
+     "title": "Isuzu (Principal matcha) – 100g bag",
+     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1191040c1",
+     "price": 5340,
+     "regular": null,
+     "kind": "powder",
+     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-09-isuzu-40g-7400-400x400.jpg",
+     "currency": "JPY",
+     "alt_prices": null,
+     "shop_time": null
+    }
+   ]
   }
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-11T08:47:35+00:00",
+  "at": "2026-12-11T10:54:11+00:00",
   "error": null
  }
 }
