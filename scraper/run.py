@@ -39,6 +39,11 @@ from brands import BRANDS  # noqa: E402
 JST = timezone(timedelta(hours=9))
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "site" / "data"
+# Owner's off switch: while the file TELEGRAM_PAUSED exists in the repo root, nothing is posted to Telegram
+# (alerts are still recorded, the site still updates). Delete the file to resume.
+if (ROOT / "TELEGRAM_PAUSED").exists():
+    os.environ.pop("TELEGRAM_BOT_TOKEN", None)
+    print("Telegram paused (TELEGRAM_PAUSED file present)")
 SITE_URL = os.environ.get("SITE_URL", "").rstrip("/")
 MAX_EVENTS = 1500
 ALERT_TYPES = {"restock", "new", "sale", "price_drop", "scheduled", "soldout", "ship"}   # no official announcements
