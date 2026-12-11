@@ -537,8 +537,16 @@ def telegram_owner_test():
         if not owner:
             print("  owner test: channel creator not found")
             return
-        text = ("🧪 <b>測試訊息 TEST</b> · 登入仍然正常，以下只是預覽 Login is fine - this is only a preview\n\n"
-                + marukyu_expired_text())
+        h = load("telegram.json", {}).get("health") or {}
+        sample = [{"type": "ship", "brand": "marukyu", "title": "暫停寄台灣 ❌ Not shipping to Taiwan now", "url": ""},
+                  {"type": "restock", "brand": "marukyu", "title": "Unkaku (Principal matcha) – 40g can", "price": 7120,
+                   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1141020c1", "ship": {"HK": True, "TW": False}}]
+        b = next(x for x in BRANDS if x["id"] == "marukyu")
+        text = ("🧪 <b>測試訊息 TEST</b> · 只發給你 Only sent to you\n"
+                + ("✅ 機器人可在頻道發佈及編輯訊息 Bot can post and edit in the channel" if h.get("ok")
+                   else "⚠️ 問題 Issues: " + "; ".join(h.get("issues") or ["not checked yet"]))
+                + "\n\n下面是「補貨＋同時停寄台灣」的通知樣式 How an alert looks when Taiwan stops during a restock:\n\n"
+                + telegram_text(b, sample) + "\n🔄 寄送狀態已於 16:05 (HKT) 更新 Shipping status updated")
         r = requests.post(api + "sendMessage", timeout=20, json={"chat_id": owner, "text": text, "parse_mode": "HTML",
                                                                "disable_web_page_preview": True})
         if r.ok:
@@ -643,7 +651,7 @@ def notify(new_events, log=(), items=None, ships=None):
         by_brand.setdefault(e["brand"], []).append(e)
     topic = os.environ.get("NTFY_TOPIC")
     tg_token, tg_chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
-    sent = 0
+    sent, tg_sent, tg_last = 0, [], None
     for bid, evs in by_brand.items():
         b = next(x for x in BRANDS if x["id"] == bid)
         kinds = sorted({TYPE_LABEL[e["type"]] for e in evs})
@@ -668,10 +676,110 @@ def notify(new_events, log=(), items=None, ships=None):
                     print("  telegram failed:", r.status_code, r.text[:200])
                 else:
                     sent += 1
+                    tg_sent.append({"id": r.json()["result"]["message_id"], "brand": bid,
+                                    "ts": now.replace(microsecond=0).isoformat(), "events": evs})
+                tg_last = {"ok": r.ok, "at": now.replace(microsecond=0).isoformat(),
+                           "error": None if r.ok else f"{r.status_code} {r.text[:120]}"}
                 time.sleep(1.5)   # stay well inside Telegram's per-channel rate limit
         except Exception as ex:  # alerts must never break the run
             print("  notify failed:", ex)
+            tg_last = {"ok": False, "at": now.replace(microsecond=0).isoformat(), "error": str(ex)[:120]}
+    if tg_sent or tg_last:
+        st = load("telegram.json", {})
+        keep = (now - timedelta(hours=TG_EDIT_HOURS)).isoformat()
+        st["recent_alerts"] = ([m for m in st.get("recent_alerts", []) if m.get("ts", "") >= keep] + tg_sent)[-30:]
+        if tg_last:
+            st["last_send"] = tg_last
+        save("telegram.json", st)
     return sent
+
+
+TG_EDIT_HOURS = 6     # alerts younger than this are corrected in place when a shop's HK / Taiwan shipping changes
+
+
+def telegram_refresh_shipping(new_events, ships):
+    """Marukyu sometimes drops (or restores) Taiwan delivery right in the middle of a restock. When shipping changes,
+    re-tag the alerts already posted in the last few hours so none of them still shows the old status."""
+    tg_token, tg_chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    changed = {e["brand"] for e in new_events if e["type"] == "ship"}
+    if not (tg_token and tg_chat and changed):
+        return
+    st = load("telegram.json", {})
+    hk_time = (datetime.now(timezone.utc) + timedelta(hours=8)).strftime("%H:%M")
+    done = 0
+    for m in st.get("recent_alerts", []):
+        cur = (ships or {}).get(m["brand"])
+        if m["brand"] not in changed or not cur:
+            continue
+        evs = [{**e, "ship": {"HK": cur.get("HK"), "TW": cur.get("TW")}} if e.get("ship") else e
+               for e in m["events"] if e["type"] != "ship"]
+        old = [e.get("ship") for e in m["events"] if e["type"] != "ship"]
+        if not any(e.get("ship") for e in evs) or [e.get("ship") for e in evs] == old:
+            continue       # nothing tagged, or already showing the current status (e.g. sent in this same check)
+        b = next((x for x in BRANDS if x["id"] == m["brand"]), None)
+        if not b:
+            continue
+        text = telegram_text(b, evs) + f"\n🔄 寄送狀態已於 {hk_time} (HKT) 更新 Shipping status updated"
+        try:
+            r = requests.post(f"https://api.telegram.org/bot{tg_token}/editMessageText", timeout=20, json={
+                "chat_id": tg_chat, "message_id": m["id"], "text": text, "parse_mode": "HTML",
+                "disable_web_page_preview": True})
+            if r.ok:
+                m["events"] = evs; done += 1
+            else:
+                print("  telegram edit failed:", r.status_code, r.text[:120])
+            time.sleep(1.5)
+        except Exception as ex:
+            print("  telegram edit failed:", ex)
+    if done:
+        print(f"  telegram: re-tagged shipping on {done} earlier alert(s)")
+        save("telegram.json", st)
+
+
+def telegram_health():
+    """Every run, before anything is posted: can the bot still post and edit in the channel? Two silent API calls.
+    The result is kept in telegram.json; when it turns bad (or recovers) the channel owner gets one private message."""
+    tg_token, tg_chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    if not (tg_token and tg_chat):
+        return None
+    api = f"https://api.telegram.org/bot{tg_token}/"
+    issues = []
+    try:
+        me = requests.get(api + "getMe", timeout=20).json()
+        if not me.get("ok"):
+            issues.append("bot token rejected")
+        else:
+            cm = requests.get(api + "getChatMember", timeout=20,
+                              params={"chat_id": tg_chat, "user_id": me["result"]["id"]}).json()
+            r = cm.get("result") or {}
+            if not cm.get("ok"):
+                issues.append("channel not reachable: " + str(cm.get("description"))[:80])
+            elif r.get("status") != "administrator":
+                issues.append("bot is not a channel admin")
+            else:
+                if not r.get("can_post_messages"):
+                    issues.append("bot can't post messages")
+                if not r.get("can_edit_messages"):
+                    issues.append("bot can't edit messages")
+    except Exception as ex:
+        return None          # network hiccup: say nothing, check again next run
+    st = load("telegram.json", {})
+    prev = (st.get("health") or {}).get("issues")
+    st["health"] = {"ok": not issues, "issues": issues,
+                    "checked": datetime.now(timezone.utc).replace(microsecond=0).isoformat()}
+    if issues != prev and prev is not None:
+        try:
+            owner = telegram_owner(api, tg_chat, st)
+            text = ("⚠️ <b>Matcha Watch Telegram 有問題</b>\n" + "\n".join("• " + i for i in issues)
+                    + "\n\n請到頻道設定 → 管理員 → 機器人，開啟「發佈訊息」及「編輯訊息」權限。"
+                    if issues else "✅ <b>Matcha Watch Telegram 已恢復正常</b> Telegram is working again.")
+            if owner:
+                requests.post(api + "sendMessage", timeout=20, json={"chat_id": owner, "text": text, "parse_mode": "HTML"})
+        except Exception:
+            pass
+    save("telegram.json", st)
+    print("  telegram health:", "ok" if not issues else issues)
+    return not issues
 
 
 def update_rates():
@@ -844,7 +952,10 @@ def main(only=None):
     save("brands.json", {"updated": ts, "brands": brands_out})
     # Alerts go out right after the data is saved - before the slower extras below (feed, rates, prices), so a slow
     # extra can never hold back or cancel a restock alert.
-    sent = notify(new_events, events_log, items, {k: v.get("ship") for k, v in brand_state.items()})
+    ships_now = {k: v.get("ship") for k, v in brand_state.items()}
+    telegram_health()
+    sent = notify(new_events, events_log, items, ships_now)
+    telegram_refresh_shipping(new_events, ships_now)
     write_feed(events_log)
     update_rates()
     # price page: our own record of official prices (every run) + resale listings (once a day)
