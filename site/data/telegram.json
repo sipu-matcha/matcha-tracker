@@ -17,7 +17,7 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-12T05:38:24+00:00"
+  "checked": "2026-12-12T05:52:31+00:00"
  },
  "recent_alerts": [
   {
@@ -91,11 +91,33 @@
      "shop_time": null
     }
    ]
+  },
+  {
+   "id": 94,
+   "brand": "marukyu",
+   "ts": "2026-12-12T05:52:31+00:00",
+   "events": [
+    {
+     "ts": "2026-12-12T05:52:03+00:00",
+     "type": "ship",
+     "brand": "marukyu",
+     "brand_name": "Marukyu Koyamaen",
+     "brand_ja": "丸久小山園",
+     "id": "marukyu:ship:TW",
+     "title": "現可寄台灣 ✅ Ships to Taiwan again",
+     "title_zh": "現可寄台灣",
+     "title_en": "Ships to Taiwan again",
+     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/catalog/matcha",
+     "kind": "powder",
+     "country": "TW",
+     "on": true
+    }
+   ]
   }
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-12T05:07:16+00:00",
+  "at": "2026-12-12T05:52:31+00:00",
   "error": null
  }
 }
