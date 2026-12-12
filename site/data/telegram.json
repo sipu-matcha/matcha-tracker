@@ -17,57 +17,9 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-12T10:52:23+00:00"
+  "checked": "2026-12-12T11:09:17+00:00"
  },
  "recent_alerts": [
-  {
-   "id": 92,
-   "brand": "marukyu",
-   "ts": "2026-12-12T04:19:27+00:00",
-   "events": [
-    {
-     "ts": "2026-12-12T04:19:00+00:00",
-     "type": "soldout",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:1121020c1:1121040C1",
-     "title": "Choan (Principal matcha) – 40g can",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1121020c1",
-     "price": 13820,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-02-choan-400x400.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    }
-   ]
-  },
-  {
-   "id": 93,
-   "brand": "marukyu",
-   "ts": "2026-12-12T05:07:16+00:00",
-   "events": [
-    {
-     "ts": "2026-12-12T05:03:54+00:00",
-     "type": "soldout",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:1141020c1:1141040C1",
-     "title": "Unkaku (Principal matcha) – 40g can",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1141020c1",
-     "price": 7120,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-04-unkaku-400x400.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    }
-   ]
-  },
   {
    "id": 94,
    "brand": "marukyu",
@@ -207,8 +159,8 @@
   }
  ],
  "last_send": {
-  "ok": true,
-  "at": "2026-12-12T10:07:04+00:00",
-  "error": null
+  "ok": false,
+  "at": "2026-12-12T11:09:17+00:00",
+  "error": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
  }
 }
