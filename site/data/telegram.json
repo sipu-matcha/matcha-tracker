@@ -17,7 +17,7 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-12T04:01:21+00:00"
+  "checked": "2026-12-12T04:19:27+00:00"
  },
  "recent_alerts": [
   {
@@ -43,11 +43,35 @@
      "shop_time": null
     }
    ]
+  },
+  {
+   "id": 92,
+   "brand": "marukyu",
+   "ts": "2026-12-12T04:19:27+00:00",
+   "events": [
+    {
+     "ts": "2026-12-12T04:19:00+00:00",
+     "type": "soldout",
+     "brand": "marukyu",
+     "brand_name": "Marukyu Koyamaen",
+     "brand_ja": "丸久小山園",
+     "id": "marukyu:1121020c1:1121040C1",
+     "title": "Choan (Principal matcha) – 40g can",
+     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1121020c1",
+     "price": 13820,
+     "regular": null,
+     "kind": "powder",
+     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-02-choan-400x400.jpg",
+     "currency": "JPY",
+     "alt_prices": null,
+     "shop_time": null
+    }
+   ]
   }
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-12T00:37:37+00:00",
+  "at": "2026-12-12T04:19:27+00:00",
   "error": null
  }
 }

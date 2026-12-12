@@ -2,12 +2,12 @@
  "base": "JPY",
  "rates": {
   "JPY": 1,
-  "HKD": 0.048541,
-  "TWD": 0.204659,
-  "USD": 0.006195,
-  "AUD": 0.009464
+  "HKD": 0.048542,
+  "TWD": 0.205086,
+  "USD": 0.006199,
+  "AUD": 0.009503
  },
- "updated": "Fri, 11 Dec 2026 00:02:31 +0000",
- "fetched": "2026-12-11T22:19:12.060791+00:00",
+ "updated": "Sat, 12 Dec 2026 00:02:32 +0000",
+ "fetched": "2026-12-12T04:19:29.942450+00:00",
  "source": "https://www.exchangerate-api.com (open.er-api.com)"
 }
