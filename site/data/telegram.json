@@ -17,75 +17,27 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-12T00:23:20+00:00"
+  "checked": "2026-12-12T00:37:37+00:00"
  },
  "recent_alerts": [
   {
-   "id": 88,
+   "id": 91,
    "brand": "marukyu",
-   "ts": "2026-12-11T10:54:11+00:00",
+   "ts": "2026-12-12T00:37:37+00:00",
    "events": [
     {
-     "ts": "2026-12-11T10:51:01+00:00",
+     "ts": "2026-12-12T00:37:10+00:00",
      "type": "soldout",
      "brand": "marukyu",
      "brand_name": "Marukyu Koyamaen",
      "brand_ja": "丸久小山園",
-     "id": "marukyu:1191040c1:1F43100C6",
-     "title": "Isuzu (Principal matcha) – 100g bag",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1191040c1",
-     "price": 5340,
+     "id": "marukyu:1145020c1:1145040C1",
+     "title": "Matcha Obukucha (GOLD) (Limited Edition Teas) – 40g can",
+     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1145020c1",
+     "price": 8920,
      "regular": null,
      "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-09-isuzu-40g-7400-400x400.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    }
-   ]
-  },
-  {
-   "id": 89,
-   "brand": "marukyu",
-   "ts": "2026-12-11T11:39:23+00:00",
-   "events": [
-    {
-     "ts": "2026-12-11T11:38:56+00:00",
-     "type": "soldout",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:1161020c1:1161100C6",
-     "title": "Wako (Principal matcha) – 100g bag",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1161020c1",
-     "price": 10340,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-06-wako-400x400.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    }
-   ]
-  },
-  {
-   "id": 90,
-   "brand": "marukyu",
-   "ts": "2026-12-11T15:18:12+00:00",
-   "events": [
-    {
-     "ts": "2026-12-11T15:17:45+00:00",
-     "type": "soldout",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:1d48020c1:1D48020C1",
-     "title": "Christmas Limited Edition Matcha Seiya no Shiro (Limited Edition Teas) – 20g can",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1d48020c1",
-     "price": 2400,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-20-seiyanoshiro_2023-400x400.jpg",
+     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/ofuku_matcha_gold-400x400.jpg",
      "currency": "JPY",
      "alt_prices": null,
      "shop_time": null
@@ -94,8 +46,8 @@
   }
  ],
  "last_send": {
-  "ok": false,
-  "at": "2026-12-11T16:38:49+00:00",
-  "error": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
+  "ok": true,
+  "at": "2026-12-12T00:37:37+00:00",
+  "error": null
  }
 }
