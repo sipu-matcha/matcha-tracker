@@ -1,6 +1,23 @@
 {
- "updated": "2026-12-13T01:58:24+00:00",
+ "updated": "2026-12-13T02:12:23+00:00",
  "events": [
+  {
+   "ts": "2026-12-13T02:12:23+00:00",
+   "type": "soldout",
+   "brand": "ochamura",
+   "brand_name": "Ochamura",
+   "brand_ja": "お茶村",
+   "id": "ochamura:60311",
+   "title": "八女抹茶　さえあかり　30g（缶入）_n【SAEAKARI】",
+   "url": "https://www.ochamura.com/Form/Product/ProductDetail.aspx?shop=0&pid=60311&cat=200001",
+   "price": 1980,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://www.ochamura.com/Contents/ProductImages/0/60311_LL.jpg",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null
+  },
   {
    "ts": "2026-12-12T12:11:49+00:00",
    "type": "new",
