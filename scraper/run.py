@@ -994,12 +994,8 @@ def main(only=None):
     try:
         import prices
         prices.record_official(list(items.values()), ts)
-        if not only:
-            _alarm(RESALE_SECONDS)       # daily resale scan: capped, so it can never stall the check
-            try:
-                prices.update_resale()
-            finally:
-                _alarm(0)
+        # the daily resale scan (8-10 minutes of deliberately slow, polite searches) runs in its own workflow,
+        # resale.yml, so it never delays a stock check or its alerts
     except (Exception, ShopTimeout) as ex:
         print("  price data failed:", ex)
     write_ics()

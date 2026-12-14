@@ -94,6 +94,8 @@ jobs:
             git fetch -q origin main
             git reset -q --hard origin/main
             rm -rf site/data && cp -r "$tmp/data" site/data
+            # resale.json belongs to the separate daily resale job (resale.yml): always keep GitHub's copy
+            git checkout -q origin/main -- site/data/resale.json 2>/dev/null || true
             git add site/data
             if git diff --cached --quiet; then echo "no data changes"; break; fi
             git commit -q -m "data: $(date -u +%Y-%m-%dT%H:%MZ)"
@@ -174,13 +176,12 @@ jobs:
 
   # Backup timer: if GitHub fails to give the "next" job a machine (it happened on 10 Dec and checks stopped for 11 hours),
   # this second, independent waiter starts a check ~25 minutes later - unless a newer check has started by then.
+  # No concurrency group on purpose: replacing an older waiter would mark every run "cancelled" and hide real
+  # failures. An older waiter just wakes up, sees a newer check and finishes as "success".
   next-backup:
     needs: check
     if: always()
     runs-on: ubuntu-latest
-    concurrency:
-      group: next-backup
-      cancel-in-progress: true
     steps:
       - run: sleep 1500
       - name: Start a check if the chain has stopped
