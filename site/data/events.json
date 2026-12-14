@@ -1,6 +1,40 @@
 {
- "updated": "2026-12-14T09:16:38+00:00",
+ "updated": "2026-12-14T09:33:48+00:00",
  "events": [
+  {
+   "ts": "2026-12-14T09:33:48+00:00",
+   "type": "soldout",
+   "brand": "marukyu",
+   "brand_name": "Marukyu Koyamaen",
+   "brand_ja": "丸久小山園",
+   "id": "marukyu:1d48020c1:1D48040C1",
+   "title": "Christmas Limited Edition Matcha Seiya no Shiro (Limited Edition Teas) – 40g can",
+   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1d48020c1",
+   "price": 4520,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-20-seiyanoshiro_2023-400x400.jpg",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null
+  },
+  {
+   "ts": "2026-12-14T09:33:48+00:00",
+   "type": "soldout",
+   "brand": "marukyu",
+   "brand_name": "Marukyu Koyamaen",
+   "brand_ja": "丸久小山園",
+   "id": "marukyu:1181040c1:1181100C1",
+   "title": "Chigi no Shiro (Principal matcha) – 100g can",
+   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1181040c1",
+   "price": 6650,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-08-chiginoshiro-40g-7398-400x400.jpg",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null
+  },
   {
    "ts": "2026-12-14T06:56:15+00:00",
    "type": "restock",
