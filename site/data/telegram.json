@@ -17,7 +17,7 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-15T09:31:53+00:00"
+  "checked": "2026-12-15T09:46:04+00:00"
  },
  "recent_alerts": [
   {
@@ -603,11 +603,35 @@
      "shop_time": null
     }
    ]
+  },
+  {
+   "id": 126,
+   "brand": "marukyu",
+   "ts": "2026-12-15T09:46:04+00:00",
+   "events": [
+    {
+     "ts": "2026-12-15T09:45:38+00:00",
+     "type": "soldout",
+     "brand": "marukyu",
+     "brand_name": "Marukyu Koyamaen",
+     "brand_ja": "丸久小山園",
+     "id": "marukyu:1f94020c1:1F94020C1",
+     "title": "Low Caffeine Matcha (Limited Edition Teas) – 20g can",
+     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1f94020c1",
+     "price": 2200,
+     "regular": null,
+     "kind": "powder",
+     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-17-low-caffeine-40g-400x400.jpg",
+     "currency": "JPY",
+     "alt_prices": null,
+     "shop_time": null
+    }
+   ]
   }
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-15T09:31:53+00:00",
+  "at": "2026-12-15T09:46:04+00:00",
   "error": null
  }
 }
