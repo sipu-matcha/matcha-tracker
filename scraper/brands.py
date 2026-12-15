@@ -122,6 +122,7 @@ BRANDS = [
         "priority": 10,
         "watch": ["sale", "coupon"],
         "adapter": "morihan",
+        "reader": "all-search-pages",   # 2026-12-15: reads every search page (page 1 alone missed most matcha)
         "shop_url": "https://www.tea-and-coffee.shop/view/category/sale",
         "notes_url": "https://www.tea-and-coffee.shop/view/category/sale",
         "options": {"sale_url": "https://www.tea-and-coffee.shop/view/category/sale"},

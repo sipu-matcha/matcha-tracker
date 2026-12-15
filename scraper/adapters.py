@@ -684,9 +684,18 @@ def morihan(opts):
     def code(href):
         return href.rstrip("/").rsplit("/", 1)[-1]
 
-    # 1) matcha items from the shop search (sizes are separate items)
-    s, _ = soup(opts.get("search_url", f"{base}/view/search?search_keyword=%E6%8A%B9%E8%8C%B6"))
-    for li in s.select("li.item-list"):
+    # 1) matcha items from the shop search (sizes are separate items). The search has several pages (48 results each)
+    #    and its order changes, so every page is read - page 1 alone once missed most of the matcha.
+    first = opts.get("search_url", f"{base}/view/search?search_keyword=%E6%8A%B9%E8%8C%B6")
+    s, _ = soup(first)
+    lis = s.select("li.item-list")
+    pages = sorted({urljoin(base, a["href"]) for a in s.select("a[href]")
+                    if re.search(r"/view/search\?page=\d+", a["href"])},
+                   key=lambda u: int(re.search(r"page=(\d+)", u).group(1)))[:8]
+    for u in pages:
+        time.sleep(POLITE_DELAY)
+        lis += soup(u)[0].select("li.item-list")
+    for li in lis:
         a = li.select_one(".item-list-name a[href]")
         if not a:
             continue

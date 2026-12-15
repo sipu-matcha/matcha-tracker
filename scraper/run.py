@@ -19,6 +19,7 @@ Push alerts (optional, set as environment variables / GitHub secrets):
 
 import html as htmllib
 import json
+import collections
 import os
 import re
 import signal
@@ -74,7 +75,7 @@ def label(it):
     return it["product"] + (f" – {it['variant']}" if it.get("variant") else "")
 
 
-def diff_brand(brand, fresh, items, ts, first_run):
+def diff_brand(brand, fresh, items, ts, first_run, rebase=False):
     """Update `items` (dict id -> item) in place with `fresh`; return new events."""
     events = []
     bid = brand["id"]
@@ -90,6 +91,15 @@ def diff_brand(brand, fresh, items, ts, first_run):
              "shop_time": it.get("shop_updated")}   # the shop's own update time, when it publishes a real per-item one
         e.update(extra)
         events.append(e)
+
+    # Products that vanished together in one check (6+ at the same moment) and now reappear together were a misread
+    # page, not a delisting + restock: put them back quietly instead of sending a burst of "restock" alerts.
+    fresh_ids = {f"{bid}:{f['key']}" for f in fresh}
+    back = [i for i in items.values() if i.get("brand") == bid and i.get("missing") and i["id"] in fresh_ids]
+    batch = collections.Counter(i.get("missing_since") for i in back)
+    quiet_back = {i["id"] for i in back if rebase or (i.get("missing_since") and batch[i["missing_since"]] >= 6)}
+    if quiet_back:
+        print(f"  {bid}: {len(quiet_back)} products are back after a misread - restored without alerts")
 
     for f in fresh:
         iid = f"{bid}:{f['key']}"
@@ -111,7 +121,9 @@ def diff_brand(brand, fresh, items, ts, first_run):
         for k in ("first_seen", "restock_count", "last_restock", "last_soldout", "last_change", "sale_since"):
             cur[k] = old.get(k)
         was, now = old.get("available"), f.get("available")
-        if old.get("missing") and now is not False:
+        if old.get("missing") and iid in quiet_back:
+            pass                                  # misread recovered: no events, stock as read now
+        elif old.get("missing") and now is not False:
             # product page came back
             if now:
                 cur["restock_count"] = (old.get("restock_count") or 0) + 1
@@ -153,6 +165,15 @@ def diff_brand(brand, fresh, items, ts, first_run):
         items[iid] = cur
 
     # items that vanished from the shop listing (delisted or hidden when sold out)
+    # Safety net: if more than half of a shop's products vanish in one check, the shop page was almost certainly
+    # misread (a layout or sort-order change, a half-loaded page) - not a mass delisting. Keep them as they were and
+    # send no "sold out" alerts; a real delisting is still recorded once the listing reads normally again.
+    was = [iid for iid, it in items.items() if it.get("brand") == bid and not it.get("missing")]
+    gone = [iid for iid in was if iid not in seen]
+    if len(was) >= 6 and len(gone) > len(was) / 2:
+        print(f"  {bid}: {len(gone)} of {len(was)} products missing from this read - looks like a misread page, "
+              "keeping the last known stock")
+        return events
     for iid, it in items.items():
         if it.get("brand") == bid and iid not in seen and not it.get("missing"):
             it["missing"] = True
@@ -905,7 +926,15 @@ def main(only=None):
             _alarm(0)
             if not fresh:
                 raise RuntimeError("no products found (shop layout may have changed)")
-            evs = diff_brand(b, fresh, items, ts, first_run)
+            # A shop's reader was changed to see more of the shop (brands.py "reader"): its first read is a fresh
+            # starting point - products it now sees for the first time aren't "new", and ones a narrower reader had
+            # lost aren't "restocked". No alerts from that one read; normal alerts from the next.
+            rebase = bool(b.get("reader")) and st.get("reader") != b.get("reader") and not first_run
+            evs = diff_brand(b, fresh, items, ts, first_run or rebase, rebase=rebase)
+            if rebase:
+                print(f"(new reader '{b['reader']}': starting point, {len(evs)} changes recorded without alerts)", end=" ")
+                evs = []
+            st["reader"] = b.get("reader")
             st.update(last_ok=ts, error=None)
             from adapters import STATUS
             st["access"] = STATUS.get(b["id"])
@@ -969,7 +998,7 @@ def main(only=None):
             "unknown": sum(1 for i in mine if i.get("available") is None),
             "on_sale": sum(1 for i in mine if i.get("regular")),
             "last_check": st.get("last_check"), "last_ok": st.get("last_ok"), "error": st.get("error"),
-            "last_full": st.get("last_full"),
+            "last_full": st.get("last_full"), "reader": st.get("reader"),
             "ship": st.get("ship"), "ship_diag": st.get("ship_diag"),
             "access": st.get("access"),
             "diag": st.get("diag"),
