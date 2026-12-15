@@ -17,33 +17,9 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-15T04:24:40+00:00"
+  "checked": "2026-12-15T04:42:05+00:00"
  },
  "recent_alerts": [
-  {
-   "id": 115,
-   "brand": "marukyu",
-   "ts": "2026-12-14T21:06:41+00:00",
-   "events": [
-    {
-     "ts": "2026-12-14T21:03:31+00:00",
-     "type": "soldout",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:1151020c1:1151040C1",
-     "title": "Kinrin (Principal matcha) – 40g can",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1151020c1",
-     "price": 5720,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-05-kinrin-400x400.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    }
-   ]
-  },
   {
    "id": 116,
    "brand": "marukyu",
@@ -381,11 +357,35 @@
      }
     }
    ]
+  },
+  {
+   "id": 118,
+   "brand": "giontsujiri",
+   "ts": "2026-12-15T04:42:05+00:00",
+   "events": [
+    {
+     "ts": "2026-12-15T04:38:53+00:00",
+     "type": "restock",
+     "brand": "giontsujiri",
+     "brand_name": "Gion Tsujiri",
+     "brand_ja": "祇園辻利",
+     "id": "giontsujiri:68422389334170",
+     "title": "福福セット",
+     "url": "https://shop.giontsujiri.co.jp/products/48205?variant=68422389334170",
+     "price": 2929,
+     "regular": null,
+     "kind": "powder",
+     "image": "https://cdn.shopify.com/s/files/1/0588/2472/0538/files/img_3d8fa605-5b97-4038-8021-a15b3e632ead.jpg?v=1795685669",
+     "currency": "JPY",
+     "alt_prices": null,
+     "shop_time": null
+    }
+   ]
   }
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-15T01:46:54+00:00",
+  "at": "2026-12-15T04:42:05+00:00",
   "error": null
  }
 }

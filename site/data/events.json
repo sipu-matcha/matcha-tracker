@@ -1,6 +1,23 @@
 {
- "updated": "2026-12-15T04:24:12+00:00",
+ "updated": "2026-12-15T04:38:53+00:00",
  "events": [
+  {
+   "ts": "2026-12-15T04:38:53+00:00",
+   "type": "restock",
+   "brand": "giontsujiri",
+   "brand_name": "Gion Tsujiri",
+   "brand_ja": "祇園辻利",
+   "id": "giontsujiri:68422389334170",
+   "title": "福福セット",
+   "url": "https://shop.giontsujiri.co.jp/products/48205?variant=68422389334170",
+   "price": 2929,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://cdn.shopify.com/s/files/1/0588/2472/0538/files/img_3d8fa605-5b97-4038-8021-a15b3e632ead.jpg?v=1795685669",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null
+  },
   {
    "ts": "2026-12-15T01:43:17+00:00",
    "type": "restock",
@@ -2938,19 +2955,6 @@
     "HK": true,
     "TW": false
    }
-  },
-  {
-   "ts": "2026-12-08T04:37:12+00:00",
-   "type": "news",
-   "brand": "ippodo",
-   "brand_name": "Ippodo Tea",
-   "brand_ja": "一保堂茶舖",
-   "id": "ippodo:news:https://global.ippodo-tea.co.jp/blogs/news/important-beware-of-unauthorized-fraudulent-websites",
-   "title": "Important: Beware of Unauthorized fraudulent websites",
-   "url": "https://global.ippodo-tea.co.jp/blogs/news/important-beware-of-unauthorized-fraudulent-websites",
-   "kind": "powder",
-   "shop_time": "2026-12-08T13:31:54+09:00",
-   "relevant": false
   }
  ]
 }
