@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T02:51:27+00:00",
+ "updated": "2026-12-15T03:05:34+00:00",
  "events": [
   {
    "ts": "2026-12-15T01:43:17+00:00",
@@ -2951,23 +2951,6 @@
    "kind": "powder",
    "shop_time": "2026-12-08T13:31:54+09:00",
    "relevant": false
-  },
-  {
-   "ts": "2026-12-08T03:04:17+00:00",
-   "type": "soldout",
-   "brand": "ochamura",
-   "brand_name": "Ochamura",
-   "brand_ja": "お茶村",
-   "id": "ochamura:60298",
-   "title": "【業務用】八女抹茶　さえみどりNR　1kg【SAEMIDORI】",
-   "url": "https://www.ochamura.com/Form/Product/ProductDetail.aspx?shop=0&pid=60298&cat=200001",
-   "price": 29800,
-   "regular": null,
-   "kind": "powder",
-   "image": "https://www.ochamura.com/Contents/ProductImages/0/60298_LL.jpg",
-   "currency": "JPY",
-   "alt_prices": null,
-   "shop_time": null
   }
  ]
 }
