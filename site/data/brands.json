@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T07:51:37+00:00",
+ "updated": "2026-12-15T08:09:10+00:00",
  "brands": [
   {
    "id": "marukyu",
@@ -19,22 +19,22 @@
    "sold_out": 116,
    "unknown": 0,
    "on_sale": 0,
-   "last_check": "2026-12-15T07:51:37+00:00",
-   "last_ok": "2026-12-15T07:51:37+00:00",
+   "last_check": "2026-12-15T08:09:10+00:00",
+   "last_ok": "2026-12-15T08:09:10+00:00",
    "error": null,
    "last_full": "2026-12-15T07:51:37+00:00",
    "reader": null,
    "ship": {
     "HK": true,
     "TW": false,
-    "checked": "2026-12-15T07:51:37+00:00"
+    "checked": "2026-12-15T08:09:10+00:00"
    },
    "ship_diag": {
     "status": 200,
     "path": "/english/shop/account/edit-address/shipping",
     "title": "Registered addresses | Marukyu Koyamaen Online Shop",
     "logged_in": true,
-    "countries": 62,
+    "countries": 63,
     "selects": [
      "shipping_country",
      "shipping_state"
@@ -45,15 +45,7 @@
     ]
    },
    "access": "member",
-   "diag": {
-    "list_classes": {
-     "instock": 16,
-     "outofstock": 37
-    },
-    "list_text_sold_out": 0,
-    "store_api_status": 403,
-    "store_api_has_stock": false
-   },
+   "diag": null,
    "news_seen": []
   },
   {
