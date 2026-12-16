@@ -17,7 +17,7 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-16T04:00:03+00:00"
+  "checked": "2026-12-16T04:17:20+00:00"
  },
  "recent_alerts": [
   {
@@ -587,11 +587,59 @@
      "shop_time": null
     }
    ]
+  },
+  {
+   "id": 138,
+   "brand": "marukyu",
+   "ts": "2026-12-16T04:17:20+00:00",
+   "events": [
+    {
+     "ts": "2026-12-16T04:13:45+00:00",
+     "type": "soldout",
+     "brand": "marukyu",
+     "brand_name": "Marukyu Koyamaen",
+     "brand_ja": "丸久小山園",
+     "id": "marukyu:1151020c1:1151040C1",
+     "title": "Kinrin (Principal matcha) – 40g can",
+     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1151020c1",
+     "price": 5720,
+     "regular": null,
+     "kind": "powder",
+     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-05-kinrin-400x400.jpg",
+     "currency": "JPY",
+     "alt_prices": null,
+     "shop_time": null
+    }
+   ]
+  },
+  {
+   "id": 139,
+   "brand": "morihan",
+   "ts": "2026-12-16T04:17:20+00:00",
+   "events": [
+    {
+     "ts": "2026-12-16T04:13:45+00:00",
+     "type": "restock",
+     "brand": "morihan",
+     "brand_name": "Morihan",
+     "brand_ja": "森半",
+     "id": "morihan:000000000176",
+     "title": "【冷凍便】森半 半熟抹茶フロマージュ [5個入り]",
+     "url": "https://www.tea-and-coffee.shop/view/item/000000000176",
+     "price": 1026,
+     "regular": null,
+     "kind": "powder",
+     "image": "https://makeshop-multi-images.akamaized.net/morihan1836/itemimages/0000000001762_uOMG0xo.jpg",
+     "currency": "JPY",
+     "alt_prices": null,
+     "shop_time": null
+    }
+   ]
   }
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-16T04:00:03+00:00",
+  "at": "2026-12-16T04:17:20+00:00",
   "error": null
  }
 }
