@@ -17,75 +17,61 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-16T23:35:21+00:00"
+  "checked": "2026-12-16T23:50:08+00:00"
  },
  "recent_alerts": [
   {
-   "id": 141,
-   "brand": "morihan",
-   "ts": "2026-12-16T08:55:10+00:00",
-   "events": [
-    {
-     "ts": "2026-12-16T08:51:07+00:00",
-     "type": "soldout",
-     "brand": "morihan",
-     "brand_name": "Morihan",
-     "brand_ja": "森半",
-     "id": "morihan:000000000683",
-     "title": "森半 ＜業務用＞ 殺菌済み宇治抹茶 MOK-4 [500g]",
-     "url": "https://www.tea-and-coffee.shop/view/item/000000000683",
-     "price": null,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://makeshop-multi-images.akamaized.net/morihan1836/itemimages/0000000006832_xtiwxZf.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    }
-   ]
-  },
-  {
-   "id": 142,
+   "id": 144,
    "brand": "marukyu",
-   "ts": "2026-12-16T11:16:06+00:00",
+   "ts": "2026-12-16T23:50:08+00:00",
    "events": [
     {
-     "ts": "2026-12-16T11:15:38+00:00",
+     "ts": "2026-12-16T23:49:41+00:00",
      "type": "soldout",
      "brand": "marukyu",
      "brand_name": "Marukyu Koyamaen",
      "brand_ja": "丸久小山園",
-     "id": "marukyu:1131020c1:1131020C1",
-     "title": "Eiju (Principal matcha) – 20g can",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1131020c1",
-     "price": 4700,
+     "id": "marukyu:1g36020c1:1G36040C1",
+     "title": "Kiwami Choan (Principal matcha) – 40g can",
+     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1g36020c1",
+     "price": 24720,
      "regular": null,
      "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-03-eiju-400x400.jpg",
+     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2024/02/085bfe745034039159d6794fa04b8e9f-400x400.webp",
      "currency": "JPY",
      "alt_prices": null,
      "shop_time": null
-    }
-   ]
-  },
-  {
-   "id": 143,
-   "brand": "morihan",
-   "ts": "2026-12-16T14:42:19+00:00",
-   "events": [
+    },
     {
-     "ts": "2026-12-16T14:38:23+00:00",
+     "ts": "2026-12-16T23:49:41+00:00",
      "type": "soldout",
-     "brand": "morihan",
-     "brand_name": "Morihan",
-     "brand_ja": "森半",
-     "id": "morihan:000000000681",
-     "title": "森半 ＜業務用＞ 殺菌済み宇治抹茶 MOK-2 [500g]",
-     "url": "https://www.tea-and-coffee.shop/view/item/000000000681",
-     "price": null,
+     "brand": "marukyu",
+     "brand_name": "Marukyu Koyamaen",
+     "brand_ja": "丸久小山園",
+     "id": "marukyu:11b1100c1:1B27100C6",
+     "title": "Wakatake (Matcha for Cooking) – 100g bag",
+     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11b1100c1",
+     "price": 3340,
      "regular": null,
      "kind": "powder",
-     "image": "https://makeshop-multi-images.akamaized.net/morihan1836/itemimages/0000000006812_ZQr3Cwd.jpg",
+     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2022/04/01-23-wakatake-100g-can-480x480.jpg",
+     "currency": "JPY",
+     "alt_prices": null,
+     "shop_time": null
+    },
+    {
+     "ts": "2026-12-16T23:49:41+00:00",
+     "type": "soldout",
+     "brand": "marukyu",
+     "brand_name": "Marukyu Koyamaen",
+     "brand_ja": "丸久小山園",
+     "id": "marukyu:1111020c1:1111040C1",
+     "title": "Tenju (Principal matcha) – 40g can",
+     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1111020c1",
+     "price": 40120,
+     "regular": null,
+     "kind": "powder",
+     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-01-tenju-400x400.jpg",
      "currency": "JPY",
      "alt_prices": null,
      "shop_time": null
@@ -95,7 +81,7 @@
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-16T14:42:19+00:00",
+  "at": "2026-12-16T23:50:08+00:00",
   "error": null
  }
 }
