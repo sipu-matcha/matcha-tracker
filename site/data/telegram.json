@@ -17,71 +17,56 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-17T08:06:13+00:00"
+  "checked": "2026-12-17T08:20:21+00:00"
  },
  "recent_alerts": [
   {
-   "id": 144,
+   "id": 145,
    "brand": "marukyu",
-   "ts": "2026-12-16T23:50:08+00:00",
+   "ts": "2026-12-17T08:20:21+00:00",
    "events": [
     {
-     "ts": "2026-12-16T23:49:41+00:00",
-     "type": "soldout",
+     "ts": "2026-12-17T08:19:44+00:00",
+     "type": "restock",
      "brand": "marukyu",
      "brand_name": "Marukyu Koyamaen",
      "brand_ja": "丸久小山園",
-     "id": "marukyu:1g36020c1:1G36040C1",
-     "title": "Kiwami Choan (Principal matcha) – 40g can",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1g36020c1",
-     "price": 24720,
+     "id": "marukyu:1141020c1:1141040C1",
+     "title": "Unkaku (Principal matcha) – 40g can",
+     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1141020c1",
+     "price": 7120,
      "regular": null,
      "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2024/02/085bfe745034039159d6794fa04b8e9f-400x400.webp",
+     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-04-unkaku-400x400.jpg",
      "currency": "JPY",
      "alt_prices": null,
-     "shop_time": null
+     "shop_time": null,
+     "ship": {
+      "HK": true,
+      "TW": false
+     }
     },
     {
-     "ts": "2026-12-16T23:49:41+00:00",
-     "type": "soldout",
+     "ts": "2026-12-17T08:19:44+00:00",
+     "type": "ship",
      "brand": "marukyu",
      "brand_name": "Marukyu Koyamaen",
      "brand_ja": "丸久小山園",
-     "id": "marukyu:11b1100c1:1B27100C6",
-     "title": "Wakatake (Matcha for Cooking) – 100g bag",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11b1100c1",
-     "price": 3340,
-     "regular": null,
+     "id": "marukyu:ship:TW",
+     "title": "暫停寄台灣 ❌ Not shipping to Taiwan now",
+     "title_zh": "暫停寄台灣",
+     "title_en": "Not shipping to Taiwan now",
+     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/catalog/matcha",
      "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2022/04/01-23-wakatake-100g-can-480x480.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    },
-    {
-     "ts": "2026-12-16T23:49:41+00:00",
-     "type": "soldout",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:1111020c1:1111040C1",
-     "title": "Tenju (Principal matcha) – 40g can",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1111020c1",
-     "price": 40120,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-01-tenju-400x400.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
+     "country": "TW",
+     "on": false
     }
    ]
   }
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-16T23:50:08+00:00",
+  "at": "2026-12-17T08:20:21+00:00",
   "error": null
  }
 }
