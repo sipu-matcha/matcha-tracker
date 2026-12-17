@@ -17,7 +17,7 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-17T21:53:49+00:00"
+  "checked": "2026-12-17T22:07:58+00:00"
  },
  "recent_alerts": [
   {
@@ -67,11 +67,35 @@
      "shop_time": null
     }
    ]
+  },
+  {
+   "id": 152,
+   "brand": "marukyu",
+   "ts": "2026-12-17T22:07:58+00:00",
+   "events": [
+    {
+     "ts": "2026-12-17T22:07:29+00:00",
+     "type": "soldout",
+     "brand": "marukyu",
+     "brand_name": "Marukyu Koyamaen",
+     "brand_ja": "丸久小山園",
+     "id": "marukyu:1141020c1:1141040C1",
+     "title": "Unkaku (Principal matcha) – 40g can",
+     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1141020c1",
+     "price": 7120,
+     "regular": null,
+     "kind": "powder",
+     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-04-unkaku-400x400.jpg",
+     "currency": "JPY",
+     "alt_prices": null,
+     "shop_time": null
+    }
+   ]
   }
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-17T20:55:06+00:00",
+  "at": "2026-12-17T22:07:58+00:00",
   "error": null
  }
 }
