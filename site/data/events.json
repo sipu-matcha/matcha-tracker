@@ -1,6 +1,19 @@
 {
- "updated": "2026-12-17T07:17:03+00:00",
+ "updated": "2026-12-17T07:31:03+00:00",
  "events": [
+  {
+   "ts": "2026-12-17T07:31:03+00:00",
+   "type": "news",
+   "brand": "giontsujiri",
+   "brand_name": "Gion Tsujiri",
+   "brand_ja": "祇園辻利",
+   "id": "giontsujiri:news:https://shop.giontsujiri.co.jp/blogs/news/202627_yearendnew",
+   "title": "【重要】年末年始の通信販売、及びお荷物のお届け状況につきまして",
+   "url": "https://shop.giontsujiri.co.jp/blogs/news/202627_yearendnew",
+   "kind": "powder",
+   "shop_time": "2026-12-17T16:25:25+09:00",
+   "relevant": true
+  },
   {
    "ts": "2026-12-16T23:49:41+00:00",
    "type": "soldout",
