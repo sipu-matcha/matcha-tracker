@@ -17,57 +17,9 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-18T03:58:40+00:00"
+  "checked": "2026-12-18T04:12:48+00:00"
  },
  "recent_alerts": [
-  {
-   "id": 151,
-   "brand": "marukyu",
-   "ts": "2026-12-17T20:55:06+00:00",
-   "events": [
-    {
-     "ts": "2026-12-17T20:51:29+00:00",
-     "type": "soldout",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:1191040c1:1F43100C6",
-     "title": "Isuzu (Principal matcha) – 100g bag",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1191040c1",
-     "price": 5340,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-09-isuzu-40g-7400-400x400.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    }
-   ]
-  },
-  {
-   "id": 152,
-   "brand": "marukyu",
-   "ts": "2026-12-17T22:07:58+00:00",
-   "events": [
-    {
-     "ts": "2026-12-17T22:07:29+00:00",
-     "type": "soldout",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:1141020c1:1141040C1",
-     "title": "Unkaku (Principal matcha) – 40g can",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1141020c1",
-     "price": 7120,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-04-unkaku-400x400.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    }
-   ]
-  },
   {
    "id": 153,
    "brand": "marukyu",
@@ -224,7 +176,7 @@
      "shop_time": null,
      "ship": {
       "HK": true,
-      "TW": false
+      "TW": true
      }
     },
     {
@@ -245,7 +197,7 @@
      "shop_time": null,
      "ship": {
       "HK": true,
-      "TW": false
+      "TW": true
      }
     },
     {
@@ -266,7 +218,7 @@
      "shop_time": null,
      "ship": {
       "HK": true,
-      "TW": false
+      "TW": true
      }
     },
     {
@@ -287,7 +239,7 @@
      "shop_time": null,
      "ship": {
       "HK": true,
-      "TW": false
+      "TW": true
      }
     },
     {
@@ -308,7 +260,7 @@
      "shop_time": null,
      "ship": {
       "HK": true,
-      "TW": false
+      "TW": true
      }
     },
     {
@@ -329,7 +281,7 @@
      "shop_time": null,
      "ship": {
       "HK": true,
-      "TW": false
+      "TW": true
      }
     },
     {
@@ -350,7 +302,7 @@
      "shop_time": null,
      "ship": {
       "HK": true,
-      "TW": false
+      "TW": true
      }
     },
     {
@@ -371,7 +323,7 @@
      "shop_time": null,
      "ship": {
       "HK": true,
-      "TW": false
+      "TW": true
      }
     },
     {
@@ -392,7 +344,7 @@
      "shop_time": null,
      "ship": {
       "HK": true,
-      "TW": false
+      "TW": true
      }
     },
     {
@@ -413,7 +365,7 @@
      "shop_time": null,
      "ship": {
       "HK": true,
-      "TW": false
+      "TW": true
      }
     },
     {
@@ -434,7 +386,7 @@
      "shop_time": null,
      "ship": {
       "HK": true,
-      "TW": false
+      "TW": true
      }
     },
     {
@@ -455,7 +407,7 @@
      "shop_time": null,
      "ship": {
       "HK": true,
-      "TW": false
+      "TW": true
      }
     }
    ]
@@ -483,11 +435,33 @@
      "shop_time": null
     }
    ]
+  },
+  {
+   "id": 157,
+   "brand": "marukyu",
+   "ts": "2026-12-18T04:12:48+00:00",
+   "events": [
+    {
+     "ts": "2026-12-18T04:12:20+00:00",
+     "type": "ship",
+     "brand": "marukyu",
+     "brand_name": "Marukyu Koyamaen",
+     "brand_ja": "丸久小山園",
+     "id": "marukyu:ship:TW",
+     "title": "現可寄台灣 ✅ Ships to Taiwan again",
+     "title_zh": "現可寄台灣",
+     "title_en": "Ships to Taiwan again",
+     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/catalog/matcha",
+     "kind": "powder",
+     "country": "TW",
+     "on": true
+    }
+   ]
   }
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-18T02:55:04+00:00",
+  "at": "2026-12-18T04:12:48+00:00",
   "error": null
  }
 }
