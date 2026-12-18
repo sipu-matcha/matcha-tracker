@@ -17,53 +17,9 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-18T10:07:26+00:00"
+  "checked": "2026-12-18T10:21:59+00:00"
  },
  "recent_alerts": [
-  {
-   "id": 157,
-   "brand": "marukyu",
-   "ts": "2026-12-18T04:12:48+00:00",
-   "events": [
-    {
-     "ts": "2026-12-18T04:12:20+00:00",
-     "type": "ship",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:ship:TW",
-     "title": "現可寄台灣 ✅ Ships to Taiwan again",
-     "title_zh": "現可寄台灣",
-     "title_en": "Ships to Taiwan again",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/catalog/matcha",
-     "kind": "powder",
-     "country": "TW",
-     "on": true
-    }
-   ]
-  },
-  {
-   "id": 158,
-   "brand": "marukyu",
-   "ts": "2026-12-18T04:21:21+00:00",
-   "events": [
-    {
-     "ts": "2026-12-18T04:17:42+00:00",
-     "type": "ship",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:ship:TW",
-     "title": "暫停寄台灣 ❌ Not shipping to Taiwan now",
-     "title_zh": "暫停寄台灣",
-     "title_en": "Not shipping to Taiwan now",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/catalog/matcha",
-     "kind": "powder",
-     "country": "TW",
-     "on": false
-    }
-   ]
-  },
   {
    "id": 159,
    "brand": "marukyu",
@@ -330,11 +286,35 @@
      "shop_time": null
     }
    ]
+  },
+  {
+   "id": 168,
+   "brand": "marukyu",
+   "ts": "2026-12-18T10:21:59+00:00",
+   "events": [
+    {
+     "ts": "2026-12-18T10:21:31+00:00",
+     "type": "soldout",
+     "brand": "marukyu",
+     "brand_name": "Marukyu Koyamaen",
+     "brand_ja": "丸久小山園",
+     "id": "marukyu:1141020c1:1141040C1",
+     "title": "Unkaku (Principal matcha) – 40g can",
+     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1141020c1",
+     "price": 7120,
+     "regular": null,
+     "kind": "powder",
+     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-04-unkaku-400x400.jpg",
+     "currency": "JPY",
+     "alt_prices": null,
+     "shop_time": null
+    }
+   ]
   }
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-18T10:07:26+00:00",
+  "at": "2026-12-18T10:21:59+00:00",
   "error": null
  }
 }
