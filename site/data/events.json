@@ -1,6 +1,23 @@
 {
- "updated": "2026-12-18T02:37:00+00:00",
+ "updated": "2026-12-18T02:51:16+00:00",
  "events": [
+  {
+   "ts": "2026-12-18T02:51:16+00:00",
+   "type": "restock",
+   "brand": "fukujuen",
+   "brand_name": "Fukujuen",
+   "brand_ja": "福寿園",
+   "id": "fukujuen:g0514515",
+   "title": "鵬雲斎宗匠御好 金箔入抹茶 葆光の昔 15g缶入 – 15g缶",
+   "url": "https://www.fukujuen.com/shop/g/g0514515/",
+   "price": 3240,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://www.fukujuen.com/img/goods/S/0514515_27a16e45d0984e749afc63f29aa6ee6c.jpg",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null
+  },
   {
    "ts": "2026-12-18T01:30:18+00:00",
    "type": "restock",
