@@ -1,6 +1,23 @@
 {
- "updated": "2026-12-18T18:17:38+00:00",
+ "updated": "2026-12-18T18:32:14+00:00",
  "events": [
+  {
+   "ts": "2026-12-18T18:32:14+00:00",
+   "type": "soldout",
+   "brand": "morihan",
+   "brand_name": "Morihan",
+   "brand_ja": "森半",
+   "id": "morihan:000000000687",
+   "title": "森半 ＜業務用＞ 抹茶 あおい [500g]",
+   "url": "https://www.tea-and-coffee.shop/view/item/000000000687",
+   "price": null,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://makeshop-multi-images.akamaized.net/morihan1836/itemimages/0000000006872_6RmiXJA.jpg",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null
+  },
   {
    "ts": "2026-12-18T13:17:03+00:00",
    "type": "soldout",
