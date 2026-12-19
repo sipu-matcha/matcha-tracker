@@ -17,51 +17,45 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-19T15:11:09+00:00"
+  "checked": "2026-12-19T15:28:42+00:00"
  },
  "recent_alerts": [
   {
-   "id": 171,
+   "id": 173,
    "brand": "morihan",
-   "ts": "2026-12-18T18:35:56+00:00",
+   "ts": "2026-12-19T15:28:42+00:00",
    "events": [
     {
-     "ts": "2026-12-18T18:32:14+00:00",
-     "type": "soldout",
+     "ts": "2026-12-19T15:24:46+00:00",
+     "type": "scheduled",
      "brand": "morihan",
      "brand_name": "Morihan",
      "brand_ja": "森半",
-     "id": "morihan:000000000687",
-     "title": "森半 ＜業務用＞ 抹茶 あおい [500g]",
-     "url": "https://www.tea-and-coffee.shop/view/item/000000000687",
-     "price": null,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://makeshop-multi-images.akamaized.net/morihan1836/itemimages/0000000006872_6RmiXJA.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
+     "id": "morihan:schedule:2026-12-20",
+     "title": "Morihan monthly sale (20th) is on today",
+     "url": "https://www.tea-and-coffee.shop/view/category/sale",
+     "kind": "powder"
     }
    ]
   },
   {
-   "id": 172,
-   "brand": "morihan",
-   "ts": "2026-12-18T20:12:13+00:00",
+   "id": 174,
+   "brand": "ochamura",
+   "ts": "2026-12-19T15:28:42+00:00",
    "events": [
     {
-     "ts": "2026-12-18T20:08:32+00:00",
-     "type": "restock",
-     "brand": "morihan",
-     "brand_name": "Morihan",
-     "brand_ja": "森半",
-     "id": "morihan:000000000687",
-     "title": "森半 ＜業務用＞ 抹茶 あおい [500g]",
-     "url": "https://www.tea-and-coffee.shop/view/item/000000000687",
-     "price": 6296,
+     "ts": "2026-12-19T15:24:46+00:00",
+     "type": "soldout",
+     "brand": "ochamura",
+     "brand_name": "Ochamura",
+     "brand_ja": "お茶村",
+     "id": "ochamura:60261",
+     "title": "八女抹茶　奥翠　30g（缶入）【OKUMIDORI】",
+     "url": "https://www.ochamura.com/Form/Product/ProductDetail.aspx?shop=0&pid=60261&cat=200001",
+     "price": 2980,
      "regular": null,
      "kind": "powder",
-     "image": "https://makeshop-multi-images.akamaized.net/morihan1836/itemimages/0000000006872_6RmiXJA.jpg",
+     "image": "https://www.ochamura.com/Contents/ProductImages/0/60261_LL.jpg",
      "currency": "JPY",
      "alt_prices": null,
      "shop_time": null
@@ -71,7 +65,7 @@
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-18T20:12:13+00:00",
+  "at": "2026-12-19T15:28:42+00:00",
   "error": null
  }
 }
