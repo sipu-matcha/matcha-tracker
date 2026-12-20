@@ -17,55 +17,74 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-20T15:04:18+00:00"
+  "checked": "2026-12-20T15:21:53+00:00"
  },
  "recent_alerts": [
   {
-   "id": 173,
+   "id": 175,
    "brand": "morihan",
-   "ts": "2026-12-19T15:28:42+00:00",
+   "ts": "2026-12-20T15:21:53+00:00",
    "events": [
     {
-     "ts": "2026-12-19T15:24:46+00:00",
-     "type": "scheduled",
+     "ts": "2026-12-20T15:17:58+00:00",
+     "type": "soldout",
      "brand": "morihan",
      "brand_name": "Morihan",
      "brand_ja": "森半",
-     "id": "morihan:schedule:2026-12-20",
-     "title": "Morihan monthly sale (20th) is on today",
-     "url": "https://www.tea-and-coffee.shop/view/category/sale",
-     "kind": "powder"
-    }
-   ]
-  },
-  {
-   "id": 174,
-   "brand": "ochamura",
-   "ts": "2026-12-19T15:28:42+00:00",
-   "events": [
-    {
-     "ts": "2026-12-19T15:24:46+00:00",
-     "type": "soldout",
-     "brand": "ochamura",
-     "brand_name": "Ochamura",
-     "brand_ja": "お茶村",
-     "id": "ochamura:60261",
-     "title": "八女抹茶　奥翠　30g（缶入）【OKUMIDORI】",
-     "url": "https://www.ochamura.com/Form/Product/ProductDetail.aspx?shop=0&pid=60261&cat=200001",
-     "price": 2980,
+     "id": "morihan:000000000829",
+     "title": "森半 さ～っととける宇治抹茶スティック [25本入り]",
+     "url": "https://www.tea-and-coffee.shop/view/item/000000000829",
+     "price": 1361,
      "regular": null,
      "kind": "powder",
-     "image": "https://www.ochamura.com/Contents/ProductImages/0/60261_LL.jpg",
+     "image": "https://makeshop-multi-images.akamaized.net/morihan1836/itemimages/0000000008292_hz7wkuH.webp",
      "currency": "JPY",
      "alt_prices": null,
-     "shop_time": null
+     "shop_time": null,
+     "note": "removed from the shop"
+    },
+    {
+     "ts": "2026-12-20T15:17:58+00:00",
+     "type": "soldout",
+     "brand": "morihan",
+     "brand_name": "Morihan",
+     "brand_ja": "森半",
+     "id": "morihan:000000000484",
+     "title": "森半 濃い抹茶パウダー [500g×10袋（5kg)] 【ケース単位】",
+     "url": "https://www.tea-and-coffee.shop/view/item/000000000484",
+     "price": 18118,
+     "regular": null,
+     "kind": "powder",
+     "image": "https://makeshop-multi-images.akamaized.net/morihan1836/itemimages/0000000004842_4eMK6z6.jpg",
+     "currency": "JPY",
+     "alt_prices": null,
+     "shop_time": null,
+     "note": "removed from the shop"
+    },
+    {
+     "ts": "2026-12-20T15:17:58+00:00",
+     "type": "soldout",
+     "brand": "morihan",
+     "brand_name": "Morihan",
+     "brand_ja": "森半",
+     "id": "morihan:000000000485",
+     "title": "森半 濃い抹茶パウダー [500ｇ]",
+     "url": "https://www.tea-and-coffee.shop/view/item/000000000485",
+     "price": 1761,
+     "regular": null,
+     "kind": "powder",
+     "image": "https://makeshop-multi-images.akamaized.net/morihan1836/itemimages/0000000004852_E9lLbHi.jpg",
+     "currency": "JPY",
+     "alt_prices": null,
+     "shop_time": null,
+     "note": "removed from the shop"
     }
    ]
   }
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-19T15:28:42+00:00",
+  "at": "2026-12-20T15:21:53+00:00",
   "error": null
  }
 }
