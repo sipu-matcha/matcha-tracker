@@ -17,39 +17,9 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-21T21:14:04+00:00"
+  "checked": "2026-12-21T21:28:23+00:00"
  },
  "recent_alerts": [
-  {
-   "id": 179,
-   "brand": "hatoya",
-   "ts": "2026-12-21T14:46:21+00:00",
-   "events": [
-    {
-     "ts": "2026-12-21T14:42:36+00:00",
-     "type": "price_drop",
-     "brand": "hatoya",
-     "brand_name": "Hatoya",
-     "brand_ja": "八十八良葉舎",
-     "id": "hatoya:41289723904075",
-     "title": "Roasted Matcha  Ni – 50g",
-     "url": "https://8108global.com/products/roasted-matcha-ni-1?variant=41289723904075",
-     "price": 540,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://cdn.shopify.com/s/files/1/0600/6731/5787/files/S__90611722.jpg?v=1766072070",
-     "currency": "HKD",
-     "alt_prices": {
-      "TWD": {
-       "price": 2214,
-       "regular": null
-      }
-     },
-     "shop_time": null,
-     "old_price": 565
-    }
-   ]
-  },
   {
    "id": 180,
    "brand": "marukyu",
@@ -73,11 +43,35 @@
      "shop_time": null
     }
    ]
+  },
+  {
+   "id": 181,
+   "brand": "marukyu",
+   "ts": "2026-12-21T21:28:23+00:00",
+   "events": [
+    {
+     "ts": "2026-12-21T21:27:56+00:00",
+     "type": "soldout",
+     "brand": "marukyu",
+     "brand_name": "Marukyu Koyamaen",
+     "brand_ja": "丸久小山園",
+     "id": "marukyu:11b1100c1:1B27100C6",
+     "title": "Wakatake (Matcha for Cooking) – 100g bag",
+     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11b1100c1",
+     "price": 3340,
+     "regular": null,
+     "kind": "powder",
+     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2022/04/01-23-wakatake-100g-can-480x480.jpg",
+     "currency": "JPY",
+     "alt_prices": null,
+     "shop_time": null
+    }
+   ]
   }
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-21T17:26:13+00:00",
+  "at": "2026-12-21T21:28:23+00:00",
   "error": null
  }
 }
