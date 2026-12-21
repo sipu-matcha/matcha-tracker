@@ -17,74 +17,35 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-21T05:41:44+00:00"
+  "checked": "2026-12-21T05:55:51+00:00"
  },
  "recent_alerts": [
   {
-   "id": 175,
-   "brand": "morihan",
-   "ts": "2026-12-20T15:21:53+00:00",
+   "id": 176,
+   "brand": "marukyu",
+   "ts": "2026-12-21T05:55:51+00:00",
    "events": [
     {
-     "ts": "2026-12-20T15:17:58+00:00",
-     "type": "soldout",
-     "brand": "morihan",
-     "brand_name": "Morihan",
-     "brand_ja": "森半",
-     "id": "morihan:000000000829",
-     "title": "森半 さ～っととける宇治抹茶スティック [25本入り]",
-     "url": "https://www.tea-and-coffee.shop/view/item/000000000829",
-     "price": 1361,
-     "regular": null,
+     "ts": "2026-12-21T05:55:22+00:00",
+     "type": "ship",
+     "brand": "marukyu",
+     "brand_name": "Marukyu Koyamaen",
+     "brand_ja": "丸久小山園",
+     "id": "marukyu:ship:TW",
+     "title": "暫停寄台灣 ❌ Not shipping to Taiwan now",
+     "title_zh": "暫停寄台灣",
+     "title_en": "Not shipping to Taiwan now",
+     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/catalog/matcha",
      "kind": "powder",
-     "image": "https://makeshop-multi-images.akamaized.net/morihan1836/itemimages/0000000008292_hz7wkuH.webp",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null,
-     "note": "removed from the shop"
-    },
-    {
-     "ts": "2026-12-20T15:17:58+00:00",
-     "type": "soldout",
-     "brand": "morihan",
-     "brand_name": "Morihan",
-     "brand_ja": "森半",
-     "id": "morihan:000000000484",
-     "title": "森半 濃い抹茶パウダー [500g×10袋（5kg)] 【ケース単位】",
-     "url": "https://www.tea-and-coffee.shop/view/item/000000000484",
-     "price": 18118,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://makeshop-multi-images.akamaized.net/morihan1836/itemimages/0000000004842_4eMK6z6.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null,
-     "note": "removed from the shop"
-    },
-    {
-     "ts": "2026-12-20T15:17:58+00:00",
-     "type": "soldout",
-     "brand": "morihan",
-     "brand_name": "Morihan",
-     "brand_ja": "森半",
-     "id": "morihan:000000000485",
-     "title": "森半 濃い抹茶パウダー [500ｇ]",
-     "url": "https://www.tea-and-coffee.shop/view/item/000000000485",
-     "price": 1761,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://makeshop-multi-images.akamaized.net/morihan1836/itemimages/0000000004852_E9lLbHi.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null,
-     "note": "removed from the shop"
+     "country": "TW",
+     "on": false
     }
    ]
   }
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-20T15:21:53+00:00",
+  "at": "2026-12-21T05:55:51+00:00",
   "error": null
  }
 }
