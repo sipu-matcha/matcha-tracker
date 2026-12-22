@@ -17,156 +17,9 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-22T11:59:32+00:00"
+  "checked": "2026-12-22T12:13:41+00:00"
  },
  "recent_alerts": [
-  {
-   "id": 187,
-   "brand": "marukyu",
-   "ts": "2026-12-22T04:02:45+00:00",
-   "events": [
-    {
-     "ts": "2026-12-22T04:02:18+00:00",
-     "type": "ship",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:ship:TW",
-     "title": "暫停寄台灣 ❌ Not shipping to Taiwan now",
-     "title_zh": "暫停寄台灣",
-     "title_en": "Not shipping to Taiwan now",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/catalog/matcha",
-     "kind": "powder",
-     "country": "TW",
-     "on": false
-    }
-   ]
-  },
-  {
-   "id": 188,
-   "brand": "marukyu",
-   "ts": "2026-12-22T04:13:34+00:00",
-   "events": [
-    {
-     "ts": "2026-12-22T04:07:53+00:00",
-     "type": "soldout",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:1191040c1:1F43100C6",
-     "title": "Isuzu (Principal matcha) – 100g bag",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1191040c1",
-     "price": 5340,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-09-isuzu-40g-7400-400x400.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    }
-   ]
-  },
-  {
-   "id": 189,
-   "brand": "marukyu",
-   "ts": "2026-12-22T05:09:54+00:00",
-   "events": [
-    {
-     "ts": "2026-12-22T05:06:01+00:00",
-     "type": "restock",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:1155020c1:1155040C1",
-     "title": "Matcha Obukucha (Limited Edition Teas) – 40g can",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1155020c1",
-     "price": 5720,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/ofuku_matcha_silver-400x400.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null,
-     "ship": {
-      "HK": true,
-      "TW": true
-     }
-    },
-    {
-     "ts": "2026-12-22T05:06:01+00:00",
-     "type": "restock",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:1191040c1:1191040C1",
-     "title": "Isuzu (Principal matcha) – 40g can",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1191040c1",
-     "price": 2520,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-09-isuzu-40g-7400-400x400.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null,
-     "ship": {
-      "HK": true,
-      "TW": true
-     }
-    }
-   ]
-  },
-  {
-   "id": 190,
-   "brand": "marukyu",
-   "ts": "2026-12-22T05:39:17+00:00",
-   "events": [
-    {
-     "ts": "2026-12-22T05:38:50+00:00",
-     "type": "soldout",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:1145020c1:1145040C1",
-     "title": "Matcha Obukucha (GOLD) (Limited Edition Teas) – 40g can",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1145020c1",
-     "price": 8920,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/ofuku_matcha_gold-400x400.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    }
-   ]
-  },
-  {
-   "id": 191,
-   "brand": "marukyu",
-   "ts": "2026-12-22T05:44:55+00:00",
-   "events": [
-    {
-     "ts": "2026-12-22T05:44:20+00:00",
-     "type": "restock",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:1171020c1:1171100C1",
-     "title": "Yugen (Principal matcha) – 100g can",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1171020c1",
-     "price": 8650,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-07-yugen-400x400.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null,
-     "ship": {
-      "HK": true,
-      "TW": true
-     }
-    }
-   ]
-  },
   {
    "id": 192,
    "brand": "marukyu",
@@ -373,11 +226,52 @@
      "shop_time": null
     }
    ]
+  },
+  {
+   "id": 200,
+   "brand": "marukyu",
+   "ts": "2026-12-22T12:13:41+00:00",
+   "events": [
+    {
+     "ts": "2026-12-22T12:13:12+00:00",
+     "type": "soldout",
+     "brand": "marukyu",
+     "brand_name": "Marukyu Koyamaen",
+     "brand_ja": "丸久小山園",
+     "id": "marukyu:1151020c1:1151040C1",
+     "title": "Kinrin (Principal matcha) – 40g can",
+     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1151020c1",
+     "price": 5720,
+     "regular": null,
+     "kind": "powder",
+     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-05-kinrin-400x400.jpg",
+     "currency": "JPY",
+     "alt_prices": null,
+     "shop_time": null
+    },
+    {
+     "ts": "2026-12-22T12:13:12+00:00",
+     "type": "soldout",
+     "brand": "marukyu",
+     "brand_name": "Marukyu Koyamaen",
+     "brand_ja": "丸久小山園",
+     "id": "marukyu:1151020c1:1151100C6",
+     "title": "Kinrin (Principal matcha) – 100g bag",
+     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1151020c1",
+     "price": 13340,
+     "regular": null,
+     "kind": "powder",
+     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-05-kinrin-400x400.jpg",
+     "currency": "JPY",
+     "alt_prices": null,
+     "shop_time": null
+    }
+   ]
   }
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-22T09:52:08+00:00",
+  "at": "2026-12-22T12:13:41+00:00",
   "error": null
  }
 }
