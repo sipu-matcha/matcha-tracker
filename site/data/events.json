@@ -1,6 +1,48 @@
 {
- "updated": "2026-12-22T04:51:52+00:00",
+ "updated": "2026-12-22T05:06:01+00:00",
  "events": [
+  {
+   "ts": "2026-12-22T05:06:01+00:00",
+   "type": "restock",
+   "brand": "marukyu",
+   "brand_name": "Marukyu Koyamaen",
+   "brand_ja": "丸久小山園",
+   "id": "marukyu:1155020c1:1155040C1",
+   "title": "Matcha Obukucha (Limited Edition Teas) – 40g can",
+   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1155020c1",
+   "price": 5720,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/ofuku_matcha_silver-400x400.jpg",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null,
+   "ship": {
+    "HK": true,
+    "TW": false
+   }
+  },
+  {
+   "ts": "2026-12-22T05:06:01+00:00",
+   "type": "restock",
+   "brand": "marukyu",
+   "brand_name": "Marukyu Koyamaen",
+   "brand_ja": "丸久小山園",
+   "id": "marukyu:1191040c1:1191040C1",
+   "title": "Isuzu (Principal matcha) – 40g can",
+   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1191040c1",
+   "price": 2520,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-09-isuzu-40g-7400-400x400.jpg",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null,
+   "ship": {
+    "HK": true,
+    "TW": false
+   }
+  },
   {
    "ts": "2026-12-22T04:07:53+00:00",
    "type": "soldout",
@@ -2890,23 +2932,6 @@
    "regular": null,
    "kind": "powder",
    "image": "https://cdn.shopify.com/s/files/1/0588/2472/0538/files/img_3d8fa605-5b97-4038-8021-a15b3e632ead.jpg?v=1795685669",
-   "currency": "JPY",
-   "alt_prices": null,
-   "shop_time": null
-  },
-  {
-   "ts": "2026-12-15T04:55:41+00:00",
-   "type": "soldout",
-   "brand": "marukyu",
-   "brand_name": "Marukyu Koyamaen",
-   "brand_ja": "丸久小山園",
-   "id": "marukyu:1155020c1:1155020C1",
-   "title": "Matcha Obukucha (Limited Edition Teas) – 20g can",
-   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1155020c1",
-   "price": 3000,
-   "regular": null,
-   "kind": "powder",
-   "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/ofuku_matcha_silver-400x400.jpg",
    "currency": "JPY",
    "alt_prices": null,
    "shop_time": null
