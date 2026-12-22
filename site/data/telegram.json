@@ -17,7 +17,7 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-22T05:34:07+00:00"
+  "checked": "2026-12-22T05:39:17+00:00"
  },
  "recent_alerts": [
   {
@@ -623,11 +623,35 @@
      }
     }
    ]
+  },
+  {
+   "id": 190,
+   "brand": "marukyu",
+   "ts": "2026-12-22T05:39:17+00:00",
+   "events": [
+    {
+     "ts": "2026-12-22T05:38:50+00:00",
+     "type": "soldout",
+     "brand": "marukyu",
+     "brand_name": "Marukyu Koyamaen",
+     "brand_ja": "丸久小山園",
+     "id": "marukyu:1145020c1:1145040C1",
+     "title": "Matcha Obukucha (GOLD) (Limited Edition Teas) – 40g can",
+     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1145020c1",
+     "price": 8920,
+     "regular": null,
+     "kind": "powder",
+     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/ofuku_matcha_gold-400x400.jpg",
+     "currency": "JPY",
+     "alt_prices": null,
+     "shop_time": null
+    }
+   ]
   }
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-22T05:09:54+00:00",
+  "at": "2026-12-22T05:39:17+00:00",
   "error": null
  }
 }
