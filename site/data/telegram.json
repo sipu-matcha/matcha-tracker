@@ -17,146 +17,9 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-22T17:58:03+00:00"
+  "checked": "2026-12-22T18:15:42+00:00"
  },
  "recent_alerts": [
-  {
-   "id": 196,
-   "brand": "marukyu",
-   "ts": "2026-12-22T08:24:57+00:00",
-   "events": [
-    {
-     "ts": "2026-12-22T08:21:07+00:00",
-     "type": "soldout",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:1155020c1:1155040C1",
-     "title": "Matcha Obukucha (Limited Edition Teas) – 40g can",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1155020c1",
-     "price": 5720,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/ofuku_matcha_silver-400x400.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    }
-   ]
-  },
-  {
-   "id": 197,
-   "brand": "tokichi",
-   "ts": "2026-12-22T08:24:57+00:00",
-   "events": [
-    {
-     "ts": "2026-12-22T08:21:07+00:00",
-     "type": "soldout",
-     "brand": "tokichi",
-     "brand_name": "Nakamura Tokichi Honten",
-     "brand_ja": "中村藤吉本店",
-     "id": "tokichi:50795137007829",
-     "title": "祥の昔／30g缶入 – 箱なし",
-     "url": "https://tokichi.jp/products/mc6?variant=50795137007829",
-     "price": 3950,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://cdn.shopify.com/s/files/1/0636/5718/1397/files/01_0350001e-3661-46b4-a849-0b48154ff6fa.jpg?v=1736303694",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    }
-   ]
-  },
-  {
-   "id": 198,
-   "brand": "marukyu",
-   "ts": "2026-12-22T09:02:31+00:00",
-   "events": [
-    {
-     "ts": "2026-12-22T09:02:04+00:00",
-     "type": "soldout",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:11b1100c1:1B27100C6",
-     "title": "Wakatake (Matcha for Cooking) – 100g bag",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11b1100c1",
-     "price": 3340,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2022/04/01-23-wakatake-100g-can-480x480.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    }
-   ]
-  },
-  {
-   "id": 199,
-   "brand": "fukujuen",
-   "ts": "2026-12-22T09:52:08+00:00",
-   "events": [
-    {
-     "ts": "2026-12-22T09:48:16+00:00",
-     "type": "soldout",
-     "brand": "fukujuen",
-     "brand_name": "Fukujuen",
-     "brand_ja": "福寿園",
-     "id": "fukujuen:g0512102",
-     "title": "石臼挽き抹茶 朱 200g袋 – 200g袋",
-     "url": "https://www.fukujuen.com/shop/g/g0512102/",
-     "price": 38880,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.fukujuen.com/img/goods/S/0512102_ca3e9c1382d14746b805af2f05581711.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    }
-   ]
-  },
-  {
-   "id": 200,
-   "brand": "marukyu",
-   "ts": "2026-12-22T12:13:41+00:00",
-   "events": [
-    {
-     "ts": "2026-12-22T12:13:12+00:00",
-     "type": "soldout",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:1151020c1:1151040C1",
-     "title": "Kinrin (Principal matcha) – 40g can",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1151020c1",
-     "price": 5720,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-05-kinrin-400x400.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    },
-    {
-     "ts": "2026-12-22T12:13:12+00:00",
-     "type": "soldout",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:1151020c1:1151100C6",
-     "title": "Kinrin (Principal matcha) – 100g bag",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1151020c1",
-     "price": 13340,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-05-kinrin-400x400.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    }
-   ]
-  },
   {
    "id": 201,
    "brand": "yamamasa",
@@ -180,11 +43,35 @@
      "shop_time": null
     }
    ]
+  },
+  {
+   "id": 202,
+   "brand": "fukujuen",
+   "ts": "2026-12-22T18:15:42+00:00",
+   "events": [
+    {
+     "ts": "2026-12-22T18:11:57+00:00",
+     "type": "soldout",
+     "brand": "fukujuen",
+     "brand_name": "Fukujuen",
+     "brand_ja": "福寿園",
+     "id": "fukujuen:g0514515",
+     "title": "鵬雲斎宗匠御好 金箔入抹茶 葆光の昔 15g缶入 – 15g缶",
+     "url": "https://www.fukujuen.com/shop/g/g0514515/",
+     "price": 3240,
+     "regular": null,
+     "kind": "powder",
+     "image": "https://www.fukujuen.com/img/goods/S/0514515_27a16e45d0984e749afc63f29aa6ee6c.jpg",
+     "currency": "JPY",
+     "alt_prices": null,
+     "shop_time": null
+    }
+   ]
   }
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-22T14:06:45+00:00",
+  "at": "2026-12-22T18:15:42+00:00",
   "error": null
  }
 }
