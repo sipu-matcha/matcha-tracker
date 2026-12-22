@@ -17,7 +17,7 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-22T02:04:33+00:00"
+  "checked": "2026-12-22T02:19:11+00:00"
  },
  "recent_alerts": [
   {
@@ -220,11 +220,54 @@
      "shop_time": null
     }
    ]
+  },
+  {
+   "id": 183,
+   "brand": "marukyu",
+   "ts": "2026-12-22T02:19:11+00:00",
+   "events": [
+    {
+     "ts": "2026-12-22T02:18:36+00:00",
+     "type": "restock",
+     "brand": "marukyu",
+     "brand_name": "Marukyu Koyamaen",
+     "brand_ja": "丸久小山園",
+     "id": "marukyu:1g36020c1:1G36020C1",
+     "title": "Kiwami Choan (Principal matcha) – 20g can",
+     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1g36020c1",
+     "price": 12600,
+     "regular": null,
+     "kind": "powder",
+     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2024/02/085bfe745034039159d6794fa04b8e9f-400x400.webp",
+     "currency": "JPY",
+     "alt_prices": null,
+     "shop_time": null,
+     "ship": {
+      "HK": true,
+      "TW": true
+     }
+    },
+    {
+     "ts": "2026-12-22T02:18:36+00:00",
+     "type": "ship",
+     "brand": "marukyu",
+     "brand_name": "Marukyu Koyamaen",
+     "brand_ja": "丸久小山園",
+     "id": "marukyu:ship:TW",
+     "title": "現可寄台灣 ✅ Ships to Taiwan again",
+     "title_zh": "現可寄台灣",
+     "title_en": "Ships to Taiwan again",
+     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/catalog/matcha",
+     "kind": "powder",
+     "country": "TW",
+     "on": true
+    }
+   ]
   }
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-22T00:08:32+00:00",
+  "at": "2026-12-22T02:19:11+00:00",
   "error": null
  }
 }
