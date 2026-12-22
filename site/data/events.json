@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T04:34:21+00:00",
+ "updated": "2026-12-22T04:51:52+00:00",
  "events": [
   {
    "ts": "2026-12-22T04:07:53+00:00",
@@ -2907,23 +2907,6 @@
    "regular": null,
    "kind": "powder",
    "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/ofuku_matcha_silver-400x400.jpg",
-   "currency": "JPY",
-   "alt_prices": null,
-   "shop_time": null
-  },
-  {
-   "ts": "2026-12-15T04:38:53+00:00",
-   "type": "restock",
-   "brand": "giontsujiri",
-   "brand_name": "Gion Tsujiri",
-   "brand_ja": "祇園辻利",
-   "id": "giontsujiri:68422389334170",
-   "title": "福福セット",
-   "url": "https://shop.giontsujiri.co.jp/products/48205?variant=68422389334170",
-   "price": 2929,
-   "regular": null,
-   "kind": "powder",
-   "image": "https://cdn.shopify.com/s/files/1/0588/2472/0538/files/img_3d8fa605-5b97-4038-8021-a15b3e632ead.jpg?v=1795685669",
    "currency": "JPY",
    "alt_prices": null,
    "shop_time": null
