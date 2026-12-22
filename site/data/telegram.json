@@ -17,7 +17,7 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-22T02:59:02+00:00"
+  "checked": "2026-12-22T03:16:47+00:00"
  },
  "recent_alerts": [
   {
@@ -501,11 +501,36 @@
      }
     }
    ]
+  },
+  {
+   "id": 185,
+   "brand": "giontsujiri",
+   "ts": "2026-12-22T03:16:47+00:00",
+   "events": [
+    {
+     "ts": "2026-12-22T03:12:59+00:00",
+     "type": "restock",
+     "brand": "giontsujiri",
+     "brand_name": "Gion Tsujiri",
+     "brand_ja": "祇園辻利",
+     "id": "giontsujiri:68422389334170",
+     "title": "福福セット",
+     "url": "https://shop.giontsujiri.co.jp/products/48205?variant=68422389334170",
+     "price": 2929,
+     "regular": null,
+     "kind": "powder",
+     "image": "https://cdn.shopify.com/s/files/1/0588/2472/0538/files/img_3d8fa605-5b97-4038-8021-a15b3e632ead.jpg?v=1795685669",
+     "currency": "JPY",
+     "alt_prices": null,
+     "shop_time": null,
+     "note": "back in the shop"
+    }
+   ]
   }
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-22T02:28:00+00:00",
+  "at": "2026-12-22T03:16:47+00:00",
   "error": null
  }
 }
