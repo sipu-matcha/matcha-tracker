@@ -1,6 +1,40 @@
 {
- "updated": "2026-12-22T08:05:46+00:00",
+ "updated": "2026-12-22T08:21:07+00:00",
  "events": [
+  {
+   "ts": "2026-12-22T08:21:07+00:00",
+   "type": "soldout",
+   "brand": "marukyu",
+   "brand_name": "Marukyu Koyamaen",
+   "brand_ja": "丸久小山園",
+   "id": "marukyu:1155020c1:1155040C1",
+   "title": "Matcha Obukucha (Limited Edition Teas) – 40g can",
+   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1155020c1",
+   "price": 5720,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/ofuku_matcha_silver-400x400.jpg",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null
+  },
+  {
+   "ts": "2026-12-22T08:21:07+00:00",
+   "type": "soldout",
+   "brand": "tokichi",
+   "brand_name": "Nakamura Tokichi Honten",
+   "brand_ja": "中村藤吉本店",
+   "id": "tokichi:50795137007829",
+   "title": "祥の昔／30g缶入 – 箱なし",
+   "url": "https://tokichi.jp/products/mc6?variant=50795137007829",
+   "price": 3950,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://cdn.shopify.com/s/files/1/0636/5718/1397/files/01_0350001e-3661-46b4-a849-0b48154ff6fa.jpg?v=1736303694",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null
+  },
   {
    "ts": "2026-12-22T08:05:46+00:00",
    "type": "soldout",
