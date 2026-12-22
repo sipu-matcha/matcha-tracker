@@ -17,120 +17,9 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-22T13:48:58+00:00"
+  "checked": "2026-12-22T14:06:45+00:00"
  },
  "recent_alerts": [
-  {
-   "id": 192,
-   "brand": "marukyu",
-   "ts": "2026-12-22T07:04:05+00:00",
-   "events": [
-    {
-     "ts": "2026-12-22T07:00:17+00:00",
-     "type": "soldout",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:1171020c1:1171100C1",
-     "title": "Yugen (Principal matcha) – 100g can",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1171020c1",
-     "price": 8650,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-07-yugen-400x400.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    },
-    {
-     "ts": "2026-12-22T07:00:17+00:00",
-     "type": "ship",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:ship:TW",
-     "title": "現可寄台灣 ✅ Ships to Taiwan again",
-     "title_zh": "現可寄台灣",
-     "title_en": "Ships to Taiwan again",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/catalog/matcha",
-     "kind": "powder",
-     "country": "TW",
-     "on": true
-    }
-   ]
-  },
-  {
-   "id": 193,
-   "brand": "marukyu",
-   "ts": "2026-12-22T07:20:54+00:00",
-   "events": [
-    {
-     "ts": "2026-12-22T07:20:25+00:00",
-     "type": "soldout",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:1161020c1:1161040C1",
-     "title": "Wako (Principal matcha) – 40g can",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1161020c1",
-     "price": 4520,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-06-wako-400x400.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    }
-   ]
-  },
-  {
-   "id": 194,
-   "brand": "marukyu",
-   "ts": "2026-12-22T07:34:27+00:00",
-   "events": [
-    {
-     "ts": "2026-12-22T07:34:00+00:00",
-     "type": "soldout",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:11a1040c1:11A1040C1",
-     "title": "Aoarashi (Principal matcha) – 40g can",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11a1040c1",
-     "price": 2120,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-10-aoarashi-40g-7402-400x400.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    }
-   ]
-  },
-  {
-   "id": 195,
-   "brand": "marukyu",
-   "ts": "2026-12-22T08:06:13+00:00",
-   "events": [
-    {
-     "ts": "2026-12-22T08:05:46+00:00",
-     "type": "soldout",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:1191040c1:1191040C1",
-     "title": "Isuzu (Principal matcha) – 40g can",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1191040c1",
-     "price": 2520,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-09-isuzu-40g-7400-400x400.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    }
-   ]
-  },
   {
    "id": 196,
    "brand": "marukyu",
@@ -267,11 +156,35 @@
      "shop_time": null
     }
    ]
+  },
+  {
+   "id": 201,
+   "brand": "yamamasa",
+   "ts": "2026-12-22T14:06:45+00:00",
+   "events": [
+    {
+     "ts": "2026-12-22T14:03:05+00:00",
+     "type": "soldout",
+     "brand": "yamamasa",
+     "brand_name": "Yamamasa Koyamaen",
+     "brand_ja": "山政小山園",
+     "id": "yamamasa:44894404313256",
+     "title": "【江戸千家】雪華の昔（せっかのむかし） – 30g缶",
+     "url": "https://yamamasa-koyamaen.com/products/江戸千家-雪華の昔-せっかのむかし?variant=44894404313256",
+     "price": 4428,
+     "regular": null,
+     "kind": "powder",
+     "image": "https://cdn.shopify.com/s/files/1/0580/8295/1336/files/f30f2208422db73b7c99c9b4479b3549.png?v=1694066666",
+     "currency": "JPY",
+     "alt_prices": null,
+     "shop_time": null
+    }
+   ]
   }
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-22T12:13:41+00:00",
+  "at": "2026-12-22T14:06:45+00:00",
   "error": null
  }
 }
