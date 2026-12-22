@@ -17,75 +17,9 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-22T09:34:31+00:00"
+  "checked": "2026-12-22T09:52:08+00:00"
  },
  "recent_alerts": [
-  {
-   "id": 185,
-   "brand": "giontsujiri",
-   "ts": "2026-12-22T03:16:47+00:00",
-   "events": [
-    {
-     "ts": "2026-12-22T03:12:59+00:00",
-     "type": "restock",
-     "brand": "giontsujiri",
-     "brand_name": "Gion Tsujiri",
-     "brand_ja": "祇園辻利",
-     "id": "giontsujiri:68422389334170",
-     "title": "福福セット",
-     "url": "https://shop.giontsujiri.co.jp/products/48205?variant=68422389334170",
-     "price": 2929,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://cdn.shopify.com/s/files/1/0588/2472/0538/files/img_3d8fa605-5b97-4038-8021-a15b3e632ead.jpg?v=1795685669",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null,
-     "note": "back in the shop"
-    }
-   ]
-  },
-  {
-   "id": 186,
-   "brand": "marukyu",
-   "ts": "2026-12-22T03:48:28+00:00",
-   "events": [
-    {
-     "ts": "2026-12-22T03:44:42+00:00",
-     "type": "soldout",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:1141020c1:1141020C1",
-     "title": "Unkaku (Principal matcha) – 20g can",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1141020c1",
-     "price": 3700,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-04-unkaku-400x400.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    },
-    {
-     "ts": "2026-12-22T03:44:42+00:00",
-     "type": "soldout",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:1171020c1:1171100C6",
-     "title": "Yugen (Principal matcha) – 100g bag",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1171020c1",
-     "price": 8340,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-07-yugen-400x400.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    }
-   ]
-  },
   {
    "id": 187,
    "brand": "marukyu",
@@ -415,11 +349,35 @@
      "shop_time": null
     }
    ]
+  },
+  {
+   "id": 199,
+   "brand": "fukujuen",
+   "ts": "2026-12-22T09:52:08+00:00",
+   "events": [
+    {
+     "ts": "2026-12-22T09:48:16+00:00",
+     "type": "soldout",
+     "brand": "fukujuen",
+     "brand_name": "Fukujuen",
+     "brand_ja": "福寿園",
+     "id": "fukujuen:g0512102",
+     "title": "石臼挽き抹茶 朱 200g袋 – 200g袋",
+     "url": "https://www.fukujuen.com/shop/g/g0512102/",
+     "price": 38880,
+     "regular": null,
+     "kind": "powder",
+     "image": "https://www.fukujuen.com/img/goods/S/0512102_ca3e9c1382d14746b805af2f05581711.jpg",
+     "currency": "JPY",
+     "alt_prices": null,
+     "shop_time": null
+    }
+   ]
   }
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-22T09:02:31+00:00",
+  "at": "2026-12-22T09:52:08+00:00",
   "error": null
  }
 }
