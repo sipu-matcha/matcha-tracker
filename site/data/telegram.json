@@ -17,33 +17,9 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-23T00:14:05+00:00"
+  "checked": "2026-12-23T00:31:28+00:00"
  },
  "recent_alerts": [
-  {
-   "id": 202,
-   "brand": "fukujuen",
-   "ts": "2026-12-22T18:15:42+00:00",
-   "events": [
-    {
-     "ts": "2026-12-22T18:11:57+00:00",
-     "type": "soldout",
-     "brand": "fukujuen",
-     "brand_name": "Fukujuen",
-     "brand_ja": "福寿園",
-     "id": "fukujuen:g0514515",
-     "title": "鵬雲斎宗匠御好 金箔入抹茶 葆光の昔 15g缶入 – 15g缶",
-     "url": "https://www.fukujuen.com/shop/g/g0514515/",
-     "price": 3240,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.fukujuen.com/img/goods/S/0514515_27a16e45d0984e749afc63f29aa6ee6c.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    }
-   ]
-  },
   {
    "id": 203,
    "brand": "marukyu",
@@ -101,11 +77,35 @@
      "shop_time": null
     }
    ]
+  },
+  {
+   "id": 204,
+   "brand": "fukujuen",
+   "ts": "2026-12-23T00:31:28+00:00",
+   "events": [
+    {
+     "ts": "2026-12-23T00:27:48+00:00",
+     "type": "restock",
+     "brand": "fukujuen",
+     "brand_name": "Fukujuen",
+     "brand_ja": "福寿園",
+     "id": "fukujuen:g0514515",
+     "title": "鵬雲斎宗匠御好 金箔入抹茶 葆光の昔 15g缶入 – 15g缶",
+     "url": "https://www.fukujuen.com/shop/g/g0514515/",
+     "price": 3240,
+     "regular": null,
+     "kind": "powder",
+     "image": "https://www.fukujuen.com/img/goods/S/0514515_27a16e45d0984e749afc63f29aa6ee6c.jpg",
+     "currency": "JPY",
+     "alt_prices": null,
+     "shop_time": null
+    }
+   ]
   }
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-22T23:59:49+00:00",
+  "at": "2026-12-23T00:31:28+00:00",
   "error": null
  }
 }
