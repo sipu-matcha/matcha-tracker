@@ -17,67 +17,9 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-23T05:59:37+00:00"
+  "checked": "2026-12-23T06:13:57+00:00"
  },
  "recent_alerts": [
-  {
-   "id": 203,
-   "brand": "marukyu",
-   "ts": "2026-12-22T23:59:49+00:00",
-   "events": [
-    {
-     "ts": "2026-12-22T23:56:07+00:00",
-     "type": "soldout",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:1g36020c1:1G36020C1",
-     "title": "Kiwami Choan (Principal matcha) – 20g can",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1g36020c1",
-     "price": 12600,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2024/02/085bfe745034039159d6794fa04b8e9f-400x400.webp",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    },
-    {
-     "ts": "2026-12-22T23:56:07+00:00",
-     "type": "soldout",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:1111020c1:1111020C1",
-     "title": "Tenju (Principal matcha) – 20g can",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1111020c1",
-     "price": 20100,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-01-tenju-400x400.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    },
-    {
-     "ts": "2026-12-22T23:56:07+00:00",
-     "type": "soldout",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:1131020c1:1131020C1",
-     "title": "Eiju (Principal matcha) – 20g can",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1131020c1",
-     "price": 4700,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-03-eiju-400x400.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    }
-   ]
-  },
   {
    "id": 204,
    "brand": "fukujuen",
@@ -576,11 +518,39 @@
      "shop_time": null
     }
    ]
+  },
+  {
+   "id": 213,
+   "brand": "marukyu",
+   "ts": "2026-12-23T06:13:57+00:00",
+   "events": [
+    {
+     "ts": "2026-12-23T06:13:20+00:00",
+     "type": "restock",
+     "brand": "marukyu",
+     "brand_name": "Marukyu Koyamaen",
+     "brand_ja": "丸久小山園",
+     "id": "marukyu:1171020c1:1171100C1",
+     "title": "Yugen (Principal matcha) – 100g can",
+     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1171020c1",
+     "price": 8650,
+     "regular": null,
+     "kind": "powder",
+     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-07-yugen-400x400.jpg",
+     "currency": "JPY",
+     "alt_prices": null,
+     "shop_time": null,
+     "ship": {
+      "HK": true,
+      "TW": false
+     }
+    }
+   ]
   }
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-23T05:59:37+00:00",
+  "at": "2026-12-23T06:13:57+00:00",
   "error": null
  }
 }
