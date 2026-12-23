@@ -1,6 +1,19 @@
 {
- "updated": "2026-12-23T07:31:51+00:00",
+ "updated": "2026-12-23T07:46:15+00:00",
  "events": [
+  {
+   "ts": "2026-12-23T07:46:15+00:00",
+   "type": "news",
+   "brand": "kanbayashi",
+   "brand_name": "Kanbayashi Shunsho Honten",
+   "brand_ja": "上林春松本店",
+   "id": "kanbayashi:news:年末年始の出荷についてご案内",
+   "title": "年末年始の出荷についてご案内",
+   "url": "https://shop.shunsho.co.jp/Form/NewsList.aspx?bid=shunsho",
+   "kind": "powder",
+   "shop_time": null,
+   "relevant": false
+  },
   {
    "ts": "2026-12-23T07:14:16+00:00",
    "type": "soldout",
