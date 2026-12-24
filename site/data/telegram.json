@@ -17,99 +17,27 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-24T03:38:06+00:00"
+  "checked": "2026-12-24T03:55:25+00:00"
  },
  "recent_alerts": [
   {
-   "id": 215,
-   "brand": "marukyu",
-   "ts": "2026-12-23T07:18:06+00:00",
-   "events": [
-    {
-     "ts": "2026-12-23T07:14:16+00:00",
-     "type": "soldout",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:1171020c1:1171100C1",
-     "title": "Yugen (Principal matcha) – 100g can",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1171020c1",
-     "price": 8650,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-07-yugen-400x400.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    }
-   ]
-  },
-  {
-   "id": 216,
-   "brand": "ochamura",
-   "ts": "2026-12-23T07:18:06+00:00",
-   "events": [
-    {
-     "ts": "2026-12-23T07:14:16+00:00",
-     "type": "soldout",
-     "brand": "ochamura",
-     "brand_name": "Ochamura",
-     "brand_ja": "お茶村",
-     "id": "ochamura:60295",
-     "title": "【業務用】八女抹茶　1kg【Yame Matcha Bag】",
-     "url": "https://www.ochamura.com/Form/Product/ProductDetail.aspx?shop=0&pid=60295&cat=200001",
-     "price": 17064,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.ochamura.com/Contents/ProductImages/0/60295_LL.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    }
-   ]
-  },
-  {
-   "id": 217,
-   "brand": "ochamura",
-   "ts": "2026-12-23T10:52:33+00:00",
-   "events": [
-    {
-     "ts": "2026-12-23T10:48:44+00:00",
-     "type": "soldout",
-     "brand": "ochamura",
-     "brand_name": "Ochamura",
-     "brand_ja": "お茶村",
-     "id": "ochamura:60261",
-     "title": "八女抹茶　奥翠　30g（缶入）【OKUMIDORI】",
-     "url": "https://www.ochamura.com/Form/Product/ProductDetail.aspx?shop=0&pid=60261&cat=200001",
-     "price": 2980,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.ochamura.com/Contents/ProductImages/0/60261_LL.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    }
-   ]
-  },
-  {
-   "id": 218,
+   "id": 219,
    "brand": "tokichi",
-   "ts": "2026-12-23T12:59:50+00:00",
+   "ts": "2026-12-24T03:55:25+00:00",
    "events": [
     {
-     "ts": "2026-12-23T12:56:18+00:00",
+     "ts": "2026-12-24T03:51:48+00:00",
      "type": "soldout",
      "brand": "tokichi",
      "brand_name": "Nakamura Tokichi Honten",
      "brand_ja": "中村藤吉本店",
-     "id": "tokichi:50795137040597",
-     "title": "祥の昔／30g缶入 – 箱あり（220円）",
-     "url": "https://tokichi.jp/products/mc6?variant=50795137040597",
-     "price": 4170,
+     "id": "tokichi:51613581148373",
+     "title": "別製初昔 “壱號”",
+     "url": "https://tokichi.jp/products/mc17?variant=51613581148373",
+     "price": 60000,
      "regular": null,
      "kind": "powder",
-     "image": "https://cdn.shopify.com/s/files/1/0636/5718/1397/files/01_0350001e-3661-46b4-a849-0b48154ff6fa.jpg?v=1736303694",
+     "image": "https://cdn.shopify.com/s/files/1/0636/5718/1397/files/mc17_prd_01.jpg?v=1752797229",
      "currency": "JPY",
      "alt_prices": null,
      "shop_time": null
@@ -119,7 +47,7 @@
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-23T12:59:50+00:00",
+  "at": "2026-12-24T03:55:25+00:00",
   "error": null
  }
 }
