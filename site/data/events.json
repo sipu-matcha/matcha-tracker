@@ -1,6 +1,23 @@
 {
- "updated": "2026-12-24T07:20:31+00:00",
+ "updated": "2026-12-24T07:34:39+00:00",
  "events": [
+  {
+   "ts": "2026-12-24T07:34:39+00:00",
+   "type": "soldout",
+   "brand": "marukyu",
+   "brand_name": "Marukyu Koyamaen",
+   "brand_ja": "丸久小山園",
+   "id": "marukyu:1191040c1:1191040C1",
+   "title": "Isuzu (Principal matcha) – 40g can",
+   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1191040c1",
+   "price": 2520,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-09-isuzu-40g-7400-400x400.jpg",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null
+  },
   {
    "ts": "2026-12-24T03:51:48+00:00",
    "type": "soldout",
@@ -3004,19 +3021,6 @@
    "kind": "powder",
    "country": "TW",
    "on": false
-  },
-  {
-   "ts": "2026-12-17T07:31:03+00:00",
-   "type": "news",
-   "brand": "giontsujiri",
-   "brand_name": "Gion Tsujiri",
-   "brand_ja": "祇園辻利",
-   "id": "giontsujiri:news:https://shop.giontsujiri.co.jp/blogs/news/202627_yearendnew",
-   "title": "【重要】年末年始の通信販売、及びお荷物のお届け状況につきまして",
-   "url": "https://shop.giontsujiri.co.jp/blogs/news/202627_yearendnew",
-   "kind": "powder",
-   "shop_time": "2026-12-17T16:25:25+09:00",
-   "relevant": true
   }
  ]
 }
