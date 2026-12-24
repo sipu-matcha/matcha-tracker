@@ -1,6 +1,19 @@
 {
- "updated": "2026-12-24T00:25:13+00:00",
+ "updated": "2026-12-24T00:39:44+00:00",
  "events": [
+  {
+   "ts": "2026-12-24T00:39:44+00:00",
+   "type": "news",
+   "brand": "ippodo",
+   "brand_name": "Ippodo Tea",
+   "brand_ja": "一保堂茶舖",
+   "id": "ippodo:news:https://global.ippodo-tea.co.jp/blogs/news/web2026",
+   "title": "New Year’s Shipping Information for the Global Online Shop",
+   "url": "https://global.ippodo-tea.co.jp/blogs/news/web2026",
+   "kind": "powder",
+   "shop_time": "2026-12-24T00:00:00+09:00",
+   "relevant": false
+  },
   {
    "ts": "2026-12-23T12:56:18+00:00",
    "type": "soldout",
