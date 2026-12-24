@@ -17,51 +17,27 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-24T13:30:39+00:00"
+  "checked": "2026-12-24T13:44:40+00:00"
  },
  "recent_alerts": [
   {
-   "id": 219,
-   "brand": "tokichi",
-   "ts": "2026-12-24T03:55:25+00:00",
-   "events": [
-    {
-     "ts": "2026-12-24T03:51:48+00:00",
-     "type": "soldout",
-     "brand": "tokichi",
-     "brand_name": "Nakamura Tokichi Honten",
-     "brand_ja": "中村藤吉本店",
-     "id": "tokichi:51613581148373",
-     "title": "別製初昔 “壱號”",
-     "url": "https://tokichi.jp/products/mc17?variant=51613581148373",
-     "price": 60000,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://cdn.shopify.com/s/files/1/0636/5718/1397/files/mc17_prd_01.jpg?v=1752797229",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    }
-   ]
-  },
-  {
-   "id": 220,
+   "id": 221,
    "brand": "marukyu",
-   "ts": "2026-12-24T07:38:24+00:00",
+   "ts": "2026-12-24T13:44:40+00:00",
    "events": [
     {
-     "ts": "2026-12-24T07:34:39+00:00",
+     "ts": "2026-12-24T13:44:12+00:00",
      "type": "soldout",
      "brand": "marukyu",
      "brand_name": "Marukyu Koyamaen",
      "brand_ja": "丸久小山園",
-     "id": "marukyu:1191040c1:1191040C1",
-     "title": "Isuzu (Principal matcha) – 40g can",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1191040c1",
-     "price": 2520,
+     "id": "marukyu:1151020c1:1151100C1",
+     "title": "Kinrin (Principal matcha) – 100g can",
+     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1151020c1",
+     "price": 13650,
      "regular": null,
      "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-09-isuzu-40g-7400-400x400.jpg",
+     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-05-kinrin-400x400.jpg",
      "currency": "JPY",
      "alt_prices": null,
      "shop_time": null
@@ -71,7 +47,7 @@
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-24T07:38:24+00:00",
+  "at": "2026-12-24T13:44:40+00:00",
   "error": null
  }
 }
