@@ -17,7 +17,7 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-25T01:25:33+00:00"
+  "checked": "2026-12-25T01:42:56+00:00"
  },
  "recent_alerts": [
   {
@@ -68,11 +68,35 @@
      "shop_time": null
     }
    ]
+  },
+  {
+   "id": 224,
+   "brand": "yamamasa",
+   "ts": "2026-12-25T01:42:56+00:00",
+   "events": [
+    {
+     "ts": "2026-12-25T01:39:17+00:00",
+     "type": "soldout",
+     "brand": "yamamasa",
+     "brand_name": "Yamamasa Koyamaen",
+     "brand_ja": "山政小山園",
+     "id": "yamamasa:42182348341416",
+     "title": "【季節の抹茶】口切抹茶「壺錦(つぼにしき)」 – 30g缶",
+     "url": "https://yamamasa-koyamaen.com/products/matcha-tsubonishiki?variant=42182348341416",
+     "price": 3456,
+     "regular": null,
+     "kind": "powder",
+     "image": "https://cdn.shopify.com/s/files/1/0580/8295/1336/files/db915dc617988de03d24087a05d58b33.png?v=1696570866",
+     "currency": "JPY",
+     "alt_prices": null,
+     "shop_time": null
+    }
+   ]
   }
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-25T01:25:33+00:00",
+  "at": "2026-12-25T01:42:56+00:00",
   "error": null
  }
 }
