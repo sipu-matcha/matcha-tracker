@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T09:41:44+00:00",
+ "updated": "2026-12-25T09:59:14+00:00",
  "events": [
   {
    "ts": "2026-12-25T08:38:19+00:00",
@@ -2198,23 +2198,6 @@
    "regular": null,
    "kind": "powder",
    "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2022/04/01-23-wakatake-100g-can-480x480.jpg",
-   "currency": "JPY",
-   "alt_prices": null,
-   "shop_time": null
-  },
-  {
-   "ts": "2026-12-18T09:49:24+00:00",
-   "type": "soldout",
-   "brand": "marukyu",
-   "brand_name": "Marukyu Koyamaen",
-   "brand_ja": "丸久小山園",
-   "id": "marukyu:1191040c1:1191040C1",
-   "title": "Isuzu (Principal matcha) – 40g can",
-   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1191040c1",
-   "price": 2520,
-   "regular": null,
-   "kind": "powder",
-   "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-09-isuzu-40g-7400-400x400.jpg",
    "currency": "JPY",
    "alt_prices": null,
    "shop_time": null
