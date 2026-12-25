@@ -1,6 +1,23 @@
 {
- "updated": "2026-12-25T08:24:09+00:00",
+ "updated": "2026-12-25T08:38:19+00:00",
  "events": [
+  {
+   "ts": "2026-12-25T08:38:19+00:00",
+   "type": "restock",
+   "brand": "ochamura",
+   "brand_name": "Ochamura",
+   "brand_ja": "お茶村",
+   "id": "ochamura:60295",
+   "title": "【業務用】八女抹茶　1kg【Yame Matcha Bag】",
+   "url": "https://www.ochamura.com/Form/Product/ProductDetail.aspx?shop=0&pid=60295&cat=200001",
+   "price": 17064,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://www.ochamura.com/Contents/ProductImages/0/60295_LL.jpg",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null
+  },
   {
    "ts": "2026-12-25T07:20:40+00:00",
    "type": "soldout",
@@ -2218,21 +2235,6 @@
    "currency": "JPY",
    "alt_prices": null,
    "shop_time": null
-  },
-  {
-   "ts": "2026-12-18T08:39:29+00:00",
-   "type": "ship",
-   "brand": "marukyu",
-   "brand_name": "Marukyu Koyamaen",
-   "brand_ja": "丸久小山園",
-   "id": "marukyu:ship:TW",
-   "title": "現可寄台灣 ✅ Ships to Taiwan again",
-   "title_zh": "現可寄台灣",
-   "title_en": "Ships to Taiwan again",
-   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/catalog/matcha",
-   "kind": "powder",
-   "country": "TW",
-   "on": true
   }
  ]
 }
