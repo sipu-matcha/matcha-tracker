@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T11:17:06+00:00",
+ "updated": "2026-12-25T11:34:37+00:00",
  "events": [
   {
    "ts": "2026-12-25T08:38:19+00:00",
@@ -2130,23 +2130,6 @@
    "regular": null,
    "kind": "powder",
    "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-10-aoarashi-40g-7402-400x400.jpg",
-   "currency": "JPY",
-   "alt_prices": null,
-   "shop_time": null
-  },
-  {
-   "ts": "2026-12-18T11:26:08+00:00",
-   "type": "soldout",
-   "brand": "marukyu",
-   "brand_name": "Marukyu Koyamaen",
-   "brand_ja": "丸久小山園",
-   "id": "marukyu:1131020c1:1131040C1",
-   "title": "Eiju (Principal matcha) – 40g can",
-   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1131020c1",
-   "price": 9120,
-   "regular": null,
-   "kind": "powder",
-   "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-03-eiju-400x400.jpg",
    "currency": "JPY",
    "alt_prices": null,
    "shop_time": null
