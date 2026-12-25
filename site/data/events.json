@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-24T23:49:37+00:00",
+ "updated": "2026-12-25T00:03:45+00:00",
  "events": [
+  {
+   "ts": "2026-12-25T00:03:45+00:00",
+   "type": "new",
+   "brand": "morihan",
+   "brand_name": "Morihan",
+   "brand_ja": "森半",
+   "id": "morihan:000000000939",
+   "title": "森半 令和9年 勅題抹茶 - 吉祥の旅 - [30g缶入り]",
+   "url": "https://www.tea-and-coffee.shop/view/item/000000000939",
+   "price": 2700,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://makeshop-multi-images.akamaized.net/morihan1836/itemimages/0000000009392_984V73y.jpg",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null,
+   "available": true
+  },
   {
    "ts": "2026-12-24T13:44:12+00:00",
    "type": "soldout",

@@ -17,37 +17,38 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-24T23:50:05+00:00"
+  "checked": "2026-12-25T00:07:37+00:00"
  },
  "recent_alerts": [
   {
-   "id": 221,
-   "brand": "marukyu",
-   "ts": "2026-12-24T13:44:40+00:00",
+   "id": 222,
+   "brand": "morihan",
+   "ts": "2026-12-25T00:07:37+00:00",
    "events": [
     {
-     "ts": "2026-12-24T13:44:12+00:00",
-     "type": "soldout",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:1151020c1:1151100C1",
-     "title": "Kinrin (Principal matcha) – 100g can",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1151020c1",
-     "price": 13650,
+     "ts": "2026-12-25T00:03:45+00:00",
+     "type": "new",
+     "brand": "morihan",
+     "brand_name": "Morihan",
+     "brand_ja": "森半",
+     "id": "morihan:000000000939",
+     "title": "森半 令和9年 勅題抹茶 - 吉祥の旅 - [30g缶入り]",
+     "url": "https://www.tea-and-coffee.shop/view/item/000000000939",
+     "price": 2700,
      "regular": null,
      "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-05-kinrin-400x400.jpg",
+     "image": "https://makeshop-multi-images.akamaized.net/morihan1836/itemimages/0000000009392_984V73y.jpg",
      "currency": "JPY",
      "alt_prices": null,
-     "shop_time": null
+     "shop_time": null,
+     "available": true
     }
    ]
   }
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-24T13:44:40+00:00",
+  "at": "2026-12-25T00:07:37+00:00",
   "error": null
  }
 }
