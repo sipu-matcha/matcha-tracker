@@ -17,7 +17,7 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-25T15:08:08+00:00"
+  "checked": "2026-12-25T15:25:53+00:00"
  },
  "recent_alerts": [
   {
@@ -67,11 +67,36 @@
      "shop_time": null
     }
    ]
+  },
+  {
+   "id": 232,
+   "brand": "ochamura",
+   "ts": "2026-12-25T15:25:53+00:00",
+   "events": [
+    {
+     "ts": "2026-12-25T15:21:55+00:00",
+     "type": "new",
+     "brand": "ochamura",
+     "brand_name": "Ochamura",
+     "brand_ja": "お茶村",
+     "id": "ochamura:60325",
+     "title": "【業務用】八女抹茶BM　1kg【Yame Matcha BM】",
+     "url": "https://www.ochamura.com/Form/Product/ProductDetail.aspx?shop=0&pid=60325&cat=200001",
+     "price": 24800,
+     "regular": null,
+     "kind": "powder",
+     "image": "https://www.ochamura.com/Contents/ProductImages/0/60325_LL.jpg",
+     "currency": "JPY",
+     "alt_prices": null,
+     "shop_time": null,
+     "available": true
+    }
+   ]
   }
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-25T15:08:08+00:00",
+  "at": "2026-12-25T15:25:53+00:00",
   "error": null
  }
 }
