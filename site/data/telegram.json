@@ -17,7 +17,7 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-26T06:36:11+00:00"
+  "checked": "2026-12-26T06:53:46+00:00"
  },
  "recent_alerts": [
   {
@@ -43,11 +43,81 @@
      "shop_time": null
     }
    ]
+  },
+  {
+   "id": 234,
+   "brand": "marukyu",
+   "ts": "2026-12-26T06:53:46+00:00",
+   "events": [
+    {
+     "ts": "2026-12-26T06:49:59+00:00",
+     "type": "restock",
+     "brand": "marukyu",
+     "brand_name": "Marukyu Koyamaen",
+     "brand_ja": "丸久小山園",
+     "id": "marukyu:11b1100c1:1B27100C6",
+     "title": "Wakatake (Matcha for Cooking) – 100g bag",
+     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11b1100c1",
+     "price": 3340,
+     "regular": null,
+     "kind": "powder",
+     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2022/04/01-23-wakatake-100g-can-480x480.jpg",
+     "currency": "JPY",
+     "alt_prices": null,
+     "shop_time": null,
+     "ship": {
+      "HK": true,
+      "TW": true
+     }
+    },
+    {
+     "ts": "2026-12-26T06:49:59+00:00",
+     "type": "restock",
+     "brand": "marukyu",
+     "brand_name": "Marukyu Koyamaen",
+     "brand_ja": "丸久小山園",
+     "id": "marukyu:11a1040c1:11A1040C1",
+     "title": "Aoarashi (Principal matcha) – 40g can",
+     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11a1040c1",
+     "price": 2120,
+     "regular": null,
+     "kind": "powder",
+     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-10-aoarashi-40g-7402-400x400.jpg",
+     "currency": "JPY",
+     "alt_prices": null,
+     "shop_time": null,
+     "ship": {
+      "HK": true,
+      "TW": true
+     }
+    },
+    {
+     "ts": "2026-12-26T06:49:59+00:00",
+     "type": "restock",
+     "brand": "marukyu",
+     "brand_name": "Marukyu Koyamaen",
+     "brand_ja": "丸久小山園",
+     "id": "marukyu:11a1040c1:1F23100C6",
+     "title": "Aoarashi (Principal matcha) – 100g bag",
+     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11a1040c1",
+     "price": 4340,
+     "regular": null,
+     "kind": "powder",
+     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-10-aoarashi-40g-7402-400x400.jpg",
+     "currency": "JPY",
+     "alt_prices": null,
+     "shop_time": null,
+     "ship": {
+      "HK": true,
+      "TW": true
+     }
+    }
+   ]
   }
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-26T01:32:09+00:00",
+  "at": "2026-12-26T06:53:46+00:00",
   "error": null
  }
 }
