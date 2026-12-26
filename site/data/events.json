@@ -1,6 +1,23 @@
 {
- "updated": "2026-12-26T01:14:02+00:00",
+ "updated": "2026-12-26T01:28:28+00:00",
  "events": [
+  {
+   "ts": "2026-12-26T01:28:28+00:00",
+   "type": "restock",
+   "brand": "ochamura",
+   "brand_name": "Ochamura",
+   "brand_ja": "お茶村",
+   "id": "ochamura:60261",
+   "title": "八女抹茶　奥翠　30g（缶入）【OKUMIDORI】",
+   "url": "https://www.ochamura.com/Form/Product/ProductDetail.aspx?shop=0&pid=60261&cat=200001",
+   "price": 2980,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://www.ochamura.com/Contents/ProductImages/0/60261_LL.jpg",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null
+  },
   {
    "ts": "2026-12-25T15:21:55+00:00",
    "type": "new",
