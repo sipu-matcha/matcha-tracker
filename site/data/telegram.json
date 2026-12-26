@@ -17,7 +17,7 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-26T08:27:50+00:00"
+  "checked": "2026-12-26T08:45:28+00:00"
  },
  "recent_alerts": [
   {
@@ -137,11 +137,59 @@
      "shop_time": null
     }
    ]
+  },
+  {
+   "id": 237,
+   "brand": "marukyu",
+   "ts": "2026-12-26T08:45:28+00:00",
+   "events": [
+    {
+     "ts": "2026-12-26T08:41:30+00:00",
+     "type": "soldout",
+     "brand": "marukyu",
+     "brand_name": "Marukyu Koyamaen",
+     "brand_ja": "丸久小山園",
+     "id": "marukyu:11a1040c1:1F23100C6",
+     "title": "Aoarashi (Principal matcha) – 100g bag",
+     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11a1040c1",
+     "price": 4340,
+     "regular": null,
+     "kind": "powder",
+     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-10-aoarashi-40g-7402-400x400.jpg",
+     "currency": "JPY",
+     "alt_prices": null,
+     "shop_time": null
+    }
+   ]
+  },
+  {
+   "id": 238,
+   "brand": "fukujuen",
+   "ts": "2026-12-26T08:45:28+00:00",
+   "events": [
+    {
+     "ts": "2026-12-26T08:41:30+00:00",
+     "type": "soldout",
+     "brand": "fukujuen",
+     "brand_name": "Fukujuen",
+     "brand_ja": "福寿園",
+     "id": "fukujuen:g0514515",
+     "title": "鵬雲斎宗匠御好 金箔入抹茶 葆光の昔 15g缶入 – 15g缶",
+     "url": "https://www.fukujuen.com/shop/g/g0514515/",
+     "price": 3240,
+     "regular": null,
+     "kind": "powder",
+     "image": "https://www.fukujuen.com/img/goods/S/0514515_27a16e45d0984e749afc63f29aa6ee6c.jpg",
+     "currency": "JPY",
+     "alt_prices": null,
+     "shop_time": null
+    }
+   ]
   }
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-26T08:27:50+00:00",
+  "at": "2026-12-26T08:45:28+00:00",
   "error": null
  }
 }
