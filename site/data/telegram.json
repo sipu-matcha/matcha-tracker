@@ -17,193 +17,27 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-26T19:27:35+00:00"
+  "checked": "2026-12-26T19:44:56+00:00"
  },
  "recent_alerts": [
   {
-   "id": 234,
+   "id": 240,
    "brand": "marukyu",
-   "ts": "2026-12-26T06:53:46+00:00",
+   "ts": "2026-12-26T19:44:56+00:00",
    "events": [
     {
-     "ts": "2026-12-26T06:49:59+00:00",
-     "type": "restock",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:11b1100c1:1B27100C6",
-     "title": "Wakatake (Matcha for Cooking) – 100g bag",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11b1100c1",
-     "price": 3340,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2022/04/01-23-wakatake-100g-can-480x480.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null,
-     "ship": {
-      "HK": true,
-      "TW": true
-     }
-    },
-    {
-     "ts": "2026-12-26T06:49:59+00:00",
-     "type": "restock",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:11a1040c1:11A1040C1",
-     "title": "Aoarashi (Principal matcha) – 40g can",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11a1040c1",
-     "price": 2120,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-10-aoarashi-40g-7402-400x400.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null,
-     "ship": {
-      "HK": true,
-      "TW": true
-     }
-    },
-    {
-     "ts": "2026-12-26T06:49:59+00:00",
-     "type": "restock",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:11a1040c1:1F23100C6",
-     "title": "Aoarashi (Principal matcha) – 100g bag",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11a1040c1",
-     "price": 4340,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-10-aoarashi-40g-7402-400x400.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null,
-     "ship": {
-      "HK": true,
-      "TW": true
-     }
-    }
-   ]
-  },
-  {
-   "id": 235,
-   "brand": "ochamura",
-   "ts": "2026-12-26T07:18:27+00:00",
-   "events": [
-    {
-     "ts": "2026-12-26T07:14:36+00:00",
-     "type": "soldout",
-     "brand": "ochamura",
-     "brand_name": "Ochamura",
-     "brand_ja": "お茶村",
-     "id": "ochamura:60261",
-     "title": "八女抹茶　奥翠　30g（缶入）【OKUMIDORI】",
-     "url": "https://www.ochamura.com/Form/Product/ProductDetail.aspx?shop=0&pid=60261&cat=200001",
-     "price": 2980,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.ochamura.com/Contents/ProductImages/0/60261_LL.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    }
-   ]
-  },
-  {
-   "id": 236,
-   "brand": "marukyu",
-   "ts": "2026-12-26T08:27:50+00:00",
-   "events": [
-    {
-     "ts": "2026-12-26T08:27:22+00:00",
+     "ts": "2026-12-26T19:41:23+00:00",
      "type": "soldout",
      "brand": "marukyu",
      "brand_name": "Marukyu Koyamaen",
      "brand_ja": "丸久小山園",
-     "id": "marukyu:11b1100c1:1B27100C6",
-     "title": "Wakatake (Matcha for Cooking) – 100g bag",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11b1100c1",
-     "price": 3340,
+     "id": "marukyu:1131020c1:1131040C1",
+     "title": "Eiju (Principal matcha) – 40g can",
+     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1131020c1",
+     "price": 9120,
      "regular": null,
      "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2022/04/01-23-wakatake-100g-can-480x480.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    }
-   ]
-  },
-  {
-   "id": 237,
-   "brand": "marukyu",
-   "ts": "2026-12-26T08:45:28+00:00",
-   "events": [
-    {
-     "ts": "2026-12-26T08:41:30+00:00",
-     "type": "soldout",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:11a1040c1:1F23100C6",
-     "title": "Aoarashi (Principal matcha) – 100g bag",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11a1040c1",
-     "price": 4340,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-10-aoarashi-40g-7402-400x400.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    }
-   ]
-  },
-  {
-   "id": 238,
-   "brand": "fukujuen",
-   "ts": "2026-12-26T08:45:28+00:00",
-   "events": [
-    {
-     "ts": "2026-12-26T08:41:30+00:00",
-     "type": "soldout",
-     "brand": "fukujuen",
-     "brand_name": "Fukujuen",
-     "brand_ja": "福寿園",
-     "id": "fukujuen:g0514515",
-     "title": "鵬雲斎宗匠御好 金箔入抹茶 葆光の昔 15g缶入 – 15g缶",
-     "url": "https://www.fukujuen.com/shop/g/g0514515/",
-     "price": 3240,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.fukujuen.com/img/goods/S/0514515_27a16e45d0984e749afc63f29aa6ee6c.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
-     "shop_time": null
-    }
-   ]
-  },
-  {
-   "id": 239,
-   "brand": "marukyu",
-   "ts": "2026-12-26T11:23:34+00:00",
-   "events": [
-    {
-     "ts": "2026-12-26T11:19:53+00:00",
-     "type": "soldout",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:11a1040c1:11A1040C1",
-     "title": "Aoarashi (Principal matcha) – 40g can",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11a1040c1",
-     "price": 2120,
-     "regular": null,
-     "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-10-aoarashi-40g-7402-400x400.jpg",
+     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-03-eiju-400x400.jpg",
      "currency": "JPY",
      "alt_prices": null,
      "shop_time": null
@@ -213,7 +47,7 @@
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-26T11:23:34+00:00",
+  "at": "2026-12-26T19:44:56+00:00",
   "error": null
  }
 }
