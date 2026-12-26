@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T15:11:56+00:00",
+ "updated": "2026-12-26T15:26:15+00:00",
  "events": [
   {
    "ts": "2026-12-26T11:19:53+00:00",
@@ -2271,34 +2271,6 @@
    "alt_prices": null,
    "shop_time": null,
    "note": "removed from the shop"
-  },
-  {
-   "ts": "2026-12-19T15:24:46+00:00",
-   "type": "scheduled",
-   "brand": "morihan",
-   "brand_name": "Morihan",
-   "brand_ja": "森半",
-   "id": "morihan:schedule:2026-12-20",
-   "title": "Morihan monthly sale (20th) is on today",
-   "url": "https://www.tea-and-coffee.shop/view/category/sale",
-   "kind": "powder"
-  },
-  {
-   "ts": "2026-12-19T15:24:46+00:00",
-   "type": "soldout",
-   "brand": "ochamura",
-   "brand_name": "Ochamura",
-   "brand_ja": "お茶村",
-   "id": "ochamura:60261",
-   "title": "八女抹茶　奥翠　30g（缶入）【OKUMIDORI】",
-   "url": "https://www.ochamura.com/Form/Product/ProductDetail.aspx?shop=0&pid=60261&cat=200001",
-   "price": 2980,
-   "regular": null,
-   "kind": "powder",
-   "image": "https://www.ochamura.com/Contents/ProductImages/0/60261_LL.jpg",
-   "currency": "JPY",
-   "alt_prices": null,
-   "shop_time": null
   }
  ]
 }
