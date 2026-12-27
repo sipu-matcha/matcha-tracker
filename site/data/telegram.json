@@ -17,27 +17,27 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-27T05:32:49+00:00"
+  "checked": "2026-12-27T05:50:22+00:00"
  },
  "recent_alerts": [
   {
-   "id": 240,
-   "brand": "marukyu",
-   "ts": "2026-12-26T19:44:56+00:00",
+   "id": 241,
+   "brand": "atami",
+   "ts": "2026-12-27T05:50:22+00:00",
    "events": [
     {
-     "ts": "2026-12-26T19:41:23+00:00",
+     "ts": "2026-12-27T05:46:29+00:00",
      "type": "soldout",
-     "brand": "marukyu",
-     "brand_name": "Marukyu Koyamaen",
-     "brand_ja": "丸久小山園",
-     "id": "marukyu:1131020c1:1131040C1",
-     "title": "Eiju (Principal matcha) – 40g can",
-     "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1131020c1",
-     "price": 9120,
+     "brand": "atami",
+     "brand_name": "Atami Seiyousha",
+     "brand_ja": "熱海青葉舎",
+     "id": "atami:45172972060866",
+     "title": "熱海青葉舎オリジナル抹茶〈缶〉",
+     "url": "https://atamiseiyousha.myshopify.com/products/熱海青葉舎オリジナル抹茶?variant=45172972060866",
+     "price": 3000,
      "regular": null,
      "kind": "powder",
-     "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-03-eiju-400x400.jpg",
+     "image": "https://cdn.shopify.com/s/files/1/0676/5815/4178/files/DSC_2350.jpg?v=1749628937",
      "currency": "JPY",
      "alt_prices": null,
      "shop_time": null
@@ -47,7 +47,7 @@
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-26T19:44:56+00:00",
+  "at": "2026-12-27T05:50:22+00:00",
   "error": null
  }
 }
