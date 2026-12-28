@@ -1,6 +1,19 @@
 {
- "updated": "2026-12-28T07:57:46+00:00",
+ "updated": "2026-12-28T08:11:58+00:00",
  "events": [
+  {
+   "ts": "2026-12-28T08:11:58+00:00",
+   "type": "news",
+   "brand": "kanbayashi",
+   "brand_name": "Kanbayashi Shunsho Honten",
+   "brand_ja": "上林春松本店",
+   "id": "kanbayashi:news:身に覚えのない「認証コード」メールについてお詫びとお知らせ",
+   "title": "身に覚えのない「認証コード」メールについてお詫びとお知らせ",
+   "url": "https://shop.shunsho.co.jp/Form/NewsList.aspx?bid=shunsho",
+   "kind": "powder",
+   "shop_time": null,
+   "relevant": false
+  },
   {
    "ts": "2026-12-28T02:37:30+00:00",
    "type": "soldout",
@@ -1997,23 +2010,6 @@
    },
    "shop_time": null,
    "old_price": 565
-  },
-  {
-   "ts": "2026-12-21T08:14:13+00:00",
-   "type": "soldout",
-   "brand": "marukyu",
-   "brand_name": "Marukyu Koyamaen",
-   "brand_ja": "丸久小山園",
-   "id": "marukyu:1181040c1:1181100C1",
-   "title": "Chigi no Shiro (Principal matcha) – 100g can",
-   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1181040c1",
-   "price": 6650,
-   "regular": null,
-   "kind": "powder",
-   "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-08-chiginoshiro-40g-7398-400x400.jpg",
-   "currency": "JPY",
-   "alt_prices": null,
-   "shop_time": null
   }
  ]
 }
