@@ -1,6 +1,19 @@
 {
- "updated": "2026-12-28T00:30:41+00:00",
+ "updated": "2026-12-28T00:44:48+00:00",
  "events": [
+  {
+   "ts": "2026-12-28T00:44:48+00:00",
+   "type": "news",
+   "brand": "horii",
+   "brand_name": "Horii Shichimeien",
+   "brand_ja": "堀井七茗園",
+   "id": "horii:news:https://horiishichimeien.com/blogs/topics/%E4%BB%AE-%E5%AE%87%E6%B2%BB%E9%A2%A8%E5%9C%9F",
+   "title": "「宇治風土」シリーズ 販売のお知らせ / The “Uji Fudo” Uji Terroir Series Returns for 2026",
+   "url": "https://horiishichimeien.com/blogs/topics/%E4%BB%AE-%E5%AE%87%E6%B2%BB%E9%A2%A8%E5%9C%9F",
+   "kind": "powder",
+   "shop_time": "2026-12-28T09:37:40+09:00",
+   "relevant": true
+  },
   {
    "ts": "2026-12-27T05:46:29+00:00",
    "type": "soldout",
