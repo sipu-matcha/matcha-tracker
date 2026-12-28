@@ -17,7 +17,7 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-28T15:27:42+00:00"
+  "checked": "2026-12-28T15:45:25+00:00"
  },
  "recent_alerts": [
   {
@@ -43,11 +43,64 @@
      "shop_time": null
     }
    ]
+  },
+  {
+   "id": 244,
+   "brand": "hatoya",
+   "ts": "2026-12-28T15:45:25+00:00",
+   "events": [
+    {
+     "ts": "2026-12-28T15:41:40+00:00",
+     "type": "new",
+     "brand": "hatoya",
+     "brand_name": "Hatoya",
+     "brand_ja": "八十八良葉舎",
+     "id": "hatoya:67835594506315",
+     "title": "Limited - Hoshun – 20g",
+     "url": "https://8108global.com/products/hoshun?variant=67835594506315",
+     "price": 200,
+     "regular": null,
+     "kind": "powder",
+     "image": "https://cdn.shopify.com/s/files/1/0600/6731/5787/files/1_a1889cd2-f09d-410d-afa8-7d5bc9d9aefe.png?v=1797298815",
+     "currency": "HKD",
+     "alt_prices": {
+      "TWD": {
+       "price": 811,
+       "regular": null
+      }
+     },
+     "shop_time": null,
+     "available": true
+    },
+    {
+     "ts": "2026-12-28T15:41:40+00:00",
+     "type": "new",
+     "brand": "hatoya",
+     "brand_name": "Hatoya",
+     "brand_ja": "八十八良葉舎",
+     "id": "hatoya:67835594539083",
+     "title": "Limited - Hoshun – 50g",
+     "url": "https://8108global.com/products/hoshun?variant=67835594539083",
+     "price": 495,
+     "regular": null,
+     "kind": "powder",
+     "image": "https://cdn.shopify.com/s/files/1/0600/6731/5787/files/1_a1889cd2-f09d-410d-afa8-7d5bc9d9aefe.png?v=1797298815",
+     "currency": "HKD",
+     "alt_prices": {
+      "TWD": {
+       "price": 2027,
+       "regular": null
+      }
+     },
+     "shop_time": null,
+     "available": true
+    }
+   ]
   }
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-28T15:12:55+00:00",
+  "at": "2026-12-28T15:45:25+00:00",
   "error": null
  }
 }
