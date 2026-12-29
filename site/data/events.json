@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T06:47:46+00:00",
+ "updated": "2026-12-29T07:01:52+00:00",
  "events": [
   {
    "ts": "2026-12-29T00:11:55+00:00",
@@ -1413,38 +1413,6 @@
    "currency": "JPY",
    "alt_prices": null,
    "shop_time": null
-  },
-  {
-   "ts": "2026-12-22T07:00:17+00:00",
-   "type": "soldout",
-   "brand": "marukyu",
-   "brand_name": "Marukyu Koyamaen",
-   "brand_ja": "丸久小山園",
-   "id": "marukyu:1171020c1:1171100C1",
-   "title": "Yugen (Principal matcha) – 100g can",
-   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1171020c1",
-   "price": 8650,
-   "regular": null,
-   "kind": "powder",
-   "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2020/11/01-07-yugen-400x400.jpg",
-   "currency": "JPY",
-   "alt_prices": null,
-   "shop_time": null
-  },
-  {
-   "ts": "2026-12-22T07:00:17+00:00",
-   "type": "ship",
-   "brand": "marukyu",
-   "brand_name": "Marukyu Koyamaen",
-   "brand_ja": "丸久小山園",
-   "id": "marukyu:ship:TW",
-   "title": "現可寄台灣 ✅ Ships to Taiwan again",
-   "title_zh": "現可寄台灣",
-   "title_en": "Ships to Taiwan again",
-   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/catalog/matcha",
-   "kind": "powder",
-   "country": "TW",
-   "on": true
   }
  ]
 }
