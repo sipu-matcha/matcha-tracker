@@ -1,7 +1,19 @@
 {
- "updated": "2026-12-27T23:27:55+00:00",
+ "updated": "2026-12-29T02:49:14+00:00",
  "listings": {
   "marukyu-aoarashi": [
+   {
+    "source": "Yahoo!オークション",
+    "region": "Japan",
+    "title": "宇治抹茶 丸久小山園 青嵐 あおあらし 100g袋入 抹茶 薄茶用 賞味期限27.07.16 クリックポスト対応 大きさ2",
+    "price": 5080,
+    "currency": "JPY",
+    "price_jpy": 5080,
+    "grams": 100.0,
+    "available": true,
+    "kind": "listing",
+    "date": null
+   },
    {
     "source": "Yahoo!オークション",
     "region": "Japan",
@@ -10,18 +22,6 @@
     "currency": "JPY",
     "price_jpy": 2160,
     "grams": 40.0,
-    "available": true,
-    "kind": "listing",
-    "date": null
-   },
-   {
-    "source": "Yahoo!オークション",
-    "region": "Japan",
-    "title": "丸久小山園 宇治抹茶 青嵐 100g アルミ袋入 10袋セット賞味期限:2027年7月18日です。",
-    "price": 43500,
-    "currency": "JPY",
-    "price_jpy": 43500,
-    "grams": 1000.0,
     "available": true,
     "kind": "listing",
     "date": null
@@ -41,10 +41,10 @@
    {
     "source": "Yahoo!オークション",
     "region": "Japan",
-    "title": "抹茶【青嵐】100g 丸久小山園 新品未開封",
-    "price": 5000,
+    "title": "宇治 丸久小山園 抹茶 青嵐100g袋　賞味期限2027年7月以降",
+    "price": 4800,
     "currency": "JPY",
-    "price_jpy": 5000,
+    "price_jpy": 4800,
     "grams": 100.0,
     "available": true,
     "kind": "listing",
@@ -53,7 +53,7 @@
    {
     "source": "Yahoo!オークション",
     "region": "Japan",
-    "title": "丸久小山園 抹茶【青嵐】100g 新品未開封",
+    "title": "抹茶【青嵐】100g 丸久小山園 新品未開封",
     "price": 5000,
     "currency": "JPY",
     "price_jpy": 5000,
@@ -77,11 +77,23 @@
    {
     "source": "Yahoo!オークション",
     "region": "Japan",
-    "title": "宇治抹茶 丸久小山園 青嵐 あおあらし 100g缶入 抹茶 薄茶用 賞味期限27.07.16",
-    "price": 5346,
+    "title": "丸久小山園 抹茶【青嵐】100g 新品未開封",
+    "price": 5000,
     "currency": "JPY",
-    "price_jpy": 5346,
+    "price_jpy": 5000,
     "grams": 100.0,
+    "available": true,
+    "kind": "listing",
+    "date": null
+   },
+   {
+    "source": "Yahoo!オークション",
+    "region": "Japan",
+    "title": "丸久小山園 宇治抹茶 青嵐 100g アルミ袋入 10袋セット賞味期限:2027年7月18日です。",
+    "price": 43500,
+    "currency": "JPY",
+    "price_jpy": 43500,
+    "grams": 1000.0,
     "available": true,
     "kind": "listing",
     "date": null
@@ -101,10 +113,10 @@
    {
     "source": "Yahoo!オークション",
     "region": "Japan",
-    "title": "抹茶【青嵐】100g 丸久小山園 新品未開封",
-    "price": 5460,
+    "title": "宇治抹茶 丸久小山園 青嵐 あおあらし 100g缶入 抹茶 薄茶用 賞味期限27.07.16",
+    "price": 5346,
     "currency": "JPY",
-    "price_jpy": 5460,
+    "price_jpy": 5346,
     "grams": 100.0,
     "available": true,
     "kind": "listing",
@@ -113,11 +125,11 @@
    {
     "source": "Yahoo!オークション",
     "region": "Japan",
-    "title": "丸久小山園 宇治抹茶 青嵐 40g缶 10個セット賞味期限:2027年7月16日です。",
-    "price": 20500,
+    "title": "抹茶【青嵐】100g 丸久小山園 新品未開封",
+    "price": 5460,
     "currency": "JPY",
-    "price_jpy": 20500,
-    "grams": 400.0,
+    "price_jpy": 5460,
+    "grams": 100.0,
     "available": true,
     "kind": "listing",
     "date": null
@@ -137,11 +149,11 @@
    {
     "source": "Yahoo!オークション",
     "region": "Japan",
-    "title": "丸久小山園 宇治抹茶 青嵐 40g 3缶セット",
-    "price": 9300,
+    "title": "丸久小山園 宇治抹茶 青嵐 40g缶 10個セット賞味期限:2027年7月16日です。",
+    "price": 20500,
     "currency": "JPY",
-    "price_jpy": 9300,
-    "grams": 120.0,
+    "price_jpy": 20500,
+    "grams": 400.0,
     "available": true,
     "kind": "listing",
     "date": null
@@ -161,23 +173,11 @@
    {
     "source": "Yahoo!オークション",
     "region": "Japan",
-    "title": "丸久小山園 抹茶 青嵐 100g 10袋　賞味期限27.06",
-    "price": 58200,
+    "title": "丸久小山園 宇治抹茶 青嵐 40g 3缶セット",
+    "price": 9300,
     "currency": "JPY",
-    "price_jpy": 58200,
-    "grams": 100.0,
-    "available": true,
-    "kind": "listing",
-    "date": null
-   },
-   {
-    "source": "Yahoo!オークション",
-    "region": "Japan",
-    "title": "丸久小山園 抹茶 五十鈴 青嵐",
-    "price": 15000,
-    "currency": "JPY",
-    "price_jpy": 15000,
-    "grams": null,
+    "price_jpy": 9300,
+    "grams": 120.0,
     "available": true,
     "kind": "listing",
     "date": null
@@ -374,12 +374,23 @@
     "kind": "listing"
    },
    {
+    "source": "Yahoo拍賣 (BigGo)",
+    "region": "Taiwan",
+    "title": "丸久小山園 抹茶粉 ㊣青嵐 100克",
+    "price": 1200.0,
+    "currency": "TWD",
+    "price_jpy": 5887,
+    "grams": 100.0,
+    "available": true,
+    "kind": "listing"
+   },
+   {
     "source": "Osara",
     "region": "Australia",
     "title": "Marukyu Koyamaen - Matcha Powder 40g - Aoarashi / 丸久小山園 抹茶 青嵐",
     "price": 52.0,
     "currency": "AUD",
-    "price_jpy": 5487,
+    "price_jpy": 5482,
     "grams": 40.0,
     "available": true
    }
@@ -388,10 +399,10 @@
    {
     "source": "Yahoo!オークション",
     "region": "Japan",
-    "title": "抹茶【五十鈴】40g 丸久小山園 新品未開封",
-    "price": 2850,
+    "title": "宇治抹茶 丸久小山園 五十鈴 いすず 40g缶入 抹茶 薄茶用 賞味期限27.07.13",
+    "price": 2916,
     "currency": "JPY",
-    "price_jpy": 2850,
+    "price_jpy": 2916,
     "grams": 40.0,
     "available": true,
     "kind": "listing",
@@ -400,34 +411,10 @@
    {
     "source": "Yahoo!オークション",
     "region": "Japan",
-    "title": "丸久小山園 宇治抹茶 五十鈴 100gアルミ袋入　賞味期限 10袋セットです。",
-    "price": 53500,
-    "currency": "JPY",
-    "price_jpy": 53500,
-    "grams": 1000.0,
-    "available": true,
-    "kind": "listing",
-    "date": null
-   },
-   {
-    "source": "Yahoo!オークション",
-    "region": "Japan",
-    "title": "宇治 丸久小山園 抹茶 千木の白 五十鈴 100g2袋セット 賞味期限2027年7月以降",
-    "price": 12000,
-    "currency": "JPY",
-    "price_jpy": 12000,
-    "grams": 200.0,
-    "available": true,
-    "kind": "listing",
-    "date": null
-   },
-   {
-    "source": "Yahoo!オークション",
-    "region": "Japan",
     "title": "抹茶【五十鈴】40g 丸久小山園 新品未開封",
-    "price": 3060,
+    "price": 2850,
     "currency": "JPY",
-    "price_jpy": 3060,
+    "price_jpy": 2850,
     "grams": 40.0,
     "available": true,
     "kind": "listing",
@@ -448,11 +435,11 @@
    {
     "source": "Yahoo!オークション",
     "region": "Japan",
-    "title": "丸久小山園 抹茶【五十鈴】100g 缶 新品未開封",
-    "price": 6540,
+    "title": "宇治 丸久小山園 抹茶 千木の白 五十鈴 100g2袋セット 賞味期限2027年7月以降",
+    "price": 12000,
     "currency": "JPY",
-    "price_jpy": 6540,
-    "grams": 100.0,
+    "price_jpy": 12000,
+    "grams": 200.0,
     "available": true,
     "kind": "listing",
     "date": null
@@ -460,11 +447,11 @@
    {
     "source": "Yahoo!オークション",
     "region": "Japan",
-    "title": "丸久小山園 抹茶【五十鈴】100g 缶 新品未開封",
-    "price": 6540,
+    "title": "丸久小山園 宇治抹茶 五十鈴 100gアルミ袋入　賞味期限 10袋セットです。",
+    "price": 53500,
     "currency": "JPY",
-    "price_jpy": 6540,
-    "grams": 100.0,
+    "price_jpy": 53500,
+    "grams": 1000.0,
     "available": true,
     "kind": "listing",
     "date": null
@@ -477,6 +464,54 @@
     "currency": "JPY",
     "price_jpy": 13000,
     "grams": 200.0,
+    "available": true,
+    "kind": "listing",
+    "date": null
+   },
+   {
+    "source": "Yahoo!オークション",
+    "region": "Japan",
+    "title": "抹茶【五十鈴】40g 丸久小山園 新品未開封",
+    "price": 3060,
+    "currency": "JPY",
+    "price_jpy": 3060,
+    "grams": 40.0,
+    "available": true,
+    "kind": "listing",
+    "date": null
+   },
+   {
+    "source": "Yahoo!オークション",
+    "region": "Japan",
+    "title": "丸久小山園 抹茶【五十鈴】100g 缶 新品未開封",
+    "price": 6540,
+    "currency": "JPY",
+    "price_jpy": 6540,
+    "grams": 100.0,
+    "available": true,
+    "kind": "listing",
+    "date": null
+   },
+   {
+    "source": "Yahoo!オークション",
+    "region": "Japan",
+    "title": "丸久小山園 抹茶【五十鈴】100g 缶 新品未開封",
+    "price": 6540,
+    "currency": "JPY",
+    "price_jpy": 6540,
+    "grams": 100.0,
+    "available": true,
+    "kind": "listing",
+    "date": null
+   },
+   {
+    "source": "Yahoo!オークション",
+    "region": "Japan",
+    "title": "丸久小山園 抹茶【五十鈴】100g 袋 新品未開封",
+    "price": 6080,
+    "currency": "JPY",
+    "price_jpy": 6080,
+    "grams": 100.0,
     "available": true,
     "kind": "listing",
     "date": null
@@ -508,30 +543,6 @@
    {
     "source": "Yahoo!オークション",
     "region": "Japan",
-    "title": "丸久小山園 抹茶【五十鈴】100g 袋 新品未開封",
-    "price": 6080,
-    "currency": "JPY",
-    "price_jpy": 6080,
-    "grams": 100.0,
-    "available": true,
-    "kind": "listing",
-    "date": null
-   },
-   {
-    "source": "Yahoo!オークション",
-    "region": "Japan",
-    "title": "丸久小山園 宇治抹茶 五十鈴 100g 10袋セット賞味期限27.06.",
-    "price": 67900,
-    "currency": "JPY",
-    "price_jpy": 67900,
-    "grams": 1000.0,
-    "available": true,
-    "kind": "listing",
-    "date": null
-   },
-   {
-    "source": "Yahoo!オークション",
-    "region": "Japan",
     "title": "丸久小山園 宇治抹茶 五十鈴 100g缶 抹茶 いすず 五十鈴 丸久小山園",
     "price": 8300,
     "currency": "JPY",
@@ -544,11 +555,11 @@
    {
     "source": "Yahoo!オークション",
     "region": "Japan",
-    "title": "【丸久小山園】 抹茶 五十鈴 40g 缶 宇治抹茶 薄茶 茶道【新品未開封】賞味期限2027年3月27日",
-    "price": 4800,
+    "title": "丸久小山園 宇治抹茶 五十鈴 40g 9缶セット賞味期限27.06",
+    "price": 34200,
     "currency": "JPY",
-    "price_jpy": 4800,
-    "grams": 40.0,
+    "price_jpy": 34200,
+    "grams": 360.0,
     "available": true,
     "kind": "listing",
     "date": null
@@ -556,11 +567,11 @@
    {
     "source": "Yahoo!オークション",
     "region": "Japan",
-    "title": "丸久小山園 抹茶 五十鈴 青嵐",
-    "price": 15000,
+    "title": "丸久小山園 宇治抹茶 五十鈴 100g 10袋セット賞味期限27.06.",
+    "price": 67900,
     "currency": "JPY",
-    "price_jpy": 15000,
-    "grams": null,
+    "price_jpy": 67900,
+    "grams": 1000.0,
     "available": true,
     "kind": "listing",
     "date": null
@@ -757,40 +768,17 @@
     "kind": "listing"
    },
    {
-    "source": "Yahoo拍賣 (BigGo)",
-    "region": "Taiwan",
-    "title": "丸久小山園 抹茶粉 ㊣五十鈴 100克",
-    "price": 1420.0,
-    "currency": "TWD",
-    "price_jpy": 6966,
-    "grams": 100.0,
-    "available": true,
-    "kind": "listing"
-   },
-   {
     "source": "Osara",
     "region": "Australia",
     "title": "Marukyu Koyamaen - Matcha Powder 40g - ISUZU / 丸久小山園 抹茶 五十鈴",
     "price": 62.0,
     "currency": "AUD",
-    "price_jpy": 6542,
+    "price_jpy": 6537,
     "grams": 40.0,
     "available": true
    }
   ],
   "marukyu-wako": [
-   {
-    "source": "Yahoo!オークション",
-    "region": "Japan",
-    "title": "抹茶【和光】20g 丸久小山園 新品未開封",
-    "price": 2874,
-    "currency": "JPY",
-    "price_jpy": 2874,
-    "grams": 20.0,
-    "available": true,
-    "kind": "listing",
-    "date": null
-   },
    {
     "source": "Yahoo!オークション",
     "region": "Japan",
@@ -806,10 +794,46 @@
    {
     "source": "Yahoo!オークション",
     "region": "Japan",
+    "title": "抹茶【和光】20g 丸久小山園 新品未開封",
+    "price": 2874,
+    "currency": "JPY",
+    "price_jpy": 2874,
+    "grams": 20.0,
+    "available": true,
+    "kind": "listing",
+    "date": null
+   },
+   {
+    "source": "Yahoo!オークション",
+    "region": "Japan",
     "title": "▲楠廸庵▲抹茶 丸久小山園製 和光40グラム缶",
     "price": 4752,
     "currency": "JPY",
     "price_jpy": 4752,
+    "grams": 40.0,
+    "available": true,
+    "kind": "listing",
+    "date": null
+   },
+   {
+    "source": "Yahoo!オークション",
+    "region": "Japan",
+    "title": "抹茶【和光】40g缶 丸久小山園 新品未開封",
+    "price": 5250,
+    "currency": "JPY",
+    "price_jpy": 5250,
+    "grams": 40.0,
+    "available": true,
+    "kind": "listing",
+    "date": null
+   },
+   {
+    "source": "Yahoo!オークション",
+    "region": "Japan",
+    "title": "和光WAKO 40g 丸久小山園 抹茶 81E575",
+    "price": 5100,
+    "currency": "JPY",
+    "price_jpy": 5100,
     "grams": 40.0,
     "available": true,
     "kind": "listing",
@@ -854,30 +878,6 @@
    {
     "source": "Yahoo!オークション",
     "region": "Japan",
-    "title": "丸久小山園 宇治抹茶 和光 40g缶 10個セット賞味期限:2027年7月20日です。",
-    "price": 45500,
-    "currency": "JPY",
-    "price_jpy": 45500,
-    "grams": 400.0,
-    "available": true,
-    "kind": "listing",
-    "date": null
-   },
-   {
-    "source": "Yahoo!オークション",
-    "region": "Japan",
-    "title": "和光WAKO 40g 丸久小山園 抹茶 81E575",
-    "price": 5300,
-    "currency": "JPY",
-    "price_jpy": 5300,
-    "grams": 40.0,
-    "available": true,
-    "kind": "listing",
-    "date": null
-   },
-   {
-    "source": "Yahoo!オークション",
-    "region": "Japan",
     "title": "丸久小山園 抹茶 和光 wako 40g缶 ",
     "price": 5200,
     "currency": "JPY",
@@ -910,6 +910,18 @@
     "available": true,
     "kind": "listing",
     "date": null
+   },
+   {
+    "source": "Yahoo!オークション",
+    "region": "Japan",
+    "title": "丸久小山園 宇治抹茶 和光 40g缶 10個セット賞味期限:2027年7月20日です。",
+    "price": 45500,
+    "currency": "JPY",
+    "price_jpy": 45500,
+    "grams": 400.0,
+    "available": false,
+    "kind": "sold",
+    "date": "2026-12-28"
    },
    {
     "source": "Yahoo!オークション",
@@ -1080,24 +1092,12 @@
     "date": "2026-12-04"
    },
    {
-    "source": "Yahoo!オークション",
-    "region": "Japan",
-    "title": "宇治 丸久小山園 抹茶 和光100g袋【3個セット】賞味期限2027年6月以降",
-    "price": 30000,
-    "currency": "JPY",
-    "price_jpy": 30000,
-    "grams": 300.0,
-    "available": false,
-    "kind": "sold",
-    "date": "2026-12-03"
-   },
-   {
     "source": "Osara",
     "region": "Australia",
     "title": "Marukyu Koyamaen - Matcha Powder 20g - Wako / 丸久小山園 抹茶 和光",
     "price": 64.0,
     "currency": "AUD",
-    "price_jpy": 6753,
+    "price_jpy": 6747,
     "grams": 20.0,
     "available": true
    }
@@ -1142,11 +1142,11 @@
    {
     "source": "Yahoo!オークション",
     "region": "Japan",
-    "title": "宇治抹茶 丸久小山園 又玄 ゆうげん 100g袋入 抹茶 薄茶用 賞味期限27.07.17 クリックポスト対応 大きさ2",
-    "price": 8856,
+    "title": "抹茶【又玄】40グラム缶 丸久小山園 新品未開封",
+    "price": 4350,
     "currency": "JPY",
-    "price_jpy": 8856,
-    "grams": 100.0,
+    "price_jpy": 4350,
+    "grams": 40.0,
     "available": true,
     "kind": "listing",
     "date": null
@@ -1154,11 +1154,11 @@
    {
     "source": "Yahoo!オークション",
     "region": "Japan",
-    "title": "抹茶【又玄】40グラム缶 丸久小山園 新品未開封",
-    "price": 4350,
+    "title": "宇治抹茶 丸久小山園 又玄 ゆうげん 100g袋入 抹茶 薄茶用 賞味期限27.07.17 クリックポスト対応 大きさ2",
+    "price": 8856,
     "currency": "JPY",
-    "price_jpy": 4350,
-    "grams": 40.0,
+    "price_jpy": 8856,
+    "grams": 100.0,
     "available": true,
     "kind": "listing",
     "date": null
@@ -1397,7 +1397,7 @@
     "title": "Marukyu Koyamaen - Matcha Powder 20g - Yugen / 丸久小山園 抹茶 又玄",
     "price": 48.0,
     "currency": "AUD",
-    "price_jpy": 5065,
+    "price_jpy": 5061,
     "grams": 20.0,
     "available": true
    }
@@ -1609,7 +1609,7 @@
     "title": "Marukyu Koyamaen - Matcha Powder 20g - Unkaku / 丸久小山園 抹茶 雲鶴",
     "price": 78.0,
     "currency": "AUD",
-    "price_jpy": 8230,
+    "price_jpy": 8224,
     "grams": 20.0,
     "available": true
    }
@@ -1851,6 +1851,18 @@
    }
   ],
   "marukyu-chigi": [
+   {
+    "source": "Yahoo!オークション",
+    "region": "Japan",
+    "title": "▲楠廸庵▲抹茶 丸久小山園製 千木の白40グラム缶",
+    "price": 3024,
+    "currency": "JPY",
+    "price_jpy": 3024,
+    "grams": 40.0,
+    "available": true,
+    "kind": "listing",
+    "date": null
+   },
    {
     "source": "Yahoo!オークション",
     "region": "Japan",
@@ -2107,7 +2119,7 @@
     "title": "Marukyu Koyamaen - Matcha Powder 40g - Chigi no Shiro / 丸久小山園 抹茶 千木の白",
     "price": 72.0,
     "currency": "AUD",
-    "price_jpy": 7597,
+    "price_jpy": 7591,
     "grams": 40.0,
     "available": true
    }
@@ -2139,7 +2151,7 @@
     "title": "Marukyu Koyamaen - Matcha Powder 20g - Tenju / 丸久小山園 抹茶",
     "price": 298.0,
     "currency": "AUD",
-    "price_jpy": 31445,
+    "price_jpy": 31418,
     "grams": 20.0,
     "available": true
    }
@@ -2373,9 +2385,9 @@
     "source": "Yahoo!オークション",
     "region": "Japan",
     "title": "山政小山園　抹茶【 さみどり30ｇ× 2缶セット 】薄茶用抹茶",
-    "price": 3900,
+    "price": 3500,
     "currency": "JPY",
-    "price_jpy": 3900,
+    "price_jpy": 3500,
     "grams": 60.0,
     "available": true,
     "kind": "listing",
@@ -2385,9 +2397,9 @@
     "source": "Yahoo!オークション",
     "region": "Japan",
     "title": "山政小山園　抹茶【さみどり30ｇ】薄茶用抹茶",
-    "price": 2300,
+    "price": 2000,
     "currency": "JPY",
-    "price_jpy": 2300,
+    "price_jpy": 2000,
     "grams": 30.0,
     "available": true,
     "kind": "listing",
@@ -2413,6 +2425,18 @@
     "currency": "JPY",
     "price_jpy": 15800,
     "grams": 200.0,
+    "available": true,
+    "kind": "listing",
+    "date": null
+   },
+   {
+    "source": "Yahoo!オークション",
+    "region": "Japan",
+    "title": "山政小山園抹茶　松風 150g缶　さみどり150g 缶 2点セット",
+    "price": 12999,
+    "currency": "JPY",
+    "price_jpy": 12999,
+    "grams": 300.0,
     "available": true,
     "kind": "listing",
     "date": null
@@ -2449,18 +2473,6 @@
     "currency": "JPY",
     "price_jpy": 12500,
     "grams": 30.0,
-    "available": true,
-    "kind": "listing",
-    "date": null
-   },
-   {
-    "source": "Yahoo!オークション",
-    "region": "Japan",
-    "title": "山政小山園抹茶　松風 150g缶　さみどり150g 缶 2点セット",
-    "price": 12999,
-    "currency": "JPY",
-    "price_jpy": 12999,
-    "grams": 300.0,
     "available": true,
     "kind": "listing",
     "date": null
@@ -2663,7 +2675,7 @@
     "title": "【經典抹茶】現貨 日本 京都 山政小山園 小山園 宇治抹茶 抹茶 早綠 30g 罐 MATCHA 茶粉 茶道",
     "price": 790.0,
     "currency": "TWD",
-    "price_jpy": 3876,
+    "price_jpy": 3875,
     "grams": 30.0,
     "available": true,
     "kind": "listing"
@@ -2674,10 +2686,22 @@
     "source": "Yahoo!オークション",
     "region": "Japan",
     "title": "山政小山園　抹茶【小倉山30ｇ】薄茶用抹茶",
-    "price": 3300,
+    "price": 2900,
     "currency": "JPY",
-    "price_jpy": 3300,
+    "price_jpy": 2900,
     "grams": 30.0,
+    "available": true,
+    "kind": "listing",
+    "date": null
+   },
+   {
+    "source": "Yahoo!オークション",
+    "region": "Japan",
+    "title": "山政小山園　抹茶【 小倉山 30ｇ× 2缶セット 】薄茶用抹茶",
+    "price": 5800,
+    "currency": "JPY",
+    "price_jpy": 5800,
+    "grams": 60.0,
     "available": true,
     "kind": "listing",
     "date": null
@@ -2880,7 +2904,7 @@
     "title": "Yamamasa 小山園抹茶小倉山 30g 罐裝",
     "price": 1533.0,
     "currency": "TWD",
-    "price_jpy": 7521,
+    "price_jpy": 7520,
     "grams": 30.0,
     "available": true,
     "kind": "listing"
@@ -2890,10 +2914,22 @@
    {
     "source": "Yahoo!オークション",
     "region": "Japan",
-    "title": "【山政小山園 宇治抹茶】抹茶 粉末 松風 30g×2",
-    "price": 4300,
+    "title": "山政小山園　抹茶【松風30ｇ】薄茶用抹茶",
+    "price": 1600,
     "currency": "JPY",
-    "price_jpy": 4300,
+    "price_jpy": 1600,
+    "grams": 30.0,
+    "available": true,
+    "kind": "listing",
+    "date": null
+   },
+   {
+    "source": "Yahoo!オークション",
+    "region": "Japan",
+    "title": "【山政小山園 宇治抹茶】抹茶 粉末 松風 30g×2",
+    "price": 4200,
+    "currency": "JPY",
+    "price_jpy": 4200,
     "grams": 60.0,
     "available": true,
     "kind": "listing",
@@ -3157,7 +3193,7 @@
     "title": "山政小山園 松風 100g 抹茶 日本抹茶",
     "price": 1500.0,
     "currency": "TWD",
-    "price_jpy": 7359,
+    "price_jpy": 7358,
     "grams": 100.0,
     "available": true,
     "kind": "listing"
@@ -3168,9 +3204,9 @@
     "source": "Yahoo!オークション",
     "region": "Japan",
     "title": "山政小山園　抹茶【四方の薫30ｇ】薄茶用抹茶",
-    "price": 2800,
+    "price": 2000,
     "currency": "JPY",
-    "price_jpy": 2800,
+    "price_jpy": 2000,
     "grams": 30.0,
     "available": true,
     "kind": "listing",
@@ -3259,18 +3295,6 @@
     "available": false,
     "kind": "sold",
     "date": "2026-07-06"
-   },
-   {
-    "source": "Yahoo!オークション",
-    "region": "Japan",
-    "title": "山政小山園　抹茶　四方の薫　まとめ売り",
-    "price": 7999,
-    "currency": "JPY",
-    "price_jpy": 7999,
-    "grams": null,
-    "available": false,
-    "kind": "sold",
-    "date": "2026-07-01"
    }
   ],
   "yamamasa-shikibu": [
@@ -3278,9 +3302,9 @@
     "source": "Yahoo!オークション",
     "region": "Japan",
     "title": "山政小山園　抹茶【 式部の昔 30ｇ×１缶 】薄茶用抹茶",
-    "price": 3600,
+    "price": 3400,
     "currency": "JPY",
-    "price_jpy": 3600,
+    "price_jpy": 3400,
     "grams": 30.0,
     "available": true,
     "kind": "listing",
@@ -3471,9 +3495,9 @@
     "source": "Yahoo!オークション",
     "region": "Japan",
     "title": "山政小山園　抹茶【 天王山 30ｇ×１缶 】濃茶用抹茶",
-    "price": 4800,
+    "price": 4500,
     "currency": "JPY",
-    "price_jpy": 4800,
+    "price_jpy": 4500,
     "grams": 30.0,
     "available": true,
     "kind": "listing",
