@@ -17,29 +17,34 @@
  "health": {
   "ok": true,
   "issues": [],
-  "checked": "2026-12-29T14:44:23+00:00"
+  "checked": "2026-12-29T15:01:57+00:00"
  },
  "recent_alerts": [
   {
-   "id": 245,
-   "brand": "ochamura",
-   "ts": "2026-12-29T00:15:51+00:00",
+   "id": 246,
+   "brand": "hatoya",
+   "ts": "2026-12-29T15:01:57+00:00",
    "events": [
     {
-     "ts": "2026-12-29T00:11:55+00:00",
-     "type": "restock",
-     "brand": "ochamura",
-     "brand_name": "Ochamura",
-     "brand_ja": "お茶村",
-     "id": "ochamura:60296",
-     "title": "【業務用】八女抹茶　奥翠A　1kg【OKUMIDORI】",
-     "url": "https://www.ochamura.com/Form/Product/ProductDetail.aspx?shop=0&pid=60296&cat=200001",
-     "price": 34800,
+     "ts": "2026-12-29T14:58:06+00:00",
+     "type": "soldout",
+     "brand": "hatoya",
+     "brand_name": "Hatoya",
+     "brand_ja": "八十八良葉舎",
+     "id": "hatoya:41841588502603",
+     "title": "Premium - Rin – 20g (Can)",
+     "url": "https://8108global.com/products/premium-rin?variant=41841588502603",
+     "price": 395,
      "regular": null,
      "kind": "powder",
-     "image": "https://www.ochamura.com/Contents/ProductImages/0/60296_LL.jpg",
-     "currency": "JPY",
-     "alt_prices": null,
+     "image": "https://cdn.shopify.com/s/files/1/0600/6731/5787/files/LINE_ALBUM_EC____251205_28.jpg?v=1766074253",
+     "currency": "HKD",
+     "alt_prices": {
+      "TWD": {
+       "price": 1616,
+       "regular": null
+      }
+     },
      "shop_time": null
     }
    ]
@@ -47,7 +52,7 @@
  ],
  "last_send": {
   "ok": true,
-  "at": "2026-12-29T00:15:51+00:00",
+  "at": "2026-12-29T15:01:57+00:00",
   "error": null
  }
 }
