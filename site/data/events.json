@@ -1,6 +1,23 @@
 {
- "updated": "2026-12-30T01:16:31+00:00",
+ "updated": "2026-12-30T01:30:41+00:00",
  "events": [
+  {
+   "ts": "2026-12-30T01:30:41+00:00",
+   "type": "soldout",
+   "brand": "ochamura",
+   "brand_name": "Ochamura",
+   "brand_ja": "お茶村",
+   "id": "ochamura:60296",
+   "title": "【業務用】八女抹茶　奥翠A　1kg【OKUMIDORI】",
+   "url": "https://www.ochamura.com/Form/Product/ProductDetail.aspx?shop=0&pid=60296&cat=200001",
+   "price": 34800,
+   "regular": null,
+   "kind": "powder",
+   "image": "https://www.ochamura.com/Contents/ProductImages/0/60296_LL.jpg",
+   "currency": "JPY",
+   "alt_prices": null,
+   "shop_time": null
+  },
   {
    "ts": "2026-12-30T00:58:50+00:00",
    "type": "restock",
