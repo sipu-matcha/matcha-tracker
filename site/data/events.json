@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T06:46:30+00:00",
+ "updated": "2027-01-02T07:09:09+00:00",
  "events": [
   {
    "ts": "2026-12-30T01:30:41+00:00",
@@ -313,23 +313,6 @@
    "regular": null,
    "kind": "powder",
    "image": "https://www.marukyu-koyamaen.co.jp/english/shop/wp-content/uploads/2022/04/01-23-wakatake-100g-can-480x480.jpg",
-   "currency": "JPY",
-   "alt_prices": null,
-   "shop_time": null
-  },
-  {
-   "ts": "2026-12-26T07:14:36+00:00",
-   "type": "soldout",
-   "brand": "ochamura",
-   "brand_name": "Ochamura",
-   "brand_ja": "お茶村",
-   "id": "ochamura:60261",
-   "title": "八女抹茶　奥翠　30g（缶入）【OKUMIDORI】",
-   "url": "https://www.ochamura.com/Form/Product/ProductDetail.aspx?shop=0&pid=60261&cat=200001",
-   "price": 2980,
-   "regular": null,
-   "kind": "powder",
-   "image": "https://www.ochamura.com/Contents/ProductImages/0/60261_LL.jpg",
    "currency": "JPY",
    "alt_prices": null,
    "shop_time": null
