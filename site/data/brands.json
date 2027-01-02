@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T00:35:29+00:00",
+ "updated": "2027-01-02T00:46:25+00:00",
  "brands": [
   {
    "id": "marukyu",
@@ -19,7 +19,7 @@
    "sold_out": 125,
    "unknown": 0,
    "on_sale": 0,
-   "last_check": "2027-01-02T00:35:29+00:00",
+   "last_check": "2027-01-02T00:46:25+00:00",
    "last_ok": "2026-12-30T14:59:11+00:00",
    "error": "ShopTimeout: took over 420s - skipped this round, previous data kept",
    "last_full": "2027-01-02T00:35:29+00:00",
